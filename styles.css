@@ -1300,7 +1300,6 @@ textarea:focus-visible,
     flex-shrink: 0;
 }
 .bridge-strip-desc {
-    max-width: 780px;
     margin: 0 auto;
     font-size: 1.02rem;
     line-height: 1.7;
@@ -1328,11 +1327,6 @@ textarea:focus-visible,
     .bridge-strip-desc {
         font-size: 0.92rem;
         line-height: 1.65;
-    }
-}
-@media (max-width: 520px) {
-    .bridge-br {
-        display: none;
     }
 }
 @media (max-width: 420px) {
