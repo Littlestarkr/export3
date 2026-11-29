@@ -1,0 +1,164 @@
+/* 홈 사이트 검색 (히어로 버튼 아래). 색인 data/site-search.json, 동작 js/site-search.js */
+.site-search {
+    display: block;
+    width: min(640px, calc(100vw - 40px)); /* 히어로 내용이 글자 폭에 맞춰 줄어들어도 검색창 폭을 지킨다 */
+    max-width: 100%;
+    margin: 32px auto 0;
+    text-align: left;
+}
+.site-search[hidden] { display: none; }
+
+.ss-bar {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 2px solid var(--secondary-color);
+    border-radius: 999px;
+    padding: 4px 4px 4px 18px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+.ss-bar:focus-within { box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.45), 0 8px 24px rgba(0, 0, 0, 0.25); }
+.ss-icon { color: #8a6d33; font-size: 1rem; flex: none; }
+.ss-label {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+.ss-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    font-size: 1rem;
+    color: #1b2533;
+    padding: 10px 10px;
+}
+.ss-input::placeholder { color: #7a8494; }
+.ss-input::-webkit-search-cancel-button { cursor: pointer; }
+.ss-submit {
+    flex: none;
+    border: 0;
+    border-radius: 999px;
+    background: var(--primary-color);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 10px 22px;
+    cursor: pointer;
+}
+.ss-submit:hover { background: #1a3a6c; }
+
+.ss-terms {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 8px;
+    margin-top: 12px;
+}
+.ss-terms button {
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font: inherit;
+    font-size: 0.85rem;
+    border-radius: 999px;
+    padding: 4px 12px;
+    cursor: pointer;
+}
+.ss-terms button:hover { border-color: var(--secondary-color); color: #f6e3a8; }
+
+.ss-status {
+    min-height: 0;
+    margin: 10px 4px 0;
+    font-size: 0.9rem;
+    color: #f6e3a8;
+    text-align: center;
+}
+.ss-status:empty { margin: 0; }
+.hero .ss-status { margin-bottom: 0; opacity: 1; font-size: 0.9rem; }
+
+.ss-results {
+    margin-top: 8px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+    max-height: min(60vh, 520px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    color: #1b2533;
+}
+.ss-results[hidden] { display: none; }
+.ss-list { list-style: none; margin: 0; padding: 6px 0; }
+.ss-li + .ss-li { border-top: 1px solid #eef0f3; }
+.ss-item {
+    display: block;
+    padding: 12px 18px;
+    color: inherit;
+    text-decoration: none;
+}
+.ss-item:hover, .ss-item:focus-visible { background: #fbf6ea; outline: none; }
+.ss-item:focus-visible { box-shadow: inset 3px 0 0 var(--secondary-color); }
+.ss-top { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }
+.ss-page {
+    flex: none;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #8a6d33;
+    background: #f6eedb;
+    border-radius: 4px;
+    padding: 1px 7px;
+}
+.ss-title { font-weight: 700; font-size: 1rem; color: var(--primary-color); }
+.ss-ext { font-size: 0.7rem; color: #7a8494; }
+.ss-sum {
+    display: block;
+    margin-top: 3px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: #556070;
+}
+.ss-more {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-top: 1px solid #eef0f3;
+    background: #f8f9fa;
+    color: var(--primary-color);
+    font: inherit;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 12px;
+    cursor: pointer;
+    border-radius: 0 0 14px 14px;
+}
+.ss-more:hover { background: #f6eedb; }
+.ss-empty { padding: 16px 18px; font-size: 0.9rem; color: #556070; }
+.hero .ss-empty p { margin: 0; font-size: 0.9rem; opacity: 1; }
+.ss-empty-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.hero .ss-empty .ss-empty-links { margin-top: 12px; }
+.ss-empty-link {
+    display: inline-block;
+    border: 1px solid var(--secondary-color);
+    border-radius: 999px;
+    padding: 6px 14px;
+    color: var(--primary-color);
+    font-weight: 700;
+    text-decoration: none;
+}
+.ss-empty-link:hover { background: #f6eedb; }
+
+@media (max-width: 768px) {
+    .site-search { margin-top: 24px; }
+    .ss-bar { padding-left: 14px; }
+    .ss-input { font-size: 16px; padding: 9px 8px; } /* 16px 미만이면 아이폰이 확대한다 */
+    .ss-submit { padding: 9px 16px; }
+    .ss-item { padding: 11px 14px; }
+    .ss-results { max-height: 65vh; }
+}
+/* 바깥 막대(.ss-bar:focus-within)가 포커스를 보여 주므로 입력칸 자체 테두리는 끈다 */
+.ss-input:focus-visible { outline: none; }
