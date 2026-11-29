@@ -28,6 +28,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="stylesheet" href="styles.css?v=52">
+    <link rel="stylesheet" href="css/site-search.css?v=1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -291,6 +292,24 @@
                 <a href="#services" class="btn btn-outline">서비스 알아보기</a>
                 <a href="export-guide.html" class="btn btn-primary">3분 맞춤 수출 가이드</a>
             </div>
+            <!-- 사이트 검색: 색인은 data/site-search.json, 동작은 js/site-search.js (자바스크립트가 켜질 때만 보인다) -->
+            <form class="site-search animate-up delay-2" id="siteSearch" role="search" aria-label="사이트 검색" hidden>
+                <div class="ss-bar">
+                    <i class="fa-solid fa-magnifying-glass ss-icon" aria-hidden="true"></i>
+                    <label class="ss-label" for="siteSearchInput">사이트 검색</label>
+                    <input type="search" id="siteSearchInput" class="ss-input" placeholder="찾는 내용을 입력하세요" autocomplete="off" enterkeyhint="search" maxlength="60" aria-describedby="siteSearchStatus" aria-controls="siteSearchResults">
+                    <button type="submit" class="ss-submit">검색</button>
+                </div>
+                <div class="ss-terms" aria-label="예시 검색어">
+                    <button type="button" data-ss-term="수출바우처">수출바우처</button>
+                    <button type="button" data-ss-term="환변동보험">환변동보험</button>
+                    <button type="button" data-ss-term="HS코드">HS코드</button>
+                    <button type="button" data-ss-term="무역금융">무역금융</button>
+                    <button type="button" data-ss-term="계약서 작성">계약서 작성</button>
+                </div>
+                <p class="ss-status" id="siteSearchStatus" role="status" aria-live="polite"></p>
+                <div class="ss-results" id="siteSearchResults" hidden></div>
+            </form>
         </div>
     </section>
 
@@ -1063,6 +1082,7 @@
     </div>
 
     <script src="script.js?v=13"></script>
+    <script src="js/site-search.js?v=1"></script>
     <script>
         function togglePrivacy() {
             var x = document.getElementById("privacy-detail");
