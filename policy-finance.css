@@ -2276,3 +2276,11 @@ html {
     vertical-align: baseline;
 }
 
+/* 상호명 옆 협력사 표기 */
+.pf-partner-tag {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--gold-text, #8a6a1f);
+    margin-left: 4px;
+    white-space: nowrap;
+}
