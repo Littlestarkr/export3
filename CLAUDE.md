@@ -82,7 +82,7 @@ There is no linter or test suite configured for this repo.
 
 **공식 명칭·비전 문구 (2026-11-21).** 사이트 이름(공식 명칭)은 'Happy Oh Consulting'(해피오 컨설팅)이다. '리틀스타'는 약칭이 아니라 Happy Oh Consulting의 목표·지향점(작은 기업이 세계 시장의 빛나는 별이 되도록)이며, 도메인 littlestar.co.kr도 여기서 왔다. 그래서 '리틀스타'를 이름처럼 병기하거나 JSON-LD `alternateName`에 넣지 않는다. 소개 섹션(`#about`) 제목 아래 금색 테두리 한 줄(`.about-tagline`, `styles.css` 끝; 2026-11-27 히어로 `#home`의 `.hero-tagline`에서 이동)에 'Happy Oh Consulting은 작은 기업이 글로벌 시장에서 빛나는 별이 되도록 돕는 수출 종합 플랫폼입니다.'가 있고, 홈 푸터에만 맨 위 금색 두 줄 문구 '✨ 리틀스타는 고객이 되어야 도움을 주는 곳이 아니라, 도움을 주다 보면 자연스럽게 고객이 생겨나는 곳입니다.'(`.footer-slogan`, 2026-11-25 작가님 문구 그대로, 맨 앞 ✨, 줄바꿈 없이 한 문단, 옛 '글로벌 시장에서 빛나는 작은 별'과 별 아이콘을 대체)가 있다(하위 페이지 푸터는 바로 위 `.pf-cta`와 겹쳐 넣지 않았다). 푸터 저작권 줄은 14개 페이지 모두 '© 2026 Happy Oh Consulting'. 홈 JSON-LD `WebSite`의 `alternateName`은 Happy Oh Consulting·해피오 컨설팅. 사업자등록 상호는 확인되지 않았으므로 상호처럼 쓰지 않는다.
 
-**홈페이지 '맨 위로' 버튼.** `index.html`은 back-nav.js를 쓰지 않고, `script.js` 맨 끝이 왼쪽 아래 둥근 `.to-top` 버튼(스타일은 `styles.css` 끝)을 만든다. 300px 이상 내려가면 나타난다.
+**홈페이지 '맨 위로' 버튼.** `index.html`은 back-nav.js를 쓰지 않고, `script.js` 맨 끝이 왼쪽 아래 둥근 `.to-top` 버튼(스타일은 `styles.css` 끝)을 만든다. 300px 이상 내려가면 나타난다. 모바일(768px 이하)에서는 이 버튼과 하위 페이지의 떠 있는 버튼(`.pf-floatnav`)이 푸터 글자(쿠키 안내 등)를 가리지 않도록 `.main-footer` 아래 여백을 60px로 둔다(2026-11-29).
 
 **홈 화면 아이콘.** `apple-touch-icon.png`(180px)·`icon-192.png`·`icon-512.png`는 `favicon.svg`(금색 별)에서 만든 PNG이고, 14개 페이지(404 포함) `<head>`의 favicon 줄 바로 뒤에 `link`로 연결돼 있다(404는 루트 절대경로). 안드로이드 크롬의 '홈 화면에 추가'는 추가하는 순간의 아이콘을 저장하므로, 이미 만든 바로가기는 지우고 다시 추가해야 바뀐다. `manifest.webmanifest`(앱 이름 Happy Oh Consulting, `display: standalone`, 아이콘 3종 + 마스크용 `icon-maskable-512.png`)도 같은 자리에 연결돼 있다. 서비스 워커는 일부러 두지 않았다(캐시 때문에 수정이 늦게 보일 수 있다). 새 페이지에도 같은 세 줄(favicon PNG·apple-touch-icon·manifest)을 넣는다.
 

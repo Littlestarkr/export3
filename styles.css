@@ -711,7 +711,7 @@ nav a:hover {
 /* 모바일 전용: 타이트한 조정 */
 @media (max-width: 768px) {
     .main-footer {
-        padding: 11px 8px;
+        padding: 11px 8px 60px;  /* 왼쪽 아래 '맨 위로'·'이전 화면' 버튼(38px + 아래 10px)이 푸터 글자를 가리지 않도록 아래 여백 */
     }
 
     .main-footer .container {
