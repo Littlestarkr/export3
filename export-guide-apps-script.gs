@@ -21,6 +21,12 @@
  *   상태: 정상 / 검토대기(1분에 30건 넘게 몰릴 때 자동) — 통계 낼 때 검토대기 행은 걸러 본다.
  * [삭제 요청] 방문자가 접수번호로 삭제를 요청하면 해당 행을 지운다(처리방침 안내).
  * [보유 기간] 3년. 저장시각이 3년 지난 행은 작가님이 정리한다.
+ *
+ * [홈 사이트 검색어 익명 집계] (2026-11-30 추가, 같은 웹 앱 주소·같은 시트의 'Searches' 탭, 자동 생성)
+ *   홈 검색창(js/site-search.js)이 action=search 로 검색어 한 건을 보낸다. 동의 상자는 없고 검색창 아래에 안내한다.
+ *   열: 저장시각 / 검색어(60자, 전화번호·이메일 모양은 [가림]) / 결과수 / 누른결과(결과 제목) / 상태
+ *   쓰임: 자주 찾는데 결과가 0건이거나 엉뚱한 표현을 data/site-search.json 키워드에 보강한다.
+ *   보유 기간 1년. 저장시각이 1년 지난 행은 작가님이 정리한다.
  */
 
 var SHEET_NAME = 'Responses';
@@ -31,6 +37,10 @@ var COL_REV = 17;   // 2026-11-23 맨 끝에 추가: 전년도 매출실적 5단
 var COL_DEAL = 18;  // 2026-11-24 맨 끝(R열)에 추가: 진행 거래 계약금액 5구간. 그 전 행은 빈칸
 var MAX_TOTAL = 2000;
 var BURST = 30;   // 1분 동안 이보다 많이 들어오면 '검토대기'
+
+var SEARCH_SHEET = 'Searches';
+var SEARCH_HEAD = ['저장시각', '검색어', '결과수', '누른결과', '상태'];
+var SEARCH_BURST = 60;   // 1분 동안 검색어가 이보다 많이 들어오면 '검토대기'
 
 // 페이지(export-guide-map.js)의 코드 → 시트에 적을 한글. 여기 없는 코드는 버린다.
 var L = {
@@ -101,9 +111,50 @@ function findRow_(sh, id) {
   return hit ? hit.getRow() : 0;
 }
 
+// 검색어: 한 줄·60자, 전화번호·이메일처럼 보이는 부분은 [가림], 수식으로 읽히지 않게 앞에 ' 를 붙인다
+function query_(v) {
+  var t = String(v || '').replace(/[\r\n\t\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
+  t = t.replace(/[^\s@]+@[^\s@]+/g, '[가림]').replace(/0\d{1,2}[\s\-.]?\d{3,4}[\s\-.]?\d{4}/g, '[가림]');  // 전화번호 모양(HS코드 6자리 등은 남긴다)
+  if (/^[=+\-@]/.test(t)) t = "'" + t;
+  return t;
+}
+
+function saveSearch_(p) {
+  var q = query_(p.q);
+  if (!q) return json_({ result: 'error', message: 'empty' });
+  var count = Math.max(0, Math.min(999, parseInt(p.n, 10) || 0));
+  var picked = text_(p.pick).slice(0, 60);
+  var lock = LockService.getScriptLock();
+  try { lock.waitLock(10000); } catch (err) { return json_({ result: 'error', message: 'busy' }); }
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sh = ss.getSheetByName(SEARCH_SHEET);
+    if (!sh) {
+      sh = ss.insertSheet(SEARCH_SHEET);
+      sh.appendRow(SEARCH_HEAD);
+      sh.setFrozenRows(1);
+      sh.getRange('A:B').setNumberFormat('@');
+    }
+    var cache = CacheService.getScriptCache();
+    var n = Number(cache.get('ss_burst') || 0) + 1;
+    cache.put('ss_burst', String(n), 60);
+    var tz = Session.getScriptTimeZone() || 'Asia/Seoul';
+    sh.appendRow([Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd HH:mm:ss'), q, count, picked, n > SEARCH_BURST ? '검토대기' : '정상']);
+    return json_({ result: 'success' });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function doPost(e) {
   var p = (e && e.parameter) || {};
   if (p.website) return json_({ result: 'success' });      // 허니팟: 조용히 버린다
+  if (p.action === 'search') {                              // 홈 사이트 검색어 (2026-11-30)
+    var len = 0;
+    for (var key in p) len += String(p[key]).length;
+    if (len > 400) return json_({ result: 'error', message: 'too long' });
+    return saveSearch_(p);
+  }
   var id = String(p.id || '');
   if (!/^EG-\d{6}-[A-Z0-9]{4}$/.test(id)) return json_({ result: 'error', message: 'bad id' });
 

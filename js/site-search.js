@@ -2,7 +2,9 @@
  * 서버·API 없이 data/site-search.json(제목·키워드 색인)을 브라우저에서 검색해 결과 목록을 보여 준다.
  * 새 페이지·섹션은 JSON의 items 배열에 블록만 더하면 된다(이 파일은 고치지 않는다).
  * 화면은 textContent로만 그리고, 링크는 사이트 안 상대 주소나 https만 허용한다.
- * 검색어는 어디에도 보내거나 저장하지 않는다.
+ * 검색어 익명 집계(2026-11-30): 입력을 멈추고 2초가 지나거나 결과를 누르면 검색어·결과 수·누른 결과 제목만
+ * 수출 가이드와 같은 Apps Script 웹 앱(export-guide-apps-script.gs, 'Searches' 탭)으로 보낸다.
+ * 이름·기기 정보는 보내지 않고, 예시 낱말 단추로 찾은 것은 결과를 누를 때만 보낸다. LOG_URL을 비우면 보내지 않는다.
  */
 (function () {
     'use strict';
@@ -10,6 +12,9 @@
     var DATA_URL = 'data/site-search.json?v=1';
     var SHOW_FIRST = 8;      // 처음 보여 줄 결과 수
     var MIN_LEN = 2;         // 검색을 시작할 최소 글자 수(띄어쓰기 제외)
+    // 검색어 익명 집계 주소(export-guide.js의 GUIDE_URL과 같은 웹 앱). 비우면 집계하지 않는다.
+    var LOG_URL = 'https://script.google.com/macros/s/AKfycbw4X0zifJC896j7imvZxbblBC1wA-M0m3ZjB_G2I7MRQQ3yRS-TQdRFTzfnXnhKCtuxAA/exec';
+    var LOG_WAIT = 2000;     // 입력을 멈추고 이만큼 지나면 한 건으로 본다
 
     var form = document.getElementById('siteSearch');
     if (!form) return;
@@ -27,6 +32,11 @@
     var loading = null;
     var timer = null;
     var lastQuery = '';
+    var pending = null;      // 아직 보내지 않은 검색 {q, n, chip}
+    var current = null;      // 지금 화면에 보이는 결과의 검색 {q, n}
+    var logTimer = null;
+    var sent = {};           // 이 화면에서 이미 보낸 검색어(같은 말을 여러 번 보내지 않는다)
+    var fromChip = false;
 
     function load() {
         if (items) return Promise.resolve(items);
@@ -77,23 +87,31 @@
         return compactText.indexOf(tok) !== -1;
     }
 
-    // 낱말 하나의 점수: 원래 낱말이 안 맞으면 끝 글자(조사·어미)를 최대 2글자까지 떼어 다시 맞춘다
-    function scoreToken(tok, it) {
+    // 낱말 하나가 항목 하나에 맞는 점수
+    function scoreToken(t, it) {
+        var sc = 0;
+        if (fieldHit(t, it.t, it.tl)) sc += 10;
+        if (it.k.indexOf(t) !== -1) sc += 9;
+        else if (fieldHit(t, it.k.join('|'), it.kl)) sc += 6;
+        if (fieldHit(t, it.p, it.pl)) sc += 4;
+        if (fieldHit(t, it.s, it.sl)) sc += 2;
+        return sc;
+    }
+
+    // 낱말이 어느 항목에도 안 맞으면 끝 글자(조사·어미)를 떼어 다시 맞춘다.
+    // 한 번에 모든 항목에 같은 길이를 쓰고(어떤 항목엔 '무역금융', 다른 항목엔 '무역'으로 맞추지 않게),
+    // 최대 2글자까지, 3글자 밑으로는 떼지 않는다. 영문은 떼지 않는다.
+    function tokenScores(tok) {
         var full = tok.length;
         var latin = /^[a-z0-9&+\/]+$/.test(tok);
-        var minLen = latin ? full : Math.max(2, full - 2);
-        for (var len = full; len >= Math.min(minLen, full); len--) {
+        var minLen = (latin || full <= 3) ? full : Math.max(3, full - 2);
+        for (var len = full; len >= minLen; len--) {
             var t = tok.slice(0, len);
-            var sc = 0;
-            if (fieldHit(t, it.t, it.tl)) sc += 10;
-            var kwExact = it.k.indexOf(t) !== -1;
-            if (kwExact) sc += 9;
-            else if (fieldHit(t, it.k.join('|'), it.kl)) sc += 6;
-            if (fieldHit(t, it.p, it.pl)) sc += 4;
-            if (fieldHit(t, it.s, it.sl)) sc += 2;
-            if (sc > 0) return sc * (len / full);
+            var w = len / full;
+            var raw = items.map(function (it) { return scoreToken(t, it) * w; });
+            if (raw.some(function (v) { return v > 0; })) return raw;
         }
-        return 0;
+        return null;
     }
 
     function search(q) {
@@ -107,7 +125,8 @@
         var hits = items.map(function () { return 0; });
         // 흔한 낱말(예: '수출')은 가볍게, 드문 낱말은 무겁게 (문서 빈도 역수 가중)
         toks.forEach(function (t) {
-            var raw = items.map(function (it) { return scoreToken(t, it); });
+            var raw = tokenScores(t);
+            if (!raw) return;
             var df = raw.filter(function (v) { return v > 0; }).length;
             if (!df) return;
             var idf = Math.log(1 + N / df);
@@ -205,11 +224,40 @@
         }
     }
 
+    function send(q, n, pick) {
+        if (!LOG_URL) return;
+        var key = q + '|' + (pick || '');
+        if (sent[key]) return;
+        sent[key] = true;
+        var body = new URLSearchParams({ action: 'search', q: q.slice(0, 60), n: String(n), pick: (pick || '').slice(0, 60) });
+        try {
+            if (navigator.sendBeacon) navigator.sendBeacon(LOG_URL, body);
+            else fetch(LOG_URL, { method: 'POST', body: body, keepalive: true, mode: 'no-cors' });
+        } catch (e) { /* 집계 실패는 무시 */ }
+    }
+    function flush(pick) {
+        clearTimeout(logTimer);
+        var p = pending;
+        pending = null;
+        if (!p) return;
+        if (p.chip && !pick) return;   // 예시 단추 검색은 결과를 누른 경우만
+        send(p.q, p.n, pick);
+    }
+    function queueLog(q, n) {
+        clearTimeout(logTimer);
+        pending = { q: q, n: n, chip: fromChip };
+        current = { q: q, n: n };
+        logTimer = setTimeout(function () { flush(''); }, LOG_WAIT);
+    }
+
     function run(force) {
         var q = input.value.trim().replace(/\s+/g, ' ');
         if (!force && q === lastQuery) return;
         lastQuery = q;
         if (compact(q).length < MIN_LEN) {
+            clearTimeout(logTimer);
+            pending = null;
+            current = null;
             clearBox();
             box.hidden = true;
             status.textContent = q ? '두 글자 이상 입력해 주세요.' : '';
@@ -217,7 +265,10 @@
         }
         load().then(function () {
             if (input.value.trim().replace(/\s+/g, ' ') !== q) return; // 그사이 바뀐 입력은 무시
-            render(q, search(q));
+            var list = search(q);
+            render(q, list);
+            queueLog(q, list.length);
+            fromChip = false;
         }).catch(function () {
             clearBox();
             box.hidden = false;
@@ -241,6 +292,7 @@
     Array.prototype.forEach.call(form.querySelectorAll('[data-ss-term]'), function (b) {
         b.addEventListener('click', function () {
             input.value = b.getAttribute('data-ss-term');
+            fromChip = true;
             run(true);
         });
     });
@@ -265,6 +317,18 @@
         if (e.key === 'ArrowDown' && links[i + 1]) links[i + 1].focus();
         if (e.key === 'ArrowUp') (links[i - 1] || input).focus();
     });
+
+    // 결과를 누르면 그 검색어와 누른 결과 제목을 바로 보낸다
+    box.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a.ss-item');
+        if (!a || !current) return;
+        var t = a.querySelector('.ss-title');
+        clearTimeout(logTimer);
+        pending = null;
+        send(current.q, current.n, t ? t.textContent : '');
+    });
+    // 화면을 떠날 때 남은 검색을 보낸다
+    window.addEventListener('pagehide', function () { flush(''); });
 
     // 홈 안 항목(#contact 등)은 고정 헤더 높이만큼 띄워 부드럽게 이동
     box.addEventListener('click', function (e) {

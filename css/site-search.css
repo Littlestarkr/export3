@@ -82,6 +82,16 @@
 .ss-status:empty { margin: 0; }
 .hero .ss-status { margin-bottom: 0; opacity: 1; font-size: 0.9rem; }
 
+.hero .ss-note {
+    margin: 8px 0 0;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    opacity: 1;
+}
+.ss-note a { color: #f6e3a8; text-decoration: underline; }
+
 .ss-results {
     margin-top: 8px;
     background: #fff;
