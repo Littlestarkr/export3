@@ -1316,13 +1316,14 @@ textarea:focus-visible,
         padding: 22px 0;
     }
     .bridge-strip-title {
-        font-size: 0.96rem;
+        font-size: 0.94rem;
+        letter-spacing: -0.02em;
         gap: 8px;
         margin-bottom: 8px;
     }
     .bridge-strip-title::before,
     .bridge-strip-title::after {
-        width: 16px;
+        width: 14px;
     }
     .bridge-strip-desc {
         font-size: 0.92rem;
@@ -1332,6 +1333,16 @@ textarea:focus-visible,
 @media (max-width: 520px) {
     .bridge-br {
         display: none;
+    }
+}
+@media (max-width: 420px) {
+    .bridge-strip-title {
+        font-size: 0.9rem;
+        gap: 6px;
+    }
+    .bridge-strip-title::before,
+    .bridge-strip-title::after {
+        width: 12px;
     }
 }
 
