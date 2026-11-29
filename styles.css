@@ -137,7 +137,8 @@ nav a:hover {
 
 /* Hero Section */
 .hero {
-    height: 100vh;
+    height: auto;
+    min-height: clamp(500px, 74vh, 680px);
     background: linear-gradient(135deg, #0d1e38 0%, #1a3a6c 100%);
     position: relative;
     display: flex;
@@ -145,8 +146,8 @@ nav a:hover {
     justify-content: center;
     text-align: center;
     color: #fff;
-    padding-top: 80px;
-    /* Header height */
+    padding: 112px 0 56px;
+    /* Header height + balanced bottom breathing room */
 }
 
 .hero-overlay {
@@ -1266,3 +1267,71 @@ textarea:focus-visible,
     nav ul { gap: 14px; }
     nav a { font-size: 0.95rem; }
 }
+
+/* 홈 히어로 바로 아래: 리틀스타 역할 소개 띠 (2026-11-28) */
+.bridge-strip {
+    background: #faf8f2;
+    border-top: 3px solid var(--secondary-color);
+    border-bottom: 1px solid #e8e0cc;
+    padding: 28px 0;
+    text-align: center;
+}
+.bridge-strip-title {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 0 0 10px;
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--gold-text, #8a6a1f);
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+    word-break: keep-all;
+}
+.bridge-strip-title::before,
+.bridge-strip-title::after {
+    content: "";
+    width: 24px;
+    height: 2px;
+    background: var(--secondary-color);
+    opacity: 0.85;
+    flex-shrink: 0;
+}
+.bridge-strip-desc {
+    max-width: 780px;
+    margin: 0 auto;
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: #2b3445;
+    word-break: keep-all;
+}
+.bridge-strip-desc strong {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+@media (max-width: 768px) {
+    .bridge-strip {
+        padding: 22px 0;
+    }
+    .bridge-strip-title {
+        font-size: 0.96rem;
+        gap: 8px;
+        margin-bottom: 8px;
+    }
+    .bridge-strip-title::before,
+    .bridge-strip-title::after {
+        width: 16px;
+    }
+    .bridge-strip-desc {
+        font-size: 0.92rem;
+        line-height: 1.65;
+    }
+}
+@media (max-width: 520px) {
+    .bridge-br {
+        display: none;
+    }
+}
+
