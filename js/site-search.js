@@ -9,7 +9,7 @@
 (function () {
     'use strict';
 
-    var DATA_URL = 'data/site-search.json?v=4';
+    var DATA_URL = 'data/site-search.json?v=5';
     var SHOW_FIRST = 8;      // 처음 보여 줄 결과 수
     var MIN_LEN = 2;         // 검색을 시작할 최소 글자 수(띄어쓰기 제외)
     // 검색어 익명 집계 주소(export-guide.js의 GUIDE_URL과 같은 웹 앱). 비우면 집계하지 않는다.
@@ -98,6 +98,12 @@
         return sc;
     }
 
+    // 낱말 하나(자르지 않은 그대로)의 항목별 점수. 하나도 안 맞으면 null
+    function exactScores(t) {
+        var raw = items.map(function (it) { return scoreToken(t, it); });
+        return raw.some(function (v) { return v > 0; }) ? raw : null;
+    }
+
     // 낱말이 어느 항목에도 안 맞으면 끝 글자(조사·어미)를 떼어 다시 맞춘다.
     // 한 번에 모든 항목에 같은 길이를 쓰고(어떤 항목엔 '무역금융', 다른 항목엔 '무역'으로 맞추지 않게),
     // 최대 2글자까지, 3글자 밑으로는 떼지 않는다. 영문은 떼지 않는다.
@@ -114,6 +120,72 @@
         return null;
     }
 
+    // 붙여 쓴 긴 말(예: '무역보험보험료지원사업')을 색인에 있는 낱말로 쪼갠다(2026-12-01).
+    // 제목·키워드의 낱말을 사전으로 삼아 앞에서부터 가장 긴 낱말을 고른다. 영문은 4글자 이상만 사전에 넣는다.
+    var vocab = null;
+    function buildVocab() {
+        var seen = {};
+        items.forEach(function (it) {
+            var words = [];
+            var raws = [it.raw.title, it.raw.page].concat(Array.isArray(it.raw.keywords) ? it.raw.keywords : []);
+            raws.forEach(function (r) {
+                words.push(compact(r));
+                lower(r).split(/[\s·\/()\[\]]+/).forEach(function (w) { words.push(compact(w)); });
+            });
+            words.forEach(function (w) {
+                if (!w || w.length < 2 || w.length > 12) return;
+                if (/^[a-z0-9&+]+$/.test(w) && w.length < 4) return;
+                seen[w] = true;
+            });
+        });
+        vocab = Object.keys(seen);
+    }
+    function segment(tok) {
+        if (!vocab) buildVocab();
+        var parts = [];
+        var covered = 0;
+        var first = -1;
+        var i = 0;
+        while (i < tok.length) {
+            var best = '';
+            for (var j = 0; j < vocab.length; j++) {
+                var w = vocab[j];
+                if (w.length > best.length && tok.substr(i, w.length) === w) best = w;
+            }
+            if (best) { if (first < 0) first = i; parts.push(best); covered += best.length; i += best.length; }
+            else i++;
+        }
+        // 두 조각 이상이거나, 남는 글자가 조사·어미 정도(2글자 이하)일 때만 쓴다
+        // 한 조각뿐이면 낱말 맨 앞에서 시작해야 한다(가운데 글자로 엉뚱한 낱말을 잡지 않게)
+        if (!parts.length || (parts.length < 2 && (first !== 0 || tok.length - covered > 2))) return null;
+        if (parts.length === 1 && parts[0] === tok) return null;
+        return parts;
+    }
+
+    // 검색어 낱말 → 실제로 맞춰 볼 낱말과 점수 목록
+    // 1) 그대로 맞으면 그대로 2) 안 맞으면 색인 낱말로 쪼개기 3) 그래도 안 되면 끝 글자 떼기
+    function expandTokens(toks) {
+        var list = [];
+        var used = {};
+        function add(t, raw) {
+            if (!raw || used[t]) return;
+            used[t] = true;
+            list.push({ t: t, raw: raw });
+        }
+        toks.forEach(function (t) {
+            var raw = exactScores(t);
+            if (raw) { add(t, raw); return; }
+            var seg = /^[a-z0-9&+\/]+$/.test(t) ? null : segment(t);
+            if (seg) {
+                var got = false;
+                seg.forEach(function (p) { var r = exactScores(p); if (r) { add(p, r); got = true; } });
+                if (got) return;
+            }
+            add(t, tokenScores(t));
+        });
+        return list;
+    }
+
     function search(q) {
         var whole = compact(q);
         var toks = lower(q).split(/\s+/).map(compact).filter(function (t) {
@@ -123,21 +195,20 @@
         var N = items.length;
         var total = items.map(function () { return 0; });
         var hits = items.map(function () { return 0; });
+        var ex = expandTokens(toks);
         // 흔한 낱말(예: '수출')은 가볍게, 드문 낱말은 무겁게 (문서 빈도 역수 가중)
-        toks.forEach(function (t) {
-            var raw = tokenScores(t);
-            if (!raw) return;
-            var df = raw.filter(function (v) { return v > 0; }).length;
+        ex.forEach(function (e) {
+            var df = e.raw.filter(function (v) { return v > 0; }).length;
             if (!df) return;
             var idf = Math.log(1 + N / df);
-            raw.forEach(function (v, i) { if (v > 0) { total[i] += v * idf; hits[i]++; } });
+            e.raw.forEach(function (v, i) { if (v > 0) { total[i] += v * idf; hits[i]++; } });
         });
         var out = [];
         items.forEach(function (it, i) {
             var sc = total[i];
-            if (toks.length > 1 && hits[i] === toks.length) sc *= 1.5;
+            if (ex.length > 1 && hits[i] === ex.length) sc *= 1.5;
             // 띄어쓰기를 무시한 전체 문구가 제목·키워드에 그대로 있으면 가점
-            if (toks.length > 1 && whole.length >= 3) {
+            if (ex.length > 1 && whole.length >= 3) {
                 if (it.t.indexOf(whole) !== -1) sc += 40;
                 else if (it.k.some(function (k) { return k.indexOf(whole) !== -1; })) sc += 25;
             }
@@ -146,7 +217,7 @@
         if (!out.length) return [];
         var top = Math.max.apply(null, out.map(function (r) { return r.score; }));
         // 낱말이 여럿(문장)일 때만, 1등 점수의 4분의 1에 못 미치는 결과를 잡음으로 보고 뺀다
-        return out.filter(function (r) { return toks.length < 2 || r.score >= top * 0.25; })
+        return out.filter(function (r) { return ex.length < 2 || r.score >= top * 0.25; })
             .sort(function (a, b) { return (b.score - a.score) || (a.idx - b.idx); })
             .map(function (r) { return r.it.raw; });
     }
