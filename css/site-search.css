@@ -178,19 +178,20 @@
 .ss-hint span {
     position: absolute;
     left: 0; right: 0; bottom: 0;
-    height: 46px;
+    height: 64px;
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: center;
+    padding-top: 30px;
     gap: 6px;
-    padding-bottom: 6px;
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff 70%);
+    line-height: 1;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff 45%);
     font-size: 0.78rem;
     font-weight: 700;
     color: #8a6d33;
     transition: opacity 0.2s;
 }
 .ss-hint.is-off span { opacity: 0; }
-.ss-hint i { font-size: 0.7rem; animation: ss-hint-bob 1.4s ease-in-out infinite; }
+.ss-hint i { font-size: 0.7rem; display: inline-block; animation: ss-hint-bob 1.4s ease-in-out infinite; }
 @keyframes ss-hint-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
 @media (prefers-reduced-motion: reduce) { .ss-hint i { animation: none; } }
