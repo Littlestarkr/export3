@@ -977,6 +977,15 @@ nav a:hover {
     color: #c0392b;
 }
 
+/* 수출 가이드에서 넘어온 상담 신청이 성공하면 나오는 '수출 가이드 결과로 돌아가기' 단추 (script.js) */
+.eg-back-result {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 12px auto 0;
+    text-align: center;
+}
+
 /* =========================================
    Mobile Optimization (Extra)
    ========================================= */
