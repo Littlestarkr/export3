@@ -1217,10 +1217,6 @@
         box.appendChild(el('p', 'eg-note', '기관마다 요구하는 서류가 다르니 상담 때 목록을 꼭 받아 두세요.'));
 
         box.appendChild(el('p', 'eg-df-disc', D.disclaimer));
-        var cta = el('a', 'btn btn-primary eg-df-cta', '이 순서로 1:1 상담받기');
-        cta.href = '#egConsult';
-        cta.dataset.egLink = 'deal-fund:consult';
-        box.appendChild(cta);
     }
 
     /* ---------- 수출 5단계 로드맵 한 줄 ---------- */
