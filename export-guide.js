@@ -1413,7 +1413,8 @@
         fBox.hidden = !anyForm;
         $('egLocalNote').hidden = !(forms.length === 1 && forms[0] === 'local');
 
-        // 상담 상자 위치: '연체·미수금'(긴급 안내)·'무역클레임'·'기타' 등을 고르면 추천 위로
+        // 상담 상자는 항상 결과 맨 아래(수출캘린더 배너 다음)에 둔다 — 가이드 내용을 다 본 뒤 그 내용으로 상담(2026-11-30 작가님).
+        // rec.consultTop(긴급·클레임·기타 등)은 이제 위치를 바꾸지 않는다. 긴급 안내 문구·제목만 바뀐다.
         $('egEtcNoMatch').hidden = !rec.etcNoMatch;
         var urgEl = $('egUrgentMsg');
         if (urgEl) urgEl.hidden = !rec.urgentConsult;
@@ -1421,8 +1422,6 @@
         consult.classList.toggle('is-urgent', !!rec.urgentConsult);
         var cTitle = $('egConsultTitle');
         if (cTitle) cTitle.textContent = rec.urgentConsult ? '긴급 1:1 상담받기 (연체·미수금 사후 대응)' : '이 내용으로 상담받기';
-        var anchor = rec.consultTop ? $('egTopWrap') : $('egFormsAnchor');
-        anchor.parentNode.insertBefore(consult, rec.consultTop ? anchor : anchor.nextSibling);
 
         $('egSaveMsg').textContent = '';
         if (fromHistory && saved && saved.id) {
