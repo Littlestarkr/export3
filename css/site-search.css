@@ -191,7 +191,8 @@
     color: #8a6d33;
     transition: opacity 0.2s;
 }
-.ss-hint.is-off span { opacity: 0; }
+.ss-hint span { pointer-events: auto; cursor: pointer; }  /* 눌러도 아래 결과 링크로 새지 않고, 한 화면 아래로 내려간다 */
+.ss-hint.is-off span { opacity: 0; pointer-events: none; }
 .ss-hint i { font-size: 0.7rem; display: inline-block; animation: ss-hint-bob 1.4s ease-in-out infinite; }
 @keyframes ss-hint-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
 @media (prefers-reduced-motion: reduce) { .ss-hint i { animation: none; } }
