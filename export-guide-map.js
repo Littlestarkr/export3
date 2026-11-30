@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 61;
+    var MAP_VERSION = 62;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -200,7 +200,11 @@
         s6: '대형 거래·글로벌 확장을 관리하는 단계입니다.'
     };
 
-    var PREF_VALS = ['youth', 'women', 'disabled', 'social', 'venture', 'innobiz', 'mainbiz', 'lab', 'mfg', 'restart', 'proc_cert', 'pref_etc'];
+    // 2026-11-30 작가님: 장애인기업·사회적기업은 '장애인·사회적기업'(dis_social) 하나로 묶고,
+    // '재창업·중장년 기업'(restart)은 '재창업기업'(restart)·'중장년기업'(senior)으로 나눴다.
+    // 옛 결과의 disabled·social 값은 그대로 읽는다(LEGACY_PREF_VALS, 화면에는 보이지 않음).
+    var PREF_VALS = ['youth', 'women', 'dis_social', 'venture', 'innobiz', 'mainbiz', 'lab', 'mfg', 'restart', 'senior', 'proc_cert', 'pref_etc'];
+    var LEGACY_PREF_VALS = ['disabled', 'social'];
 
     // 질문. type: one(하나) | multi(여러 개). 모두 필수(2026-11-24 건너뛰기 없앰). when: 보일 조건
     var QUESTIONS = [
@@ -258,14 +262,14 @@
                 { v: 'y7p', label: '7년 초과' },
                 { v: 'youth', label: '청년기업(대표자 만 39세 이하)' },
                 { v: 'women', label: '여성기업' },
-                { v: 'disabled', label: '장애인기업' },
-                { v: 'social', label: '사회적기업' },
+                { v: 'dis_social', label: '장애인·사회적기업' },
                 { v: 'venture', label: '벤처기업' },
                 { v: 'innobiz', label: '이노비즈' },
                 { v: 'mainbiz', label: '메인비즈' },
                 { v: 'lab', label: '기업부설연구소·전담부서' },
                 { v: 'mfg', label: '제조업' },
-                { v: 'restart', label: '재창업·중장년 기업' },
+                { v: 'restart', label: '재창업기업' },
+                { v: 'senior', label: '중장년기업' },
                 { v: 'proc_cert', label: '혁신·녹색·우수조달제품' },
                 { v: 'pref_etc', label: '기타' },
                 { v: 'smallbiz', label: '소상공인' },
@@ -273,7 +277,10 @@
                 { v: 'medium', label: '중기업' },
                 { v: 'mid', label: '중견기업' },
                 { v: 'large', label: '대기업' },
-                { v: 'etc', label: '기타' }
+                { v: 'etc', label: '기타' },
+                // 옛 결과용(2026-11-30 묶기 전 값). groups에 없어 화면에는 나오지 않는다
+                { v: 'disabled', label: '장애인기업' },
+                { v: 'social', label: '사회적기업' }
             ]
         },
         {
@@ -544,7 +551,7 @@
         }},
         { id: 'semas-disabled', pri: 1, match: function (c) {
             return (c.disabled && !c.has2('medium') && !c.has2('mid') && !c.has2('large'))
-                ? '장애인기업이라서(최우선 추천 · 저금리 고정금리)' : '';
+                ? c.disLabel + '이라서(최우선 추천 · 장애인기업 대상 저금리 고정금리)' : '';
         }},
         { id: 'kosmes-youth', pri: 1, match: function (c) {
             return (c.youth && c.under7 && c.sme)
@@ -569,10 +576,10 @@
         }},
         { id: 'semas-retry', pri: 2, match: function (c) {
             return (c.restart && (c.smallbiz || (!c.has2('medium') && !c.has2('mid') && !c.has2('large'))))
-                ? '재도전·재창업 소상공인이라서' : '';
+                ? c.restartLabel + ' 소상공인이라서' : '';
         }},
         { id: 'hope', pri: 2, match: function (c) {
-            if (c.restart) return '재도전·재창업 기업이라서';
+            if (c.restart) return c.restartLabel + ' 기업이라서';
             if (c.rev === 2 && c.sme) return '매출 1억~5억 원 미만 소상공인·소기업 재기·전환 지원 대상이라서';
             if (c.smallbiz && c.wantsFund) return '소상공인 재기·전환 지원 대상이라서';
             return '';
@@ -609,7 +616,7 @@
             return (c.esg && c.sme) ? '소부장·스마트공장·ESG 우대조건이라서' : '';
         }},
         { id: 'kosmes-restart', pri: 2, match: function (c) {
-            return (c.restart && c.sme) ? '재도전·재창업 중소기업이라서' : '';
+            return (c.restart && c.sme) ? c.restartLabel + ' 중소기업이라서' : '';
         }},
         { id: 'kosmes-urgent', pri: 3, match: function (c) {
             return ((c.issues.indexOf('fx') >= 0 || c.wantsFund) && c.sme && c.st >= 1)
@@ -672,11 +679,11 @@
         }},
         { id: 'pp-disabled', pri: 2, match: function (c) {
             return c.disabled
-                ? '장애인기업이라서(공공조달 5,000만 원 이하 수의계약 · 우선구매 · 신인도 가점)' : '';
+                ? c.disLabel + '이라서(장애인기업 공공조달 5,000만 원 이하 수의계약 · 우선구매 · 신인도 가점)' : '';
         }},
         { id: 'pp-social', pri: 2, match: function (c) {
             return c.social
-                ? '사회적기업이라서(공공조달 5,000만 원 이하 수의계약 · 우선구매 권장 · 사회적 가치 가점)' : '';
+                ? c.socLabel + '이라서(사회적기업 공공조달 5,000만 원 이하 수의계약 · 우선구매 권장 · 사회적 가치 가점)' : '';
         }},
         { id: 'pp-youth', pri: 2, match: function (c) {
             if (!c.youth) return '';
@@ -781,12 +788,12 @@
             return (c.youth && c.under7 && c.sme) ? '청년·창업 7년 이내 기업이라서' : '';
         }},
         { id: 'kodit-senior', pri: 2, match: function (c) {
-            if (c.restart && c.sme) return '재창업·중장년 기업이라서';
+            if (c.restart && c.sme) return c.restartLabel + ' 기업이라서';
             if (c.over7 && c.sme) return '창업 7년 이상·중장년 기업 검토 대상이라서';
             return '';
         }},
         { id: 'kodit-retry', pri: 2, match: function (c) {
-            return (c.restart && c.sme) ? '재도전·재창업 중소기업이라서' : '';
+            return (c.restart && c.sme) ? c.restartLabel + ' 중소기업이라서' : '';
         }},
         { id: 'kodit-mainbiz', pri: 2, match: function (c) {
             return (c.mainbiz && c.sme) ? '메인비즈 인증 중소기업이라서' : '';
@@ -818,7 +825,7 @@
             return '';
         }},
         { id: 'kibo-retry', pri: 2, match: function (c) {
-            return (c.restart && c.sme) ? '재도전·재창업 중소기업(기보 재도전 재기지원보증)이라서' : '';
+            return (c.restart && c.sme) ? c.restartLabel + ' 중소기업(기보 재도전 재기지원보증)이라서' : '';
         }},
         { id: 'kibo-pre', pri: 2, match: function (c) {
             return (c.pre && c.sme) ? '예비창업자(기보 예비창업자 사전보증)라서' : '';
@@ -1210,7 +1217,7 @@
     };
 
     var SHORT = {
-        q2: { pre: '예비창업', startup: '창업 3년 이내', y7: '창업 3년 초과~7년 이내', y7p: '창업 7년 초과', youth: '청년', women: '여성', disabled: '장애인', social: '사회적', venture: '벤처', innobiz: '이노비즈', mainbiz: '메인비즈', lab: '연구소 보유', mfg: '제조업', restart: '재창업·중장년', proc_cert: '혁신·녹색·우수조달제품', pref_etc: '', esg_local: '소부장·ESG·비수도권', smallbiz: '소상공인', small: '소기업(소상공인 제외)', medium: '중기업', mid: '중견기업', large: '대기업', etc: '' },
+        q2: { pre: '예비창업', startup: '창업 3년 이내', y7: '창업 3년 초과~7년 이내', y7p: '창업 7년 초과', youth: '청년', women: '여성', dis_social: '장애인·사회적', disabled: '장애인', social: '사회적', venture: '벤처', innobiz: '이노비즈', mainbiz: '메인비즈', lab: '연구소 보유', mfg: '제조업', restart: '재창업', senior: '중장년', proc_cert: '혁신·녹색·우수조달제품', pref_etc: '', esg_local: '소부장·ESG·비수도권', smallbiz: '소상공인', small: '소기업(소상공인 제외)', medium: '중기업', mid: '중견기업', large: '대기업', etc: '' },
         q1b: { prep: '준비 중', nego: '협상·샘플 진행 중', order: '첫 주문 받음' }
     };
 
@@ -1308,7 +1315,7 @@
         issues: ISSUES,
         issueOrder: ISSUE_ORDER,
         issueHelp: ISSUE_HELP,
-        prefVals: PREF_VALS,
+        prefVals: PREF_VALS.concat(LEGACY_PREF_VALS),
         questions: QUESTIONS,
         links: LINKS,
         programs: PROGRAMS,
