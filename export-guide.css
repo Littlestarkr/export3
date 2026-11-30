@@ -552,16 +552,36 @@ body.eg-asking .pf-floatnav { display: none; }
 .eg-follow { margin-top: 16px; padding-top: 14px; border-top: 1px dashed #d5dcea; }
 .eg-follow-help { margin: -4px 0 10px; font-size: 0.86rem; color: #555; line-height: 1.55; }
 
-/* 결과 맨 앞 '먼저 찾아볼 정보 사이트'(KOTRA AI·KATI·화장품, 2026-11-24) */
-.eg-ai { margin: 0 0 14px; padding: 12px 14px; background: #f3f6fb; border: 1px solid #c9d4e6; border-radius: 8px; }
-.eg-ai-t { margin: 0 0 6px; font-weight: 700; color: var(--primary-color, #1a2a4a); }
+/* '먼저 볼 곳' 아래 컴팩트 정보 사이트(KOTRA AI·KATI·화장품·목표 시장 3종 묶음, 2026-11-30) */
+.eg-ai { margin: 14px 0 4px; padding: 13px 15px; background: #f3f6fb; border: 1px solid #c9d4e6; border-radius: 10px; }
+.eg-ai-t { margin: 0 0 9px; font-weight: 700; font-size: 0.95rem; color: var(--primary-color, #1a2a4a); }
 .eg-ai-t i { color: var(--secondary-color, #c9a227); }
-.eg-ai-list { list-style: none; margin: 0; padding: 0; }
-.eg-ai-list li { padding: 6px 0; border-top: 1px dashed #d5dcea; line-height: 1.6; }
-.eg-ai-list li:first-child { border-top: 0; }
-.eg-ai-link { font-weight: 700; color: var(--primary-color, #1a2a4a); text-decoration: underline; text-decoration-color: var(--secondary-color, #c9a227); text-underline-offset: 3px; }
-.eg-ai-why { color: #555; font-size: 0.92rem; }
-.eg-ai-note { margin: 6px 0 0; font-size: 0.82rem; color: #666; }
+.eg-ai-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.eg-ai-card { padding: 10px 12px; background: #fff; border: 1px solid #dce4f0; border-radius: 8px; }
+.eg-ai-card.is-wide { grid-column: 1 / -1; background: #fafcff; }
+.eg-ai-link { font-weight: 700; font-size: 0.93rem; color: var(--primary-color, #1a2a4a); text-decoration: underline; text-decoration-color: var(--secondary-color, #c9a227); text-underline-offset: 3px; }
+.eg-ai-why { margin: 3px 0 0; color: #7a6220; font-size: 0.8rem; font-weight: 600; line-height: 1.45; }
+.eg-ai-d { margin: 3px 0 0; color: #555; font-size: 0.83rem; line-height: 1.5; }
+.eg-ai-mhead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin-bottom: 8px; }
+.eg-ai-mtitle { font-size: 0.92rem; color: var(--primary-color, #0d1e38); }
+.eg-ai-mhead .eg-ai-why { margin: 0; }
+.eg-ai-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.eg-ai-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1.5px solid #c5d1e3;
+    color: var(--primary-color, #0d1e38);
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.15s, background 0.15s;
+}
+.eg-ai-chip:hover { border-color: var(--secondary-color, #c5a059); background: #fffdf5; color: var(--primary-color, #0d1e38); }
+.eg-ai-note { margin: 8px 0 0; font-size: 0.8rem; color: #666; }
 /* 수출실적 0 + 수출계약 보유 기업 전용 자금 안내 (#egDealFund, 2026-11-24 작가님) */
 .eg-df { margin: 0 0 22px; padding: 18px 18px 20px; border: 2px solid #c5a059; border-radius: 12px; background: #fffdf6; }
 .eg-df[hidden] { display: none; }
@@ -679,4 +699,182 @@ body.eg-asking .pf-floatnav { display: none; }
     font-weight: 700;
     line-height: 1.45;
 }
+
+/* 결과 화면 강약 개편: 한눈에 보는 우선순위 · 3단계 정책금융 · 접기 아코디언 (2026-11-30) */
+#egTopWrap, #egDealFund, #egProgBox, #egItemGuide, #egMoreBox { scroll-margin-top: 90px; }
+
+.eg-plan {
+    margin: 0 0 18px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #f8fafd 0%, #f1f5fb 100%);
+    border: 1.5px solid #cfd9e8;
+}
+.eg-plan[hidden] { display: none; }
+.eg-plan-h {
+    margin: 0 0 10px;
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: var(--primary-color, #0d1e38);
+}
+.eg-plan-h i { color: var(--secondary-color, #c5a059); margin-right: 2px; }
+.eg-plan-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+.eg-plan-step {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 12px 13px;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid #d9e2ef;
+    border-top: 3px solid var(--secondary-color, #c5a059);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.eg-plan-step:hover {
+    border-color: var(--primary-color, #0d1e38);
+    box-shadow: 0 4px 12px rgba(13, 30, 56, 0.08);
+    transform: translateY(-1px);
+}
+.eg-plan-step.is-urgent { border-top-color: #c0392b; background: #fff9f9; }
+.eg-plan-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.eg-plan-n {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--primary-color, #0d1e38);
+    color: #f6e3a8;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+.eg-plan-step.is-urgent .eg-plan-n { background: #c0392b; color: #fff; }
+.eg-plan-t { font-size: 0.92rem; color: var(--primary-color, #0d1e38); line-height: 1.35; }
+.eg-plan-d { font-size: 0.82rem; color: #4a5568; line-height: 1.5; flex: 1 1 auto; }
+.eg-plan-go { font-size: 0.8rem; font-weight: 700; color: var(--gold-text, #8a6a1f); margin-top: 2px; }
+.eg-plan-go i { font-size: 0.72rem; }
+
+/* 정책금융·지원사업 핵심 티어(Tier 1, 기본 펼침) */
+.eg-tier {
+    margin: 10px 0 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1.5px solid #d9c388;
+    border-left: 5px solid var(--secondary-color, #c5a059);
+    background: #fffdf7;
+}
+.eg-tier[hidden] { display: none; }
+.eg-tier-head {
+    margin: 0 0 8px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.95rem;
+    color: var(--primary-color, #0d1e38);
+}
+.eg-tier-badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--primary-color, #0d1e38);
+    color: #f6e3a8;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.45;
+}
+.eg-tier-cnt { font-size: 0.84rem; color: var(--gold-text, #8a6a1f); font-weight: 600; }
+.eg-tier-list { list-style: none; padding: 0; margin: 0; }
+.eg-tier-item {
+    padding: 9px 0;
+    border-top: 1px dashed #e5dab8;
+    line-height: 1.6;
+}
+.eg-tier-item:first-child { border-top: 0; padding-top: 4px; }
+.eg-tier-item:last-child { padding-bottom: 2px; }
+
+/* 결과 화면 접기 아코디언 (Tier 2·Tier 3·더 찾아볼 곳) */
+.eg-fold {
+    margin: 10px 0 0;
+    border: 1px solid #d5dcea;
+    border-radius: 10px;
+    background: #fff;
+    overflow: hidden;
+}
+.eg-fold[hidden] { display: none; }
+.eg-fold.is-ref { border-color: #e2e5eb; background: #fafbfc; }
+.eg-fold > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    padding: 13px 15px;
+    background: #f5f7fb;
+    transition: background 0.15s;
+}
+.eg-fold.is-ref > summary { background: #f3f4f6; }
+.eg-fold > summary::-webkit-details-marker { display: none; }
+.eg-fold > summary::marker { content: ""; }
+.eg-fold > summary:hover { background: #edf2f9; }
+.eg-fold.is-ref > summary:hover { background: #eaedf2; }
+.eg-fold > summary:focus-visible { outline: 2px solid var(--primary-color, #0d1e38); outline-offset: -2px; }
+.eg-fold[open] > summary { border-bottom: 1px solid #dce3ee; }
+.eg-fold-head { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.eg-fold-top { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.eg-fold-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #e2e9f5;
+    color: var(--primary-color, #0d1e38);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.45;
+    white-space: nowrap;
+}
+.eg-fold.is-ref .eg-fold-badge { background: #e5e7eb; color: #4b5563; }
+.eg-fold-title { font-size: 0.96rem; color: var(--primary-color, #0d1e38); line-height: 1.35; }
+.eg-fold.is-ref .eg-fold-title { color: #374151; }
+.eg-fold-sub { font-size: 0.82rem; color: #5b6575; line-height: 1.45; }
+.eg-fold-cta {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid #c5cfe0;
+    color: var(--primary-color, #0d1e38);
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.eg-fold-cta i { margin-left: 4px; font-size: 0.72rem; }
+.eg-fold .eg-fold-close { display: none; }
+.eg-fold[open] .eg-fold-open { display: none; }
+.eg-fold[open] .eg-fold-close { display: inline; }
+.eg-fold-body { padding: 10px 15px 14px; background: #fff; }
+.eg-fold-note { margin: 0 0 8px; }
+
+@media (max-width: 768px) {
+    .eg-plan-grid { grid-template-columns: minmax(0, 1fr); }
+    .eg-ai-grid { grid-template-columns: minmax(0, 1fr); }
+    .eg-tier { padding: 12px 13px; }
+    .eg-fold > summary { flex-direction: column; align-items: stretch; gap: 8px; padding: 12px 13px; }
+    .eg-fold-cta { align-self: flex-start; }
+    .eg-fold-body { padding: 8px 13px 12px; }
+}
+@media print {
+    .eg-plan { display: none; }
+    .eg-fold:not([open]) > :not(summary) { display: block; }
+    .eg-fold-cta { display: none; }
+}
+
 

@@ -26,7 +26,7 @@
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="stylesheet" href="styles.css?v=53">
     <link rel="stylesheet" href="policy-finance.css?v=24">
-    <link rel="stylesheet" href="export-guide.css?v=26">
+    <link rel="stylesheet" href="export-guide.css?v=27">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -254,24 +254,66 @@
                     <p class="eg-save" id="egSaveMsg" role="status" aria-live="polite"></p>
                     <p class="eg-roadmap" id="egRoadmap"></p>
 
+                    <section class="eg-plan" id="egActionPlan" aria-label="한눈에 보는 실행 우선순위" hidden></section>
+
                     <section class="eg-df" id="egDealFund" aria-label="수출계약을 준비 중인 기업을 위한 자금 안내" hidden></section>
 
                     <div id="egTopWrap">
                         <h4 class="eg-sub">먼저 볼 곳</h4>
+                        <div class="eg-cards" id="egTop"></div>
                         <div class="eg-ai" id="egAiBox" hidden>
                             <p class="eg-ai-t"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> 먼저 찾아볼 정보 사이트</p>
-                            <ul class="eg-ai-list" id="egAiList"></ul>
+                            <div class="eg-ai-grid" id="egAiList"></div>
                             <p class="eg-ai-note">각 기관 사이트로 새 창에서 연결됩니다. 서비스 내용·이용 방법은 해당 기관 공식 사이트에서 확인하세요.</p>
                         </div>
-                        <div class="eg-cards" id="egTop"></div>
                     </div>
 
                     <section class="eg-more-box eg-item-guide" id="egItemGuide" aria-label="품목별 핵심 체크와 추천 기관" hidden></section>
 
                     <div class="eg-more-box" id="egProgBox" hidden>
                         <h4 class="eg-sub">조건에 맞는 정책금융·지원사업<span class="eg-prog-cnt" id="egProgCnt"></span></h4>
-                        <p class="eg-note eg-prog-note">수출·매출실적·창업 연차·우대 조건·기업 규모·품목 중 하나라도 해당되는 정책금융과 지원사업을 기관별로 빠짐없이 모았습니다. 신청 자격·금리·한도·일정은 해마다 바뀌니 각 기관 공고를 꼭 확인하세요.</p>
-                        <ul class="eg-more-list" id="egProgList"></ul>
+                        <p class="eg-note eg-prog-note">수출·매출실적·창업 연차·우대 조건·기업 규모·품목에 맞는 제도를 우선순위별로 나눴습니다. 지금 바로 검토할 핵심 제도를 먼저 보고, 아래 접힌 목록에서 추가 제도를 확인하세요. 신청 자격·금리·한도·일정은 각 기관 공고를 꼭 확인하세요.</p>
+                        <div class="eg-tier" id="egProgCoreWrap" hidden>
+                            <p class="eg-tier-head"><span class="eg-tier-badge">핵심 추천</span> <strong>지금 바로 검토할 주요 제도</strong><span class="eg-tier-cnt" id="egProgCoreCnt"></span></p>
+                            <ul class="eg-tier-list" id="egProgList"></ul>
+                        </div>
+                        <details class="eg-fold" id="egProgSubFold" hidden>
+                            <summary>
+                                <span class="eg-fold-head">
+                                    <span class="eg-fold-top">
+                                        <span class="eg-fold-badge" id="egProgSubCnt">추가 검토</span>
+                                        <strong class="eg-fold-title">함께 검토할 보증·금융·지원사업 더 보기</strong>
+                                    </span>
+                                    <span class="eg-fold-sub" id="egProgSubPreview"></span>
+                                </span>
+                                <span class="eg-fold-cta" aria-hidden="true">
+                                    <span class="eg-fold-open">펼쳐 보기 <i class="fa-solid fa-chevron-down"></i></span>
+                                    <span class="eg-fold-close">접기 <i class="fa-solid fa-chevron-up"></i></span>
+                                </span>
+                            </summary>
+                            <div class="eg-fold-body">
+                                <ul class="eg-more-list" id="egProgSubList"></ul>
+                            </div>
+                        </details>
+                        <details class="eg-fold is-ref" id="egProgRefFold" hidden>
+                            <summary>
+                                <span class="eg-fold-head">
+                                    <span class="eg-fold-top">
+                                        <span class="eg-fold-badge" id="egProgRefCnt">참고</span>
+                                        <strong class="eg-fold-title">특수 조건·향후 성장 시 참고할 제도 보기</strong>
+                                    </span>
+                                    <span class="eg-fold-sub" id="egProgRefPreview"></span>
+                                </span>
+                                <span class="eg-fold-cta" aria-hidden="true">
+                                    <span class="eg-fold-open">펼쳐 보기 <i class="fa-solid fa-chevron-down"></i></span>
+                                    <span class="eg-fold-close">접기 <i class="fa-solid fa-chevron-up"></i></span>
+                                </span>
+                            </summary>
+                            <div class="eg-fold-body">
+                                <p class="eg-note eg-fold-note">긴급 경영애로·재기 지원·국내 공공조달·업력 충족 후 인증·고액 실적 중심 제도 등 상황에 따라 참고할 항목입니다.</p>
+                                <ul class="eg-more-list" id="egProgRefList"></ul>
+                            </div>
+                        </details>
                     </div>
 
                     <div class="eg-more-box" id="egMoreBox">
@@ -280,9 +322,26 @@
                     </div>
 
                     <div class="eg-more-box" id="egExtraBox" hidden>
-                        <h4 class="eg-sub">더 찾아볼 곳</h4>
-                        <p class="eg-note eg-prog-note">고르신 항목과 관련된 기관·서비스를 빠짐없이 모았습니다. 위에서 먼저 볼 곳을 확인한 뒤 차례로 살펴보세요. 대상·한도·일정은 각 기관 공고를 확인하세요.</p>
-                        <ul class="eg-extra" id="egExtraList"></ul>
+                        <h4 class="eg-sub">더 찾아볼 곳<span class="eg-prog-cnt" id="egExtraCnt"></span></h4>
+                        <details class="eg-fold" id="egExtraFold">
+                            <summary>
+                                <span class="eg-fold-head">
+                                    <span class="eg-fold-top">
+                                        <span class="eg-fold-badge" id="egExtraBadge">기관·포털</span>
+                                        <strong class="eg-fold-title">관련 기관·포털 더 찾아보기</strong>
+                                    </span>
+                                    <span class="eg-fold-sub" id="egExtraPreview"></span>
+                                </span>
+                                <span class="eg-fold-cta" aria-hidden="true">
+                                    <span class="eg-fold-open">펼쳐 보기 <i class="fa-solid fa-chevron-down"></i></span>
+                                    <span class="eg-fold-close">접기 <i class="fa-solid fa-chevron-up"></i></span>
+                                </span>
+                            </summary>
+                            <div class="eg-fold-body">
+                                <p class="eg-note eg-fold-note">고르신 항목과 관련된 기관·서비스를 빠짐없이 모았습니다. 위에서 먼저 볼 곳을 확인한 뒤 차례로 살펴보세요. 대상·한도·일정은 각 기관 공고를 확인하세요.</p>
+                                <ul class="eg-extra" id="egExtraList"></ul>
+                            </div>
+                        </details>
                     </div>
 
                     <div class="eg-more-box" id="egForms" hidden>
@@ -496,7 +555,7 @@
     </footer>
 
     <script src="export-guide-map.js?v=75"></script>
-    <script src="export-guide.js?v=63"></script>
+    <script src="export-guide.js?v=64"></script>
     <script src="back-nav.js?v=6"></script>
 </body>
 

@@ -952,10 +952,94 @@
             var gt = typeof g.t === 'function' ? g.t(ctx) : g.t;
             if (ids.length) extra.push({ t: gt, ids: ids });
         });
+        // 정책금융·지원사업 3단계 강약 분류(2026-11-30):
+        // core(핵심 추천, 기본 펼침 · 최대 6건) / sub(추가 검토, 기본 접힘) / ref(특수 조건·향후 참고, 기본 접힘)
+        function isRefTier(r) {
+            var id = r.id;
+            if (id === 'kosmes-urgent' || id === 'semas-temp') return true;
+            if (id === 'hope') return !ctx.restart;
+            if (id === 'biz-cert-mainbiz') return ctx.under3 && !ctx.mainbiz;
+            if (id === 'pp-small' || id === 'pp-sme-mfg') return true;
+            if (id === 'exim-growth' || id === 'exim-perform' || id === 'exim-promo') return ctx.sme && ctx.st <= 3 && ctx.rev <= 3;
+            if (id === 'kodit-mature') return !(ctx.rev === 5 || ctx.st >= 5 || ctx.has2('mid'));
+            if (id === 'k-branch') return ctx.st <= 2 && ctx.rev <= 2;
+            return false;
+        }
+        function coreScore(r) {
+            var id = r.id;
+            if (id === 'debt-collect') return 100;
+            if (id === 'claim') return 93;
+            if (id === 'debt-writeoff') return 90;
+            if (r.pri === 1) return id === 'kita-fund' ? (ctx.st === 0 ? 78 : 88) : 96;
+            var fixed = {
+                'semas-innov': 91, 'semas-maker': 89, 'kosmes-dom': 89, 'kosmes-glb': 89,
+                'women-accel': 88, 'at-ins': 88, 'ksure-service': 88,
+                'semas-retry': 87, 'kosmes-restart': 87, 'kodit-retry': 87, 'kibo-retry': 87, 'voucher': 87,
+                'ksure-agri': 86, 'ksure-direct': 86, 'gm-kosmes': 86, 'op-semas': 86, 'c-amazon': 86,
+                'semas-youth': 85, 'kodit-youth': 85, 'kibo-youth': 85, 'kibo-pre': 85, 'kibo-social': 85,
+                'ip-help': 85, 'ip-desk': 85, 'logi-support': 85, 'op-semas-logi': 85,
+                'utradehub': 85, 'bok-local': 85, 'kita-perf': 85, 'customs': 85, 'fta-portal': 85,
+                'at-ops': 83, 'innovation-voucher': 83, 'kosmes-devtech': 83, 'gobizkorea': 83,
+                'pp-innov': 82, 'pp-green': 82, 'pp-excellent': 82,
+                'bok-tf': 58
+            };
+            if (fixed[id]) return fixed[id];
+            if (id === 'kodit-senior') return (ctx.senior || ctx.restart) ? 85 : 62;
+            if (id === 'k-domestic') return ctx.st <= 3 ? 85 : 70;
+            if (id === 'ksure-dplus') return (ctx.unpaidRisk && ctx.sme && (ctx.st <= 3 || ctx.rev <= 2)) ? 85 : 70;
+            if (id === 'ksure-plus') return (ctx.unpaidRisk && (ctx.st >= 4 || ctx.rev >= 3 || !ctx.sme)) ? 86 : 71;
+            if (id === 'semas-general') return ctx.smallbiz ? 84 : 62;
+            if (id === 'semas-online') return (ctx.smallbiz && ctx.b2c) ? 84 : 65;
+            if (id === 'fx') return (ctx.issues.indexOf('fx') >= 0 || ctx.rev === 5) ? 85 : 68;
+            if (id === 'ksure-postship') return (ctx.issues.indexOf('factoring') >= 0 || ctx.rev === 5) ? 85 : 66;
+            if (id === 'trade-sure') return (ctx.st <= 3 && ctx.sme) ? 82 : 68;
+            if (id === 'k-aitc') return ctx.hasAny(['promo']) ? 89 : (ctx.rev === 1 ? 81 : 65);
+            if (id === 'kosmes-startup') return (ctx.pre || (!ctx.smallbiz && ctx.under3)) ? 82 : 68;
+            if (id === 'kibo-rnd') return (ctx.lab || ctx.venture || ctx.innobiz) ? 81 : 68;
+            if (id === 'rnd') return ctx.pre ? 84 : 66;
+            if (id === 'guarantee') return (ctx.rev === 4 && ctx.wantsFund) ? 81 : 69;
+            if (id === 'credit' || id === 'ksight') return ctx.dealFund ? 82 : 65;
+            if (id === 'pref-lab' || id === 'pref-mfg' || id === 'pref-cond') return ctx.wantsFund ? 74 : 68;
+            if (id === 'hope') return ctx.restart ? 82 : 50;
+            if (id.indexOf('ibk-') === 0) return 56;
+            if (id.indexOf('exim-') === 0) return 52;
+            return r.pri === 2 ? 68 : (r.pri === 3 ? 60 : 55);
+        }
+        var activeProgs = [], refProgs = [];
+        progs.forEach(function (r) {
+            if (isRefTier(r)) refProgs.push(r);
+            else activeProgs.push(r);
+        });
+        var coreProgs = [], subProgs = [];
+        if (activeProgs.length <= 6) {
+            coreProgs = activeProgs.slice();
+        } else {
+            var ranked = activeProgs.map(function (r) { return { r: r, sc: coreScore(r) }; });
+            ranked.sort(function (x, y) { return (y.sc - x.sc) || (x.r.pri - y.r.pri) || (x.r.ord - y.r.ord); });
+            var pri1Cnt = activeProgs.filter(function (r) { return r.pri === 1; }).length;
+            var coreCap = Math.max(6, pri1Cnt);
+            var coreIds = {};
+            ranked.forEach(function (item) {
+                if (coreProgs.length < coreCap && (item.r.pri === 1 || item.sc >= 80)) {
+                    coreProgs.push(item.r);
+                    coreIds[item.r.id] = true;
+                }
+            });
+            if (!coreProgs.length) {
+                ranked.slice(0, Math.min(4, ranked.length)).forEach(function (item) {
+                    coreProgs.push(item.r);
+                    coreIds[item.r.id] = true;
+                });
+            }
+            // 추가 검토(sub)는 기존 기관별 정렬 순서를 유지해 비교하기 쉽게 보여 준다
+            subProgs = activeProgs.filter(function (r) { return !coreIds[r.id]; });
+        }
+
         return {
             extra: extra,
             top: topIds.map(function (id) { return { id: id, why: why(id), pri: priMap[id] || 0, featured: !!featuredMap[id] }; }),
             progs: progs,
+            progTiers: { core: coreProgs, sub: subProgs, ref: refProgs },
             more: moreIds.map(function (id) { return { id: id, why: why(id) }; }),
             consultTop: consultTop,
             urgentConsult: urgentConsult,
@@ -1175,29 +1259,151 @@
         }
     }
 
-    /* ---------- 먼저 찾아볼 정보 사이트(KOTRA AI·KATI·화장품, 2026-11-24) ---------- */
+    /* ---------- 한눈에 보는 추천 우선순위(3단계 요약, 2026-11-30) ---------- */
+    function renderActionPlan(rec) {
+        var box = $('egActionPlan');
+        if (!box) return;
+        box.textContent = '';
+        var steps = [];
+
+        // 1단계: 지금 바로 확인 (핵심 카드)
+        if (rec.top.length) {
+            var topNames = rec.top.slice(0, 2).map(function (r) { return M.links[r.id].t; });
+            var topDesc = topNames.join(' · ') + (rec.top.length > 2 ? ' 외 ' + (rec.top.length - 2) + '건' : '');
+            steps.push({
+                n: '1단계',
+                title: rec.urgentConsult ? '긴급 대응 먼저 확인' : '지금 바로 볼 핵심',
+                desc: topDesc,
+                href: '#egTopWrap',
+                go: '핵심 보기',
+                urgent: !!rec.urgentConsult
+            });
+        }
+
+        // 2단계: 핵심 자금·지원사업
+        var tiers = rec.progTiers || { core: [], sub: [], ref: [] };
+        if (dealFundOn()) {
+            steps.push({
+                n: '2단계',
+                title: '수출계약 맞춤 자금 안내',
+                desc: '수출실적 0 + 협상·계약 단계에서 바로 볼 수 있는 기관별 자금 순서',
+                href: '#egDealFund',
+                go: '자금 안내'
+            });
+        } else if (tiers.core.length) {
+            var coreNames = tiers.core.slice(0, 2).map(function (r) { return M.links[r.id].t; });
+            var coreDesc = coreNames.join(' · ') + (tiers.core.length > 2 ? ' 등 핵심 ' + tiers.core.length + '건' : '') +
+                (rec.progs.length > tiers.core.length ? ' (전체 ' + rec.progs.length + '건 중)' : '');
+            steps.push({
+                n: '2단계',
+                title: '핵심 정책금융·지원사업',
+                desc: coreDesc,
+                href: '#egProgBox',
+                go: '핵심 ' + tiers.core.length + '건 보기'
+            });
+        }
+
+        // 3단계: 품목·실무 체크
+        var itemBox = $('egItemGuide');
+        var itemLabels = listLabels('q3', items());
+        if (itemBox && !itemBox.hidden && itemLabels) {
+            var moreHint = rec.more.length ? ' · ' + M.links[rec.more[0].id].t : '';
+            steps.push({
+                n: '3단계',
+                title: '품목 규제·실무 체크',
+                desc: itemLabels + ' 필수 규제·추천 기관' + moreHint,
+                href: '#egItemGuide',
+                go: '품목 체크'
+            });
+        } else if (rec.more.length) {
+            var moreNames = rec.more.slice(0, 2).map(function (r) { return M.links[r.id].t; }).join(' · ');
+            steps.push({
+                n: '3단계',
+                title: '함께 챙길 실무 도구',
+                desc: moreNames,
+                href: '#egMoreBox',
+                go: '실무 보기'
+            });
+        }
+
+        if (!steps.length) { box.hidden = true; return; }
+        box.hidden = false;
+
+        var head = el('p', 'eg-plan-h');
+        var ic = el('i', 'fa-solid fa-list-check');
+        ic.setAttribute('aria-hidden', 'true');
+        head.appendChild(ic);
+        head.appendChild(document.createTextNode(' 한눈에 보는 추천 우선순위'));
+        box.appendChild(head);
+
+        var grid = el('div', 'eg-plan-grid');
+        steps.forEach(function (stItem, idx) {
+            var aEl = el('a', 'eg-plan-step' + (stItem.urgent ? ' is-urgent' : ''));
+            aEl.href = stItem.href;
+            aEl.dataset.egLink = 'plan-step-' + (idx + 1);
+            var topRow = el('span', 'eg-plan-top');
+            topRow.appendChild(el('span', 'eg-plan-n', stItem.n));
+            topRow.appendChild(el('strong', 'eg-plan-t', stItem.title));
+            aEl.appendChild(topRow);
+            aEl.appendChild(el('span', 'eg-plan-d', stItem.desc));
+            var go = el('span', 'eg-plan-go', stItem.go + ' ');
+            var arrIc = el('i', 'fa-solid fa-arrow-down');
+            arrIc.setAttribute('aria-hidden', 'true');
+            go.appendChild(arrIc);
+            aEl.appendChild(go);
+            grid.appendChild(aEl);
+        });
+        box.appendChild(grid);
+    }
+
+    /* ---------- 먼저 찾아볼 정보 사이트(컴팩트 2열 + KOTRA 시장정보 3종 묶음, 2026-11-30) ---------- */
     function renderAiPicks() {
-        var box = $('egAiBox'), ul = $('egAiList');
-        if (!box || !ul) return;
-        ul.textContent = '';
+        var box = $('egAiBox'), grid = $('egAiList');
+        if (!box || !grid) return;
+        grid.textContent = '';
         var mkReg = arr(a.q5).filter(function (v) { return v !== 'undecided'; });
         var c = { st: stageIdx(a.q1), item: hasItem, mkRegion: mkReg.length > 0, mkAny: arr(a.q5).length > 0, mkLabels: listLabels('q5', mkReg) };
-        var n = 0;
+        var MK_IDS = { 'tribig-mkt': '트라이빅 유망시장 찾기', 'dream-nation': '드림 국가별 정보', 'tribig-nation': '트라이빅 국가별 시장정보' };
+        var singles = [], markets = [];
         (M.aiPicks || []).forEach(function (p) {
             if (!M.links[p.id] || !p.when(c)) return;
-            var li = el('li');
+            if (MK_IDS[p.id]) markets.push(p);
+            else singles.push(p);
+        });
+        if (!singles.length && !markets.length) { box.hidden = true; return; }
+        box.hidden = false;
+
+        singles.forEach(function (p) {
+            var card = el('div', 'eg-ai-card');
             var x = linkEl(p.id, 'eg-ai-link');
             var ic = el('i', 'fa-solid fa-arrow-up-right-from-square pf-ext');
             ic.setAttribute('aria-hidden', 'true');
             x.appendChild(document.createTextNode(' '));
             x.appendChild(ic);
-            li.appendChild(x);
-            li.appendChild(el('span', 'eg-ai-why', ' — ' + p.why(c)));
-            li.appendChild(el('span', 'eg-prog-d', M.links[p.id].d));
-            ul.appendChild(li);
-            n++;
+            card.appendChild(x);
+            card.appendChild(el('p', 'eg-ai-why', p.why(c)));
+            card.appendChild(el('p', 'eg-ai-d', M.links[p.id].d));
+            grid.appendChild(card);
         });
-        box.hidden = !n;
+
+        if (markets.length) {
+            var mCard = el('div', 'eg-ai-card is-wide');
+            var mHead = el('div', 'eg-ai-mhead');
+            mHead.appendChild(el('strong', 'eg-ai-mtitle', '목표 시장 조사 (KOTRA 3종)'));
+            mHead.appendChild(el('span', 'eg-ai-why', markets[0].why(c)));
+            mCard.appendChild(mHead);
+            var chips = el('div', 'eg-ai-chips');
+            markets.forEach(function (p) {
+                var chip = linkEl(p.id, 'eg-ai-chip', MK_IDS[p.id] || M.links[p.id].t);
+                var ic = el('i', 'fa-solid fa-arrow-up-right-from-square pf-ext');
+                ic.setAttribute('aria-hidden', 'true');
+                chip.appendChild(document.createTextNode(' '));
+                chip.appendChild(ic);
+                chips.appendChild(chip);
+            });
+            mCard.appendChild(chips);
+            grid.appendChild(mCard);
+        }
     }
 
     /* ---------- 품목별 핵심 체크·추천 기관(URL 중복 제거 + 교차 조건, 2026-11-24) ---------- */
@@ -1262,7 +1468,7 @@
             });
         });
 
-        // 교차 조건에 걸린 우선 확인 기관은 목록 상단으로 올린다(원래 순서는 유지)
+        // 교차 조건에 걸린 우선 검토 기관은 목록 상단으로 올린다(원래 순서는 유지)
         var sorted = progs.filter(function (p) { return p.pinned; }).concat(progs.filter(function (p) { return !p.pinned; }));
 
         box.appendChild(el('h4', 'eg-sub', '품목별 핵심 체크·추천 기관'));
@@ -1297,7 +1503,7 @@
             var ulP = el('ul', 'eg-more-list');
             sorted.forEach(function (p) {
                 var li = el('li');
-                if (p.pinned) li.appendChild(el('span', 'eg-ig-pin', '우선 확인'));
+                if (p.pinned) li.appendChild(el('span', 'eg-ig-pin', '우선 검토'));
                 var x = el('a', 'eg-more-link', p.name);
                 x.href = p.url;
                 x.dataset.egLink = 'item-guide:' + p.name;
@@ -1338,6 +1544,7 @@
 
         renderAiPicks();
         renderItemGuide();
+        renderActionPlan(rec);
 
         var top = $('egTop');
         top.textContent = '';
@@ -1347,8 +1554,8 @@
             card.appendChild(el('span', 'eg-card-n', String(i + 1)));
             var body = el('div', 'eg-card-body');
             var h = el('h4', 'eg-card-t');
-            if (r.featured) h.appendChild(el('span', 'eg-pri-badge is-featured', '핵심 필수 추천'));
-            else if (r.pri === 1) h.appendChild(el('span', 'eg-pri-badge', '최우선 추천'));
+            if (r.featured) h.appendChild(el('span', 'eg-pri-badge is-featured', '지금 필수'));
+            else if (r.pri === 1) h.appendChild(el('span', 'eg-pri-badge', '우선 검토'));
             h.appendChild(document.createTextNode(L.t));
             body.appendChild(h);
             body.appendChild(el('p', 'eg-card-why', r.why));
@@ -1363,19 +1570,65 @@
             top.appendChild(card);
         });
 
-        var pl = $('egProgList');
+        // 정책금융·지원사업: 3단계 강약(핵심 펼침 / 추가 검토 접힘 / 특수·향후 참고 접힘)
+        var tiers = rec.progTiers || { core: rec.progs, sub: [], ref: [] };
+        var pl = $('egProgList'), sl = $('egProgSubList'), rl = $('egProgRefList');
         pl.textContent = '';
+        if (sl) sl.textContent = '';
+        if (rl) rl.textContent = '';
         $('egProgBox').hidden = !rec.progs.length;
         var cnt = $('egProgCnt');
-        if (cnt) cnt.textContent = rec.progs.length ? '(' + rec.progs.length + '건)' : '';
-        rec.progs.forEach(function (r) {
-            var li = el('li');
-            if (r.pri === 1) li.appendChild(el('span', 'eg-pri-badge', '최우선 추천'));
-            li.appendChild(linkEl(r.id, 'eg-more-link'));
+        if (cnt) {
+            cnt.textContent = !rec.progs.length ? '' : (tiers.sub.length || tiers.ref.length)
+                ? '(총 ' + rec.progs.length + '건 · 핵심 ' + tiers.core.length + '건)'
+                : '(' + rec.progs.length + '건)';
+        }
+        function makeProgLi(r, isCore) {
+            var li = el('li', isCore ? 'eg-tier-item' : null);
+            if (r.id === 'debt-collect') li.appendChild(el('span', 'eg-pri-badge is-featured', '지금 필수'));
+            else if (r.pri === 1) li.appendChild(el('span', 'eg-pri-badge', '우선 검토'));
+            var aEl = linkEl(r.id, 'eg-more-link');
+            if (M.links[r.id].ext) {
+                var ic = el('i', 'fa-solid fa-arrow-up-right-from-square pf-ext');
+                ic.setAttribute('aria-hidden', 'true');
+                aEl.appendChild(document.createTextNode(' '));
+                aEl.appendChild(ic);
+            }
+            li.appendChild(aEl);
             li.appendChild(el('span', 'eg-more-why', ' — ' + r.why));
             li.appendChild(el('span', 'eg-prog-d', M.links[r.id].d));
-            pl.appendChild(li);
-        });
+            return li;
+        }
+        function previewNames(list) {
+            var names = list.slice(0, 3).map(function (r) { return M.links[r.id].t; });
+            return names.join(' · ') + (list.length > 3 ? ' 외 ' + (list.length - 3) + '건' : '');
+        }
+        var coreWrap = $('egProgCoreWrap'), coreCnt = $('egProgCoreCnt');
+        if (coreWrap) coreWrap.hidden = !tiers.core.length;
+        if (coreCnt) coreCnt.textContent = tiers.core.length ? ' (' + tiers.core.length + '건)' : '';
+        tiers.core.forEach(function (r) { pl.appendChild(makeProgLi(r, true)); });
+
+        var subFold = $('egProgSubFold');
+        if (subFold && sl) {
+            subFold.hidden = !tiers.sub.length;
+            subFold.open = false;
+            if (tiers.sub.length) {
+                if ($('egProgSubCnt')) $('egProgSubCnt').textContent = '추가 ' + tiers.sub.length + '건';
+                if ($('egProgSubPreview')) $('egProgSubPreview').textContent = previewNames(tiers.sub);
+                tiers.sub.forEach(function (r) { sl.appendChild(makeProgLi(r, false)); });
+            }
+        }
+
+        var refFold = $('egProgRefFold');
+        if (refFold && rl) {
+            refFold.hidden = !tiers.ref.length;
+            refFold.open = false;
+            if (tiers.ref.length) {
+                if ($('egProgRefCnt')) $('egProgRefCnt').textContent = '참고 ' + tiers.ref.length + '건';
+                if ($('egProgRefPreview')) $('egProgRefPreview').textContent = previewNames(tiers.ref);
+                tiers.ref.forEach(function (r) { rl.appendChild(makeProgLi(r, false)); });
+            }
+        }
 
         var more = $('egMoreList');
         more.textContent = '';
@@ -1387,10 +1640,17 @@
             more.appendChild(li);
         });
 
-        // 후순위 '더 찾아볼 곳'
+        // 후순위 '더 찾아볼 곳' (기본 접힘 아코디언)
         var xl = $('egExtraList');
         xl.textContent = '';
-        $('egExtraBox').hidden = !rec.extra.length;
+        var extraTotal = 0;
+        rec.extra.forEach(function (g) { extraTotal += g.ids.length; });
+        $('egExtraBox').hidden = !extraTotal;
+        var extraFold = $('egExtraFold');
+        if (extraFold) extraFold.open = false;
+        if ($('egExtraCnt')) $('egExtraCnt').textContent = extraTotal ? '(' + extraTotal + '건)' : '';
+        if ($('egExtraBadge')) $('egExtraBadge').textContent = '총 ' + extraTotal + '건';
+        if ($('egExtraPreview')) $('egExtraPreview').textContent = rec.extra.map(function (g) { return g.t; }).join(' · ');
         rec.extra.forEach(function (g) {
             var li = el('li', 'eg-extra-g');
             li.appendChild(el('strong', 'eg-extra-t', g.t));
