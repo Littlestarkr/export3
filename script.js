@@ -11,6 +11,23 @@ document.addEventListener('DOMContentLoaded', () => {
             statusEl.className = 'form-status ' + type;
         };
 
+        // 수출 가이드 결과로 돌아가기: 가이드에서 넘어온 신청이고, 이 탭에 가이드 결과(egNow)가 남아 있을 때만.
+        // 누르면 'egReturn' 표시를 남기고 export-guide.html을 열며, 가이드가 그 표시를 보고 결과(답·접수번호·스크롤)를 되살린다.
+        const showGuideReturn = (anchorEl) => {
+            if (window.egLeadSource !== 'export_guide' || !anchorEl) return;
+            try { if (!sessionStorage.getItem('egNow')) return; } catch (err) { return; }
+            if (document.getElementById('egBackResult')) return;
+            const back = document.createElement('a');
+            back.id = 'egBackResult';
+            back.className = 'btn btn-primary eg-back-result';
+            back.href = 'export-guide.html';
+            back.textContent = '수출 가이드 결과로 돌아가기';
+            back.addEventListener('click', () => {
+                try { sessionStorage.setItem('egReturn', '1'); } catch (err) {}
+            });
+            anchorEl.insertAdjacentElement('afterend', back);
+        };
+
         form.addEventListener('submit', (e) => {
             e.preventDefault();
 
@@ -68,6 +85,9 @@ document.addEventListener('DOMContentLoaded', () => {
                             form.reset();
                             // 방문 통계: 상담 신청 1건 기록 (개인정보는 전송하지 않음)
                             try { if (typeof gtag === 'function') { gtag('event', 'generate_lead', window.egLeadSource ? { form_name: 'consulting', lead_source: window.egLeadSource } : { form_name: 'consulting' }); } } catch (e) {}
+                            // 수출 가이드에서 넘어온 신청이면 '가이드 결과로 돌아가기' 단추를 보여 준다(2026-11-30 작가님).
+                            // 홈에서 직접 신청한 경우에는 나오지 않는다. 결과는 그 탭의 sessionStorage 'egNow'로 되살린다.
+                            showGuideReturn(statusEl);
                         } else {
                             throw new Error(response && response.error ? String(response.error) : 'unknown error');
                         }

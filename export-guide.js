@@ -1454,6 +1454,9 @@
         $('egSaveMsg').textContent = '';
         if (fromHistory && saved && saved.id) {
             $('egSaveMsg').textContent = '이 기기에 저장해 둔 결과입니다(접수번호 ' + saved.id + ').';
+        } else if (restoring && saved && saved.id) {
+            // 뒤로가기·상담 신청 뒤 '결과로 돌아가기'로 되살린 결과: 저장했던 접수번호를 그대로 보여 준다(2026-11-30)
+            $('egSaveMsg').textContent = '접수번호 ' + saved.id + '로 익명 저장했습니다. 이 결과는 이 기기에서만 다시 볼 수 있습니다.';
         }
         lastSummary = summaryText(true);
         if (restoring) return rec;
@@ -1506,6 +1509,9 @@
             .then(function (res) {
                 if (!res || res.result !== 'success') throw new Error('fail');
                 saved = { id: id };
+                // 되살리기용(egNow)에도 접수번호를 남긴다. 예전에는 결과를 그린 순간 값(저장 전)만 남아
+                // 뒤로가기로 돌아오면 접수번호가 빠졌다(2026-11-30).
+                try { var nv = JSON.parse(sessionStorage.getItem(NOW_KEY) || 'null'); if (nv) { nv.saved = saved; nowSet(nv); } } catch (e) {}
                 lsSet(LAST_KEY, Date.now());
                 var hist = arr(lsGet(HIST_KEY));
                 hist.unshift({ id: id, t: today(), a: a, v: M.version });
@@ -1600,7 +1606,10 @@
     });
     (function boot() {
         var v = null;
-        if (navType() === 'back_forward') {
+        // 홈 상담 신청 성공 뒤 '수출 가이드 결과로 돌아가기'(script.js)로 왔으면 egReturn 표시가 있다(읽자마자 지움, 2026-11-30).
+        var ret = false;
+        try { ret = sessionStorage.getItem('egReturn') === '1'; sessionStorage.removeItem('egReturn'); } catch (e) {}
+        if (ret || navType() === 'back_forward') {
             try { v = JSON.parse(sessionStorage.getItem(NOW_KEY) || 'null'); } catch (e) {}
         }
         if (!v || !v.a || !v.a.q1) { nowClear(); renderStart(); return; }
