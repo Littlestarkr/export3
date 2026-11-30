@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 65;
+    var MAP_VERSION = 66;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -364,6 +364,7 @@
         'smb-strategy':{ t: '소상공인 첫수출 전략 (6단계 실전 로드맵)', u: 'global-expansion.html#smb-export-lecture', d: '하이브리드 진출 전략·HS Code/인코텀즈/적재이행등록·지재권/무역사기 차단·트라이빅/공공 B2B·범부처 5대 기관 지원사업·단계별 마스터 로드맵까지 소상공인·소기업의 첫 수출을 6단계로 정리했습니다.' },
         'c-amazon':    { t: '아마존 입점전략 (아마존 통해서 첫 수출하기)', u: 'global-expansion.html#c-amazon', d: '아마존 글로벌 셀링 4단계 핵심 프로세스(계정 생성·카테고리 승인·FBA 물류 세팅·브랜드 레지스트리), 초기 비용·B2B 도약 전략과 정부 지원사업 연계를 정리했습니다.' },
         'gm-kosmes':   { t: '글로벌 쇼핑몰 판매지원(중진공·고비즈코리아)', u: 'global-mall.html', d: '아마존·쇼피 등 글로벌 쇼핑몰 입점과 마케팅을 수행기관을 통해 지원하는 중기부·중진공(고비즈코리아) 사업입니다(중소기업 대상). 2026년 모집은 마감되었으니 다음 모집 시기는 공고 확인이 필요합니다.' },
+        'c-perf':      { t: 'B2C 수출실적 인정받기 (목록통관 vs 간이수출신고)', u: 'global-expansion.html#c-perf', d: 'B2C 해외 배송을 정책자금·지원사업 신청 때 수출실적으로 인정받는 3가지 경로(관세청 정식 통관·간이수출신고 등)와 준비 순서를 정리했습니다. 일부 수치·제도는 공고 확인이 필요합니다.' },
         'op-semas':    { t: '해외 온라인 플랫폼 판로지원(소진공)', u: 'overseas-platform.html', d: '소상공인의 해외 온라인 플랫폼 입점·활용(마케팅)·물류를 단계별로 지원하는 중기부·소진공 사업입니다(소상공인 대상). 모집 시기·기업당 금액은 공고 확인이 필요합니다.' },
         'k-domestic':  { t: 'KOTRA 내수기업 수출기업화', u: 'global-expansion.html#k-domestic', d: '전년도 통관 실적 10만 달러 미만 기업의 첫 수출을 돕는 사업입니다(로컬 수취액은 실적에서 제외).' },
         'semas-innov': { t: '소진공 혁신성장촉진자금(혁신형)', u: 'policy-finance.html?org=semas#semas-direct', d: "'수출 소상공인'(최근 1년 이내 직·간접 수출실적 1,000달러 이상인 소상공인)이 대상인 정책자금입니다. 한도·금리·업종 등 세부 요건은 소진공 공고를 확인하세요." },
@@ -1232,7 +1233,7 @@
     // 수출 형태별 참고(결과 화면 아래 작은 묶음)
     var FORM_LINKS = {
         local: ['bok-local', 'utradehub', 'kita-perf', 'k-domestic', 'qna-fx'],
-        b2c:   ['c-amazon', 'gm-kosmes', 'op-semas', 'b2c'],
+        b2c:   ['c-amazon', 'gm-kosmes', 'op-semas', 'b2c', 'c-perf'],
         b2b:   ['buyer', 'doc-builder'],
         relay: ['ksure-plus', 'claim-exempt'],
         import: ['import-ins', 'customs', 'trade-stats'],
