@@ -459,9 +459,9 @@
         'kocei':       { t: '화장품수출가이드북', u: 'https://www.kcii.re.kr/kocei/', ext: true, d: '대한화장품산업연구원의 화장품 수출 가이드북 사이트에서 수출 정보를 확인하세요.' },
         'kcii':        { t: '대한화장품산업연구원', u: 'https://www.kcii.re.kr/', ext: true, d: '대한화장품산업연구원 사이트로 연결됩니다.' },
         // 목표 시장(Q5)에서 지역(6개 동일)이나 '아직 미정'을 고르면 '먼저 찾아볼 정보 사이트'에 함께 보인다(2026-11-30 작가님)
-        // 주소 끝 #search/… 는 작가님이 준 주소 그대로(예시 검색값 없이 열리는지 확인 못 함)
-        'tribig-mkt':  { t: '트라이빅 유망시장 찾기 (KOTRA)', u: 'https://www.kotra.or.kr/bigdata/bhrcMarket#search/hscd/870830', ext: true, d: 'KOTRA 트라이빅에서 우리 품목의 유망 수출시장을 찾아보세요.' },
-        'tribig-nation':{ t: '트라이빅 국가별 시장정보 (KOTRA)', u: 'https://www.kotra.or.kr/bigdata/marketAnalysis#search/US', ext: true, d: 'KOTRA 트라이빅에서 국가별 시장정보를 한눈에 확인하세요.' },
+        // 트라이빅 주소 끝 #search/… 는 빼도 사이트가 알아서 붙여 연다(작가님 확인)
+        'tribig-mkt':  { t: '트라이빅 유망시장 찾기 (KOTRA)', u: 'https://www.kotra.or.kr/bigdata/bhrcMarket', ext: true, d: 'KOTRA 트라이빅에서 우리 품목의 유망 수출시장을 찾아보세요.' },
+        'tribig-nation':{ t: '트라이빅 국가별 시장정보 (KOTRA)', u: 'https://www.kotra.or.kr/bigdata/marketAnalysis', ext: true, d: 'KOTRA 트라이빅에서 국가별 시장정보를 한눈에 확인하세요.' },
         'dream-nation':{ t: '해외경제정보드림 국가별 정보 (KOTRA)', u: 'https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=220', ext: true, d: 'KOTRA 해외경제정보드림에서 목표 국가의 시장·경제 정보를 확인하세요.' },
         'cosmetic':    { t: '화장품 수출 지원', u: 'global-expansion.html#cosmetic', d: '화장품 수출 규제·지원 기관을 정리했습니다.' },
         'ksure-service': { t: '무역보험공사 서비스수출보험(서비스종합보험·일시결제방식)', u: 'trade-insurance.html#ksure-service', d: '문화콘텐츠·SW·디자인·컨설팅·운송·관광 등 서비스 수출 대금 미회수에 대비하는 한국무역보험공사 보험입니다(결제기간 180일 이하, 부보율 중소 100%·중견 97.5%·대기업 95%).' },
