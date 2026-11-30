@@ -27,6 +27,14 @@
  *   열: 저장시각 / 검색어(60자, 전화번호·이메일 모양은 [가림]) / 결과수 / 누른결과(결과 제목) / 상태
  *   쓰임: 자주 찾는데 결과가 0건이거나 엉뚱한 표현을 data/site-search.json 키워드에 보강한다.
  *   보유 기간 1년. 저장시각이 1년 지난 행은 작가님이 정리한다.
+ *
+ * [홈 상담 신청] (2026-11-30 추가, 옛 상담 전용 스크립트·시트를 대신한다. 같은 시트의 'Consultations' 탭, 자동 생성)
+ *   홈 상담 양식(script.js)이 action=consult 로 보낸다. 수출 가이드의 '상담 신청하기'도 같은 홈 양식을 거친다.
+ *   열: 접수시각 / 기업명 / 성함 / 연락처 / 이메일 / 상담요청내용 / 동의 / 메일발송
+ *   옛 스크립트와 같게: 행을 먼저 저장하고, 숨은 칸(website)이 비어 있을 때만 작가님 알림 메일과 신청자 접수 확인 메일을 보낸 뒤
+ *   '메일발송' 열에 Y 를 적는다(접수 확인 메일은 실패해도 접수는 유지).
+ *   메일 발송 권한이 필요하므로, 처음 붙여 넣은 뒤 편집기에서 testMail 을 한 번 실행해 권한을 승인하고 '새 버전'으로 배포한다.
+ *   보유 기간: 상담 완료 후 3년(개인정보 처리방침).
  */
 
 var SHEET_NAME = 'Responses';
@@ -41,6 +49,10 @@ var BURST = 30;   // 1분 동안 이보다 많이 들어오면 '검토대기'
 var SEARCH_SHEET = 'Searches';
 var SEARCH_HEAD = ['저장시각', '검색어', '결과수', '누른결과', '상태'];
 var SEARCH_BURST = 60;   // 1분 동안 검색어가 이보다 많이 들어오면 '검토대기'
+
+var CONSULT_SHEET = 'Consultations';
+var CONSULT_HEAD = ['접수시각', '기업명', '성함', '연락처', '이메일', '상담요청내용', '동의', '메일발송'];
+var OWNER_EMAIL = 'happyojh@gmail.com';
 
 // 페이지(export-guide-map.js)의 코드 → 시트에 적을 한글. 여기 없는 코드는 버린다.
 var L = {
@@ -146,8 +158,84 @@ function saveSearch_(p) {
   }
 }
 
+// 상담 칸: 수식으로 읽히지 않게 = + - @ 로 시작하면 앞에 ' 를 붙인다(화면에는 그대로 보인다)
+function cell_(v, max) {
+  var t = String(v || '').slice(0, max);
+  if (/^[=+\-@]/.test(t)) t = "'" + t;
+  return t;
+}
+
+function saveConsult_(p) {
+  var lock = LockService.getScriptLock();
+  try { lock.waitLock(10000); } catch (err) { return json_({ result: 'error', error: 'busy' }); }
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sh = ss.getSheetByName(CONSULT_SHEET);
+    if (!sh) {
+      sh = ss.insertSheet(CONSULT_SHEET);
+      sh.appendRow(CONSULT_HEAD);
+      sh.setFrozenRows(1);
+      sh.getRange('D:D').setNumberFormat('@');   // 연락처 앞자리 0 유지
+    }
+    sh.appendRow([
+      new Date(),
+      cell_(p.company, 200),
+      cell_(p.name, 100),
+      cell_(p.phone, 50),
+      cell_(p.email, 200),
+      cell_(p.message, 5000),
+      p.privacy_agreement === 'Y' ? 'Y' : ''
+    ]);
+    var row = sh.getLastRow();
+
+    if (!p.website) {  // 스팸 방지용 숨은 칸이 비어 있을 때만 (옛 상담 스크립트와 같음)
+      MailApp.sendEmail({
+        to: OWNER_EMAIL,
+        subject: '[홈페이지 상담 신청] ' + p.company + ' ' + p.name,
+        body: '기업명: ' + p.company + '\n' +
+              '성함: ' + p.name + '\n' +
+              '연락처: ' + p.phone + '\n' +
+              '이메일: ' + p.email + '\n\n' +
+              '문의 내용:\n' + (p.message || '')
+      });
+      // 신청자에게 접수 확인 메일 (실패해도 신청 접수는 유지)
+      try {
+        if (p.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email)) {
+          MailApp.sendEmail({
+            to: p.email,
+            subject: '[Happy Oh Consulting] 상담 신청이 접수되었습니다',
+            name: 'Happy Oh Consulting 오주현',
+            replyTo: OWNER_EMAIL,
+            body: p.name + '님, 안녕하세요.\n\n' +
+                  '상담 신청이 정상적으로 접수되었습니다.\n' +
+                  '내용을 확인한 뒤 영업일 기준 1~2일 안에 연락드리겠습니다.\n\n' +
+                  '[접수 내용]\n' +
+                  '기업명: ' + p.company + '\n' +
+                  '연락처: ' + p.phone + '\n' +
+                  '문의 내용: ' + (p.message || '') + '\n\n' +
+                  '급한 문의는 카카오톡 오픈채팅(https://open.kakao.com/o/sYyKojDh)으로 남겨 주세요.\n\n' +
+                  '오주현 경영지도사\nHappy Oh Consulting\nhttps://littlestarkr.github.io/export3/'
+          });
+        }
+      } catch (mailErr) {}
+      sh.getRange(row, 8).setValue('Y');
+    }
+    return json_({ result: 'success', row: row });
+  } catch (err) {
+    return json_({ result: 'error', error: String(err) });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// 처음 한 번 편집기에서 실행해 메일 발송 권한을 승인한다(작가님께 시험 메일 1통)
+function testMail() {
+  MailApp.sendEmail(OWNER_EMAIL, '테스트', '연결 확인');
+}
+
 function doPost(e) {
   var p = (e && e.parameter) || {};
+  if (p.action === 'consult') return saveConsult_(p);       // 홈 상담 신청 (2026-11-30). 숨은 칸 처리는 안에서
   if (p.website) return json_({ result: 'success' });      // 허니팟: 조용히 버린다
   if (p.action === 'search') {                              // 홈 사이트 검색어 (2026-11-30)
     var len = 0;

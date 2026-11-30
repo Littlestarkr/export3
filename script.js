@@ -30,7 +30,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const privacyAgreement = document.getElementById('privacy-agreement').checked;
 
             // Google Apps Script Web App URL
-            const scriptURL = 'https://script.google.com/macros/s/AKfycbwEGwrbz9cz7T5frNPEV5eaKwmNg-FONevt0blmIJfqow9apbYj7Mwi8NRWQGa_xSZb/exec';
+            // 2026-11-30부터 수출 가이드와 같은 웹 앱(export-guide-apps-script.gs, action=consult → 'Consultations' 탭).
+            // 옛 상담 전용 주소: https://script.google.com/macros/s/AKfycbwEGwrbz9cz7T5frNPEV5eaKwmNg-FONevt0blmIJfqow9apbYj7Mwi8NRWQGa_xSZb/exec
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbw4X0zifJC896j7imvZxbblBC1wA-M0m3ZjB_G2I7MRQQ3yRS-TQdRFTzfnXnhKCtuxAA/exec';
 
             if (company.trim() && name.trim() && phone.trim() && email.trim() && privacyAgreement) {
                 const submitBtn = form.querySelector('button[type="submit"]');
@@ -45,6 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const formData = new FormData(form);
                 const data = new URLSearchParams(formData);
                 data.set('privacy_agreement', 'Y');
+                data.set('action', 'consult');
 
                 // Check if scriptURL is set (simple check)
                 if (scriptURL === 'YOUR_GOOGLE_SCRIPT_URL_HERE' || !scriptURL.includes('script.google.com')) {
