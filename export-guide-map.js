@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 62;
+    var MAP_VERSION = 63;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -202,6 +202,7 @@
 
     // 2026-11-30 작가님: 장애인기업·사회적기업은 '장애인·사회적기업'(dis_social) 하나로 묶고,
     // '재창업·중장년 기업'(restart)은 '재창업기업'(restart)·'중장년기업'(senior)으로 나눴다.
+    // 중장년기업은 신보 신중년행복드림보증(kodit-senior)만 추천한다(작가님 같은 날 확정).
     // 옛 결과의 disabled·social 값은 그대로 읽는다(LEGACY_PREF_VALS, 화면에는 보이지 않음).
     var PREF_VALS = ['youth', 'women', 'dis_social', 'venture', 'innobiz', 'mainbiz', 'lab', 'mfg', 'restart', 'senior', 'proc_cert', 'pref_etc'];
     var LEGACY_PREF_VALS = ['disabled', 'social'];
@@ -576,10 +577,10 @@
         }},
         { id: 'semas-retry', pri: 2, match: function (c) {
             return (c.restart && (c.smallbiz || (!c.has2('medium') && !c.has2('mid') && !c.has2('large'))))
-                ? c.restartLabel + ' 소상공인이라서' : '';
+                ? '재도전·재창업 소상공인이라서' : '';
         }},
         { id: 'hope', pri: 2, match: function (c) {
-            if (c.restart) return c.restartLabel + ' 기업이라서';
+            if (c.restart) return '재도전·재창업 기업이라서';
             if (c.rev === 2 && c.sme) return '매출 1억~5억 원 미만 소상공인·소기업 재기·전환 지원 대상이라서';
             if (c.smallbiz && c.wantsFund) return '소상공인 재기·전환 지원 대상이라서';
             return '';
@@ -616,7 +617,7 @@
             return (c.esg && c.sme) ? '소부장·스마트공장·ESG 우대조건이라서' : '';
         }},
         { id: 'kosmes-restart', pri: 2, match: function (c) {
-            return (c.restart && c.sme) ? c.restartLabel + ' 중소기업이라서' : '';
+            return (c.restart && c.sme) ? '재도전·재창업 중소기업이라서' : '';
         }},
         { id: 'kosmes-urgent', pri: 3, match: function (c) {
             return ((c.issues.indexOf('fx') >= 0 || c.wantsFund) && c.sme && c.st >= 1)
@@ -788,12 +789,13 @@
             return (c.youth && c.under7 && c.sme) ? '청년·창업 7년 이내 기업이라서' : '';
         }},
         { id: 'kodit-senior', pri: 2, match: function (c) {
-            if (c.restart && c.sme) return c.restartLabel + ' 기업이라서';
+            if (c.senior && c.sme) return '중장년기업이라서';
+            if (c.restart && c.sme) return '재도전·재창업 기업이라서';
             if (c.over7 && c.sme) return '창업 7년 이상·중장년 기업 검토 대상이라서';
             return '';
         }},
         { id: 'kodit-retry', pri: 2, match: function (c) {
-            return (c.restart && c.sme) ? c.restartLabel + ' 중소기업이라서' : '';
+            return (c.restart && c.sme) ? '재도전·재창업 중소기업이라서' : '';
         }},
         { id: 'kodit-mainbiz', pri: 2, match: function (c) {
             return (c.mainbiz && c.sme) ? '메인비즈 인증 중소기업이라서' : '';
@@ -825,7 +827,7 @@
             return '';
         }},
         { id: 'kibo-retry', pri: 2, match: function (c) {
-            return (c.restart && c.sme) ? c.restartLabel + ' 중소기업(기보 재도전 재기지원보증)이라서' : '';
+            return (c.restart && c.sme) ? '재도전·재창업 중소기업(기보 재도전 재기지원보증)이라서' : '';
         }},
         { id: 'kibo-pre', pri: 2, match: function (c) {
             return (c.pre && c.sme) ? '예비창업자(기보 예비창업자 사전보증)라서' : '';

@@ -781,9 +781,10 @@
             mainbiz: has2('mainbiz'),
             lab: has2('lab'),
             mfg: has2('mfg'),
-            // 2026-11-30 작가님: '재창업기업'(restart)·'중장년기업'(senior)으로 나눔 → 둘 다 예전 '재창업·중장년 기업' 추천을 그대로 받는다
-            restart: has2('restart') || has2('senior'),
-            restartLabel: has2('restart') && has2('senior') ? '재창업·중장년' : (has2('senior') ? '중장년' : '재도전·재창업'),
+            // 2026-11-30 작가님: '재창업기업'(restart)·'중장년기업'(senior)으로 나눔. 재창업기업은 예전 추천 그대로,
+            // 중장년기업은 신보 신중년행복드림보증만(재창업자금·재기지원보증 등 재창업 쪽 추천은 걸지 않음)
+            restart: has2('restart'),
+            senior: has2('senior'),
             esg: has2('esg_local') || procGreen || !!q2Flags.esg,
             localBiz: !!q2Flags.localBiz,
             procCert: procCert,
