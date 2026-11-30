@@ -32,7 +32,8 @@ document.addEventListener('DOMContentLoaded', () => {
             // Google Apps Script Web App URL
             // 2026-11-30부터 수출 가이드와 같은 웹 앱(export-guide-apps-script.gs, action=consult → 'Consultations' 탭).
             // 옛 상담 전용 주소: https://script.google.com/macros/s/AKfycbwEGwrbz9cz7T5frNPEV5eaKwmNg-FONevt0blmIJfqow9apbYj7Mwi8NRWQGa_xSZb/exec
-            const scriptURL = 'https://script.google.com/macros/s/AKfycbw4X0zifJC896j7imvZxbblBC1wA-M0m3ZjB_G2I7MRQQ3yRS-TQdRFTzfnXnhKCtuxAA/exec';
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbwEGwrbz9cz7T5frNPEV5eaKwmNg-FONevt0blmIJfqow9apbYj7Mwi8NRWQGa_xSZb/exec';  // 임시: 옛 상담 스크립트로 되돌림(새 웹 앱 저장 실패 원인 확인 중, 2026-11-30)
+            // 새 주소(확인 후 되돌릴 값): https://script.google.com/macros/s/AKfycbw4X0zifJC896j7imvZxbblBC1wA-M0m3ZjB_G2I7MRQQ3yRS-TQdRFTzfnXnhKCtuxAA/exec
 
             if (company.trim() && name.trim() && phone.trim() && email.trim() && privacyAgreement) {
                 const submitBtn = form.querySelector('button[type="submit"]');
