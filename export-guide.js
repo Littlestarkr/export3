@@ -777,6 +777,7 @@
             st: st, rev: rev, noRev: noRev, dealFund: dealFundOn(), a: a, has2: has2, hasItem: hasItem,
             forms: forms, issues: issues, pays: pays, needs: needs, tags: tags,
             pref: prefPicked, prefLabels: prefPicked.length ? listLabels('q2', prefPicked) : '',
+            mkRegion: mk.some(function (v) { return v !== 'undecided'; }),
             smallbiz: has2('smallbiz'),
             sme: !has2('mid') && !has2('large'),
             smeOrMid: !has2('large'),
@@ -1178,7 +1179,8 @@
         var box = $('egAiBox'), ul = $('egAiList');
         if (!box || !ul) return;
         ul.textContent = '';
-        var c = { st: stageIdx(a.q1), item: hasItem };
+        var mkReg = arr(a.q5).filter(function (v) { return v !== 'undecided'; });
+        var c = { st: stageIdx(a.q1), item: hasItem, mkRegion: mkReg.length > 0, mkLabels: listLabels('q5', mkReg) };
         var n = 0;
         (M.aiPicks || []).forEach(function (p) {
             if (!M.links[p.id] || !p.when(c)) return;
