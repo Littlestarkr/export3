@@ -982,6 +982,61 @@ body.eg-asking .pf-floatnav { display: none; }
 .eg-step-up:hover { color: var(--primary-color, #0d1e38); text-decoration: underline; }
 .eg-step-up i { font-size: 0.74rem; }
 
+/* 단계별 구획 박스 및 선택 단계 색상 강조 (2026-11-30) */
+.eg-plan-step.is-selected {
+    border: 2px solid var(--primary-color, #0d1e38);
+    border-top: 3px solid var(--primary-color, #0d1e38);
+    background: #edf4fd;
+    box-shadow: 0 4px 14px rgba(13, 30, 56, 0.13);
+}
+.eg-plan-step.is-selected.is-urgent { border-color: #c0392b; background: #fff1f0; }
+
+.eg-step-sec:not(.eg-df) {
+    margin: 18px 0;
+    padding: 16px 18px;
+    border-radius: 14px;
+    border: 1.5px solid #e4e8f0;
+    background: #fff;
+    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.eg-step-sec:not(.eg-df) > .eg-sub:first-child { margin-top: 0; }
+.eg-step-sec.is-selected:not(.eg-df) {
+    background: #edf4fd;
+    border: 2px solid var(--primary-color, #0d1e38);
+    box-shadow: 0 8px 24px rgba(13, 30, 56, 0.11);
+}
+.eg-step-sec.is-selected .eg-step-nav { border-top-color: #c4d5ee; }
+.eg-df.eg-step-sec.is-selected {
+    border-color: var(--primary-color, #0d1e38);
+    box-shadow: 0 0 0 3px rgba(13, 30, 56, 0.18), 0 8px 24px rgba(13, 30, 56, 0.1);
+}
+.eg-step-tag {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 7px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--primary-color, #0d1e38);
+    color: #f6e3a8;
+    font-size: 0.76rem;
+    font-weight: 700;
+    line-height: 1.45;
+}
+.eg-step-tag.is-urgent { background: #c0392b; color: #fff; }
+.eg-step-picked {
+    display: none;
+    vertical-align: middle;
+    margin-left: 8px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--secondary-color, #c5a059);
+    color: var(--primary-color, #0d1e38);
+    font-size: 0.73rem;
+    font-weight: 700;
+    line-height: 1.45;
+}
+.eg-step-sec.is-selected .eg-step-picked { display: inline-block; }
+
 @media (max-width: 768px) {
     .eg-plan-grid { grid-template-columns: minmax(0, 1fr); }
     .eg-ai-grid { grid-template-columns: minmax(0, 1fr); }
@@ -993,15 +1048,18 @@ body.eg-asking .pf-floatnav { display: none; }
     .eg-sbar-btn { padding: 5px 9px; font-size: 0.78rem; }
     .eg-step-nav { justify-content: flex-start; }
     .eg-step-up { margin-left: auto; }
+    .eg-step-sec:not(.eg-df) { padding: 14px 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .eg-sbar { transition: none; }
+    .eg-sbar, .eg-step-sec { transition: none; }
 }
 @media print {
-    .eg-plan, .eg-sbar, .eg-step-nav { display: none !important; }
+    .eg-plan, .eg-sbar, .eg-step-nav, .eg-step-picked { display: none !important; }
+    .eg-step-sec:not(.eg-df) { border: 0; padding: 0; background: #fff; box-shadow: none; }
     .eg-fold:not([open]) > :not(summary) { display: block; }
     .eg-fold-cta { display: none; }
 }
+
 
 
 

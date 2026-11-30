@@ -1323,6 +1323,30 @@
         window.addEventListener('resize', onMove, { passive: true });
     }
 
+    function selectStep(href) {
+        var plan = $('egActionPlan');
+        if (plan) {
+            plan.querySelectorAll('.eg-plan-step[data-step-href]').forEach(function (card) {
+                var on = card.dataset.stepHref === href;
+                card.classList.toggle('is-selected', on);
+                if (on) card.setAttribute('aria-current', 'step');
+                else card.removeAttribute('aria-current');
+            });
+        }
+        vRes.querySelectorAll('.eg-step-sec').forEach(function (sec) {
+            sec.classList.toggle('is-selected', ('#' + sec.id) === href);
+        });
+        var bar = $('egStickyBar');
+        if (bar) {
+            bar.querySelectorAll('.eg-sbar-btn[data-sbar-href]').forEach(function (btn) {
+                var on = btn.dataset.sbarHref === href;
+                btn.classList.toggle('is-active', on);
+                if (on) btn.setAttribute('aria-current', 'location');
+                else btn.removeAttribute('aria-current');
+            });
+        }
+    }
+
     function renderStickyBar(steps) {
         var bar = $('egStickyBar');
         if (!bar) return;
@@ -1338,6 +1362,7 @@
             btn.dataset.egLink = 'sbar-step-' + (idx + 1);
             btn.appendChild(el('span', 'eg-sbar-n', String(idx + 1)));
             btn.appendChild(document.createTextNode(' ' + stItem.short));
+            btn.addEventListener('click', function () { selectStep(stItem.href); });
             inner.appendChild(btn);
         });
 
@@ -1345,6 +1370,7 @@
         cBtn.href = '#egConsult';
         cBtn.dataset.sbarHref = '#egConsult';
         cBtn.dataset.egLink = 'sbar-consult';
+        cBtn.addEventListener('click', function () { selectStep(''); });
         inner.appendChild(cBtn);
 
         var upBtn = el('a', 'eg-sbar-btn is-top');
@@ -1363,24 +1389,39 @@
     }
 
     function renderStepNavs(steps) {
-        // 이전에 붙였던 단계 이동 줄 정리
-        vRes.querySelectorAll('.eg-step-nav').forEach(function (n) {
+        // 이전에 붙였던 단계 이동 줄·단계 배지·구획 클래스 정리
+        vRes.querySelectorAll('.eg-step-nav, .eg-step-tag, .eg-step-picked').forEach(function (n) {
             if (n.parentNode) n.parentNode.removeChild(n);
+        });
+        vRes.querySelectorAll('.eg-step-sec').forEach(function (sec) {
+            sec.classList.remove('eg-step-sec', 'is-selected');
         });
         steps.forEach(function (stItem, idx) {
             var sec = $(stItem.href.slice(1));
             if (!sec || sec.hidden) return;
+            sec.classList.add('eg-step-sec');
+
+            // 섹션 제목에 '1단계'·'2단계'·'3단계' 배지와 '선택한 단계' 표시 추가
+            var h = sec.querySelector ? sec.querySelector('.eg-sub, .eg-df-title') : null;
+            if (h) {
+                var tag = el('span', 'eg-step-tag' + (stItem.urgent ? ' is-urgent' : ''), stItem.n);
+                h.insertBefore ? h.insertBefore(tag, h.firstChild || null) : h.appendChild(tag);
+                h.appendChild(el('span', 'eg-step-picked', '선택한 단계'));
+            }
+
             var nav = el('div', 'eg-step-nav');
             var next = steps[idx + 1] || null;
             var nextLink = el('a', 'eg-step-next');
             if (next) {
                 nextLink.href = next.href;
                 nextLink.dataset.egLink = 'step-nav-next-' + (idx + 2);
-                nextLink.textContent = '다음: ' + next.n + ' ' + next.title + ' ';
+                nextLink.appendChild(document.createTextNode('다음: ' + next.n + ' ' + next.title + ' '));
+                nextLink.addEventListener('click', function () { selectStep(next.href); });
             } else {
                 nextLink.href = '#egConsult';
                 nextLink.dataset.egLink = 'step-nav-consult';
-                nextLink.textContent = '이 내용으로 1:1 상담받기 ';
+                nextLink.appendChild(document.createTextNode('이 내용으로 1:1 상담받기 '));
+                nextLink.addEventListener('click', function () { selectStep(''); });
             }
             var dIc = el('i', 'fa-solid fa-arrow-down');
             dIc.setAttribute('aria-hidden', 'true');
@@ -1493,6 +1534,7 @@
         steps.forEach(function (stItem, idx) {
             var aEl = el('a', 'eg-plan-step' + (stItem.urgent ? ' is-urgent' : ''));
             aEl.href = stItem.href;
+            aEl.dataset.stepHref = stItem.href;
             aEl.dataset.egLink = 'plan-step-' + (idx + 1);
             var topRow = el('span', 'eg-plan-top');
             topRow.appendChild(el('span', 'eg-plan-n', stItem.n));
@@ -1504,6 +1546,7 @@
             arrIc.setAttribute('aria-hidden', 'true');
             go.appendChild(arrIc);
             aEl.appendChild(go);
+            aEl.addEventListener('click', function () { selectStep(stItem.href); });
             grid.appendChild(aEl);
         });
         box.appendChild(grid);
