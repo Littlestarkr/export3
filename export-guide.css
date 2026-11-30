@@ -629,13 +629,12 @@ body.eg-asking .pf-floatnav { display: none; }
 .eg-df-other[open] > summary { margin-bottom: 8px; }
 .eg-df-docs { margin: 0 0 6px; padding-left: 20px; font-size: 0.9rem; line-height: 1.7; color: #333; }
 .eg-df-disc { margin: 16px 0 12px; padding: 12px 14px; border: 1px solid #f3b4b4; border-left: 5px solid #c0392b; border-radius: 8px; background: #fff5f5; color: #7f1d1d; font-size: 0.87rem; line-height: 1.65; font-weight: 600; }
-.eg-df-cta { display: inline-flex; }
 @media (max-width: 768px) {
     .eg-df { padding: 14px 12px 16px; }
     .eg-df-grid { grid-template-columns: minmax(0, 1fr); }
     .eg-df-title { font-size: 1.08rem; }
 }
-@media print { .eg-df { break-inside: auto; } .eg-df-card, .eg-df-steps > li { break-inside: avoid; } .eg-df-cta { display: none; } .eg-df-other:not([open]) > :not(summary) { display: block; } }
+@media print { .eg-df { break-inside: auto; } .eg-df-card, .eg-df-steps > li { break-inside: avoid; } .eg-df-other:not([open]) > :not(summary) { display: block; } }
 
 /* 품목별 핵심 체크·추천 기관 (#egItemGuide, 2026-11-24) */
 .eg-item-guide { margin: 18px 0; }
