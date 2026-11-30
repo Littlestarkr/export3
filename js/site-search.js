@@ -244,12 +244,16 @@
         }
         var top = el('span', 'ss-top');
         top.appendChild(el('span', 'ss-page', r.page || ''));
-        top.appendChild(el('span', 'ss-title', r.title));
+        var title = el('span', 'ss-title', r.title);
+        a.setAttribute('data-title', r.title);
         if (a.target === '_blank') {
+            // 아이콘은 제목 안(글자 바로 뒤)에 두어, 제목이 줄바꿈돼도 끝에 붙어 다닌다. \u2060 = 줄바꿈 금지 결합자
+            title.appendChild(document.createTextNode('\u2060'));
             var ext = el('i', 'fa-solid fa-arrow-up-right-from-square ss-ext');
             ext.setAttribute('aria-hidden', 'true');
-            top.appendChild(ext);
+            title.appendChild(ext);
         }
+        top.appendChild(title);
         a.appendChild(top);
         if (r.summary) a.appendChild(el('span', 'ss-sum', r.summary));
         li.appendChild(a);
@@ -259,6 +263,28 @@
     function clearBox() {
         while (box.firstChild) box.removeChild(box.firstChild);
     }
+
+    // 스크롤 힌트: 결과 상자 아래에 더 볼 내용이 있을 때만 보이는 '아래로 스크롤' 표시(레이아웃 높이 0, 클릭 통과)
+    var hint = null;
+    function updateHint() {
+        if (!hint || !hint.parentNode) return;
+        var more = box.scrollHeight - box.scrollTop - box.clientHeight > 12;
+        hint.classList.toggle('is-off', !more);
+    }
+    function addHint() {
+        hint = el('div', 'ss-hint');
+        hint.setAttribute('aria-hidden', 'true');
+        var chip = el('span', null, '아래로 스크롤하면 더 있어요 ');
+        var ic = el('i', 'fa-solid fa-chevron-down');
+        chip.appendChild(ic);
+        hint.appendChild(chip);
+        box.appendChild(hint);
+        box.scrollTop = 0;
+        updateHint();
+        if (window.requestAnimationFrame) requestAnimationFrame(updateHint);
+    }
+    box.addEventListener('scroll', updateHint, { passive: true });
+    window.addEventListener('resize', updateHint);
 
     function render(q, list) {
         clearBox();
@@ -290,9 +316,11 @@
                 more.remove();
                 var first = ul.children[SHOW_FIRST];
                 if (first) first.querySelector('a').focus();
+                updateHint();
             });
             box.appendChild(more);
         }
+        addHint();
     }
 
     function send(q, n, pick) {
@@ -393,10 +421,9 @@
     box.addEventListener('click', function (e) {
         var a = e.target.closest && e.target.closest('a.ss-item');
         if (!a || !current) return;
-        var t = a.querySelector('.ss-title');
         clearTimeout(logTimer);
         pending = null;
-        send(current.q, current.n, t ? t.textContent : '');
+        send(current.q, current.n, a.getAttribute('data-title') || '');
     });
     // 화면을 떠날 때 남은 검색을 보낸다
     window.addEventListener('pagehide', function () { flush(''); });

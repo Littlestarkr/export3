@@ -124,7 +124,7 @@
     padding: 1px 7px;
 }
 .ss-title { font-weight: 700; font-size: 1rem; color: var(--primary-color); }
-.ss-ext { font-size: 0.7rem; color: #7a8494; }
+.ss-ext { font-size: 0.7rem; color: #7a8494; margin-left: 4px; white-space: nowrap; }
 .ss-sum {
     display: block;
     margin-top: 3px;
@@ -172,3 +172,25 @@
 }
 /* 바깥 막대(.ss-bar:focus-within)가 포커스를 보여 주므로 입력칸 자체 테두리는 끈다 */
 .ss-input:focus-visible { outline: none; }
+
+/* 스크롤 힌트: 결과 상자 아래에 더 볼 내용이 있을 때만 보인다(높이 0이라 레이아웃·스크롤 길이에 영향 없음) */
+.ss-hint { position: sticky; bottom: 0; height: 0; overflow: visible; pointer-events: none; }
+.ss-hint span {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 46px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 6px;
+    padding-bottom: 6px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff 70%);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #8a6d33;
+    transition: opacity 0.2s;
+}
+.ss-hint.is-off span { opacity: 0; }
+.ss-hint i { font-size: 0.7rem; animation: ss-hint-bob 1.4s ease-in-out infinite; }
+@keyframes ss-hint-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .ss-hint i { animation: none; } }
