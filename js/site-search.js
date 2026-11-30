@@ -9,7 +9,7 @@
 (function () {
     'use strict';
 
-    var DATA_URL = 'data/site-search.json?v=2';
+    var DATA_URL = 'data/site-search.json?v=3';
     var SHOW_FIRST = 8;      // 처음 보여 줄 결과 수
     var MIN_LEN = 2;         // 검색을 시작할 최소 글자 수(띄어쓰기 제외)
     // 검색어 익명 집계 주소(export-guide.js의 GUIDE_URL과 같은 웹 앱). 비우면 집계하지 않는다.
