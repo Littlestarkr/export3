@@ -129,6 +129,8 @@
         // 질문에 답하는 동안에는 떠 있는 '이전 화면'·'홈' 단추(back-nav.js)를 숨긴다. 휴대폰에서 보기 단추 위에 겹쳐
         // 화면을 넘기다 잘못 눌리거나 질문의 '이전'으로 착각해 홈으로 나가 버리던 문제(2026-11-24)
         document.body.classList.toggle('eg-asking', view === vQ);
+        var sbar = $('egStickyBar');
+        if (sbar && view !== vRes) { sbar.hidden = true; sbar.classList.remove('is-show'); }
     }
     function scrollToApp(instant) {
         var reduce = instant || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -1259,75 +1261,226 @@
         }
     }
 
-    /* ---------- 한눈에 보는 추천 우선순위(3단계 요약, 2026-11-30) ---------- */
+    /* ---------- 한눈에 보는 추천 우선순위 + 상단 1줄 이동 바 + 각 단계 끝 이동 줄 (2026-11-30) ---------- */
+    var sbarSteps = [];
+    var sbarBound = false;
+    var sbarRaf = 0;
+
+    function syncSbarTop() {
+        var hdr = document.querySelector('header');
+        var top = 0;
+        if (hdr && window.getComputedStyle && getComputedStyle(hdr).position === 'fixed') {
+            top = Math.round(hdr.getBoundingClientRect().height || hdr.offsetHeight || 0);
+        }
+        if (document.documentElement && document.documentElement.style) {
+            document.documentElement.style.setProperty('--eg-sbar-top', top + 'px');
+        }
+        return top;
+    }
+
+    function updateStickyBar() {
+        var bar = $('egStickyBar'), plan = $('egActionPlan');
+        if (!bar || !plan || vRes.hidden || plan.hidden || !sbarSteps.length) {
+            if (bar) { bar.hidden = true; bar.classList.remove('is-show'); }
+            return;
+        }
+        var top = syncSbarTop();
+        var showBar = plan.getBoundingClientRect().bottom < top + 8;
+        bar.hidden = false;
+        bar.classList.toggle('is-show', showBar);
+        if (!showBar) return;
+
+        // 현재 보고 있는 단계 강조
+        var barH = Math.round(bar.getBoundingClientRect().height || 44);
+        var threshold = top + barH + 44;
+        var activeHref = sbarSteps[0].href;
+        var targets = sbarSteps.map(function (s) { return s.href; }).concat(['#egConsult']);
+        targets.forEach(function (href) {
+            var targetEl = $(href.slice(1));
+            if (targetEl && !targetEl.hidden && targetEl.getBoundingClientRect().top <= threshold) {
+                activeHref = href;
+            }
+        });
+        bar.querySelectorAll('.eg-sbar-btn[data-sbar-href]').forEach(function (btn) {
+            var on = btn.dataset.sbarHref === activeHref;
+            btn.classList.toggle('is-active', on);
+            if (on) btn.setAttribute('aria-current', 'location');
+            else btn.removeAttribute('aria-current');
+        });
+    }
+
+    function bindStickyBar() {
+        if (sbarBound) return;
+        sbarBound = true;
+        var onMove = function () {
+            if (sbarRaf) return;
+            sbarRaf = (window.requestAnimationFrame || function (fn) { return setTimeout(fn, 16); })(function () {
+                sbarRaf = 0;
+                updateStickyBar();
+            });
+        };
+        window.addEventListener('scroll', onMove, { passive: true });
+        window.addEventListener('resize', onMove, { passive: true });
+    }
+
+    function renderStickyBar(steps) {
+        var bar = $('egStickyBar');
+        if (!bar) return;
+        bar.textContent = '';
+        sbarSteps = steps.slice();
+        if (!steps.length) { bar.hidden = true; bar.classList.remove('is-show'); return; }
+
+        var inner = el('div', 'eg-sbar-in');
+        steps.forEach(function (stItem, idx) {
+            var btn = el('a', 'eg-sbar-btn' + (stItem.urgent ? ' is-urgent' : ''));
+            btn.href = stItem.href;
+            btn.dataset.sbarHref = stItem.href;
+            btn.dataset.egLink = 'sbar-step-' + (idx + 1);
+            btn.appendChild(el('span', 'eg-sbar-n', String(idx + 1)));
+            btn.appendChild(document.createTextNode(' ' + stItem.short));
+            inner.appendChild(btn);
+        });
+
+        var cBtn = el('a', 'eg-sbar-btn', '상담');
+        cBtn.href = '#egConsult';
+        cBtn.dataset.sbarHref = '#egConsult';
+        cBtn.dataset.egLink = 'sbar-consult';
+        inner.appendChild(cBtn);
+
+        var upBtn = el('a', 'eg-sbar-btn is-top');
+        upBtn.href = '#egActionPlan';
+        upBtn.dataset.egLink = 'sbar-plan-top';
+        var upIc = el('i', 'fa-solid fa-arrow-up');
+        upIc.setAttribute('aria-hidden', 'true');
+        upBtn.appendChild(upIc);
+        upBtn.appendChild(document.createTextNode(' 우선순위'));
+        inner.appendChild(upBtn);
+
+        bar.appendChild(inner);
+        bindStickyBar();
+        syncSbarTop();
+        updateStickyBar();
+    }
+
+    function renderStepNavs(steps) {
+        // 이전에 붙였던 단계 이동 줄 정리
+        vRes.querySelectorAll('.eg-step-nav').forEach(function (n) {
+            if (n.parentNode) n.parentNode.removeChild(n);
+        });
+        steps.forEach(function (stItem, idx) {
+            var sec = $(stItem.href.slice(1));
+            if (!sec || sec.hidden) return;
+            var nav = el('div', 'eg-step-nav');
+            var next = steps[idx + 1] || null;
+            var nextLink = el('a', 'eg-step-next');
+            if (next) {
+                nextLink.href = next.href;
+                nextLink.dataset.egLink = 'step-nav-next-' + (idx + 2);
+                nextLink.textContent = '다음: ' + next.n + ' ' + next.title + ' ';
+            } else {
+                nextLink.href = '#egConsult';
+                nextLink.dataset.egLink = 'step-nav-consult';
+                nextLink.textContent = '이 내용으로 1:1 상담받기 ';
+            }
+            var dIc = el('i', 'fa-solid fa-arrow-down');
+            dIc.setAttribute('aria-hidden', 'true');
+            nextLink.appendChild(dIc);
+            nav.appendChild(nextLink);
+
+            var topLink = el('a', 'eg-step-up');
+            topLink.href = '#egActionPlan';
+            topLink.dataset.egLink = 'step-nav-top-' + (idx + 1);
+            var uIc = el('i', 'fa-solid fa-arrow-up');
+            uIc.setAttribute('aria-hidden', 'true');
+            topLink.appendChild(uIc);
+            topLink.appendChild(document.createTextNode(' 우선순위 목차'));
+            nav.appendChild(topLink);
+
+            sec.appendChild(nav);
+        });
+    }
+
     function renderActionPlan(rec) {
         var box = $('egActionPlan');
         if (!box) return;
         box.textContent = '';
         var steps = [];
+        var tiers = rec.progTiers || { core: [], sub: [], ref: [] };
+        var itemBox = $('egItemGuide');
+        var itemLabels = listLabels('q3', items());
 
-        // 1단계: 지금 바로 확인 (핵심 카드)
+        // 본문 위→아래 실제 순서대로 1·2·3단계를 구성해 스크롤 흐름과 버튼 번호를 일치시킨다
+        if (dealFundOn()) {
+            steps.push({
+                title: '수출계약 맞춤 자금 안내',
+                short: '맞춤 자금',
+                desc: '수출실적 0 + 협상·계약 단계에서 바로 볼 수 있는 기관별 자금 순서',
+                href: '#egDealFund',
+                go: '자금 안내'
+            });
+        }
         if (rec.top.length) {
             var topNames = rec.top.slice(0, 2).map(function (r) { return M.links[r.id].t; });
             var topDesc = topNames.join(' · ') + (rec.top.length > 2 ? ' 외 ' + (rec.top.length - 2) + '건' : '');
             steps.push({
-                n: '1단계',
                 title: rec.urgentConsult ? '긴급 대응 먼저 확인' : '지금 바로 볼 핵심',
+                short: rec.urgentConsult ? '긴급 대응' : '핵심',
                 desc: topDesc,
                 href: '#egTopWrap',
                 go: '핵심 보기',
                 urgent: !!rec.urgentConsult
             });
         }
-
-        // 2단계: 핵심 자금·지원사업
-        var tiers = rec.progTiers || { core: [], sub: [], ref: [] };
-        if (dealFundOn()) {
-            steps.push({
-                n: '2단계',
-                title: '수출계약 맞춤 자금 안내',
-                desc: '수출실적 0 + 협상·계약 단계에서 바로 볼 수 있는 기관별 자금 순서',
-                href: '#egDealFund',
-                go: '자금 안내'
-            });
-        } else if (tiers.core.length) {
-            var coreNames = tiers.core.slice(0, 2).map(function (r) { return M.links[r.id].t; });
-            var coreDesc = coreNames.join(' · ') + (tiers.core.length > 2 ? ' 등 핵심 ' + tiers.core.length + '건' : '') +
-                (rec.progs.length > tiers.core.length ? ' (전체 ' + rec.progs.length + '건 중)' : '');
-            steps.push({
-                n: '2단계',
-                title: '핵심 정책금융·지원사업',
-                desc: coreDesc,
-                href: '#egProgBox',
-                go: '핵심 ' + tiers.core.length + '건 보기'
-            });
-        }
-
-        // 3단계: 품목·실무 체크
-        var itemBox = $('egItemGuide');
-        var itemLabels = listLabels('q3', items());
-        if (itemBox && !itemBox.hidden && itemLabels) {
+        if (itemBox && !itemBox.hidden && itemLabels && steps.length < 3) {
             var moreHint = rec.more.length ? ' · ' + M.links[rec.more[0].id].t : '';
             steps.push({
-                n: '3단계',
                 title: '품목 규제·실무 체크',
+                short: '품목 체크',
                 desc: itemLabels + ' 필수 규제·추천 기관' + moreHint,
                 href: '#egItemGuide',
                 go: '품목 체크'
             });
-        } else if (rec.more.length) {
+        }
+        if (!dealFundOn() && tiers.core.length && steps.length < 3) {
+            var coreNames = tiers.core.slice(0, 2).map(function (r) { return M.links[r.id].t; });
+            var coreDesc = coreNames.join(' · ') + (tiers.core.length > 2 ? ' 등 핵심 ' + tiers.core.length + '건' : '') +
+                (rec.progs.length > tiers.core.length ? ' (전체 ' + rec.progs.length + '건 중)' : '');
+            steps.push({
+                title: '핵심 정책금융·지원사업',
+                short: '자금·지원',
+                desc: coreDesc,
+                href: '#egProgBox',
+                go: '핵심 ' + tiers.core.length + '건 보기'
+            });
+        } else if (dealFundOn() && tiers.core.length && steps.length < 3) {
+            var dfCoreNames = tiers.core.slice(0, 2).map(function (r) { return M.links[r.id].t; });
+            steps.push({
+                title: '추가 핵심 지원사업',
+                short: '지원사업',
+                desc: dfCoreNames.join(' · ') + (tiers.core.length > 2 ? ' 등 핵심 ' + tiers.core.length + '건' : ''),
+                href: '#egProgBox',
+                go: '핵심 ' + tiers.core.length + '건 보기'
+            });
+        }
+        if (rec.more.length && steps.length < 3) {
             var moreNames = rec.more.slice(0, 2).map(function (r) { return M.links[r.id].t; }).join(' · ');
             steps.push({
-                n: '3단계',
                 title: '함께 챙길 실무 도구',
+                short: '실무 도구',
                 desc: moreNames,
                 href: '#egMoreBox',
                 go: '실무 보기'
             });
         }
 
-        if (!steps.length) { box.hidden = true; return; }
+        if (!steps.length) {
+            box.hidden = true;
+            renderStickyBar([]);
+            renderStepNavs([]);
+            return;
+        }
         box.hidden = false;
+        steps.forEach(function (s, i) { s.n = (i + 1) + '단계'; });
 
         var head = el('p', 'eg-plan-h');
         var ic = el('i', 'fa-solid fa-list-check');
@@ -1354,6 +1507,9 @@
             grid.appendChild(aEl);
         });
         box.appendChild(grid);
+
+        renderStickyBar(steps);
+        renderStepNavs(steps);
     }
 
     /* ---------- 먼저 찾아볼 정보 사이트(컴팩트 2열 + KOTRA 시장정보 3종 묶음, 2026-11-30) ---------- */
@@ -1544,7 +1700,6 @@
 
         renderAiPicks();
         renderItemGuide();
-        renderActionPlan(rec);
 
         var top = $('egTop');
         top.textContent = '';
@@ -1639,6 +1794,8 @@
             li.appendChild(el('span', 'eg-more-why', ' — ' + r.why));
             more.appendChild(li);
         });
+
+        renderActionPlan(rec);
 
         // 후순위 '더 찾아볼 곳' (기본 접힘 아코디언)
         var xl = $('egExtraList');
