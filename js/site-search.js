@@ -278,6 +278,13 @@
         var ic = el('i', 'fa-solid fa-chevron-down');
         chip.appendChild(ic);
         hint.appendChild(chip);
+        // 힌트를 누르면 결과 링크로 넘어가지 않고 한 화면 아래로 내려간다
+        chip.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+            box.scrollBy({ top: Math.max(120, box.clientHeight * 0.8), behavior: reduce ? 'auto' : 'smooth' });
+        });
         box.appendChild(hint);
         box.scrollTop = 0;
         updateHint();
