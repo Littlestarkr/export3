@@ -13,6 +13,7 @@
     var GUIDE_URL = 'https://script.google.com/macros/s/AKfycbw4X0zifJC896j7imvZxbblBC1wA-M0m3ZjB_G2I7MRQQ3yRS-TQdRFTzfnXnhKCtuxAA/exec';
 
     var M = window.EG_MAP;
+    var ITEM_ALIAS = M.itemAlias || {};
     if (!M) return;
     var root = document.getElementById('egApp');
     if (!root) return;
@@ -47,11 +48,24 @@
     }
     function arr(v) { return Array.isArray(v) ? v : []; }
     // Q3 품목은 2026-11-22에 복수 선택으로 바뀌었다. 이전 결과(문자열 한 개)도 읽는다.
-    function items(o) { var v = (o || a).q3; return typeof v === 'string' ? (v ? [v] : []) : arr(v); }
+    // 2026-11-30 품목 10개로 세분화: 옛 결과의 consumer·industrial은 새 두 코드로 펼쳐 읽는다.
+    function items(o) {
+        var v = (o || a).q3;
+        v = typeof v === 'string' ? (v ? [v] : []) : arr(v);
+        var out = [];
+        v.forEach(function (c) {
+            (ITEM_ALIAS[c] || [c]).forEach(function (x) { if (out.indexOf(x) < 0) out.push(x); });
+        });
+        return out;
+    }
     // '기타'에 적은 글(Q6·Q2). 화면에는 textContent·value 로만 넣는다(HTML로 넣지 않음)
     function etcValue() { return String(a.q6etc || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 100); }
     function q2EtcValue() { return String(a.q2etc || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 100); }
-    function hasItem(v) { return items().indexOf(v) >= 0; }
+    // 옛 묶음 코드(consumer·industrial)를 묻는 추천 규칙은 새 두 코드 중 하나라도 골랐으면 그대로 걸린다(추천이 줄지 않게).
+    function hasItem(v) {
+        var it = items();
+        return (ITEM_ALIAS[v] || [v]).some(function (x) { return it.indexOf(x) >= 0; });
+    }
     // Q8은 2026-11-22에 복수 선택으로 바뀌었다. 이전 결과(문자열 한 개, 옛 'tool' 코드)도 읽는다.
     function needList(a) {
         var v = typeof a.q8 === 'string' ? (a.q8 ? [a.q8] : []) : arr(a.q8);
@@ -216,6 +230,7 @@
 
         var opts = q.options.slice();
         if (q.id === 'q1b' && a.q1 !== 's0') opts = opts.map(function (o) { return o.labelExp ? { v: o.v, label: o.labelExp } : o; });
+        opts = opts.filter(function (o) { return !o.retired; });
         if (q.id === 'q7' && !isPlan()) opts = opts.filter(function (o) { return !o.planOnly; });
         var more = [];
         if (q.id === 'q6') {
@@ -1222,7 +1237,11 @@
             var g = IG[v];
             var lbl = label('q3', v) || v;
             var pTip = (!hasB2c && g.priorityTipNonB2c) ? g.priorityTipNonB2c : g.priorityTip;
-            if (pTip) priTips.push({ label: lbl, text: pTip });
+            if (pTip) {
+                // 같은 안내를 쓰는 품목(패션·생활, 기계·소재)을 함께 고르면 한 줄로 합친다
+                var same = priTips.filter(function (t) { return t.text === pTip; })[0];
+                if (same) same.label += ' · ' + lbl; else priTips.push({ label: lbl, text: pTip });
+            }
             var cr = g.crossRule || null;
             var hit = false;
             if (cr) {

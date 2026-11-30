@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 63;
+    var MAP_VERSION = 64;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -207,6 +207,10 @@
     var PREF_VALS = ['youth', 'women', 'dis_social', 'venture', 'innobiz', 'mainbiz', 'lab', 'mfg', 'restart', 'senior', 'proc_cert', 'pref_etc'];
     var LEGACY_PREF_VALS = ['disabled', 'social'];
 
+    // 2026-11-30 작가님: 품목 8개 → 10개. 옛 묶음 코드 → 새 코드. 옛 묶음 코드를 묻는 추천 규칙(hasItem('consumer') 등)은
+    // 새 두 코드 중 하나만 골라도 그대로 걸리고, 이전 결과의 옛 코드는 새 두 코드로 펼쳐 읽는다.
+    var ITEM_ALIAS = { consumer: ['fashion', 'living'], industrial: ['machinery', 'materials'] };
+
     // 질문. type: one(하나) | multi(여러 개). 모두 필수(2026-11-24 건너뛰기 없앰). when: 보일 조건
     var QUESTIONS = [
         {
@@ -287,13 +291,19 @@
         {
             id: 'q3', type: 'multi', grid2: true, title: '어떤 품목인가요?', help: '여러 개를 고를 수 있습니다.',
             options: [
-                { v: 'cosmetic', label: '화장품·뷰티', sub: '스킨케어·미용기기' },
-                { v: 'agri', label: '농수산·가공식품', sub: 'K-푸드·건강기능식품' },
-                { v: 'consumer', label: '생활·패션·일반소비재', sub: '의류·잡화·유아·반려동물' },
-                { v: 'medical', label: '의료기기·바이오·헬스케어', sub: '의료기기·진단·건강관리' },
-                { v: 'electronics', label: '전기·전자·IT기기', sub: '가전·스마트기기·부품' },
-                { v: 'industrial', label: '기계·장비·소재·부품', sub: '산업용·소부장·금속·화학' },
-                { v: 'service', label: '서비스·SW·콘텐츠', sub: '앱·게임·디자인·용역' },
+                { v: 'cosmetic', label: '화장품·뷰티', sub: '스킨케어·색조·미용기기' },
+                { v: 'agri', label: '농수산·가공식품', sub: 'K-푸드·음료·건강기능식품' },
+                { v: 'fashion', label: '패션·의류·섬유', sub: '의류·원단·가방·신발·잡화' },
+                { v: 'living', label: '생활·리빙·일반소비재', sub: '주방·가구·유아·반려동물' },
+                { v: 'medical', label: '의료기기·바이오·헬스케어', sub: '의료기기·진단·제약·건강관리' },
+                { v: 'electronics', label: '전기·전자·IT기기', sub: '가전·스마트기기·ICT·전자부품' },
+                { v: 'machinery', label: '기계·장비·산업설비', sub: '산업기계·자동화·건설·플랜트' },
+                { v: 'materials', label: '소재·부품·화학', sub: '소부장·자동차부품·금속·화학' },
+                { v: 'service', label: '서비스·SW·콘텐츠', sub: '앱·게임·디자인·용역·프랜차이즈' },
+                // 2026-11-30 10개로 세분화: 옛 consumer(생활·패션·일반소비재)→fashion·living, industrial(기계·장비·소재·부품)→machinery·materials.
+                // 옛 코드는 화면에 보이지 않는 보기로 남겨 이전 결과의 이름표를 읽는다(ITEM_ALIAS 참고).
+                { v: 'consumer', label: '생활·패션·일반소비재', retired: true },
+                { v: 'industrial', label: '기계·장비·소재·부품', retired: true },
                 { v: 'etc', label: '기타', sub: '복합·특수 품목' }
             ]
         },
@@ -805,7 +815,7 @@
         }},
         { id: 'kodit-esg', pri: 2, match: function (c) {
             if (c.esg && c.sme) return '소부장·스마트공장·ESG 우대조건이라서';
-            if ((c.industrial || c.electronics || c.medical) && c.sme) return '기계·장비·소재·부품·전기전자·의료기기 중소기업이라서';
+            if ((c.industrial || c.electronics || c.medical) && c.sme) return '기계·장비·소재·부품·화학·전기전자·의료기기 중소기업이라서';
             return '';
         }},
         { id: 'kodit-mature', pri: 3, match: function (c) {
@@ -1223,7 +1233,7 @@
         q1b: { prep: '준비 중', nego: '협상·샘플 진행 중', order: '첫 주문 받음' }
     };
 
-    // 품목별 핵심 체크·추천 기관·교차 조건 안내(2026-11-24, 8개 품목 세분화)
+    // 품목별 핵심 체크·추천 기관·교차 조건 안내(2026-11-24 8개 품목 세분화, 2026-11-30 10개로 확대)
     // 복수 품목 선택 시 결과 화면(#egItemGuide)에서 URL 기준으로 중복 제거한다.
     // 지원 비율·한도 등 해마다 바뀌는 수치는 최신 공고 확인 안내를 함께 적는다.
     var ITEM_GUIDES = {
@@ -1308,6 +1318,11 @@
             ]
         }
     };
+    // 2026-11-30 10개 세분화: 새 품목은 옛 묶음의 안내·추천 기관을 그대로 이어받는다(새 추천 추가 없음).
+    ITEM_GUIDES.fashion = ITEM_GUIDES.consumer;
+    ITEM_GUIDES.living = ITEM_GUIDES.consumer;
+    ITEM_GUIDES.machinery = ITEM_GUIDES.industrial;
+    ITEM_GUIDES.materials = ITEM_GUIDES.industrial;
 
     window.EG_MAP = {
         version: MAP_VERSION,
@@ -1332,6 +1347,7 @@
         formLinks: FORM_LINKS,
         dealFund: DEAL_FUND,
         itemGuides: ITEM_GUIDES,
+        itemAlias: ITEM_ALIAS,
         short: SHORT
     };
 })();
