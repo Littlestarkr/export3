@@ -378,3 +378,16 @@ function togglePrivacy() {
         window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
     });
 })();
+
+// 홈 '최신 보도·기고문' 카드의 '기사 더 보기': 이전 기사 목록(#writingArchive)을 펼치고 접는다.
+(function () {
+    var btn = document.getElementById('writingArchiveToggle');
+    var box = document.getElementById('writingArchive');
+    if (!btn || !box) return;
+    btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        box.hidden = !open;
+        btn.firstChild.nodeValue = open ? '목록 접기 ' : '기사 더 보기 ';
+    });
+})();
