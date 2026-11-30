@@ -778,6 +778,7 @@
             forms: forms, issues: issues, pays: pays, needs: needs, tags: tags,
             pref: prefPicked, prefLabels: prefPicked.length ? listLabels('q2', prefPicked) : '',
             mkRegion: mk.some(function (v) { return v !== 'undecided'; }),
+            mkAny: mk.length > 0,
             smallbiz: has2('smallbiz'),
             sme: !has2('mid') && !has2('large'),
             smeOrMid: !has2('large'),
@@ -1180,7 +1181,7 @@
         if (!box || !ul) return;
         ul.textContent = '';
         var mkReg = arr(a.q5).filter(function (v) { return v !== 'undecided'; });
-        var c = { st: stageIdx(a.q1), item: hasItem, mkRegion: mkReg.length > 0, mkLabels: listLabels('q5', mkReg) };
+        var c = { st: stageIdx(a.q1), item: hasItem, mkRegion: mkReg.length > 0, mkAny: arr(a.q5).length > 0, mkLabels: listLabels('q5', mkReg) };
         var n = 0;
         (M.aiPicks || []).forEach(function (p) {
             if (!M.links[p.id] || !p.when(c)) return;
