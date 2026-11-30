@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 64;
+    var MAP_VERSION = 65;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -458,6 +458,11 @@
         'kati':        { t: 'AI 농산물 수출정보(KATI)', u: 'https://www.kati.net/searchGpt.do', ext: true, d: 'aT KATI의 AI 농산물 수출정보에서 농식품 수출 정보를 찾아보세요.' },
         'kocei':       { t: '화장품수출가이드북', u: 'https://www.kcii.re.kr/kocei/', ext: true, d: '대한화장품산업연구원의 화장품 수출 가이드북 사이트에서 수출 정보를 확인하세요.' },
         'kcii':        { t: '대한화장품산업연구원', u: 'https://www.kcii.re.kr/', ext: true, d: '대한화장품산업연구원 사이트로 연결됩니다.' },
+        // 목표 시장(Q5)에서 지역(6개 동일)이나 '아직 미정'을 고르면 '먼저 찾아볼 정보 사이트'에 함께 보인다(2026-11-30 작가님)
+        // 트라이빅 주소 끝 #search/… 는 빼도 사이트가 알아서 붙여 연다(작가님 확인)
+        'tribig-mkt':  { t: '트라이빅 유망시장 찾기 (KOTRA)', u: 'https://www.kotra.or.kr/bigdata/bhrcMarket', ext: true, d: 'KOTRA 트라이빅에서 우리 품목의 유망 수출시장을 찾아보세요.' },
+        'tribig-nation':{ t: '트라이빅 국가별 시장정보 (KOTRA)', u: 'https://www.kotra.or.kr/bigdata/marketAnalysis', ext: true, d: 'KOTRA 트라이빅에서 국가별 시장정보를 한눈에 확인하세요.' },
+        'dream-nation':{ t: '해외경제정보드림 국가별 정보 (KOTRA)', u: 'https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=220', ext: true, d: 'KOTRA 해외경제정보드림에서 목표 국가의 시장·경제 정보를 확인하세요.' },
         'cosmetic':    { t: '화장품 수출 지원', u: 'global-expansion.html#cosmetic', d: '화장품 수출 규제·지원 기관을 정리했습니다.' },
         'ksure-service': { t: '무역보험공사 서비스수출보험(서비스종합보험·일시결제방식)', u: 'trade-insurance.html#ksure-service', d: '문화콘텐츠·SW·디자인·컨설팅·운송·관광 등 서비스 수출 대금 미회수에 대비하는 한국무역보험공사 보험입니다(결제기간 180일 이하, 부보율 중소 100%·중견 97.5%·대기업 95%).' },
         // 신용보증기금 상품별(2026-11-23)
@@ -1187,7 +1192,8 @@
               { id: 'buykorea-portal', skipIf: ['buykorea'], when: function (c) { return !c.b2c || c.b2b || c.issues.indexOf('buyer') >= 0; } }
           ] },
         { t: '시장 분석·수출 정보 포털', on: ['form:b2b', 'form:b2c', 'size:smallbiz', 'size:small', 'size:medium', 'size:sme'],
-          items: [{ id: 'tribig' }, { id: 'kotra-dream' }, { id: 'kita-portal' }] },
+          // 목표 시장을 고르면(지역·미정) 위 정보 사이트 상자에 트라이빅·드림(세부 화면)이 나오므로 여기서는 뺀다(중복 방지)
+          items: [{ id: 'tribig', when: function (c) { return !c.mkAny; } }, { id: 'kotra-dream', when: function (c) { return !c.mkAny; } }, { id: 'kita-portal' }] },
         { t: '수출 지원사업·바우처 포털', on: ['form:b2b', 'form:b2c', 'size:smallbiz', 'size:small', 'size:medium', 'size:sme'],
           items: [{ id: 'voucher-portal' }] }
     ];
@@ -1209,13 +1215,18 @@
     // 결과 맨 앞 '먼저 찾아볼 정보 사이트'(2026-11-24 작가님). 조건은 '또는', 이 순서대로 보인다.
     // c: { st(실적 구간 번호 0~6), item(품목 코드) }
     // 수출경험이 많지 않음 = 최근 1년 수출실적 10만 달러 미만(s0~s3, KOTRA 내수기업 수출기업화 기준과 같음)
+    function mkWhy(c) { return c.mkRegion ? '목표 시장(' + c.mkLabels + ')을 골라서' : '목표 시장이 아직 미정이라서'; }
     var AI_PICKS = [
         // 옛 Q8 '전문가 상담' 조건은 질문 삭제(2026-11-24)로 뺐다
         { id: 'kotra-ai', when: function (c) { return c.st <= 3; },
           why: function () { return '수출을 시작하거나 경험을 쌓는 단계라서'; } },
         { id: 'kati', when: function (c) { return c.item('agri'); }, why: function () { return '농수산식품 수출(예정)기업이라서'; } },
         { id: 'kocei', when: function (c) { return c.item('cosmetic'); }, why: function () { return '화장품 수출(예정)기업이라서'; } },
-        { id: 'kcii', when: function (c) { return c.item('cosmetic'); }, why: function () { return '화장품 수출(예정)기업이라서'; } }
+        { id: 'kcii', when: function (c) { return c.item('cosmetic'); }, why: function () { return '화장품 수출(예정)기업이라서'; } },
+        // Q5 목표 시장: 지역(6개 모두 동일)이나 '아직 미정'을 고르면(2026-11-30 작가님)
+        { id: 'tribig-mkt', when: function (c) { return c.mkAny; }, why: mkWhy },
+        { id: 'dream-nation', when: function (c) { return c.mkAny; }, why: mkWhy },
+        { id: 'tribig-nation', when: function (c) { return c.mkAny; }, why: mkWhy }
     ];
 
     // 수출 형태별 참고(결과 화면 아래 작은 묶음)
