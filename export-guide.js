@@ -132,6 +132,23 @@
         var sbar = $('egStickyBar');
         if (sbar && view !== vRes) { sbar.hidden = true; sbar.classList.remove('is-show'); }
     }
+    /* ---------- 휴대폰 뒤로가기로 이전 질문 가기(2026-12-01) ----------
+       질문을 넘길 때마다 history 항목을 하나씩 쌓아, 뒤로가기를 누르면 페이지를 떠나지 않고 이전 질문으로 간다
+       (고른 답은 그대로). 항목 state: { eg: 'start'|'q'|'res', rid: 이번 답하기의 표시, step, egDepth: 이 페이지
+       첫 항목에서 몇 칸 위인지, egBase: 시작 화면 항목의 egDepth }. back-nav.js의 '이전 화면'은 egDepth를 보고
+       이 페이지에 쌓인 항목을 건너뛰어 예전처럼 직전 페이지로 간다. */
+    var rid = '';        // 이번 답하기(시작하기~결과) 표시. 다른 회차의 항목은 뒤로가기 때 건너뛴다
+    var baseDepth = 0;   // 시작 화면 항목의 egDepth
+    function newRid() { return String(Date.now()) + Math.random().toString(36).slice(2, 6); }
+    function hs() { var s = null; try { s = history.state; } catch (e) {} return s && s.eg ? s : null; }
+    function curDepth() { var s = hs(); return s && typeof s.egDepth === 'number' ? s.egDepth : 0; }
+    function hState(view, depth, extra) {
+        var o = { eg: view, rid: rid, step: step, egDepth: depth, egBase: baseDepth };
+        if (extra) Object.keys(extra).forEach(function (k) { o[k] = extra[k]; });
+        return o;
+    }
+    function hPush(view, extra) { try { history.pushState(hState(view, curDepth() + 1, extra), ''); } catch (e) {} }
+    function hReplace(view, extra) { try { history.replaceState(hState(view, curDepth(), extra), ''); } catch (e) {} }
     function scrollToApp(instant) {
         var reduce = instant || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
         var top = Math.max(0, root.getBoundingClientRect().top + window.pageYOffset - (window.innerWidth > 768 ? 90 : 10));
@@ -165,6 +182,8 @@
                 a = JSON.parse(JSON.stringify(h.a || {}));
                 a.q3 = items(a);
                 saved = { id: h.id, fromHistory: true };
+                rid = newRid();
+                hPush('res', { fh: true });
                 renderResult(true);
             });
             li.appendChild(b);
@@ -179,6 +198,9 @@
     $('egBegin').addEventListener('click', function () {
         a = {}; step = 0; moreViewed = false; saved = null; nowClear();
         if (!started) { started = true; ga('guide_start'); }
+        rid = newRid(); baseDepth = curDepth();
+        hReplace('start');
+        hPush('q');
         renderQ();
         scrollToApp();
     });
@@ -532,14 +554,43 @@
             return;
         }
         step++;
-        if (step >= visible().length) finish(); else { renderQ(); scrollToApp(true); }
+        if (step >= visible().length) { hPush('res'); finish(); } else { hPush('q'); renderQ(); scrollToApp(true); }
     }
     $('egMore').addEventListener('toggle', function () {
         if (this.open) moreViewed = true;
     });
     $('egNext').addEventListener('click', next);
     $('egEtc').addEventListener('input', function () { a.q6etc = this.value.slice(0, 100); });
-    $('egPrev').addEventListener('click', function () { if (step > 0) { step--; renderQ(); scrollToApp(true); } });
+    // '이전' 단추도 뒤로가기와 같은 길로 간다(history 항목과 화면이 어긋나지 않게)
+    $('egPrev').addEventListener('click', function () {
+        if (step <= 0) return;
+        var s = hs();
+        if (s && s.eg === 'q' && s.rid === rid && s.step === step) { history.back(); return; }
+        step--; hReplace('q'); renderQ(); scrollToApp(true);
+    });
+    window.addEventListener('popstate', function () {
+        var s = hs();
+        if (!s) return;   // 이 페이지 안 # 이동 등 가이드와 상관없는 항목
+        if (s.eg === 'start') {
+            if (!vStart.hidden) return;
+            renderStart();
+            scrollToApp(true);
+            return;
+        }
+        // 다른 회차(처음부터 다시·새로 고침 전)의 항목이면 건너뛴다
+        if (s.rid !== rid || !a.q1 && s.eg === 'res') { history.back(); return; }
+        if (s.eg === 'q') {
+            var n = visible().length;
+            step = Math.max(0, Math.min(s.step || 0, n - 1));
+            renderQ();
+            scrollToApp(true);
+        } else if (s.eg === 'res') {
+            if (!vRes.hidden) return;
+            // 앞으로 가기로 결과에 다시 온 경우: 다시 저장·집계하지 않고 화면만 그린다
+            renderResult(!!s.fh);
+            scrollToApp(true);
+        }
+    });
 
     /* ---------- 추천 계산 ---------- */
     function tagWhy(hit) {
@@ -2034,6 +2085,11 @@
     $('egPrint').addEventListener('click', function () { window.print(); });
     $('egRestart').addEventListener('click', function () {
         a = {}; step = 0; moreViewed = false; saved = null; nowClear();
+        rid = newRid();
+        // 시작 화면 항목까지 되돌아가 이번 회차 항목을 지운다(뒤로가기를 눌러도 지난 질문으로 돌아가지 않게)
+        var back = curDepth() - baseDepth;
+        if (hs() && back > 0) { history.go(-back); return; }   // popstate가 시작 화면을 그린다
+        hReplace('start');
         renderStart();
         scrollToApp();
     });
@@ -2071,11 +2127,19 @@
         if (ret || navType() === 'back_forward') {
             try { v = JSON.parse(sessionStorage.getItem(NOW_KEY) || 'null'); } catch (e) {}
         }
-        if (!v || !v.a || !v.a.q1) { nowClear(); renderStart(); return; }
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        var hs0 = hs();
+        if (!v || !v.a || !v.a.q1) {
+            nowClear();
+            baseDepth = curDepth(); hReplace('start');
+            renderStart(); return;
+        }
         a = v.a; a.q3 = items(a); saved = v.saved || null; step = 0;
+        // 같은 항목을 다시 연 것이면(새로 고침·뒤로가기) 그 회차를 이어 받아, 뒤로가기로 마지막 질문에 갈 수 있다
+        if (hs0 && hs0.eg === 'res') { rid = hs0.rid; baseDepth = hs0.egBase || 0; }
+        else { rid = newRid(); baseDepth = curDepth(); hReplace('res', { fh: !!v.fromHistory }); }
         renderResult(v.fromHistory, true);
         var y = v.y || 0;
-        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
         var go = function () { window.scrollTo(0, y); };
         go();
         window.addEventListener('load', go);
