@@ -7,7 +7,10 @@
         var sameSite = false;
         try { sameSite = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
         if (sameSite && history.length > 1) {
-            history.back();
+            // 수출 가이드는 질문마다 history 항목을 쌓는다(egDepth). 그 항목들을 건너뛰어 직전 페이지로 간다
+            var d = 0;
+            try { d = (history.state && typeof history.state.egDepth === 'number') ? history.state.egDepth : 0; } catch (e) {}
+            if (d > 0) history.go(-(d + 1)); else history.back();
         } else {
             location.href = 'index.html#services';
         }
