@@ -29,3 +29,5 @@
 .sc-thumb { position: relative; overflow: hidden; }
 .sc-thumb img { position: absolute; inset: 0; }
 .sc-mail { overflow-wrap: anywhere; }
+.sc-thumb.sc-thumb-logo { aspect-ratio: 2.6 / 1; background: #fff; display: flex; align-items: center; justify-content: center; padding: 10px 14px; }
+.sc-thumb.sc-thumb-logo img { position: static; width: 100%; height: auto; max-height: 100%; object-fit: contain; }
