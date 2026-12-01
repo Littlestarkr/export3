@@ -28,3 +28,4 @@
 /* 사진은 항상 4:3 틀에 맞춰 잘라 보여 카드 높이를 맞춘다 */
 .sc-thumb { position: relative; overflow: hidden; }
 .sc-thumb img { position: absolute; inset: 0; }
+.sc-mail { overflow-wrap: anywhere; }
