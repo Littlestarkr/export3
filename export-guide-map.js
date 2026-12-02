@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 70;
+    var MAP_VERSION = 71;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -1305,6 +1305,9 @@
                 { name: '해외기술규제포털 (KnowTBT)', url: 'https://www.knowtbt.kr/', ext: true, desc: '국가별 전기·전자 기술규제(TBT) 동향 및 강제인증 변화 모니터링' },
                 { name: '관세청 UNI-PASS', url: 'https://unipass.customs.go.kr/csp/index.do', ext: true, desc: '복합 전자기기 HS코드 품목분류 사전심사 및 수출신고필증 조회' }
             ],
+            // 2026-12-02 작가님: 리튬전지 내장 제품 운송 요건 한 줄(세부 규정은 단정하지 않고 '규정 확인' 표시)
+            subTip: '리튬전지를 넣은 제품은 인증과는 별개로 항공·해상 운송 때 위험물 관련 서류와 포장·표시 요건이 따로 붙을 수 있습니다. 전지 종류·용량·운송 방식에 따라 기준이 달라지니 최신 규정과 운송사·포워더에 꼭 확인하세요.',
+            subChk: '규정 확인',
             crossRule: { issues: ['cert', 'hs'], pinTop: ['해외규격인증획득지원센터', '전략물자관리시스템 (YesTrade)'] }
         },
         industrial: {
@@ -1352,6 +1355,20 @@
     // 형식 예: { items: ['machinery'], markets: ['cnjp'], badge: '협력사', name, url, ext: false, desc }
     var PARTNER_PICKS = [];
 
+    // 실무 체크 포인트(결과 화면 #egPractice, 2026-12-02 작가님). Q6 어려운 점(issues)이나 Q7 결제(pays) 중 하나라도 맞으면 표시.
+    // 추천 순위·기관 목록에는 영향을 주지 않는 안내 문구만 둔다. insure는 무보 안내 한 줄로, 수출실적 0 + 계약 보유 구간(무보 제외)에서는 뺀다.
+    var PRACTICE_TIPS = [
+        { issues: ['cert'], label: '견적 전 순서',
+          text: '견적을 내기 전에 ① 목표국에서 꼭 받아야 하는 인증·규제를 확인하고 ② 운송 규제(위험물 해당 여부, 포장·표시 요건 등)를 확인한 뒤 ③ 인증 비용·기간과 그에 따른 포장·운송비를 원가에 넣어 견적하세요. 견적부터 내면 나중에 비용이 늘어나거나 납기를 맞추지 못할 수 있습니다.' },
+        { issues: ['buyer'], label: '바이어 응대 준비',
+          text: '바이어가 연락해 왔을 때 바로 보낼 수 있도록 영문 제품 소개 자료, 영문 사용설명서, 수출용 가격표를 미리 만들어 두세요. 답이 늦거나 자료가 갖춰져 있지 않으면 첫 문의가 다음 상담으로 이어지기 어렵습니다.' },
+        { issues: ['buyer'], label: '먼저 다가가기',
+          text: '플랫폼에 제품을 올려 두고 문의를 기다리기보다, 우리 제품을 살 만한 바이어를 직접 골라 목록을 만들고 먼저 연락하는 편이 빠릅니다. 이 결과에 안내한 바이어 발굴 경로는 이 목록을 만드는 데 쓰세요.' },
+        { issues: ['buyer'], pays: ['deferred', 'collection'], label: '가격 협상',
+          text: '바이어가 가격을 낮춰 달라고 하면 단가만 내리지 말고, 주문 수량(최소 주문 수량, MOQ)을 늘리거나 결제조건(선금 비율·결제 시기)을 바꾸는 것과 맞바꾸는 방식으로 협상하세요.',
+          insure: { text: '바이어가 외상(선적 후 결제)을 요구한다면 대금을 못 받을 위험에 대비해 무역보험을 함께 검토하세요.', t: '단기수출보험 안내', u: 'trade-insurance.html#short' } }
+    ];
+
     window.EG_MAP = {
         version: MAP_VERSION,
         stages: STAGES,
@@ -1376,6 +1393,7 @@
         dealFund: DEAL_FUND,
         itemGuides: ITEM_GUIDES,
         partnerPicks: PARTNER_PICKS,
+        practiceTips: PRACTICE_TIPS,
         itemAlias: ITEM_ALIAS,
         short: SHORT
     };
