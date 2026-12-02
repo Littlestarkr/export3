@@ -29,3 +29,4 @@
 .sc-thumb { position: relative; overflow: hidden; }
 .sc-thumb img { position: absolute; inset: 0; }
 .sc-mail { overflow-wrap: anywhere; }
+#partner-bnr { scroll-margin-top: 90px; }
