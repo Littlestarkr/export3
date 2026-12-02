@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 67;
+    var MAP_VERSION = 68;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -1340,8 +1340,8 @@
     // items·markets는 각각 하나라도 고르면 해당(둘 다 맞아야 표시). 중국은 Q5 '중국·일본'(cnjp) 보기로 판단한다.
     var PARTNER_PICKS = [
         { items: ['machinery'], markets: ['cnjp'], badge: '협력사',
-          name: '비엔알무역 (중국 무역·기계류 협력사)', url: 'showcase.html?tab=partner#partner-bnr', ext: false,
-          desc: '중국 무역 전문가 민병훈 대표가 이끄는, 주로 기계류를 취급하는 리틀스타 협력사입니다. 거래 조건은 업체와 직접 확인하세요.' }
+          name: '비엔알무역 (중국 무역·소재·부품·장비 협력사)', url: 'showcase.html?tab=partner#partner-bnr', ext: false,
+          desc: '중국 무역 전문가 민병훈 대표가 이끄는, 소재·부품·장비(소부장)를 주로 취급하는 리틀스타 협력사입니다. 거래 조건은 업체와 직접 확인하세요.' }
     ];
 
     window.EG_MAP = {
