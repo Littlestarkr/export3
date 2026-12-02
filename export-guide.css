@@ -639,6 +639,9 @@ body.eg-asking .pf-floatnav { display: none; }
 /* 품목별 핵심 체크·추천 기관 (#egItemGuide, 2026-11-24) */
 .eg-item-guide { margin: 18px 0; }
 .eg-item-guide[hidden] { display: none; }
+/* 실무 체크 포인트(2026-12-02) */
+.eg-practice { margin-top: 18px; }
+.eg-practice-link { font-weight: 700; color: var(--primary-color, #0d1e38); text-decoration: underline; white-space: nowrap; }
 .eg-ig-alert {
     margin: 0 0 10px;
     padding: 11px 14px;

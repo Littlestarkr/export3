@@ -1700,6 +1700,7 @@
                 var same = priTips.filter(function (t) { return t.text === pTip; })[0];
                 if (same) same.label += ' · ' + lbl; else priTips.push({ label: lbl, text: pTip });
             }
+            if (g.subTip && !priTips.some(function (t) { return t.text === g.subTip; })) priTips.push({ label: lbl, text: g.subTip, chk: g.subChk || '' });
             var cr = g.crossRule || null;
             var hit = false;
             if (cr) {
@@ -1754,6 +1755,7 @@
                 var li = el('li');
                 li.appendChild(el('span', 'eg-ig-badge', pt.label));
                 li.appendChild(document.createTextNode(pt.text));
+                if (pt.chk) { li.appendChild(document.createTextNode(' ')); li.appendChild(el('span', 'eg-df-chk', pt.chk)); }
                 ulT.appendChild(li);
             });
             box.appendChild(ulT);
@@ -1782,6 +1784,38 @@
         }
     }
 
+    /* ---------- 실무 체크 포인트(어려운 점·결제 방식별 안내 문구, 2026-12-02) ---------- */
+    function renderPractice() {
+        // 품목별 핵심 체크(2단계) 상자 끝에 붙인다(품목 질문은 필수라 늘 보인다). 단계 이동 줄은 이 뒤에 붙는다.
+        var host = $('egItemGuide');
+        if (!host || host.hidden) return;
+        var iss = arr(a.q6), pays = arr(a.q7);
+        var list = (M.practiceTips || []).filter(function (t) {
+            return (t.issues || []).some(function (k) { return iss.indexOf(k) >= 0; }) ||
+                (t.pays || []).some(function (k) { return pays.indexOf(k) >= 0; });
+        });
+        if (!list.length) return;
+        var box = el('div', 'eg-practice');
+        box.id = 'egPractice';
+        host.appendChild(box);
+        box.appendChild(el('h4', 'eg-sub', '실무 체크 포인트'));
+        var ul = el('ul', 'eg-ig-tips');
+        list.forEach(function (t) {
+            var li = el('li');
+            li.appendChild(el('span', 'eg-ig-badge', t.label));
+            li.appendChild(document.createTextNode(t.text));
+            if (t.insure && !dealFundOn()) {
+                li.appendChild(document.createTextNode(' ' + t.insure.text + ' '));
+                var x = el('a', 'eg-practice-link', t.insure.t);
+                x.href = t.insure.u;
+                x.dataset.egLink = 'practice:' + t.label;
+                li.appendChild(x);
+            }
+            ul.appendChild(li);
+        });
+        box.appendChild(ul);
+    }
+
     /* ---------- 결과 화면 ---------- */
     function finish() {
         var rec = renderResult(false);
@@ -1803,6 +1837,7 @@
 
         renderAiPicks();
         renderItemGuide();
+        renderPractice();
 
         var top = $('egTop');
         top.textContent = '';

@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 70;
+    var MAP_VERSION = 71;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -1305,6 +1305,9 @@
                 { name: '해외기술규제포털 (KnowTBT)', url: 'https://www.knowtbt.kr/', ext: true, desc: '국가별 전기·전자 기술규제(TBT) 동향 및 강제인증 변화 모니터링' },
                 { name: '관세청 UNI-PASS', url: 'https://unipass.customs.go.kr/csp/index.do', ext: true, desc: '복합 전자기기 HS코드 품목분류 사전심사 및 수출신고필증 조회' }
             ],
+            // 2026-12-02 작가님: 리튬전지 내장 제품 운송 요건 한 줄(세부 규정은 단정하지 않고 '규정 확인' 표시)
+            subTip: '리튬전지가 들어간 제품은 운송 시 별도 서류·포장 요건이 있을 수 있으니 운송사·포워더에 확인하세요.',
+            subChk: '규정 확인',
             crossRule: { issues: ['cert', 'hs'], pinTop: ['해외규격인증획득지원센터', '전략물자관리시스템 (YesTrade)'] }
         },
         industrial: {
@@ -1352,6 +1355,20 @@
     // 형식 예: { items: ['machinery'], markets: ['cnjp'], badge: '협력사', name, url, ext: false, desc }
     var PARTNER_PICKS = [];
 
+    // 실무 체크 포인트(결과 화면 #egPractice, 2026-12-02 작가님). Q6 어려운 점(issues)이나 Q7 결제(pays) 중 하나라도 맞으면 표시.
+    // 추천 순위·기관 목록에는 영향을 주지 않는 안내 문구만 둔다. insure는 무보 안내 한 줄로, 수출실적 0 + 계약 보유 구간(무보 제외)에서는 뺀다.
+    var PRACTICE_TIPS = [
+        { issues: ['cert'], label: '견적 전 확인',
+          text: '견적 전에 목표국의 인증·규제와 운송 조건을 확인하고, 관련 비용과 기간을 견적에 반영하세요.' },
+        { issues: ['buyer'], label: '자료 준비',
+          text: '바이어 문의에 바로 답할 수 있도록 영문 제품 자료와 가격을 미리 준비해 두세요.' },
+        { issues: ['buyer'], label: '바이어 발굴',
+          text: '관심 있을 만한 바이어를 찾아 먼저 연락해 보세요.' },
+        { issues: ['buyer'], pays: ['deferred', 'collection'], label: '가격 협상',
+          text: '가격 조정 요청을 받으면 단가와 함께 주문 수량, 결제조건도 같이 협의해 보세요.',
+          insure: { text: '외상 거래라면 무역보험도 검토하세요.', t: '단기수출보험 안내', u: 'trade-insurance.html#short' } }
+    ];
+
     window.EG_MAP = {
         version: MAP_VERSION,
         stages: STAGES,
@@ -1376,6 +1393,7 @@
         dealFund: DEAL_FUND,
         itemGuides: ITEM_GUIDES,
         partnerPicks: PARTNER_PICKS,
+        practiceTips: PRACTICE_TIPS,
         itemAlias: ITEM_ALIAS,
         short: SHORT
     };
