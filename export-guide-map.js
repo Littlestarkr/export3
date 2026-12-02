@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 69;
+    var MAP_VERSION = 70;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -501,6 +501,9 @@
         'ibk-esg':     { t: 'IBK기업은행 ESG경영 성공지원 시설자금 대출', u: 'policy-finance.html?org=ibk#ibk-innov', d: '환경(E)·사회(S)·지배구조(G) 우수 중소기업의 운전·시설자금을 지원하는 대출입니다(고정·변동·혼합).' },
         'ibk-smallbiz':{ t: 'IBK기업은행 소상공인 대출(가치성장·경영안정·희망Dream·골목상권)', u: 'policy-finance.html?org=ibk#ibk-smallbiz', d: '수출혁신·기술 소상공인 가치성장대출, 경영안정대출, 희망Dream대출, 골목상권 활성화 보증부대출(영업점)입니다.' },
         'ksight':      { t: 'K-SIGHT·트라이빅 바이어 검색', u: 'global-expansion.html#b-search', d: '무보 K-SIGHT와 KOTRA 트라이빅으로 해외 바이어 정보를 찾아봅니다.' },
+        // 협력사(2026-12-02 작가님): '더 찾아볼 곳' 맨 아래에만, 문구는 협력사 화면(showcase.html) 카드 소개 그대로
+        'p-tradeit':   { t: '(주)트레이드잇 (협력사)', u: 'showcase.html?tab=partner#partner-tradeit', d: '무역 데이터를 활용해 국내 기업의 제품을 수입할 가능성이 높은 해외 바이어를 찾고, 구매 담당자 접촉부터 문의·견적 후속 대응까지 함께하는 디지털 무역상사입니다.' },
+        'p-globalep':  { t: '글로벌이피 (협력사)', u: 'showcase.html?tab=partner#partner-globalep', d: '글로벌 이커머스 실무 경험과 AI 기술을 결합해 B2C·B2B 플랫폼 입점·운영 지원, Accio Work 도입, 바이어 발굴 연계를 돕습니다.' },
         'b-data':      { t: '무역데이터로 바이어 찾기(Trade Map·트레이드잇)', u: 'global-expansion.html#b-data', d: '실제 수입 실적·수입국 통계로 바이어와 시장을 찾습니다.' },
         'b-b2b':       { t: '온라인 B2B 플랫폼', u: 'global-expansion.html#b-b2b', d: '해외 바이어를 만나는 온라인 B2B 플랫폼을 모았습니다.' },
         'buykorea':    { t: 'KOTRA 바이코리아', u: 'global-expansion.html#k-buykorea', d: '전 세계 바이어와 한국 수출업체를 연결하는 글로벌 B2B e-커머스 플랫폼입니다. 상품 해외홍보, 바이어 구매정보(인콰이어리) 검색·등록, 거래대금 온라인 결제, 국제 배송(EMS·DHL)까지 지원합니다.' },
@@ -1196,7 +1199,14 @@
           // 목표 시장을 고르면(지역·미정) 위 정보 사이트 상자에 트라이빅·드림(세부 화면)이 나오므로 여기서는 뺀다(중복 방지)
           items: [{ id: 'tribig', when: function (c) { return !c.mkAny; } }, { id: 'kotra-dream', when: function (c) { return !c.mkAny; } }, { id: 'kita-portal' }] },
         { t: '수출 지원사업·바우처 포털', on: ['form:b2b', 'form:b2c', 'size:smallbiz', 'size:small', 'size:medium', 'size:sme'],
-          items: [{ id: 'voucher-portal' }] }
+          items: [{ id: 'voucher-portal' }] },
+        // 협력사(2026-12-02 작가님): 맨 아래 낮은 순위. 트레이드잇=바이어 발굴(B2B), 글로벌이피=B2C 온라인 판매·쇼핑몰 입점 + B2B(온라인 B2B 플랫폼).
+        // Q4에 '온라인 B2B' 보기가 따로 없어 글로벌이피는 '일반수출(B2B)'을 골라도 나온다.
+        { t: '협력사', on: ['form:b2b', 'buyer', 'form:b2c', 'mall'],
+          items: [
+              { id: 'p-tradeit', on: ['form:b2b', 'buyer'] },
+              { id: 'p-globalep', on: ['form:b2c', 'mall', 'form:b2b'] }
+          ] }
     ];
     // 결과 맨 아래 고정 줄
     var FOOT_LINKS = ['roadmap', 'notices', 'ins-cases', 'k-cases'];
