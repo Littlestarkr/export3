@@ -1717,6 +1717,16 @@
             });
         });
 
+        // 품목·목표 시장이 함께 맞는 협력사는 맨 위에 '협력사' 표시로 붙인다(2026-12-02 작가님: 중국 + 기계류 → 비엔알무역)
+        var mk5 = arr(a.q5);
+        (M.partnerPicks || []).forEach(function (pp) {
+            if (!(pp.items || []).some(hasItem)) return;
+            if (!(pp.markets || []).some(function (m) { return mk5.indexOf(m) >= 0; })) return;
+            addProg(pp, true);
+            var key = normUrl(pp.url);
+            if (byUrl[key]) byUrl[key].badge = pp.badge || '';
+        });
+
         // 교차 조건에 걸린 우선 검토 기관은 목록 상단으로 올린다(원래 순서는 유지)
         var sorted = progs.filter(function (p) { return p.pinned; }).concat(progs.filter(function (p) { return !p.pinned; }));
 
@@ -1752,7 +1762,7 @@
             var ulP = el('ul', 'eg-more-list');
             sorted.forEach(function (p) {
                 var li = el('li');
-                if (p.pinned) li.appendChild(el('span', 'eg-ig-pin', '우선 검토'));
+                if (p.pinned) li.appendChild(el('span', 'eg-ig-pin', p.badge || '우선 검토'));
                 var x = el('a', 'eg-more-link', p.name);
                 x.href = p.url;
                 x.dataset.egLink = 'item-guide:' + p.name;
