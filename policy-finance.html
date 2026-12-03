@@ -24,7 +24,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="stylesheet" href="styles.css?v=56">
-    <link rel="stylesheet" href="policy-finance.css?v=29">
+    <link rel="stylesheet" href="policy-finance.css?v=33">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -118,11 +118,55 @@
             <div class="pf-hero-btns">
                 <a href="#preferential-conditions" class="btn btn-primary">금융 우대조건</a>
                 <a href="#part1" class="btn btn-primary">1부 · 정책금융 탐색 채널</a>
-                <a href="https://ols.semas.or.kr/ols/man/SMAN019M/page.do" target="_blank" rel="noopener noreferrer" class="pf-hero-rate"><i class="fa-solid fa-percent"></i> 소진공 기준금리 <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                <a href="https://www.kosmes.or.kr/nsh/SH/SIT/SHSIT031M0.do?page=08" target="_blank" rel="noopener noreferrer" class="pf-hero-rate"><i class="fa-solid fa-percent"></i> 중진공 기준금리 <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                <button type="button" class="pf-hero-rate" id="pfRatesToggle" aria-expanded="false" aria-controls="pfRates"><i class="fa-solid fa-percent" aria-hidden="true"></i> 주요 기준금리 <i class="fa-solid fa-chevron-down pf-rates-caret" aria-hidden="true"></i></button>
                 <a href="#part2" class="btn btn-primary">2부 · 기관별 자금 안내</a>
             </div>
-            <p class="pf-asof"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> 페이지 최종 수정 <time datetime="2026-11-26">2026년 11월 26일</time> · 한도·금리 등은 각 기관 공식 안내를 옮겨 적은 시점 기준이며(원문과 다시 대조한 날짜가 아닙니다), 기관 공고에 따라 수시로 바뀝니다. 신청 전 항목 아래 원문 링크에서 최신 내용을 확인하세요.</p>
+            <!-- 주요 기준금리 바로가기 (2026-12-03, 작가님 제공 링크; 금리 수치는 쓰지 않고 기관 링크만) -->
+            <div class="pf-rates" id="pfRates" hidden>
+                <p class="pf-rates-lead">금리 수치는 기관마다 바뀌는 때가 달라 여기에 적지 않았습니다. 아래 기관 사이트에서 최신 금리를 확인하세요. (모두 새 창)</p>
+                <div class="pf-rates-grp">
+                    <h3><i class="fa-solid fa-landmark" aria-hidden="true"></i> 한국 기준금리</h3>
+                    <ul>
+                        <li><a href="https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&amp;menuNo=200643" target="_blank" rel="noopener noreferrer">한국은행 기준금리 추이 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><span class="pf-rates-desc">금융통화위원회가 정한 기준금리와 변경 이력</span></li>
+                    </ul>
+                </div>
+                <div class="pf-rates-grp">
+                    <h3><i class="fa-solid fa-flag-usa" aria-hidden="true"></i> 미국 기준금리</h3>
+                    <ul>
+                        <li><a href="https://www.federalreserve.gov/monetarypolicy/openmarket.htm" target="_blank" rel="noopener noreferrer">미 연준(Fed) 기준금리 이력 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a> <span class="pf-rates-en">영문</span><span class="pf-rates-desc">FOMC 목표 범위와 연도별 변경 이력</span></li>
+                        <li><a href="https://fred.stlouisfed.org/series/DFEDTARU" target="_blank" rel="noopener noreferrer">FRED 미국 기준금리 상단 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a> <span class="pf-rates-en">영문</span><span class="pf-rates-desc">목표 범위 상단(DFEDTARU)의 일별 수치·추이 차트</span></li>
+                        <li><a href="https://fred.stlouisfed.org/series/DFEDTARL" target="_blank" rel="noopener noreferrer">FRED 미국 기준금리 하단 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a> <span class="pf-rates-en">영문</span><span class="pf-rates-desc">목표 범위 하단(DFEDTARL)의 일별 수치·추이 차트</span></li>
+                        <li><a href="https://www.newyorkfed.org/markets/reference-rates/effr" target="_blank" rel="noopener noreferrer">뉴욕 연은 실효연방기금금리(EFFR) <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a> <span class="pf-rates-en">영문</span><span class="pf-rates-desc">은행 간 실제 거래로 정해진 일별 금리</span></li>
+                    </ul>
+                </div>
+                <div class="pf-rates-grp">
+                    <h3><i class="fa-solid fa-percent" aria-hidden="true"></i> 정책금융 기준금리</h3>
+                    <ul>
+                        <li><a href="https://ols.semas.or.kr/ols/man/SMAN019M/page.do" target="_blank" rel="noopener noreferrer">소진공 정책자금 기준금리 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><span class="pf-rates-desc">소상공인 정책자금에 적용하는 분기별 기준금리</span></li>
+                        <li><a href="https://www.kosmes.or.kr/nsh/SH/SIT/SHSIT031M0.do?page=08" target="_blank" rel="noopener noreferrer">중진공 정책자금 기준금리 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><span class="pf-rates-desc">중소기업 정책자금에 적용하는 분기별 기준금리</span></li>
+                    </ul>
+                </div>
+                <div class="pf-rates-grp">
+                    <h3><i class="fa-solid fa-chart-line" aria-hidden="true"></i> 시중은행 금리·지표금리</h3>
+                    <ul>
+                        <li><a href="https://portal.kfb.or.kr" target="_blank" rel="noopener noreferrer">전국은행연합회 소비자포털 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><span class="pf-rates-desc">은행별 예·적금·대출금리, COFIX 등 비교 공시</span></li>
+                        <li><a href="https://finlife.fss.or.kr" target="_blank" rel="noopener noreferrer">금융감독원 금융상품 한눈에 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><span class="pf-rates-desc">전 금융권 예금·대출 상품 금리 비교</span></li>
+                        <li><a href="https://www.kofiabond.or.kr" target="_blank" rel="noopener noreferrer">금융투자협회 채권정보센터 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><span class="pf-rates-desc">CD금리·은행채 등 시장금리(최종호가수익률)</span></li>
+                    </ul>
+                </div>
+                <div class="pf-rates-grp">
+                    <h3><i class="fa-solid fa-building-columns" aria-hidden="true"></i> 개별 은행 홈페이지</h3>
+                    <p class="pf-rates-note">은행 대표 홈페이지로 연결합니다. 홈페이지의 금리 안내 메뉴에서 확인하세요.</p>
+                    <div class="pf-rates-banks">
+                        <a href="https://www.kbstar.com" target="_blank" rel="noopener noreferrer">KB국민은행 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        <a href="https://www.shinhan.com" target="_blank" rel="noopener noreferrer">신한은행 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        <a href="https://www.kebhana.com" target="_blank" rel="noopener noreferrer">하나은행 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        <a href="https://www.wooribank.com" target="_blank" rel="noopener noreferrer">우리은행 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        <a href="https://banking.nonghyup.com" target="_blank" rel="noopener noreferrer">NH농협은행 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+            </div>
+            <p class="pf-asof"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> 페이지 최종 수정 <time datetime="2026-12-03">2026년 12월 3일</time> · 한도·금리 등은 각 기관 공식 안내를 옮겨 적은 시점 기준이며(원문과 다시 대조한 날짜가 아닙니다), 기관 공고에 따라 수시로 바뀝니다. 신청 전 항목 아래 원문 링크에서 최신 내용을 확인하세요.</p>
         </div>
     </section>
 
@@ -1089,7 +1133,7 @@
         </div>
     </footer>
 
-    <script src="policy-finance.js?v=3"></script>
+    <script src="policy-finance.js?v=4"></script>
     <script src="back-nav.js?v=6"></script>
 </body>
 

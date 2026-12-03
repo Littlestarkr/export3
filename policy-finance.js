@@ -119,3 +119,16 @@
     openFromHash();
     window.addEventListener('hashchange', openFromHash);
 })();
+
+/* 상단 '주요 기준금리' 버튼: 누르면 바로가기 목록을 펼치고 접는다 (2026-12-03) */
+(function () {
+    'use strict';
+    var btn = document.getElementById('pfRatesToggle');
+    var box = document.getElementById('pfRates');
+    if (!btn || !box) return;
+    btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        box.hidden = !open;
+    });
+})();
