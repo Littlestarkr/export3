@@ -1292,8 +1292,12 @@ textarea:focus-visible,
     nav ul { gap: 18px; }
 }
 @media (min-width: 769px) and (max-width: 900px) {
-    nav ul { gap: 14px; }
+    nav ul { gap: 12px; }
     nav a { font-size: 0.95rem; }
+    /* 로고 '초보수출 가이드 리틀스타'(2026-12-03)가 메뉴에 붙지 않게 */
+    header .container { gap: 14px; }
+    .logo h1 { font-size: 1.3rem; }
+    .logo .sub-logo { font-size: 0.85rem; }
 }
 
 /* 홈 히어로 바로 아래: 리틀스타 역할 소개 띠 (2026-11-28) */
