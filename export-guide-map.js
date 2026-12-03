@@ -1339,7 +1339,7 @@
             programs: [
                 { name: '원스톱 수출·수주지원단', url: 'https://www.export119.go.kr', ext: true, desc: '통관·물류·금융·인증 등 범부처 수출 현장 애로사항 원스톱 접수 및 해결' },
                 { name: '무역협회 TradePro', url: 'https://kita.net/tradePro/tradeProMain/tradeProMain.do', ext: true, desc: '관세·물류·계약·마케팅 등 무역 현장 전문가 온라인 무료 상담' },
-                { name: 'Happy Oh 1:1 수출 컨설팅', url: 'index.html#contact', ext: false, desc: '품목·수출단계·자금 상황에 맞춘 1:1 무료 맞춤 설계 상담 신청' }
+                { name: '오주현 경영지도사 1:1 수출 컨설팅', url: 'index.html#contact', ext: false, desc: '품목·수출단계·자금 상황에 맞춘 1:1 무료 맞춤 설계 상담 신청' }
             ]
         }
     };

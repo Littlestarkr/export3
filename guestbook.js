@@ -86,7 +86,7 @@
         box.appendChild(el('div', 'gb-text', it.text));
         if (it.reply) {
             var rp = el('div', 'gb-reply');
-            rp.appendChild(el('strong', '', 'Happy Oh 답글'));
+            rp.appendChild(el('strong', '', '오주현 경영지도사 답글'));
             rp.appendChild(document.createTextNode(it.reply));
             box.appendChild(rp);
         }
@@ -186,7 +186,7 @@
         box.appendChild(el('div', 'gb-text', c.text));
         if (c.reply) {
             var rp = el('div', 'gb-reply');
-            rp.appendChild(el('strong', '', 'Happy Oh 답글'));
+            rp.appendChild(el('strong', '', '오주현 경영지도사 답글'));
             rp.appendChild(document.createTextNode(c.reply));
             box.appendChild(rp);
         }
