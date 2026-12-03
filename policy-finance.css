@@ -2353,3 +2353,29 @@ html {
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+/* ── 상단 '주요 기준금리' 버튼과 바로가기 목록 (policy-finance.html, 2026-12-03) ── */
+button.pf-hero-rate { font-family: inherit; line-height: inherit; cursor: pointer; }
+.pf-hero-rate .pf-rates-caret { transition: transform .2s; }
+.pf-hero-rate[aria-expanded="true"] { background: rgba(255,255,255,.16); }
+.pf-hero-rate[aria-expanded="true"] .pf-rates-caret { transform: rotate(180deg); }
+.pf-rates { max-width: 860px; margin: 22px auto 0; padding: 20px 22px; border: 1px solid rgba(212, 168, 83, .55); border-radius: 12px; background: rgba(255, 255, 255, .07); text-align: left; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 26px; }
+.pf-rates[hidden] { display: none; }
+.pf-hero p.pf-rates-lead { grid-column: 1 / -1; margin: 0; font-size: .86rem; line-height: 1.6; opacity: .85; }
+.pf-rates-grp h3 { margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid rgba(212, 168, 83, .35); color: var(--gold, #c5a059); font-size: .95rem; font-weight: 700; }
+.pf-rates-grp h3 i { margin-right: 4px; }
+.pf-rates-grp ul { list-style: none; margin: 0; padding: 0; }
+.pf-rates-grp li { margin: 0 0 10px; line-height: 1.5; overflow-wrap: anywhere; word-break: keep-all; }
+.pf-rates-grp li a, .pf-rates-banks a { color: #fff; font-weight: 600; font-size: .93rem; text-decoration: underline; text-decoration-color: rgba(212, 168, 83, .6); text-underline-offset: 3px; }
+.pf-rates-grp li a:hover, .pf-rates-banks a:hover { color: var(--gold, #c5a059); }
+.pf-rates-grp a i, .pf-rates-banks a i { font-size: .72em; opacity: .8; margin-left: 2px; }
+.pf-rates-en { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid rgba(255,255,255,.4); border-radius: 8px; font-size: .7rem; line-height: 1.5; opacity: .8; vertical-align: middle; }
+.pf-rates-desc { display: block; font-size: .82rem; opacity: .78; }
+.pf-hero p.pf-rates-note { margin: 0 0 8px; font-size: .82rem; line-height: 1.5; opacity: .78; }
+.pf-rates-banks { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.pf-rates-banks a { white-space: nowrap; }
+@media (max-width: 768px) {
+    .pf-rates { grid-template-columns: minmax(0, 1fr); padding: 16px 14px; gap: 14px; margin-top: 18px; }
+    .pf-rates-banks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pf-rates-banks a { white-space: normal; }
+}
