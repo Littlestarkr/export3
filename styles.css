@@ -1394,7 +1394,7 @@ textarea:focus-visible,
 .about-card i { font-size: 2.2rem; margin-bottom: 12px; }
 .about-card h4 { margin-bottom: 8px; }
 .about-stats { margin-bottom: 32px; }
-.resume-cta { margin-bottom: 36px; }
+.resume-cta { margin-bottom: 0; } /* 2026-12-03 강점 카드 3개 삭제로 소개 섹션의 마지막 요소 */
 
 /* 후기: 처음엔 3개만, '후기 더 보기'로 나머지를 펼친다 */
 .voice-grid.is-collapsible:not(.is-open) .voice-card:nth-child(n+4) { display: none; }
@@ -1420,9 +1420,8 @@ textarea:focus-visible,
 
     /* 경력 수치 4개를 한 줄로 */
     .about-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 20px 8px; margin-bottom: 24px; }
-    .stat-number { font-size: 1.45rem; margin-bottom: 4px; }
+    .stat-number { font-size: clamp(1.05rem, 5.4vw, 1.45rem); margin-bottom: 4px; white-space: nowrap; }
     .stat-label { font-size: 0.72rem; word-break: keep-all; line-height: 1.35; display: block; }
-    .resume-cta { margin-bottom: 24px; }
     /* 강점 카드: 아이콘 왼쪽, 글 오른쪽 */
     .about-grid { gap: 10px; }
     .about-card { display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; text-align: left; padding: 14px 16px; align-items: center; }
