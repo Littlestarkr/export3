@@ -98,7 +98,8 @@ header .container {
 }
 
 .logo h1 {
-    font-family: var(--font-heading);
+    /* 한글 로고: 제목 글꼴(영문 전용) 대신 본문 고딕으로, 휴대폰에서도 굵게 (2026-12-03) */
+    font-family: var(--font-body);
     font-size: 1.5rem;
     /* 로고 '초보수출 가이드'(남색) + '리틀스타'(진한 금색), 2026-12-03 */
     color: #9c7628;
@@ -107,7 +108,7 @@ header .container {
 
 .sub-logo {
     color: var(--primary-color);
-    font-weight: 600;
+    font-weight: 700;
     font-size: 1rem;
 }
 
