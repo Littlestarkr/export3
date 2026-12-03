@@ -391,3 +391,21 @@ function togglePrivacy() {
         btn.firstChild.nodeValue = open ? '목록 접기 ' : '기사 더 보기 ';
     });
 })();
+
+// 홈 '감사와 응원의 한마디': 처음엔 3개만 보이고 '후기 더 보기'로 나머지를 펼친다(2026-12-03)
+(function () {
+    var btn = document.getElementById('voiceToggle');
+    var grid = document.getElementById('voiceGrid');
+    if (!btn || !grid) return;
+    var extra = grid.querySelectorAll('.voice-card').length - 3;
+    if (extra <= 0) { btn.hidden = true; return; }
+    grid.classList.add('is-collapsible');
+    btn.hidden = false;
+    btn.firstChild.nodeValue = '후기 더 보기 (' + extra + ') ';
+    btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        grid.classList.toggle('is-open', open);
+        btn.firstChild.nodeValue = open ? '후기 접기 ' : '후기 더 보기 (' + extra + ') ';
+    });
+})();
