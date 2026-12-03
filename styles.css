@@ -100,11 +100,13 @@ header .container {
 .logo h1 {
     font-family: var(--font-heading);
     font-size: 1.5rem;
-    color: var(--primary-color);
+    /* 로고 '초보수출 가이드'(남색) + '리틀스타'(진한 금색), 2026-12-03 */
+    color: #9c7628;
+    font-weight: 700;
 }
 
 .sub-logo {
-    color: var(--secondary-color);
+    color: var(--primary-color);
     font-weight: 300;
     font-size: 1rem;
 }
