@@ -203,8 +203,8 @@ function saveConsult_(p) {
         if (p.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email)) {
           MailApp.sendEmail({
             to: p.email,
-            subject: '[Happy Oh Consulting] 상담 신청이 접수되었습니다',
-            name: 'Happy Oh Consulting 오주현',
+            subject: '[리틀스타] 상담 신청이 접수되었습니다',
+            name: '리틀스타 · 오주현 경영지도사',
             replyTo: OWNER_EMAIL,
             body: p.name + '님, 안녕하세요.\n\n' +
                   '상담 신청이 정상적으로 접수되었습니다.\n' +
@@ -214,7 +214,7 @@ function saveConsult_(p) {
                   '연락처: ' + p.phone + '\n' +
                   '문의 내용: ' + (p.message || '') + '\n\n' +
                   '급한 문의는 카카오톡 오픈채팅(https://open.kakao.com/o/sYyKojDh)으로 남겨 주세요.\n\n' +
-                  '오주현 경영지도사\nHappy Oh Consulting\nhttps://littlestarkr.github.io/export3/'
+                  '오주현 경영지도사 / Happy Oh Consulting\n리틀스타 https://www.littlestar.co.kr/'
           });
         }
       } catch (mailErr) {}

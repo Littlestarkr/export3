@@ -107,7 +107,7 @@
         panel.innerHTML =
             '<div class="install-guide-inner">' +
             '<p class="install-guide-title">홈 화면에 앱처럼 설치하기</p>' +
-            '<p class="install-guide-lead">설치하면 휴대폰 홈 화면·PC 바탕화면의 아이콘으로 Happy Oh Consulting을 바로 열 수 있습니다.</p>' +
+            '<p class="install-guide-lead">설치하면 휴대폰 홈 화면·PC 바탕화면의 아이콘으로 리틀스타를 바로 열 수 있습니다.</p>' +
             warnHtml +
             '<button type="button" class="install-now" hidden>지금 설치</button>' +
             '<ul class="install-steps">' +
