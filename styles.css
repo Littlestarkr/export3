@@ -1070,7 +1070,6 @@ nav a:hover {
 .writing-archive-list a:hover .writing-archive-title { text-decoration: underline; text-underline-offset: 3px; }
 .writing-archive-meta { font-size: 0.78rem; color: #8a7a52; font-weight: 700; }
 .writing-archive-title { font-size: 0.98rem; font-weight: 600; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
-.writing-archive-list li:nth-child(n+11) { display: none; }
 .writing-archive-note { margin: 8px 0 0; font-size: 0.8rem; color: #6b7280; }
 .writing-archive-note a { color: #8a7a52; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .writing-archive-note a:hover { text-decoration: underline; }
