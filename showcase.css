@@ -30,3 +30,6 @@
 .sc-thumb img { position: absolute; inset: 0; }
 .sc-mail { overflow-wrap: anywhere; }
 #partner-tradeit, #partner-globalep, #partner-bnr { scroll-margin-top: 90px; }
+
+/* 히어로 소개 문장의 '리틀스타': 남색 배경에서 밝은 금색(홈 .hero-bridge와 같은 색, 2026-12-03) */
+.pf-hero .sc-brand { color: #f3d27a; font-weight: 700; }
