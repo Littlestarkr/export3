@@ -1335,7 +1335,14 @@
             return;
         }
         var top = syncSbarTop();
-        var showBar = plan.getBoundingClientRect().bottom < top + 8;
+        // 결과 화면을 보는 동안에는 계속 떠 있게 한다(2026-12-03 작가님: 조금만 움직여도 사라져 불편).
+        // 예전에는 '한눈에 보는 추천 우선순위' 상자가 화면에서 완전히 지나간 뒤에만 보이고, 다시 조금 올리면 숨었다.
+        // 이제는 결과 제목('가이드 결과')이 바 아래로 지나가면 결과가 끝날 때까지 계속 보이고,
+        // 결과 맨 위(제목이 보이는 곳)나 그 위 페이지 소개 영역으로 올라갈 때만 숨는다(제목을 가리지 않게).
+        var resRect = vRes.getBoundingClientRect();
+        var titleEl = $('egResTitle');
+        var titleBottom = titleEl ? titleEl.getBoundingClientRect().bottom : resRect.top;
+        var showBar = titleBottom < top + 48 && resRect.bottom > top + 60;
         bar.hidden = false;
         bar.classList.toggle('is-show', showBar);
         if (!showBar) return;
