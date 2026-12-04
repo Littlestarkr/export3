@@ -498,6 +498,8 @@
 .eg-roadmap-rel { color: #555; }
 .eg-start-roadmap { margin: 4px 0 14px; }
 .eg-start-roadmap i { color: #8a6a1f; }
+.eg-start-domestic { margin: 14px 0 0; }
+.eg-start-domestic i { color: #8a6a1f; }
 
 /* 최우선 추천 배지 및 건수 표시 (2026-11-23) */
 .eg-pri-badge {
