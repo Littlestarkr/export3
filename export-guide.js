@@ -1436,7 +1436,7 @@
         var upIc = el('i', 'fa-solid fa-arrow-up');
         upIc.setAttribute('aria-hidden', 'true');
         upBtn.appendChild(upIc);
-        upBtn.appendChild(document.createTextNode(' 우선순위'));
+        upBtn.appendChild(document.createTextNode(' 확인 순서'));
         inner.appendChild(upBtn);
 
         bar.appendChild(inner);
@@ -1446,7 +1446,7 @@
     }
 
     function renderStepNavs(steps) {
-        // 이전에 붙였던 단계 이동 줄·단계 배지·구획 클래스 정리
+        // 이전에 붙였던 항목 이동 줄·번호 배지·구획 클래스 정리
         vRes.querySelectorAll('.eg-step-nav, .eg-step-tag, .eg-step-picked').forEach(function (n) {
             if (n.parentNode) n.parentNode.removeChild(n);
         });
@@ -1458,12 +1458,12 @@
             if (!sec || sec.hidden) return;
             sec.classList.add('eg-step-sec');
 
-            // 섹션 제목에 '1단계'·'2단계'·'3단계' 배지와 '선택한 단계' 표시 추가
+            // 섹션 제목에 '01'·'02'·'03' 번호 배지와 '선택한 항목' 표시 추가
             var h = sec.querySelector ? sec.querySelector('.eg-sub, .eg-df-title') : null;
             if (h) {
                 var tag = el('span', 'eg-step-tag' + (stItem.urgent ? ' is-urgent' : ''), stItem.n);
                 h.insertBefore ? h.insertBefore(tag, h.firstChild || null) : h.appendChild(tag);
-                h.appendChild(el('span', 'eg-step-picked', '선택한 단계'));
+                h.appendChild(el('span', 'eg-step-picked', '선택한 항목'));
             }
 
             var nav = el('div', 'eg-step-nav');
@@ -1491,7 +1491,7 @@
             var uIc = el('i', 'fa-solid fa-arrow-up');
             uIc.setAttribute('aria-hidden', 'true');
             topLink.appendChild(uIc);
-            topLink.appendChild(document.createTextNode(' 우선순위 목차'));
+            topLink.appendChild(document.createTextNode(' 확인 순서 목차'));
             nav.appendChild(topLink);
 
             sec.appendChild(nav);
@@ -1507,7 +1507,7 @@
         var itemBox = $('egItemGuide');
         var itemLabels = listLabels('q3', items());
 
-        // 본문 위→아래 실제 순서대로 1·2·3단계를 구성해 스크롤 흐름과 버튼 번호를 일치시킨다
+        // 본문 위→아래 실제 순서대로 01·02·03 항목을 구성해 스크롤 흐름과 번호를 일치시킨다
         if (dealFundOn()) {
             steps.push({
                 title: '수출계약 맞춤 자금 안내',
@@ -1521,11 +1521,11 @@
             var topNames = rec.top.slice(0, 2).map(function (r) { return M.links[r.id].t; });
             var topDesc = topNames.join(' · ') + (rec.top.length > 2 ? ' 외 ' + (rec.top.length - 2) + '건' : '');
             steps.push({
-                title: rec.urgentConsult ? '긴급 대응 먼저 확인' : '지금 바로 볼 핵심',
-                short: rec.urgentConsult ? '긴급 대응' : '핵심',
+                title: rec.urgentConsult ? '긴급 대응 먼저 확인' : '먼저 볼 핵심 가이드',
+                short: rec.urgentConsult ? '긴급 대응' : '핵심 가이드',
                 desc: topDesc,
                 href: '#egTopWrap',
-                go: '핵심 보기',
+                go: rec.urgentConsult ? '긴급 대응 보기' : '가이드 보기',
                 urgent: !!rec.urgentConsult
             });
         }
@@ -1533,10 +1533,10 @@
             var moreHint = rec.more.length ? ' · ' + M.links[rec.more[0].id].t : '';
             steps.push({
                 title: '품목 규제·실무 체크',
-                short: '품목 체크',
+                short: '품목·실무',
                 desc: itemLabels + ' 필수 규제·추천 기관' + moreHint,
                 href: '#egItemGuide',
-                go: '품목 체크'
+                go: '품목·실무 보기'
             });
         }
         if (!dealFundOn() && tiers.core.length && steps.length < 3) {
@@ -1578,13 +1578,13 @@
             return;
         }
         box.hidden = false;
-        steps.forEach(function (s, i) { s.n = (i + 1) + '단계'; });
+        steps.forEach(function (s, i) { s.n = '0' + (i + 1); });
 
         var head = el('p', 'eg-plan-h');
         var ic = el('i', 'fa-solid fa-list-check');
         ic.setAttribute('aria-hidden', 'true');
         head.appendChild(ic);
-        head.appendChild(document.createTextNode(' 한눈에 보는 추천 우선순위'));
+        head.appendChild(document.createTextNode(' 한눈에 보는 확인 순서'));
         box.appendChild(head);
 
         var grid = el('div', 'eg-plan-grid');
