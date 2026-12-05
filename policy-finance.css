@@ -2379,3 +2379,9 @@ button.pf-hero-rate { font-family: inherit; line-height: inherit; cursor: pointe
     .pf-rates-banks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .pf-rates-banks a { white-space: normal; }
 }
+
+/* 글로벌 진출 온라인 B2B 플랫폼 가이드(#b2b-guide, 2026-12-05): Q&A 접기 모양을 쓰되 단추 글자만 바꾼다 */
+.qa-item.b2b-more .qa-btn::before { content: "자세히 보기 ▾"; }
+.qa-item.b2b-more[open] > .qa-q .qa-btn::before { content: "접기 ▴"; }
+#b2b-guide .b2b-chk { margin: 0 0 16px; }
+#b2b-guide .pf-list li, #b2b-guide p { overflow-wrap: anywhere; }
