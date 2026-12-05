@@ -19,10 +19,12 @@
     if (!root) return;
 
     var KAKAO = 'https://open.kakao.com/o/sYyKojDh';
+    var SITE_ORIGIN = 'https://www.littlestar.co.kr/';
     var HIST_KEY = 'egHistory';
     var NOW_KEY = 'egNow';   // 이 탭에서 마지막으로 본 결과(뒤로가기 복원용, sessionStorage)
     var LAST_KEY = 'egLast';
     var HAND_KEY = 'egHandoff';
+    var REPORT_KEY = 'egReport'; // 상담 신청 시 작가님 메일 첨부용 전체 추천 결과(sessionStorage)
     var HIST_MAX = 5;
 
     var a = {};          // 답
@@ -31,6 +33,14 @@
     var started = false;
     var saved = null;    // { id } 저장 성공 시
     var lastSummary = '';
+    var lastReport = null;
+
+    function absUrl(u) {
+        u = String(u || '').trim();
+        if (!u) return '';
+        if (/^https?:\/\//i.test(u)) return u;
+        return SITE_ORIGIN + u.replace(/^\/+/, '');
+    }
 
     var $ = function (id) { return document.getElementById(id); };
     var vStart = $('egStart'), vQ = $('egQ'), vRes = $('egResult');
@@ -1172,10 +1182,10 @@
     /* ---------- 수출실적 0 + 수출계약 보유 기업 전용 자금 안내 (2026-11-24) ---------- */
     function renderDealFund() {
         var box = $('egDealFund'), D = M.dealFund;
-        if (!box) return;
+        if (!box) return null;
         box.textContent = '';
         box.hidden = !dealFundOn();
-        if (box.hidden) return;
+        if (box.hidden) return null;
         var small = has2('smallbiz');
         var tech = has2('venture') || has2('innobiz') || has2('lab');
         var youth = has2('youth');
@@ -1195,42 +1205,54 @@
             '실적이 없어도 열려 있는 길을 기관별로 정리하고, 어떤 순서로 가면 좋은지 차례로 설명해 드립니다.';
         box.appendChild(el('p', 'eg-df-intro', intro));
         var notes = el('ul', 'eg-df-notes');
-        if (dl && D.bigDeal.indexOf(a.q1c) >= 0) notes.appendChild(el('li', 'is-strong', D.bigNote));
-        if (nego) notes.appendChild(el('li', null, D.negoNote));
+        var noteTexts = [];
+        if (dl && D.bigDeal.indexOf(a.q1c) >= 0) { notes.appendChild(el('li', 'is-strong', D.bigNote)); noteTexts.push(D.bigNote); }
+        if (nego) { notes.appendChild(el('li', null, D.negoNote)); noteTexts.push(D.negoNote); }
         notes.appendChild(el('li', null, D.ksureNote));
+        noteTexts.push(D.ksureNote);
         box.appendChild(notes);
 
         // 1) 기관별 한눈에 보기
         box.appendChild(el('h5', 'eg-df-sub', '① 기관별로 한눈에 보기'));
         var grid = el('div', 'eg-df-grid');
+        var rowData = [];
         D.rows.forEach(function (r) {
             var card = el('article', 'eg-df-card is-' + r.st);
             if ((r.tech && tech) || (r.small && small)) card.classList.add('is-fit');
             var top = el('div', 'eg-df-card-top');
+            var stTxt = r.stText || D.statusLabel[r.st];
             top.appendChild(el('strong', 'eg-df-org', r.org));
-            top.appendChild(el('span', 'eg-df-st is-' + r.st, r.stText || D.statusLabel[r.st]));
+            top.appendChild(el('span', 'eg-df-st is-' + r.st, stTxt));
             card.appendChild(top);
             card.appendChild(el('p', 'eg-df-prod', r.product));
-            if (r.tech && tech) card.appendChild(el('p', 'eg-df-fit', '벤처·이노비즈·연구소를 고르셔서 기보가 잘 맞을 수 있습니다.'));
-            if (r.small && small) card.appendChild(el('p', 'eg-df-fit', '소상공인을 고르셔서 지금 바로 볼 수 있는 자금입니다.'));
-            if (r.contract && nego) card.appendChild(el('p', 'eg-df-fit is-wait', '계약서에 서명한 뒤 신청할 수 있습니다.'));
+            var fits = [];
+            if (r.tech && tech) { var f1 = '벤처·이노비즈·연구소를 고르셔서 기보가 잘 맞을 수 있습니다.'; card.appendChild(el('p', 'eg-df-fit', f1)); fits.push(f1); }
+            if (r.small && small) { var f2 = '소상공인을 고르셔서 지금 바로 볼 수 있는 자금입니다.'; card.appendChild(el('p', 'eg-df-fit', f2)); fits.push(f2); }
+            if (r.contract && nego) { var f3 = '계약서에 서명한 뒤 신청할 수 있습니다.'; card.appendChild(el('p', 'eg-df-fit is-wait', f3)); fits.push(f3); }
             var ul = el('ul', 'eg-df-pts');
+            var ptTexts = [];
             r.pts.forEach(function (p) {
                 if (p.youth && !youth) return;
                 if (p.small && !small) return;
                 var li = el('li', null, p.t);
+                var ptStr = p.t;
                 if (p.age && (under7 || over7)) {
-                    li.appendChild(el('strong', 'eg-df-me', under7 ? ' → 고르신 업력이면 혁신창업사업화자금입니다.' : ' → 고르신 업력이면 신성장기반자금입니다.'));
+                    var ageNote = under7 ? ' → 고르신 업력이면 혁신창업사업화자금입니다.' : ' → 고르신 업력이면 신성장기반자금입니다.';
+                    li.appendChild(el('strong', 'eg-df-me', ageNote));
+                    ptStr += ageNote;
                 }
-                if (p.chk) { li.appendChild(document.createTextNode(' ')); li.appendChild(chkTag()); }
+                if (p.chk) { li.appendChild(document.createTextNode(' ')); li.appendChild(chkTag()); ptStr += ' [공고 확인]'; }
                 ul.appendChild(li);
+                ptTexts.push(ptStr);
             });
             card.appendChild(ul);
             var wh = el('p', 'eg-df-where');
             wh.appendChild(ic('fa-solid fa-location-dot'));
             wh.appendChild(document.createTextNode(' 신청: ' + r.where));
             card.appendChild(wh);
+            var rUrl = '';
             if (r.link && M.links[r.link]) {
+                rUrl = absUrl(linkUrl(r.link));
                 var go = linkEl(r.link, 'eg-df-go', '자세히 보기');
                 go.dataset.egLink = 'deal-fund:' + r.link;
                 go.appendChild(document.createTextNode(' '));
@@ -1238,6 +1260,7 @@
                 card.appendChild(go);
             }
             grid.appendChild(card);
+            rowData.push({ org: r.org, status: stTxt, product: r.product, fits: fits, pts: ptTexts, where: r.where, url: rUrl });
         });
         box.appendChild(grid);
 
@@ -1254,6 +1277,14 @@
             });
             return ol;
         }
+        function pathData(P) {
+            return {
+                title: P.t,
+                steps: P.steps.map(function (stp) {
+                    return { h: stp.h, wait: !!(stp.contract && nego), why: stp.why };
+                })
+            };
+        }
         var main = small ? D.paths.small : D.paths.sme;
         var other = small ? D.paths.sme : D.paths.small;
         box.appendChild(el('h5', 'eg-df-sub', '② ' + main.t));
@@ -1266,17 +1297,32 @@
         // 3) 준비 서류
         box.appendChild(el('h5', 'eg-df-sub', '③ 미리 준비하면 좋은 서류'));
         var dul = el('ul', 'eg-df-docs');
-        D.docs.forEach(function (d) { dul.appendChild(el('li', null, nego && d.nego ? d.t + ' — ' + d.nego : d.t)); });
+        var docTexts = [];
+        D.docs.forEach(function (d) {
+            var dt = nego && d.nego ? d.t + ' — ' + d.nego : d.t;
+            dul.appendChild(el('li', null, dt));
+            docTexts.push(dt);
+        });
         box.appendChild(dul);
         box.appendChild(el('p', 'eg-note', '기관마다 요구하는 서류가 다르니 상담 때 목록을 꼭 받아 두세요.'));
 
         box.appendChild(el('p', 'eg-df-disc', D.disclaimer));
+        return {
+            title: D.title,
+            intro: intro,
+            notes: noteTexts,
+            rows: rowData,
+            mainPath: pathData(main),
+            otherPath: pathData(other),
+            docs: docTexts,
+            disclaimer: D.disclaimer
+        };
     }
 
     /* ---------- 수출 5단계 로드맵 한 줄 ---------- */
     function renderRoadmap() {
         var box = $('egRoadmap'), R = M.roadmap;
-        if (!box || !R) return;
+        if (!box || !R) return null;
         box.textContent = '';
         var main = R.stage[a.q1] || 1;
         if (a.q1 === 's0' && R.s0Deal[a.q1b]) main = R.s0Deal[a.q1b];
@@ -1309,6 +1355,7 @@
                 box.appendChild(stepLink(n, 'eg-more-link', n + '단계 ' + R.names[n]));
             });
         }
+        return { text: box.textContent.replace(/\s+/g, ' ').trim(), url: absUrl(R.url + '#step' + main) };
     }
 
     /* ---------- 한눈에 보는 추천 우선순위 + 상단 1줄 이동 바 + 각 단계 끝 이동 줄 (2026-11-30) ---------- */
@@ -1615,7 +1662,7 @@
     /* ---------- 먼저 찾아볼 정보 사이트(컴팩트 2열 + KOTRA 시장정보 3종 묶음, 2026-11-30) ---------- */
     function renderAiPicks() {
         var box = $('egAiBox'), grid = $('egAiList');
-        if (!box || !grid) return;
+        if (!box || !grid) return [];
         grid.textContent = '';
         var mkReg = arr(a.q5).filter(function (v) { return v !== 'undecided'; });
         var c = { st: stageIdx(a.q1), item: hasItem, mkRegion: mkReg.length > 0, mkAny: arr(a.q5).length > 0, mkLabels: listLabels('q5', mkReg) };
@@ -1626,9 +1673,10 @@
             if (MK_IDS[p.id]) markets.push(p);
             else singles.push(p);
         });
-        if (!singles.length && !markets.length) { box.hidden = true; return; }
+        if (!singles.length && !markets.length) { box.hidden = true; return []; }
         box.hidden = false;
 
+        var out = [];
         singles.forEach(function (p) {
             var card = el('div', 'eg-ai-card');
             var x = linkEl(p.id, 'eg-ai-link');
@@ -1637,29 +1685,37 @@
             x.appendChild(document.createTextNode(' '));
             x.appendChild(ic);
             card.appendChild(x);
-            card.appendChild(el('p', 'eg-ai-why', p.why(c)));
+            var whyTxt = p.why(c);
+            card.appendChild(el('p', 'eg-ai-why', whyTxt));
             card.appendChild(el('p', 'eg-ai-d', M.links[p.id].d));
             grid.appendChild(card);
+            out.push({ title: M.links[p.id].t, why: whyTxt, desc: M.links[p.id].d || '', url: absUrl(linkUrl(p.id)) });
         });
 
         if (markets.length) {
             var mCard = el('div', 'eg-ai-card is-wide');
             var mHead = el('div', 'eg-ai-mhead');
+            var mWhy = markets[0].why(c);
             mHead.appendChild(el('strong', 'eg-ai-mtitle', '목표 시장 조사 (KOTRA 3종)'));
-            mHead.appendChild(el('span', 'eg-ai-why', markets[0].why(c)));
+            mHead.appendChild(el('span', 'eg-ai-why', mWhy));
             mCard.appendChild(mHead);
             var chips = el('div', 'eg-ai-chips');
+            var chipData = [];
             markets.forEach(function (p) {
-                var chip = linkEl(p.id, 'eg-ai-chip', MK_IDS[p.id] || M.links[p.id].t);
+                var lbl = MK_IDS[p.id] || M.links[p.id].t;
+                var chip = linkEl(p.id, 'eg-ai-chip', lbl);
                 var ic = el('i', 'fa-solid fa-arrow-up-right-from-square pf-ext');
                 ic.setAttribute('aria-hidden', 'true');
                 chip.appendChild(document.createTextNode(' '));
                 chip.appendChild(ic);
                 chips.appendChild(chip);
+                chipData.push({ title: lbl, url: absUrl(linkUrl(p.id)) });
             });
             mCard.appendChild(chips);
             grid.appendChild(mCard);
+            out.push({ title: '목표 시장 조사 (KOTRA 3종)', why: mWhy, desc: '', chips: chipData });
         }
+        return out;
     }
 
     /* ---------- 품목별 핵심 체크·추천 기관(URL 중복 제거 + 교차 조건, 2026-11-24) ---------- */
@@ -1668,11 +1724,11 @@
     }
     function renderItemGuide() {
         var box = $('egItemGuide');
-        if (!box) return;
+        if (!box) return null;
         box.textContent = '';
         var IG = M.itemGuides || {};
         var picked = items().filter(function (v) { return !!IG[v]; });
-        if (!picked.length) { box.hidden = true; return; }
+        if (!picked.length) { box.hidden = true; return null; }
         box.hidden = false;
 
         var st = stageIdx(a.q1);
@@ -1789,38 +1845,51 @@
             });
             box.appendChild(ulP);
         }
+        return {
+            alerts: alerts,
+            tips: tips,
+            priTips: priTips.map(function (pt) { return { label: pt.label, text: pt.text, chk: pt.chk || '' }; }),
+            progs: sorted.map(function (p) {
+                return { badge: p.pinned ? (p.badge || '우선 검토') : '', name: p.name, desc: p.desc || '', url: absUrl(p.url) };
+            })
+        };
     }
 
     /* ---------- 실무 체크 포인트(어려운 점·결제 방식별 안내 문구, 2026-12-02) ---------- */
     function renderPractice() {
         // 품목별 핵심 체크(2단계) 상자 끝에 붙인다(품목 질문은 필수라 늘 보인다). 단계 이동 줄은 이 뒤에 붙는다.
         var host = $('egItemGuide');
-        if (!host || host.hidden) return;
+        if (!host || host.hidden) return [];
         var iss = arr(a.q6), pays = arr(a.q7);
         var list = (M.practiceTips || []).filter(function (t) {
             return (t.issues || []).some(function (k) { return iss.indexOf(k) >= 0; }) ||
                 (t.pays || []).some(function (k) { return pays.indexOf(k) >= 0; });
         });
-        if (!list.length) return;
+        if (!list.length) return [];
         var box = el('div', 'eg-practice');
         box.id = 'egPractice';
         host.appendChild(box);
         box.appendChild(el('h4', 'eg-sub', '실무 체크 포인트'));
         var ul = el('ul', 'eg-ig-tips');
+        var out = [];
         list.forEach(function (t) {
             var li = el('li');
             li.appendChild(el('span', 'eg-ig-badge', t.label));
             li.appendChild(document.createTextNode(t.text));
+            var ins = null;
             if (t.insure && !dealFundOn()) {
                 li.appendChild(document.createTextNode(' ' + t.insure.text + ' '));
                 var x = el('a', 'eg-practice-link', t.insure.t);
                 x.href = t.insure.u;
                 x.dataset.egLink = 'practice:' + t.label;
                 li.appendChild(x);
+                ins = { text: t.insure.text, title: t.insure.t, url: absUrl(t.insure.u) };
             }
             ul.appendChild(li);
+            out.push({ label: t.label, text: t.text, insure: ins });
         });
         box.appendChild(ul);
+        return out;
     }
 
     /* ---------- 결과 화면 ---------- */
@@ -1833,27 +1902,248 @@
         maybeSave(rec);
     }
 
+    /* ---------- 전체 추천 결과 리포트 텍스트 생성(방문자 .txt 저장용) ---------- */
+    function formatReportTxt(rep) {
+        if (!rep) return lastSummary || '';
+        var L = [];
+        var hr = '============================================================';
+        var sub = '------------------------------------------------------------';
+        L.push(hr);
+        L.push('리틀스타 초보수출기업 수출 가이드 — 전체 추천 결과');
+        L.push(hr);
+        L.push('작성일: ' + (rep.date || today()) + (rep.id ? '  |  접수번호: ' + rep.id : ''));
+        L.push('사이트: ' + SITE_ORIGIN + 'export-guide.html');
+        L.push('');
+        L.push('[한 줄 요약]');
+        L.push(rep.oneLine || '');
+        L.push('');
+        L.push('[입력 현황]');
+        L.push(rep.summary || '');
+        if (rep.roadmap && rep.roadmap.text) {
+            L.push('');
+            L.push('[수출 5단계 로드맵 안내]');
+            L.push(rep.roadmap.text);
+            if (rep.roadmap.url) L.push('바로가기: ' + rep.roadmap.url);
+        }
+        if (rep.urgent && rep.urgentMsg) {
+            L.push('');
+            L.push('[! 긴급 안내 — 연체·미수금 사후 대응]');
+            L.push(rep.urgentMsg);
+        }
+        if (rep.etcNoMatch) {
+            L.push('');
+            L.push('[안내] "기타"에 적어 주신 내용에 꼭 맞는 안내를 사이트에서 찾지 못했습니다. 상담을 통해 직접 안내해 드립니다.');
+        }
+
+        if (rep.dealFund) {
+            var df = rep.dealFund;
+            L.push('');
+            L.push(sub);
+            L.push('■ ' + df.title);
+            L.push(sub);
+            if (df.intro) L.push(df.intro);
+            (df.notes || []).forEach(function (n) { L.push('  * ' + n); });
+            if ((df.rows || []).length) {
+                L.push('');
+                L.push('① 기관별로 한눈에 보기');
+                df.rows.forEach(function (r, idx) {
+                    L.push('  ' + (idx + 1) + '. ' + r.org + ' [' + r.status + '] — ' + r.product);
+                    (r.fits || []).forEach(function (f) { L.push('     - 맞춤: ' + f); });
+                    (r.pts || []).forEach(function (p) { L.push('     - ' + p); });
+                    if (r.where) L.push('     - 신청: ' + r.where);
+                    if (r.url) L.push('     - URL: ' + r.url);
+                });
+            }
+            if (df.mainPath && (df.mainPath.steps || []).length) {
+                L.push('');
+                L.push('② ' + df.mainPath.title);
+                df.mainPath.steps.forEach(function (s, idx) {
+                    L.push('  ' + (idx + 1) + ') ' + s.h + (s.wait ? ' [계약 후]' : ''));
+                    if (s.why) L.push('     ' + s.why);
+                });
+            }
+            if (df.otherPath && (df.otherPath.steps || []).length) {
+                L.push('');
+                L.push('②-참고 ' + df.otherPath.title);
+                df.otherPath.steps.forEach(function (s, idx) {
+                    L.push('  ' + (idx + 1) + ') ' + s.h + (s.wait ? ' [계약 후]' : ''));
+                    if (s.why) L.push('     ' + s.why);
+                });
+            }
+            if ((df.docs || []).length) {
+                L.push('');
+                L.push('③ 미리 준비하면 좋은 서류');
+                df.docs.forEach(function (d) { L.push('  - ' + d); });
+            }
+            if (df.disclaimer) { L.push(''); L.push('※ ' + df.disclaimer); }
+        }
+
+        if ((rep.top || []).length) {
+            L.push('');
+            L.push(sub);
+            L.push('■ 먼저 볼 곳 (' + rep.top.length + '건)');
+            L.push(sub);
+            rep.top.forEach(function (item, idx) {
+                L.push((idx + 1) + '. ' + (item.badge ? '[' + item.badge + '] ' : '') + item.title);
+                if (item.why) L.push('   추천 이유: ' + item.why);
+                if (item.desc) L.push('   설명: ' + item.desc);
+                if (item.url) L.push('   URL: ' + item.url);
+            });
+        }
+
+        if ((rep.aiPicks || []).length) {
+            L.push('');
+            L.push(sub);
+            L.push('■ 먼저 찾아볼 정보 사이트');
+            L.push(sub);
+            rep.aiPicks.forEach(function (p) {
+                L.push('- ' + p.title + (p.why ? ' — ' + p.why : ''));
+                if (p.desc) L.push('  설명: ' + p.desc);
+                if (p.url) L.push('  URL: ' + p.url);
+                (p.chips || []).forEach(function (c) {
+                    L.push('  · ' + c.title + ': ' + c.url);
+                });
+            });
+        }
+
+        if (rep.itemGuide) {
+            var ig = rep.itemGuide;
+            L.push('');
+            L.push(sub);
+            L.push('■ 품목별 핵심 체크·추천 기관');
+            L.push(sub);
+            (ig.alerts || []).forEach(function (t) { L.push('[주의] ' + t); });
+            (ig.tips || []).forEach(function (t) { L.push('[팁] ' + t); });
+            (ig.priTips || []).forEach(function (pt) {
+                L.push('- [' + pt.label + '] ' + pt.text + (pt.chk ? ' (' + pt.chk + ')' : ''));
+            });
+            if ((ig.progs || []).length) {
+                L.push('');
+                L.push('추천 기관·사업:');
+                ig.progs.forEach(function (p) {
+                    L.push('- ' + (p.badge ? '[' + p.badge + '] ' : '') + p.name);
+                    if (p.desc) L.push('  설명: ' + p.desc);
+                    if (p.url) L.push('  URL: ' + p.url);
+                });
+            }
+        }
+
+        if ((rep.practice || []).length) {
+            L.push('');
+            L.push(sub);
+            L.push('■ 실무 체크 포인트');
+            L.push(sub);
+            rep.practice.forEach(function (t) {
+                var line = '- [' + t.label + '] ' + t.text;
+                if (t.insure) line += ' ' + t.insure.text + ' (' + t.insure.title + ': ' + t.insure.url + ')';
+                L.push(line);
+            });
+        }
+
+        if (rep.progs) {
+            var cList = rep.progs.core || [], sList = rep.progs.sub || [], rList = rep.progs.ref || [];
+            var totalP = cList.length + sList.length + rList.length;
+            if (totalP) {
+                L.push('');
+                L.push(sub);
+                L.push('■ 조건에 맞는 정책금융·지원사업 (총 ' + totalP + '건)');
+                L.push(sub);
+                function pushProgGroup(title, list) {
+                    if (!list.length) return;
+                    L.push('');
+                    L.push('[' + title + ' (' + list.length + '건)]');
+                    list.forEach(function (p, idx) {
+                        L.push((idx + 1) + '. ' + (p.badge ? '[' + p.badge + '] ' : '') + p.title);
+                        if (p.why) L.push('   추천 이유: ' + p.why);
+                        if (p.desc) L.push('   설명: ' + p.desc);
+                        if (p.url) L.push('   URL: ' + p.url);
+                    });
+                }
+                pushProgGroup('핵심 추천 — 지금 바로 검토할 주요 제도', cList);
+                pushProgGroup('추가 검토 — 함께 검토할 보증·금융·지원사업', sList);
+                pushProgGroup('참고 — 특수 조건·향후 성장 시 참고할 제도', rList);
+            }
+        }
+
+        if ((rep.more || []).length) {
+            L.push('');
+            L.push(sub);
+            L.push('■ 함께 보면 좋은 곳 (' + rep.more.length + '건)');
+            L.push(sub);
+            rep.more.forEach(function (m, idx) {
+                L.push((idx + 1) + '. ' + m.title + (m.why ? ' — ' + m.why : ''));
+                if (m.desc) L.push('   설명: ' + m.desc);
+                if (m.url) L.push('   URL: ' + m.url);
+            });
+        }
+
+        if ((rep.extra || []).length) {
+            var exCnt = 0;
+            rep.extra.forEach(function (g) { exCnt += (g.items || []).length; });
+            if (exCnt) {
+                L.push('');
+                L.push(sub);
+                L.push('■ 더 찾아볼 곳 — 관련 기관·포털 전체 (' + exCnt + '건)');
+                L.push(sub);
+                rep.extra.forEach(function (g) {
+                    L.push('');
+                    L.push('[' + g.group + ']');
+                    (g.items || []).forEach(function (x) {
+                        L.push('- ' + x.title + (x.desc ? ' — ' + x.desc : ''));
+                        if (x.url) L.push('  URL: ' + x.url);
+                    });
+                });
+            }
+        }
+
+        if ((rep.forms || []).length) {
+            L.push('');
+            L.push(sub);
+            L.push('■ 거래 형태별 참고');
+            L.push(sub);
+            rep.forms.forEach(function (f) {
+                L.push('- ' + f.form + ':');
+                (f.items || []).forEach(function (x) {
+                    L.push('  · ' + x.title + ' (' + x.url + ')');
+                });
+            });
+            if (rep.localNote) L.push('※ ' + rep.localNote);
+        }
+
+        L.push('');
+        L.push(hr);
+        L.push('[면책 안내]');
+        L.push('이 결과는 고르신 답을 미리 정한 규칙에 맞춰 연결한 일반 안내이며, 기업별 진단이나 법률·세무·금융 자문이 아닙니다.');
+        L.push('지원 대상·한도·보험료·일정은 기관 사정에 따라 수시로 바뀌므로 신청 전 반드시 해당 기관 최신 공고를 확인하세요.');
+        L.push('문의: 오주현 경영지도사 / 리틀스타 (' + SITE_ORIGIN + ')');
+        L.push(hr);
+        return L.join('\n');
+    }
+
     function renderResult(fromHistory, restoring) {
         show(vRes);
         nowSet({ a: a, saved: saved, fromHistory: !!fromHistory });
         var rec = recommend();
-        $('egSummary').textContent = oneLine();
+        var oneLineTxt = oneLine();
+        $('egSummary').textContent = oneLineTxt;
 
-        renderRoadmap();
-        renderDealFund();
+        var rRoadmap = renderRoadmap();
+        var rDealFund = renderDealFund();
 
-        renderAiPicks();
-        renderItemGuide();
-        renderPractice();
+        var rAiPicks = renderAiPicks();
+        var rItemGuide = renderItemGuide();
+        var rPractice = renderPractice();
 
         var top = $('egTop');
         top.textContent = '';
+        var topData = [];
         rec.top.forEach(function (r, i) {
             var L = M.links[r.id];
             var card = el('article', 'eg-card' + (r.featured ? ' is-featured' : ''));
             card.appendChild(el('span', 'eg-card-n', String(i + 1)));
             var body = el('div', 'eg-card-body');
             var h = el('h4', 'eg-card-t');
+            var badge = r.featured ? '지금 필수' : (r.pri === 1 ? '우선 검토' : '');
             if (r.featured) h.appendChild(el('span', 'eg-pri-badge is-featured', '지금 필수'));
             else if (r.pri === 1) h.appendChild(el('span', 'eg-pri-badge', '우선 검토'));
             h.appendChild(document.createTextNode(L.t));
@@ -1868,6 +2158,7 @@
             body.appendChild(go);
             card.appendChild(body);
             top.appendChild(card);
+            topData.push({ badge: badge, title: L.t, why: r.why || '', desc: L.d || '', url: absUrl(linkUrl(r.id)) });
         });
 
         // 정책금융·지원사업: 3단계 강약(핵심 펼침 / 추가 검토 접힘 / 특수·향후 참고 접힘)
@@ -1898,6 +2189,13 @@
             li.appendChild(el('span', 'eg-more-why', ' — ' + r.why));
             li.appendChild(el('span', 'eg-prog-d', M.links[r.id].d));
             return li;
+        }
+        function mapProgData(list) {
+            return (list || []).map(function (r) {
+                var L = M.links[r.id];
+                var badge = r.id === 'debt-collect' ? '지금 필수' : (r.pri === 1 ? '우선 검토' : '');
+                return { badge: badge, title: L.t, why: r.why || '', desc: L.d || '', url: absUrl(linkUrl(r.id)) };
+            });
         }
         function previewNames(list) {
             var names = list.slice(0, 3).map(function (r) { return M.links[r.id].t; });
@@ -1933,11 +2231,13 @@
         var more = $('egMoreList');
         more.textContent = '';
         $('egMoreBox').hidden = !rec.more.length;
+        var moreData = [];
         rec.more.forEach(function (r) {
             var li = el('li');
             li.appendChild(linkEl(r.id, 'eg-more-link'));
             li.appendChild(el('span', 'eg-more-why', ' — ' + r.why));
             more.appendChild(li);
+            moreData.push({ title: M.links[r.id].t, why: r.why || '', desc: M.links[r.id].d || '', url: absUrl(linkUrl(r.id)) });
         });
 
         renderActionPlan(rec);
@@ -1953,10 +2253,12 @@
         if ($('egExtraCnt')) $('egExtraCnt').textContent = extraTotal ? '(' + extraTotal + '건)' : '';
         if ($('egExtraBadge')) $('egExtraBadge').textContent = '총 ' + extraTotal + '건';
         if ($('egExtraPreview')) $('egExtraPreview').textContent = rec.extra.map(function (g) { return g.t; }).join(' · ');
+        var extraData = [];
         rec.extra.forEach(function (g) {
             var li = el('li', 'eg-extra-g');
             li.appendChild(el('strong', 'eg-extra-t', g.t));
             var ul = el('ul', 'eg-more-list');
+            var gItems = [];
             g.ids.forEach(function (id) {
                 var x = el('li');
                 var aEl = linkEl(id, 'eg-more-link');
@@ -1969,9 +2271,11 @@
                 x.appendChild(aEl);
                 if (M.links[id].d) x.appendChild(el('span', 'eg-prog-d', M.links[id].d));
                 ul.appendChild(x);
+                gItems.push({ title: M.links[id].t, desc: M.links[id].d || '', url: absUrl(linkUrl(id)) });
             });
             li.appendChild(ul);
             xl.appendChild(li);
+            if (gItems.length) extraData.push({ group: g.t, items: gItems });
         });
 
         // 맨 아래 고정 줄(최신 공고·사례)
@@ -1988,20 +2292,26 @@
         var fBox = $('egForms'), fList = $('egFormList');
         fList.textContent = '';
         var anyForm = false;
+        var formsData = [];
         forms.forEach(function (f) {
             var ids = M.formLinks[f] || [];
             if (!ids.length) return;
             anyForm = true;
             var li = el('li');
-            li.appendChild(el('strong', null, label('q4', f) + ': '));
+            var fLbl = label('q4', f);
+            li.appendChild(el('strong', null, fLbl + ': '));
+            var fItems = [];
             ids.forEach(function (id, k) {
                 if (k) li.appendChild(document.createTextNode(' · '));
                 li.appendChild(linkEl(id, 'eg-more-link'));
+                fItems.push({ title: M.links[id].t, url: absUrl(linkUrl(id)) });
             });
             fList.appendChild(li);
+            formsData.push({ form: fLbl, items: fItems });
         });
         fBox.hidden = !anyForm;
-        $('egLocalNote').hidden = !(forms.length === 1 && forms[0] === 'local');
+        var isLocalOnly = (forms.length === 1 && forms[0] === 'local');
+        $('egLocalNote').hidden = !isLocalOnly;
 
         // 상담 상자는 항상 결과 맨 아래(수출캘린더 배너 다음)에 둔다 — 가이드 내용을 다 본 뒤 그 내용으로 상담(2026-11-30 작가님).
         // rec.consultTop(긴급·클레임·기타 등)은 이제 위치를 바꾸지 않는다. 긴급 안내 문구·제목만 바뀐다.
@@ -2021,6 +2331,32 @@
             $('egSaveMsg').textContent = '접수번호 ' + saved.id + '로 익명 저장했습니다. 이 결과는 이 기기에서만 다시 볼 수 있습니다.';
         }
         lastSummary = summaryText(true);
+        lastReport = {
+            v: '1',
+            mapV: String(M.version || ''),
+            id: (saved && saved.id) ? saved.id : '',
+            date: today(),
+            oneLine: oneLineTxt,
+            summary: lastSummary,
+            roadmap: rRoadmap,
+            urgent: !!rec.urgentConsult,
+            urgentMsg: rec.urgentConsult && urgEl ? urgEl.textContent.replace(/\s+/g, ' ').trim() : '',
+            etcNoMatch: !!rec.etcNoMatch,
+            dealFund: rDealFund,
+            top: topData,
+            aiPicks: rAiPicks,
+            itemGuide: rItemGuide,
+            practice: rPractice,
+            progs: {
+                core: mapProgData(tiers.core),
+                sub: mapProgData(tiers.sub),
+                ref: mapProgData(tiers.ref)
+            },
+            more: moreData,
+            extra: extraData,
+            forms: formsData,
+            localNote: isLocalOnly ? ($('egLocalNote').textContent || '').trim() : ''
+        };
         if (restoring) return rec;
         $('egResTitle').focus({ preventScroll: true });
         scrollToApp();
@@ -2079,6 +2415,7 @@
                 hist.unshift({ id: id, t: today(), a: a, v: M.version });
                 lsSet(HIST_KEY, hist.slice(0, HIST_MAX));
                 lastSummary = summaryText(true);
+                if (lastReport) { lastReport.id = id; lastReport.summary = lastSummary; }
                 msg.textContent = '접수번호 ' + id + '로 익명 저장했습니다. 이 결과는 이 기기에서만 다시 볼 수 있습니다.';
             })
             .catch(function () {
@@ -2114,11 +2451,14 @@
         ga('guide_to_contact', { method: 'form' });
     });
     // 결과 화면이 떠 있으면 이 페이지의 모든 '상담 신청'(결과 상자 단추·상단 메뉴·하단 상담 안내) 링크가
-    // 결과 요약을 상담 신청서로 넘긴다. 예전에는 결과 상자 단추만 넘겨서, 하단 '상담 신청'으로 가면 칸이 비었다(2026-11-24).
+    // 결과 요약과 전체 추천 결과(egReport)를 상담 신청서로 넘긴다. 예전에는 결과 상자 단추만 넘겨서, 하단 '상담 신청'으로 가면 칸이 비었다(2026-11-24).
     document.addEventListener('click', function (e) {
         var link = e.target.closest && e.target.closest('a[href$="index.html#contact"]');
         if (!link || vRes.hidden || !lastSummary) return;
-        try { sessionStorage.setItem(HAND_KEY, lastSummary); } catch (err) {}
+        try {
+            sessionStorage.setItem(HAND_KEY, lastSummary);
+            if (lastReport) sessionStorage.setItem(REPORT_KEY, JSON.stringify(lastReport));
+        } catch (err) {}
         if (link.id !== 'egToForm') ga('guide_to_contact', { method: 'form', link_area: link.closest('nav') ? 'menu' : 'page_cta' });
     }, true);
     $('egToKakao').addEventListener('click', function () {
@@ -2134,9 +2474,51 @@
         });
         ga('guide_to_contact', { method: 'copy' });
     });
-    $('egPrint').addEventListener('click', function () { window.print(); });
+    var dlTxtBtn = $('egDownloadTxt');
+    if (dlTxtBtn) {
+        dlTxtBtn.addEventListener('click', function () {
+            if (!lastReport) return;
+            try {
+                var txt = formatReportTxt(lastReport);
+                var blob = new Blob(['\uFEFF' + txt], { type: 'text/plain;charset=utf-8' });
+                var url = URL.createObjectURL(blob);
+                var aEl = document.createElement('a');
+                var tag = (lastReport.id || today().replace(/-/g, ''));
+                aEl.href = url;
+                aEl.download = '수출가이드_결과_' + tag + '.txt';
+                document.body.appendChild(aEl);
+                aEl.click();
+                document.body.removeChild(aEl);
+                setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1000);
+                $('egCopyMsg').textContent = '전체 추천 결과를 텍스트 파일(.txt)로 저장했습니다.';
+                ga('guide_to_contact', { method: 'download_txt' });
+            } catch (e) {
+                $('egCopyMsg').textContent = '파일 저장에 실패했습니다. 결과 복사 또는 인쇄 / PDF 저장을 이용해 주세요.';
+            }
+        });
+    }
+    // 인쇄 / PDF 저장 시 접힌 아코디언(<details>)이 크롬·사파리 등에서도 빠짐없이 출력되도록 펼쳤다가 복원한다.
+    var printOpened = [];
+    function openFoldsForPrint() {
+        if (vRes.hidden) return;
+        printOpened = [];
+        [].forEach.call(vRes.querySelectorAll('details'), function (d) {
+            if (!d.hidden && !d.open) { d.open = true; printOpened.push(d); }
+        });
+    }
+    function restoreFoldsAfterPrint() {
+        printOpened.forEach(function (d) { d.open = false; });
+        printOpened = [];
+    }
+    window.addEventListener('beforeprint', openFoldsForPrint);
+    window.addEventListener('afterprint', restoreFoldsAfterPrint);
+    $('egPrint').addEventListener('click', function () {
+        openFoldsForPrint();
+        window.print();
+        ga('guide_to_contact', { method: 'print_pdf' });
+    });
     $('egRestart').addEventListener('click', function () {
-        a = {}; step = 0; moreViewed = false; saved = null; nowClear();
+        a = {}; step = 0; moreViewed = false; saved = null; lastReport = null; nowClear();
         rid = newRid();
         // 시작 화면 항목까지 되돌아가 이번 회차 항목을 지운다(뒤로가기를 눌러도 지난 질문으로 돌아가지 않게)
         var back = curDepth() - baseDepth;
