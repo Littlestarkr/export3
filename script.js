@@ -65,6 +65,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 const data = new URLSearchParams(formData);
                 data.set('privacy_agreement', 'Y');
                 data.set('action', 'consult');
+                if (window.egReportJson) {
+                    data.set('guide_report', window.egReportJson);
+                }
 
                 // Check if scriptURL is set (simple check)
                 if (scriptURL === 'YOUR_GOOGLE_SCRIPT_URL_HERE' || !scriptURL.includes('script.google.com')) {
@@ -83,6 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         if (response.result === 'success') {
                             setStatus('success', `감사합니다, ${name}님. 상담 신청이 접수되었습니다. 빠른 시일 내에 연락드리겠습니다.`);
                             form.reset();
+                            window.egReportJson = '';
                             // 방문 통계: 상담 신청 1건 기록 (개인정보는 전송하지 않음)
                             try { if (typeof gtag === 'function') { gtag('event', 'generate_lead', window.egLeadSource ? { form_name: 'consulting', lead_source: window.egLeadSource } : { form_name: 'consulting' }); } } catch (e) {}
                             // 수출 가이드에서 넘어온 신청이면 '가이드 결과로 돌아가기' 단추를 보여 준다(2026-11-30 작가님).
@@ -309,15 +313,22 @@ function togglePrivacy() {
 })();
 
 // 수출 가이드(export-guide.html)에서 '상담 신청서로' 넘어오면 결과 요약을 '상담 요청 내용'에 채운다.
-// sessionStorage 'egHandoff'는 읽자마자 지운다. 신청 성공 시 generate_lead 에 lead_source 'export_guide'가 붙는다.
+// sessionStorage 'egHandoff'·'egReport'는 읽자마자 지운다. 신청 성공 시 generate_lead 에 lead_source 'export_guide'가 붙는다.
 (function () {
     var text = '';
-    try { text = sessionStorage.getItem('egHandoff') || ''; sessionStorage.removeItem('egHandoff'); } catch (e) { return; }
+    var reportJson = '';
+    try {
+        text = sessionStorage.getItem('egHandoff') || '';
+        sessionStorage.removeItem('egHandoff');
+        reportJson = sessionStorage.getItem('egReport') || '';
+        sessionStorage.removeItem('egReport');
+    } catch (e) { return; }
     if (!text) return;
     var msg = document.getElementById('message');
     var wrap = document.getElementById('contactFormWrap');
     if (!msg || !wrap) return;
     window.egLeadSource = 'export_guide';
+    if (reportJson) window.egReportJson = reportJson;
     // 요약 끝에 '(상담 요청 추가 내용): '을 붙여 이어서 적게 하고, 처음 칸을 누르면 커서를 맨 끝(그 문구 뒤)에 둔다(2026-11-22 작가님)
     var TAIL = '\n(상담 요청 추가 내용): ';
     if (!msg.value.trim()) {
@@ -336,7 +347,9 @@ function togglePrivacy() {
     var note = document.createElement('p');
     note.className = 'eg-handoff';
     note.setAttribute('role', 'status');
-    note.textContent = '수출 가이드 결과 요약을 \'상담 요청 내용\'에 넣어 두었습니다. 맨 끝 \'(상담 요청 추가 내용):\' 뒤에 이어서 적어 주세요. 기업명·성함·연락처·이메일은 직접 입력해 주세요.';
+    note.textContent = reportJson
+        ? '수출 가이드 결과 요약을 \'상담 요청 내용\'에 넣어 두었습니다(화면에 나온 전체 추천 결과도 상담 참고용으로 함께 전달됩니다). 맨 끝 \'(상담 요청 추가 내용):\' 뒤에 이어서 적어 주세요. 기업명·성함·연락처·이메일은 직접 입력해 주세요.'
+        : '수출 가이드 결과 요약을 \'상담 요청 내용\'에 넣어 두었습니다. 맨 끝 \'(상담 요청 추가 내용):\' 뒤에 이어서 적어 주세요. 기업명·성함·연락처·이메일은 직접 입력해 주세요.';
     var form = document.getElementById('consultingForm');
     (form || wrap).insertBefore(note, (form || wrap).firstChild);
     // 양식을 펼친 채로 '상담 요청 내용'이 든 신청서 첫머리(이 안내 문구)로 바로 이동한다.
