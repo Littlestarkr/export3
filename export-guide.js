@@ -701,6 +701,7 @@
         var ins = st <= 2 ? 'ksure-dplus' : 'ksure-plus';
         var issues = arr(a.q6), forms = arr(a.q4), pays = arr(a.q7), mk = arr(a.q5);
         var pureB2b = forms.indexOf('b2b') >= 0 && forms.indexOf('b2c') < 0;
+        var directExport = forms.some(function (f) { return f !== 'local' && f !== 'import'; });
 
         // 1) 수출실적 단계 기본 추천(●)
         Object.keys(M.stageMap).forEach(function (id) {
@@ -709,14 +710,21 @@
         if (st === 0 && (a.q1b === 'nego' || a.q1b === 'order')) {
             add('doc-builder', 2, '첫 거래를 진행 중이라서');
             add('fraud', 2, '첫 거래를 진행 중이라서');
+            if (directExport) {
+                add(ins, 4, '수출실적이 없어도 첫 계약·선적 전부터 대금 미회수에 대비할 수 있는 단기수출보험이라서');
+                add('credit', 3, '첫 바이어와 계약·선적 전에 상대방 신용도를 미리 확인할 수 있는 무보 국외기업 신용조사라서');
+            }
+        } else if (st === 0 && directExport) {
+            add(ins, 3, '수출실적이 아직 없어도 첫 수출 전부터 미리 알아두면 좋은 단기수출보험이라서');
+            add('credit', 2, '첫 바이어 발굴·거래 전에 상대방 신용도를 미리 확인할 수 있는 무보 국외기업 신용조사라서');
         }
 
         // 2) 애로사항(Q6)
         var I = {
             buyer:   function (w) { add('buyer', 3, w); if (st === 0) add('k-domestic', 2, w); },
             docs:    function (w) { add('doc-builder', 3, w); add('export-docs', 2, w); add('contract', 2, w); },
-            collect: function (w) { add(ins, 3, w); if (hasItem('service')) add('ksure-service', 4, w); add('credit', 2, w); add('claim', 2, w); },
-            importer: function (w) { add('credit', 3, w); add(ins, 2, w); },
+            collect: function (w) { add(ins, 9, w + '(수출실적이 없어도 선적 전 단기수출보험 가입 검토)'); if (hasItem('service')) add('ksure-service', 6, w); add('credit', 5, w + '(거래 전 바이어 신용 확인)'); add('claim', 2, w); },
+            importer: function (w) { add('credit', 9, w + '(계약·선적 전 해외 바이어 신용도·재무상태 사전 확인)'); add(ins, 5, w); },
             factoring: function (w) { add('ksure-postship', 3, w); add('ksure-after', 2, w); },
             // 무역클레임(작가님 확정): 무역클레임 대응 가이드(trade-claim.html, 2026-11-22)를 맨 앞에, 중소중견Plus+(클레임위험 특약)·농수산물패키지(클레임비용위험)·대한상사중재원. 계약서·중재 법령은 보조
             tclaim:  function (w) {
@@ -872,8 +880,12 @@
         pays.forEach(function (p) {
             var w = "결제 방식으로 '" + label('q7', p) + "'를 골라서";
             if (p === 'prepay') { add('fraud', 1, w); add('doc-builder', 1, w); }
-            if (p === 'lc') { add('export-docs', 1, w); add('doc-builder', 1, w); }
+            if (p === 'lc') {
+                add('export-docs', 1, w); add('doc-builder', 1, w);
+                if (directExport) { add(ins, 2, w + '(신용장 개설은행 위험·대금 미회수 대비)'); add('credit', 1, w); }
+            }
             if (p === 'collection' || p === 'deferred') { add(ins, 2, w); if (hasItem('service')) add('ksure-service', 2, w); add('credit', 2, w); add('claim', 2, w); }
+            if (p === 'unknown' && directExport) { add(ins, 2, w + '(외상·분할결제 요구 시 대금 미회수 대비)'); add('credit', 2, w + '(거래 전 바이어 신용 사전 확인)'); }
             if (p === 'other') consultTop = true;
         });
 
@@ -953,9 +965,10 @@
             b2b: forms.indexOf('b2b') >= 0,
             b2c: forms.indexOf('b2c') >= 0,
             pureB2b: pureB2b,
+            directExport: directExport,
             // 2026-11-26 작가님: 거래 형태가 로컬 수출(·수입)뿐이거나 결제가 선수금·신용장뿐인 경우 외에는
             // 대금 미회수 위험을 담보하는 무보 보험(중소중견Plus+ 등)을 추천한다. 값은 이유 문구용 결제 방식 이름
-            unpaidRisk: (forms.some(function (f) { return f !== 'local' && f !== 'import'; })
+            unpaidRisk: (directExport
                 ? pays.filter(function (p) { return p !== 'prepay' && p !== 'lc'; }).map(function (p) { return "'" + label('q7', p) + "'"; }).join('·')
                 : ''),
             wantsFund: issues.indexOf('fund') >= 0 || issues.indexOf('factoring') >= 0 || needs.indexOf('fund') >= 0,
@@ -1103,6 +1116,7 @@
             if (id === 'exim-growth' || id === 'exim-perform' || id === 'exim-promo') return ctx.sme && ctx.st <= 3 && ctx.rev <= 3;
             if (id === 'kodit-mature') return !(ctx.rev === 5 || ctx.st >= 5 || ctx.has2('mid'));
             if (id === 'k-branch') return ctx.st <= 2 && ctx.rev <= 2;
+            if (ctx.st === 0 && (id === 'ksure-postship' || id === 'guarantee')) return true;
             return false;
         }
         function coreScore(r) {
@@ -1112,14 +1126,15 @@
             if (id === 'debt-writeoff') return 90;
             if (r.pri === 1) return 96;
             if (id === 'kita-fund') return ctx.st === 0 ? 72 : 82;
-            var wantsIns = !!(ctx.unpaidRisk || ctx.issues.indexOf('collect') >= 0);
+            var hasLc = ctx.pays && ctx.pays.indexOf('lc') >= 0;
+            var wantsIns = !!(ctx.unpaidRisk || ctx.issues.indexOf('collect') >= 0 || ctx.issues.indexOf('importer') >= 0 || (ctx.directExport && (ctx.st === 0 || hasLc)));
             if (id === 'ksure-dplus') return (wantsIns && ctx.sme && (ctx.st <= 3 || ctx.rev <= 2)) ? 92 : (wantsIns && ctx.sme ? 86 : 70);
             if (id === 'ksure-group') return (wantsIns && ctx.sme && ctx.st <= 3) ? 90 : 72;
             if (id === 'ksure-agri') return (ctx.agri && wantsIns) ? 91 : 86;
             if (id === 'ksure-plus') return (wantsIns && (ctx.st >= 4 || ctx.rev >= 3 || !ctx.sme)) ? 90 : (wantsIns ? 85 : 71);
             var fixed = {
                 'semas-innov': 91, 'semas-maker': 89, 'kosmes-dom': 89, 'kosmes-glb': 89,
-                'women-accel': 88, 'at-ins': 88, 'ksure-service': 88,
+                'women-accel': 88, 'at-ins': 88, 'ksure-service': 90,
                 'semas-retry': 87, 'kosmes-restart': 87, 'kodit-retry': 87, 'kibo-retry': 87, 'voucher': 87,
                 'ksure-direct': 86, 'gm-kosmes': 86, 'op-semas': 86, 'c-amazon': 86,
                 'semas-youth': 85, 'kodit-youth': 85, 'kibo-youth': 85, 'kibo-pre': 85, 'kibo-social': 85,
@@ -1136,13 +1151,14 @@
             if (id === 'semas-online') return (ctx.smallbiz && ctx.b2c) ? 84 : 65;
             if (id === 'fx') return (ctx.issues.indexOf('fx') >= 0 || ctx.rev === 5) ? 85 : 68;
             if (id === 'ksure-postship') return (ctx.issues.indexOf('factoring') >= 0 || ctx.rev === 5) ? 85 : 66;
-            if (id === 'trade-sure') return (ctx.st <= 3 && ctx.sme) ? 82 : 68;
+            if (id === 'trade-sure') return (ctx.st <= 3 && ctx.sme) ? 84 : 68;
             if (id === 'k-aitc') return ctx.hasAny(['promo']) ? 89 : (ctx.rev === 1 ? 81 : 65);
             if (id === 'kosmes-startup') return (ctx.pre || (!ctx.smallbiz && ctx.under3)) ? 82 : 68;
             if (id === 'kibo-rnd') return (ctx.lab || ctx.venture || ctx.innobiz) ? 81 : 68;
             if (id === 'rnd') return ctx.pre ? 84 : 66;
             if (id === 'guarantee') return (ctx.rev === 4 && ctx.wantsFund) ? 81 : 69;
-            if (id === 'credit' || id === 'ksight') return ctx.dealFund ? 82 : 65;
+            if (id === 'credit') return (ctx.issues.indexOf('importer') >= 0 || ctx.dealFund || (ctx.st === 0 && ctx.directExport) || wantsIns) ? 91 : 80;
+            if (id === 'ksight') return (ctx.dealFund || (ctx.st === 0 && ctx.directExport)) ? 82 : 65;
             if (id === 'pref-lab' || id === 'pref-mfg' || id === 'pref-cond') return ctx.wantsFund ? 74 : 68;
             if (id === 'hope') return ctx.restart ? 82 : 50;
             if (id.indexOf('ibk-') === 0) return 56;
@@ -1303,6 +1319,9 @@
         var over7 = has2('y7p');
         var nego = a.q1b === 'nego';
         var dl = dealObj();
+        var dfForms = arr(a.q4), dfIss = arr(a.q6), dfPays = arr(a.q7);
+        var dfDirect = !dfForms.length || dfForms.some(function (f) { return f !== 'local' && f !== 'import'; });
+        var dfInsFit = dfIss.indexOf('collect') >= 0 || dfIss.indexOf('importer') >= 0 || dfPays.some(function (p) { return p !== 'prepay' && p !== 'lc'; });
         function chkTag() { return el('span', 'eg-df-chk', '공고 확인'); }
         function ic(cls) { var i = el('i', cls); i.setAttribute('aria-hidden', 'true'); return i; }
 
@@ -1311,8 +1330,8 @@
         head.appendChild(el('h4', 'eg-df-title', D.title));
         box.appendChild(head);
         var intro = '수출실적은 아직 없지만 ' + (nego ? '바이어와 협상·샘플을 진행 중인' : '수출 주문(계약)을 받은') + ' 회사' +
-            (dl ? '(이번 건 계약금액 ' + dl.short + ')' : '') + '를 위한 자금 안내입니다. ' +
-            '실적이 없어도 열려 있는 길을 기관별로 정리하고, 어떤 순서로 가면 좋은지 차례로 설명해 드립니다.';
+            (dl ? '(이번 건 계약금액 ' + dl.short + ')' : '') + '를 위한 자금·무역보험 안내입니다. ' +
+            '실적이 없어도 열려 있는 자금·보증과 단기수출보험·국외신용조사를 기관별로 정리하고, 어떤 순서로 가면 좋은지 차례로 설명해 드립니다.';
         box.appendChild(el('p', 'eg-df-intro', intro));
         var notes = el('ul', 'eg-df-notes');
         var noteTexts = [];
@@ -1328,8 +1347,9 @@
         var rowData = [];
         D.rows.forEach(function (r) {
             if (r.small && nonSmallBiz) return;
+            if (r.directOnly && !dfDirect) return;
             var card = el('article', 'eg-df-card is-' + r.st);
-            if ((r.tech && tech) || (r.small && small) || (r.regional && rg)) card.classList.add('is-fit');
+            if ((r.tech && tech) || (r.small && small) || (r.regional && rg) || (r.ins && dfInsFit)) card.classList.add('is-fit');
             var top = el('div', 'eg-df-card-top');
             var stTxt = r.stText || D.statusLabel[r.st];
             var orgName = (r.regional && rg) ? (rg.shinbo + ' (' + rg.label + ')') : r.org;
@@ -1338,6 +1358,7 @@
             card.appendChild(top);
             card.appendChild(el('p', 'eg-df-prod', r.product));
             var fits = [];
+            if (r.ins && dfInsFit) { var fIns = '대금 미회수·바이어 신용 확인에 대비해 선적 전 단기수출보험과 국외기업 신용조사를 꼭 함께 챙기세요.'; card.appendChild(el('p', 'eg-df-fit', fIns)); fits.push(fIns); }
             if (r.tech && tech) { var f1 = '벤처·이노비즈·연구소를 고르셔서 기보가 잘 맞을 수 있습니다.'; card.appendChild(el('p', 'eg-df-fit', f1)); fits.push(f1); }
             if (r.small && small) { var f2 = '소상공인을 고르셔서 지금 바로 볼 수 있는 자금입니다.'; card.appendChild(el('p', 'eg-df-fit', f2)); fits.push(f2); }
             if (r.regional && rg) { var fReg = rg.label + ' 소재 기업이라 관할 재단인 ' + rg.shinbo + '에서 상담·신청합니다.'; card.appendChild(el('p', 'eg-df-fit', fReg)); fits.push(fReg); }
@@ -1364,18 +1385,30 @@
             wh.appendChild(ic('fa-solid fa-location-dot'));
             wh.appendChild(document.createTextNode(' 신청: ' + whereTxt));
             card.appendChild(wh);
-            var rUrl = '';
+            var rUrl = '', rSubUrl = '';
             if (r.link && M.links[r.link]) {
                 rUrl = absUrl(linkUrl(r.link));
-                var goLabel = (r.regional && rg) ? (rg.shinbo + ' 바로가기') : (r.regional ? '전국 17개 지역신보 보기' : '자세히 보기');
+                var goLabel = r.linkLabel || ((r.regional && rg) ? (rg.shinbo + ' 바로가기') : (r.regional ? '전국 17개 지역신보 보기' : '자세히 보기'));
                 var go = linkEl(r.link, 'eg-df-go', goLabel);
                 go.dataset.egLink = 'deal-fund:' + r.link;
                 go.appendChild(document.createTextNode(' '));
                 go.appendChild(ic(isExtLink(r.link) ? 'fa-solid fa-arrow-up-right-from-square' : 'fa-solid fa-arrow-right'));
-                card.appendChild(go);
+                if (r.subLink && M.links[r.subLink]) {
+                    rSubUrl = absUrl(linkUrl(r.subLink));
+                    var linksWrap = el('div', 'eg-df-links');
+                    linksWrap.appendChild(go);
+                    var go2 = linkEl(r.subLink, 'eg-df-go', r.subLinkLabel || linkTitle(r.subLink));
+                    go2.dataset.egLink = 'deal-fund:' + r.subLink;
+                    go2.appendChild(document.createTextNode(' '));
+                    go2.appendChild(ic(isExtLink(r.subLink) ? 'fa-solid fa-arrow-up-right-from-square' : 'fa-solid fa-arrow-right'));
+                    linksWrap.appendChild(go2);
+                    card.appendChild(linksWrap);
+                } else {
+                    card.appendChild(go);
+                }
             }
             grid.appendChild(card);
-            rowData.push({ org: orgName, status: stTxt, product: r.product, fits: fits, pts: ptTexts, where: whereTxt, url: rUrl });
+            rowData.push({ org: orgName, status: stTxt, product: r.product, fits: fits, pts: ptTexts, where: whereTxt, url: rUrl, subUrl: rSubUrl });
         });
         box.appendChild(grid);
 
@@ -1672,14 +1705,14 @@
         var itemBox = $('egItemGuide');
         var itemLabels = listLabels('q3', items());
 
-        // 본문 위→아래 실제 순서대로 01·02·03 항목을 구성해 스크롤 흐름과 번호를 일치시킨다
+        // 본문 위→아래 실제 순서대로 01~04 항목을 구성해 스크롤 흐름과 번호를 일치시킨다
         if (dealFundOn()) {
             steps.push({
-                title: '수출계약 맞춤 자금 안내',
-                short: '맞춤 자금',
-                desc: '수출실적 0 + 협상·계약 단계에서 바로 볼 수 있는 기관별 자금 순서',
+                title: '수출계약 맞춤 자금·무역보험',
+                short: '자금·보험',
+                desc: '수출실적 0 + 협상·계약 단계의 기관별 자금 순서와 단기수출보험·국외신용조사',
                 href: '#egDealFund',
-                go: '자금 안내'
+                go: '자금·보험 보기'
             });
         }
         if (rec.top.length) {
@@ -1694,7 +1727,7 @@
                 urgent: !!rec.urgentConsult
             });
         }
-        if (itemBox && !itemBox.hidden && itemLabels && steps.length < 3) {
+        if (itemBox && !itemBox.hidden && itemLabels) {
             var moreHint = rec.more.length ? ' · ' + M.links[rec.more[0].id].t : '';
             steps.push({
                 title: '품목 규제·실무 체크',
@@ -1704,22 +1737,22 @@
                 go: '품목·실무 보기'
             });
         }
-        if (!dealFundOn() && tiers.core.length && steps.length < 3) {
+        if (!dealFundOn() && tiers.core.length) {
             var coreNames = tiers.core.slice(0, 2).map(function (r) { return M.links[r.id].t; });
             var coreDesc = coreNames.join(' · ') + (tiers.core.length > 2 ? ' 등 핵심 ' + tiers.core.length + '건' : '') +
                 (rec.progs.length > tiers.core.length ? ' (전체 ' + rec.progs.length + '건 중)' : '');
             steps.push({
-                title: '핵심 정책금융·지원사업',
-                short: '자금·지원',
+                title: '정책금융·무역보험·지원사업',
+                short: '금융·무역보험',
                 desc: coreDesc,
                 href: '#egProgBox',
                 go: '핵심 ' + tiers.core.length + '건 보기'
             });
-        } else if (dealFundOn() && tiers.core.length && steps.length < 3) {
+        } else if (dealFundOn() && tiers.core.length) {
             var dfCoreNames = tiers.core.slice(0, 2).map(function (r) { return M.links[r.id].t; });
             steps.push({
-                title: '추가 핵심 지원사업',
-                short: '지원사업',
+                title: '무역보험·추가 지원사업',
+                short: '보험·지원',
                 desc: dfCoreNames.join(' · ') + (tiers.core.length > 2 ? ' 등 핵심 ' + tiers.core.length + '건' : ''),
                 href: '#egProgBox',
                 go: '핵심 ' + tiers.core.length + '건 보기'
@@ -1752,7 +1785,7 @@
         head.appendChild(document.createTextNode(' 한눈에 보는 확인 순서'));
         box.appendChild(head);
 
-        var grid = el('div', 'eg-plan-grid');
+        var grid = el('div', 'eg-plan-grid' + (steps.length >= 4 ? ' is-four' : ''));
         steps.forEach(function (stItem, idx) {
             var aEl = el('a', 'eg-plan-step' + (stItem.urgent ? ' is-urgent' : ''));
             aEl.href = stItem.href;
@@ -2071,6 +2104,7 @@
                     (r.pts || []).forEach(function (p) { L.push('     - ' + p); });
                     if (r.where) L.push('     - 신청: ' + r.where);
                     if (r.url) L.push('     - URL: ' + r.url);
+                    if (r.subUrl) L.push('     - 추가 URL: ' + r.subUrl);
                 });
             }
             if (df.mainPath && (df.mainPath.steps || []).length) {
@@ -2165,7 +2199,7 @@
             if (totalP) {
                 L.push('');
                 L.push(sub);
-                L.push('■ 조건에 맞는 정책금융·지원사업 (총 ' + totalP + '건)');
+                L.push('■ 조건에 맞는 정책금융·무역보험·지원사업 (총 ' + totalP + '건)');
                 L.push(sub);
                 function pushProgGroup(title, list) {
                     if (!list.length) return;
@@ -2247,8 +2281,9 @@
         var todos = [];
         var usedIds = {};
         var rg = regionObj();
-        var iss = arr(a.q6), pays = arr(a.q7);
-        var wantsIns = pays.some(function (p) { return p !== 'prepay' && p !== 'lc'; }) || iss.indexOf('collect') >= 0;
+        var iss = arr(a.q6), pays = arr(a.q7), formsQ = arr(a.q4);
+        var directQ = formsQ.some(function (f) { return f !== 'local' && f !== 'import'; });
+        var wantsIns = pays.some(function (p) { return p !== 'prepay' && p !== 'lc'; }) || iss.indexOf('collect') >= 0 || iss.indexOf('importer') >= 0 || (directQ && (stageIdx(a.q1) === 0 || pays.indexOf('lc') >= 0));
 
         function pushTodo(title, desc, id, customHref, customLabel, isExt) {
             if (todos.length >= 3) return;

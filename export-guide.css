@@ -621,6 +621,7 @@ body.eg-asking .pf-floatnav { display: none; }
 .eg-df-where { margin: auto 0 6px; font-size: 0.84rem; color: #555; line-height: 1.55; }
 .eg-df-where i { color: #8a6a1f; }
 .eg-df-go { align-self: flex-start; font-size: 0.88rem; font-weight: 700; color: #1a3a6c; }
+.eg-df-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .eg-df-steps { margin: 0; padding-left: 0; list-style: none; counter-reset: dfstep; }
 .eg-df-steps > li { position: relative; padding: 10px 12px 10px 46px; margin-bottom: 8px; background: #fff; border: 1px solid #e8d49c; border-radius: 10px; counter-increment: dfstep; }
 .eg-df-steps > li::before { content: counter(dfstep); position: absolute; left: 12px; top: 10px; width: 24px; height: 24px; border-radius: 50%; background: #c5a059; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; }
@@ -727,6 +728,9 @@ body.eg-asking .pf-floatnav { display: none; }
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
+}
+.eg-plan-grid.is-four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .eg-plan-step {
     display: flex;
@@ -1042,7 +1046,7 @@ body.eg-asking .pf-floatnav { display: none; }
 .eg-step-sec.is-selected .eg-step-picked { display: inline-block; }
 
 @media (max-width: 768px) {
-    .eg-plan-grid { grid-template-columns: minmax(0, 1fr); }
+    .eg-plan-grid, .eg-plan-grid.is-four { grid-template-columns: minmax(0, 1fr); }
     .eg-ai-grid { grid-template-columns: minmax(0, 1fr); }
     .eg-tier { padding: 12px 13px; }
     .eg-fold > summary { flex-direction: column; align-items: stretch; gap: 8px; padding: 12px 13px; }

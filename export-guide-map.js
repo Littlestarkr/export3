@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 73;
+    var MAP_VERSION = 74;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -241,8 +241,8 @@
     // 단계별로 먼저 보이는 애로(순서대로, 6~9개). 나머지는 '다른 어려움 더 보기'
     // 2026-11-22 작가님: 10만 달러 이상이어도 바이어·시장·인증은 필요 → 1만 달러 이상은 9개를 먼저 보인다
     var ISSUE_ORDER = {
-        s0: ['market', 'buyer', 'support', 'cert', 'hs', 'docs'],
-        s1: ['buyer', 'docs', 'hs', 'cert', 'support', 'fraud'],
+        s0: ['market', 'buyer', 'support', 'cert', 'hs', 'docs', 'collect', 'importer'],
+        s1: ['buyer', 'docs', 'hs', 'cert', 'support', 'fraud', 'collect', 'importer'],
         s2: ['buyer', 'docs', 'collect', 'fund', 'fraud', 'support', 'cert', 'hs'],
         s3: ['buyer', 'collect', 'importer', 'fund', 'market', 'cert', 'docs', 'factoring', 'tclaim'],
         s4: ['buyer', 'market', 'cert', 'collect', 'importer', 'fund', 'factoring', 'fx', 'tclaim'],
@@ -835,22 +835,42 @@
                 ? '매출 1억~100억 원·수출실적 1만~200만 달러 미만 수출초보 중소기업 대상이라서' : '';
         }},
         { id: 'ksure-dplus', pri: 2, match: function (c) {
-            // 다이렉트-중소Plus+는 중소기업 전용(K-SURE ON 비대면)
-            if (!(c.sme && (c.unpaidRisk || c.hasAny(['collect'])))) return '';
-            var base = c.unpaidRisk
-                ? '선수금·신용장 외 결제 방식(' + c.unpaidRisk + ')이 있어 대금 미회수 위험을 담보하는 무보 비대면 보험(중소기업 전용)'
-                : "'대금을 못 받을까 걱정된다'를 골라서(수입자 신용조사 없이 비대면 간편 가입)";
+            // 다이렉트-중소Plus+는 중소기업 전용(K-SURE ON 비대면) — 수출실적 0·첫 계약 전에도 검토 가능
+            var hasLc = c.pays && c.pays.indexOf('lc') >= 0;
+            var hit = c.unpaidRisk || c.hasAny(['collect']) || (c.directExport && (c.st === 0 || hasLc));
+            if (!(c.sme && hit)) return '';
+            var base;
+            if (c.unpaidRisk) {
+                base = '선수금·신용장 외 결제 방식(' + c.unpaidRisk + ')이 있어 대금 미회수 위험을 담보하는 무보 비대면 보험(중소기업 전용)';
+            } else if (c.hasAny(['collect'])) {
+                base = "'대금을 못 받을까 걱정된다'를 골라서(수입자 신용조사 없이 비대면 간편 가입)";
+            } else if (hasLc) {
+                base = '신용장(L/C) 거래나 향후 외상·분할결제 요구에도 대비할 수 있는 무보 비대면 단기수출보험(중소기업 전용)';
+            } else {
+                base = '수출실적이 아직 없어도 첫 수출 계약·선적 전부터 대금 미회수에 대비해 검토할 수 있는 무보 비대면 단기수출보험(중소기업 전용)';
+            }
             return c.dealFund ? base + '(첫 계약 확정·선적 전 가입 검토)' : base + '이라서';
         }},
         { id: 'ksure-group', pri: 2, match: function (c) {
-            if (!(c.sme && c.st <= 3 && (c.unpaidRisk || c.hasAny(['collect'])))) return '';
+            var hasLc = c.pays && c.pays.indexOf('lc') >= 0;
+            var hit = c.unpaidRisk || c.hasAny(['collect']) || (c.directExport && (c.st === 0 || hasLc));
+            if (!(c.sme && c.st <= 3 && hit)) return '';
             var regTxt = c.region ? c.region.short + ' 지자체·유관기관' : '지자체·유관기관';
-            return regTxt + '이 보험료를 대신 지원하는 단체보험 대상이라서(수입자 신용조사 생략 · 연초 예산 조기 소진 주의' + (c.dealFund ? ' · 첫 계약 전 가입 검토' : '') + ')';
+            return regTxt + '이 보험료를 대신 지원하는 단체보험 대상이라서(수출실적 없어도 검토 가능 · 수입자 신용조사 생략 · 연초 예산 조기 소진 주의' + (c.dealFund ? ' · 첫 계약 전 가입 검토' : '') + ')';
         }},
         { id: 'ksure-plus', pri: 2, match: function (c) {
-            // 2026-11-26 작가님: 로컬 수출·신용장·선수금 외의 거래면 대금 미회수 담보 보험 추천(중소·중견기업 대상 상품)
+            // 2026-11-26 작가님 + 2026-12-06 보강: 대금 미회수 담보 보험(중소·중견기업 대상, 수출실적 0·신용장 포함)
+            var hasLc = c.pays && c.pays.indexOf('lc') >= 0;
             if (c.unpaidRisk && c.smeOrMid) {
                 return '선수금·신용장 외 결제 방식(' + c.unpaidRisk + ')이 있어 대금 미회수 위험을 담보하는 무보 보험' + (c.dealFund ? '(첫 계약 확정·선적 전 가입 검토)' : '이라서');
+            }
+            if (c.hasAny(['collect']) && c.smeOrMid) {
+                return "'대금을 못 받을까 걱정된다'를 골라서(외상·추심·신용장 수출대금 미회수 보장" + (c.dealFund ? ' · 첫 계약 확정·선적 전 가입 검토' : '') + ')';
+            }
+            if (c.directExport && c.smeOrMid && (c.st === 0 || hasLc)) {
+                return (c.st === 0
+                    ? '수출실적이 아직 없어도 첫 계약·선적 전부터 대금 미회수(외상·분할결제·신용장 등)에 대비해 검토할 수 있는 무보 단기수출보험이라서'
+                    : '신용장(L/C) 거래의 개설은행 신용위험 등에 대비할 수 있는 무보 단기수출보험이라서');
             }
             return (c.rev === 4 && c.smeOrMid) ? '매출 20억~100억 원 미만 본격 성장 중소기업(단기수출보험)이라서' : '';
         }},
@@ -864,10 +884,20 @@
                 : '연간 수출실적 1천만 달러 미만 수출(예정) 중소기업 대상(무료 1:1 컨설팅 총 6회)이라서';
         }},
         { id: 'credit', pri: 2, match: function (c) {
-            return c.dealFund ? '수출실적이 없어도 계약·협상 바이어의 신용을 미리 확인할 수 있는 무보 서비스라서' : '';
+            if (c.hasAny(['importer'])) return "'수입자 신용조사가 필요하다'를 골라서(계약·선적 전 해외 바이어 신용도·재무상태 사전 확인)";
+            if (c.dealFund && c.directExport) return '수출실적이 없어도 계약·협상 바이어의 신용도·재무상태를 미리 확인할 수 있는 무보 서비스라서';
+            if (c.st === 0 && c.directExport) return '수출실적이 아직 없어도 첫 바이어와 거래하기 전에 상대방 신용도를 미리 확인할 수 있는 무보 서비스라서';
+            if (c.hasAny(['collect', 'fraud']) || c.unpaidRisk || c.b2b || c.forms.indexOf('relay') >= 0) {
+                return '외상·추심·B2B 수출 거래 전 해외 바이어의 신용도와 대금 결제 능력을 미리 확인할 수 있는 무보 서비스라서';
+            }
+            return '';
         }},
         { id: 'ksight', pri: 2, match: function (c) {
-            return c.dealFund ? '수출실적이 없어도 바이어·거래처 정보를 조회할 수 있는 무보 K-SIGHT·트라이빅이라서' : '';
+            if (c.dealFund) return '수출실적이 없어도 바이어·거래처 정보를 조회할 수 있는 무보 K-SIGHT·트라이빅이라서';
+            if ((c.st === 0 && c.directExport) || c.hasAny(['buyer', 'importer'])) {
+                return '수출실적이 없어도 해외 바이어·거래처 신용·무역정보를 조회할 수 있는 무보 K-SIGHT·트라이빅이라서';
+            }
+            return '';
         }},
 
         // ── 신용보증기금 (신보) ──
@@ -1113,7 +1143,7 @@
     var DEAL_FUND = {
         when: function (a) { return a.q1 === 's0' && (a.q1b === 'nego' || a.q1b === 'order'); },
         bigDeal: ['d4', 'd5'],
-        title: '수출계약을 준비 중인 기업을 위한 자금 안내',
+        title: '수출계약을 준비 중인 기업을 위한 자금·무역보험 안내',
         // 위 안내와 겹쳐서 아래 '조건에 맞는 정책금융' 등에서 빼는 항목
         coveredIds: ['kodit-export', 'kodit', 'kibo', 'kosmes-dom', 'kosmes-startup', 'kosmes-growth', 'semas-general', 'semas-maker', 'semas-youth', 'semas-innov', 'seoul-shinbo', 'exim-perform', 'ibk-export'],
         // 무보 '수출신용보증(대출 보증)' 상품만 이 구간에서 추천 제외(2026-12-05 수정: 단기수출보험·단체보험·다이렉트-중소Plus+·농수산물패키지 등 대금 미회수 보험과
@@ -1122,6 +1152,13 @@
         excludeUrl: ['trade-insurance.html#ksure-guarantee', 'org=ksure'],
         statusLabel: { ok: '가능', cond: '조건부 가능', alt: '수출 전용은 아직 불가 · 일반자금', deal: '계약서가 있으면' },
         rows: [
+            { org: '한국무역보험공사(무보)', st: 'ok', stText: '보험·신용조사 가능', product: '단기수출보험(다이렉트-중소Plus+·단체보험·중소중견Plus+) · 국외기업 신용조사', link: 'ksure-dplus', linkLabel: '단기수출보험 보기', subLink: 'credit', subLinkLabel: '국외기업 신용조사 보기', ins: true, directOnly: true,
+              pts: [
+                  { t: '대출용 수출신용보증은 수출실적 근거로 한도가 산출되어 실적이 쌓인 뒤 검토하는 것이 일반적입니다.' },
+                  { t: '반면 단기수출보험(다이렉트-중소Plus+·지자체 단체보험·중소중견Plus+)은 수출실적이 없어도 첫 계약·선적 전부터 대금 미회수 위험에 대비해 가입을 검토할 수 있습니다.' },
+                  { t: '계약·선적 전 국외기업 신용조사로 바이어의 신용도·재무상태를 미리 확인하고, 연간 수출실적 1천만 달러 미만 중소기업은 TRADE-SURE 무료 1:1 컨설팅(총 6회)도 함께 활용할 수 있습니다.' }
+              ],
+              where: 'K-SURE ON(비대면) · 지자체 단체보험(연초 공고) · 가까운 무보 지사' },
             { org: '신용보증기금(신보)', st: 'ok', product: '수출중소기업 종합지원보증 — 수출희망 단계', link: 'kodit-export',
               pts: [
                   { t: '수출을 희망하거나 준비 중인 중소기업이 들어가는 첫 단계입니다. 수출실적이 아직 없어도 이 단계로 상담을 시작할 수 있습니다.', chk: true },
@@ -1180,6 +1217,7 @@
                 t: '일반 중소기업이라면 이 순서를 권합니다',
                 steps: [
                     { h: '신보(수출희망) 또는 기보(수출예상) 보증 상담부터', why: '실적이 없어도 열려 있는 \'수출 전용\' 보증이 이 두 곳입니다. 보증서가 있어야 은행이 담보 없이 빌려 주기 쉽습니다. 특허·기술력이 강점이면 기보, 아니면 신보를 먼저 찾아가세요. 두 곳을 동시에 쓰기는 어려울 수 있으니 한 곳을 정해 상담하세요.' },
+                    { h: '선적 전 무보 국외기업 신용조사 · 단기수출보험 가입 검토', why: '대출용 무보 수출신용보증은 실적이 쌓인 뒤 검토하더라도, 계약·선적 전 바이어 신용조사와 단기수출보험(다이렉트-중소Plus+·지자체 단체보험·중소중견Plus+)은 실적 없이도 대금 미회수 위험을 막아 줍니다.' },
                     { h: '계약서(또는 신용장)를 들고 은행 무역금융 신청', why: '이번 계약 건의 원자재·생산 자금에 딱 맞춘 대출이고, 1단계 보증서를 붙이면 금리와 담보 부담이 줄어듭니다.', contract: true },
                     { h: '계약 금액이 크거나 제작 기간이 길면 수은 수출이행자금도 검토', why: '계약 한 건을 기준으로 받은 돈을 뺀 금액의 90%까지 볼 수 있어, 큰 계약이나 긴 제작 기간에 맞습니다.', contract: true },
                     { h: '수출바우처 등 수출지원사업에 미리 신청해 두기', why: '선정되면 중진공 신시장진출지원자금(내수기업 수출기업화)의 대상이 되고, 해외 마케팅 비용도 지원받습니다. 다음 해 자금까지 미리 준비하는 셈입니다.' }
@@ -1189,6 +1227,7 @@
                 t: '소상공인이라면 이 순서를 권합니다',
                 steps: [
                     { h: '급한 운전자금은 지역신보 일반보증이나 소진공 자금으로', why: '수출 전용 상품은 아직 실적이 필요하지만, 지역신보 일반보증·협약보증과 소진공 일반경영안정자금·소공인특화자금은 실적 없이도 소상공인이 바로 쓸 수 있습니다.' },
+                    { h: '선적 전 무보 국외기업 신용조사 · 지자체 단체보험(단기수출보험) 확인', why: '소상공인도 수출실적 없이 바이어 신용조사와 지자체·유관기관이 보험료를 대신 지원하는 단기수출보험(단체보험·다이렉트-중소Plus+)을 선적 전에 챙겨 두면 외상·추심 거래의 미수 위험을 줄일 수 있습니다.' },
                     { h: '계약서가 있으면 은행 무역금융도 함께 상담', why: '지역신보 보증서를 붙여 계약 건의 생산 자금을 마련할 수 있습니다.', contract: true },
                     { h: '수출바우처(내수기업 트랙) 등 수출지원사업 신청', why: '선정되면 중진공 신시장진출지원자금의 예외 조건이 열리고, 해외 마케팅 비용도 지원받습니다.' },
                     { h: '선정 뒤 중진공 신시장진출지원자금(내수기업 수출기업화)으로', why: '운전자금 연 10억 원 이내 직접대출이라, 소진공·지역신보보다 큰 수출 자금을 마련할 수 있습니다.' },
@@ -1203,9 +1242,9 @@
             { t: '회사·제품 소개서와 바이어 정보(나라·회사명·거래 조건)' },
             { t: '(있으면) 수출바우처 등 선정 확인서, 특허·벤처·이노비즈 등 기술 서류' }
         ],
-        ksureNote: '무역보험공사(무보) 수출신용보증(대출 보증)은 기본적으로 수출실적 근거로 보증한도가 산출되니 실적이 쌓인 뒤 검토하세요. 반면 단기수출보험(다이렉트-중소Plus+·단체보험·중소중견Plus+·농수산물패키지 등 대금 미회수 보험)과 TRADE-SURE 무료 컨설팅·K-SIGHT·국외기업 신용조사는 첫 계약·선적 전부터 검토할 수 있어 아래 추천에 포함했습니다.',
+        ksureNote: '무역보험공사(무보) 수출신용보증(대출 보증)은 기본적으로 수출실적 근거로 보증한도가 산출되니 실적이 쌓인 뒤 검토하세요. 반면 단기수출보험(다이렉트-중소Plus+·단체보험·중소중견Plus+·농수산물패키지 등 대금 미회수 보험)과 TRADE-SURE 무료 컨설팅·K-SIGHT·국외기업 신용조사는 첫 계약·선적 전부터 검토할 수 있어 아래 기관별 안내와 추천에 함께 포함했습니다.',
         bigNote: '이번 건 계약금액이 10만 달러 이상이면 기관마다 한도·심사 방식이 달라질 수 있습니다. 아래 안내를 출발점으로 보시고, 금액에 맞춘 조합은 상담에서 함께 짜 드립니다.',
-        negoNote: '아직 계약 전이라면, ‘계약서가 있으면’ 표시가 붙은 자금지원은 양 당사자의 서명이 완료된 뒤 신청할 수 있습니다. 보증 상담은 지금 바로 시작하셔도 됩니다.',
+        negoNote: '아직 계약 전이라면, ‘계약서가 있으면’ 표시가 붙은 자금지원은 양 당사자의 서명이 완료된 뒤 신청할 수 있습니다. 보증 상담과 무역보험·바이어 신용조사 검토는 지금 바로 시작하셔도 됩니다.',
         disclaimer: '이 안내는 각 기관이 공개한 자료를 바탕으로 정리한 참고용이며, 보증·대출 승인을 보장하지 않습니다. \'공고 확인\' 표시가 붙은 내용은 최신 공고 원문으로 아직 확인하지 못한 것이니, 신청 전에 해당 기관에 꼭 확인하세요.'
     };
 
@@ -1256,8 +1295,8 @@
           items: [{ id: 'utradehub' }, { id: 'bok-local' }, { id: 'kita-perf' }, { id: 'customs' }, { id: 'qna-fx' }] },
         { t: '통관·HS코드·FTA·원산지증명(C/O)', on: ['hs', 'form:import'],
           items: [{ id: 'customs' }, { id: 'fta-portal' }, { id: 'trade-navi' }, { id: 'trade-stats' }, { id: 'lawsearch' }] },
-        { t: '무역보험 이용', on: ['collect', 'overdue', 'importer', 'factoring', 'tclaim', 'need:fund', 'pay:deferred', 'pay:collection', 'form:relay', 'form:import'],
-          items: [{ id: 'ksure-group', st: [0, 1, 2] }, { id: 'ins-support' }, { id: 'kon' }, { id: 'qna-f' }, { id: 'import-ins', on: ['form:relay', 'form:import'] }] },
+        { t: '무역보험 이용', on: ['collect', 'overdue', 'importer', 'factoring', 'tclaim', 'need:fund', 'pay:deferred', 'pay:collection', 'pay:unknown', 'pay:other', 'pay:lc', 'form:b2b', 'form:b2c', 'form:relay', 'form:import'],
+          items: [{ id: 'ksure-dplus', st: [0, 1, 2, 3] }, { id: 'ksure-group', st: [0, 1, 2, 3] }, { id: 'credit' }, { id: 'ins-support' }, { id: 'kon' }, { id: 'qna-f' }, { id: 'import-ins', on: ['form:relay', 'form:import'] }] },
         { t: '환율', on: ['fx'], items: [{ id: 'fxinfo' }] },
         // 낮은 순위(후순위) B2B·B2C·소상공인·소기업·중소기업 대상 주요 수출 플랫폼·정보·바우처 포털(2026-11-24)
         { t: function (c) {
