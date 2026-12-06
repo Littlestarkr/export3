@@ -37,6 +37,7 @@
 - [글로벌 쇼핑몰 입점 가이드](https://www.littlestar.co.kr/global-mall.html): 아마존·쇼피 등 해외 온라인몰(B2C 역직구) 입점 및 이커머스 수출 지원사업 안내.
 - [정부 수출지원사업 매칭 및 ISO 인증](https://www.littlestar.co.kr/government-support.html): 수출바우처, 내수기업 수출기업화, 해외지사화, 품목별 특화 지원사업 및 ISO 인증 안내.
 - [해외규격인증 획득 가이드](https://www.littlestar.co.kr/cert-guide.html): 화장품(EU CPNP·미국 FDA), 의료기기·전자(CE·UL), 식품(할랄) 등 해외인증 요건 및 중기부 인증비 50~70% 지원사업 안내.
+- [수출 중소기업 ESG 대응 가이드](https://www.littlestar.co.kr/esg-guide.html): EU 공급망 실사 지침(CSDDD)·CBAM·Scope 3 대응, EU·미국·일본·중국 수출국별 공급망 ESG 항목, 지속가능경영보고서 준비, 정부 지원사업 및 3가지 액션 플랜 안내.
 - [기업인증 안내](https://www.littlestar.co.kr/biz-cert.html): 벤처기업, 이노비즈, 메인비즈, 기업부설연구소 등 수출·금융 우대를 받기 위한 기업인증 요건 정리.
 
 ## 수출 실무 도구 · 계약서 · 법령 검색
