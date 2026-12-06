@@ -1,0 +1,370 @@
+/* =========================================
+   수출 중소기업 ESG 대응 가이드 (esg-guide.html)
+   기본 변수·헤더·푸터는 styles.css, 섹션·표·카드·목차는 policy-finance.css,
+   경고·면책·강조 상자는 cert-guide.css 를 함께 쓴다.
+   ========================================= */
+
+.esg-lead-card {
+    max-width: 980px;
+    margin: 28px auto 0;
+    background: #fff;
+    border: 1px solid #e6e1d4;
+    border-left: 5px solid var(--secondary-color);
+    border-radius: 10px;
+    padding: 20px 24px;
+    line-height: 1.75;
+    color: #333;
+    font-size: 0.98rem;
+}
+
+.esg-lead-card strong {
+    color: var(--primary-color);
+}
+
+.esg-sec-intro {
+    font-size: 0.96rem;
+    color: #444;
+    line-height: 1.72;
+    margin: 0 0 20px;
+}
+
+.esg-sec-intro a,
+.esg-footnote-ref {
+    color: #8a6a1f;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.esg-footnote-ref {
+    font-size: 0.78em;
+    vertical-align: super;
+    margin-left: 2px;
+    text-decoration: none;
+    padding: 0 4px;
+    border-radius: 4px;
+    background: #fff4d6;
+    color: #7a5c14;
+}
+
+.esg-footnote-ref:hover,
+.esg-footnote-ref:focus-visible {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+/* 섹션 1: 3대 압박 요인 카드 */
+.esg-cards-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.esg-card {
+    background: #fff;
+    border: 1px solid #e6e1d4;
+    border-top: 4px solid var(--primary-color);
+    border-radius: 10px;
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.esg-card-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #eef3fa;
+    color: var(--primary-color);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.esg-card-tag i {
+    color: var(--secondary-color);
+}
+
+.esg-card h6 {
+    font-size: 1.05rem;
+    color: var(--primary-color);
+    line-height: 1.45;
+    margin: 0;
+}
+
+.esg-card p {
+    font-size: 0.92rem;
+    color: #444;
+    line-height: 1.68;
+    margin: 0;
+}
+
+/* 섹션 1 각주: Scope 1·2·3 해설 박스 */
+.esg-scope-box {
+    margin-top: 24px;
+    background: #f9f7f2;
+    border: 1px solid #e3d7be;
+    border-radius: 10px;
+    padding: 22px 24px;
+    scroll-margin-top: 90px;
+}
+
+.esg-scope-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.esg-scope-badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 4px;
+    background: var(--primary-color);
+    color: #f6e3a8;
+    font-size: 0.78rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.esg-scope-head h6 {
+    font-size: 1.04rem;
+    color: var(--primary-color);
+    margin: 0;
+}
+
+.esg-scope-desc {
+    font-size: 0.92rem;
+    color: #444;
+    line-height: 1.65;
+    margin: 0 0 16px;
+}
+
+.esg-scope-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.esg-scope-item {
+    background: #fff;
+    border: 1px solid #e6e1d4;
+    border-radius: 8px;
+    padding: 16px 16px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.esg-scope-item.is-key {
+    border: 2px solid var(--secondary-color);
+    background: #fffdf7;
+}
+
+.esg-scope-label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.esg-scope-pill {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #fff0c7;
+    color: #7a5c14;
+}
+
+.esg-scope-item p {
+    font-size: 0.88rem;
+    color: #444;
+    line-height: 1.62;
+    margin: 0;
+}
+
+/* 섹션 2: 표 안 목록 */
+.esg-bullets {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 6px;
+}
+
+.esg-bullets li {
+    position: relative;
+    padding-left: 14px;
+    line-height: 1.6;
+}
+
+.esg-bullets li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--secondary-color);
+    font-weight: 700;
+}
+
+/* 섹션 3: 지속가능경영보고서 3단계 흐름 */
+.esg-flow-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 18px 0 22px;
+}
+
+.esg-step {
+    position: relative;
+    background: #fff;
+    border: 1px solid #e6e1d4;
+    border-top: 4px solid var(--secondary-color);
+    border-radius: 10px;
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.esg-step + .esg-step::before {
+    content: "\f054";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    left: -15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--secondary-color);
+    font-size: 0.85rem;
+}
+
+.esg-step h6 {
+    font-size: 1.06rem;
+    color: var(--primary-color);
+    line-height: 1.4;
+    margin: 4px 0 0;
+}
+
+.esg-step p {
+    font-size: 0.92rem;
+    color: #444;
+    line-height: 1.68;
+    margin: 0;
+}
+
+/* 섹션 4: 지원사업 표 보조 */
+.esg-org-note {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #6b7280;
+    margin-top: 3px;
+}
+
+/* 섹션 5: 3열 사이트 카드 그리드 */
+.esg-site-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* 섹션 6: 액션 플랜 강조 박스 */
+.esg-action-box {
+    max-width: 100%;
+    margin: 18px 0 0;
+}
+
+.esg-action-box .cg-verify-list li {
+    padding: 16px 18px 16px 58px;
+}
+
+.esg-action-box .cg-verify-list li::before {
+    top: 16px;
+}
+
+.esg-action-box .cg-verify-list strong {
+    font-size: 1.02rem;
+    margin-bottom: 4px;
+}
+
+.esg-action-box .cg-verify-list span {
+    display: block;
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+/* 하단 연관 가이드 연결 */
+.esg-related {
+    margin-top: 22px;
+    padding: 16px 20px;
+    background: #f9f7f2;
+    border: 1px solid #e6e1d4;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    color: #444;
+    line-height: 1.7;
+}
+
+.esg-related i {
+    color: var(--secondary-color);
+    margin-right: 6px;
+}
+
+.esg-related a {
+    color: #8a6a1f;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.esg-disclaimer {
+    max-width: 100%;
+    margin-top: 28px;
+}
+
+/* 반응형 */
+@media (max-width: 1024px) {
+    .esg-cards-3,
+    .esg-scope-grid,
+    .esg-flow-3,
+    .esg-site-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .esg-step + .esg-step::before {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .esg-lead-card {
+        margin: 20px 0 0;
+        padding: 16px 18px;
+        font-size: 0.94rem;
+    }
+
+    .esg-cards-3,
+    .esg-scope-grid,
+    .esg-flow-3,
+    .esg-site-grid-3 {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .esg-scope-box {
+        padding: 18px 16px;
+        scroll-margin-top: 12px;
+    }
+
+    .esg-action-box .cg-verify-list li {
+        padding: 14px 14px 14px 50px;
+    }
+}
