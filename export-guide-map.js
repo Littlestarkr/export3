@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 71;
+    var MAP_VERSION = 72;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -38,6 +38,57 @@
         { v: 'd4', label: '10만 달러 이상 ~ 50만 달러 미만', short: '10만~50만 달러' },
         { v: 'd5', label: '50만 달러 이상', short: '50만 달러 이상' }
     ];
+
+    // 전국 17개 시·도 사업장 소재지 및 관할 지역신용보증재단(2026-12-05 신용보증재단중앙회 유관 사이트 기준)
+    var REGIONS = [
+        { v: 'seoul',     label: '서울특별시',       short: '서울', shinbo: '서울신용보증재단', url: 'https://www.seoulshinbo.co.kr/', nonCapital: false },
+        { v: 'gyeonggi',  label: '경기도',           short: '경기', shinbo: '경기신용보증재단', url: 'https://www.gcgf.or.kr/',        nonCapital: false },
+        { v: 'incheon',   label: '인천광역시',       short: '인천', shinbo: '인천신용보증재단', url: 'https://www.icsinbo.or.kr/',     nonCapital: false },
+        { v: 'busan',     label: '부산광역시',       short: '부산', shinbo: '부산신용보증재단', url: 'https://www.busansinbo.or.kr/',  nonCapital: true },
+        { v: 'daegu',     label: '대구광역시',       short: '대구', shinbo: '대구신용보증재단', url: 'https://www.dgsinbo.or.kr/',     nonCapital: true },
+        { v: 'gwangju',   label: '광주광역시',       short: '광주', shinbo: '광주신용보증재단', url: 'https://www.gjsinbo.or.kr/',     nonCapital: true },
+        { v: 'daejeon',   label: '대전광역시',       short: '대전', shinbo: '대전신용보증재단', url: 'https://www.sinbo.or.kr/',       nonCapital: true },
+        { v: 'ulsan',     label: '울산광역시',       short: '울산', shinbo: '울산신용보증재단', url: 'https://www.ulsanshinbo.co.kr/', nonCapital: true },
+        { v: 'sejong',    label: '세종특별자치시',   short: '세종', shinbo: '세종신용보증재단', url: 'https://www.sjsinbo.or.kr/',     nonCapital: true },
+        { v: 'gangwon',   label: '강원특별자치도',   short: '강원', shinbo: '강원신용보증재단', url: 'https://www.gwsinbo.or.kr/',     nonCapital: true },
+        { v: 'chungbuk',  label: '충청북도',         short: '충북', shinbo: '충북신용보증재단', url: 'https://www.cbsinbo.or.kr/',     nonCapital: true },
+        { v: 'chungnam',  label: '충청남도',         short: '충남', shinbo: '충남신용보증재단', url: 'https://www.cnsinbo.co.kr/',     nonCapital: true },
+        { v: 'jeonbuk',   label: '전북특별자치도',   short: '전북', shinbo: '전북신용보증재단', url: 'https://www.jbcredit.or.kr/',    nonCapital: true },
+        { v: 'jeonnam',   label: '전라남도',         short: '전남', shinbo: '전남신용보증재단', url: 'https://www.jnsinbo.or.kr/',     nonCapital: true },
+        { v: 'gyeongbuk', label: '경상북도',         short: '경북', shinbo: '경북신용보증재단', url: 'https://gbsinbo.co.kr/',         nonCapital: true },
+        { v: 'gyeongnam', label: '경상남도',         short: '경남', shinbo: '경남신용보증재단', url: 'https://www.gnsinbo.or.kr/',     nonCapital: true },
+        { v: 'jeju',      label: '제주특별자치도',   short: '제주', shinbo: '제주신용보증재단', url: 'https://jcgf.or.kr/',            nonCapital: true }
+    ];
+
+    // 주요 제도별 통상 공고 시기(수출캘린더 data/support-calendar.json 연동 표시용, 2026-12-05)
+    var CALENDAR_HINTS = {
+        'voucher':            '통상 12~1월 공고',
+        'k-domestic':         '통상 1월 공고',
+        'k-branch':           '연중 상시(차수별)',
+        'kosmes-dom':         '통상 12월 말~1월 초 공고',
+        'kosmes-glb':         '통상 12월 말~1월 초 공고',
+        'kosmes-startup':     '통상 12월 말~1월 초 공고',
+        'kosmes-growth':      '통상 12월 말~1월 초 공고',
+        'ksure-group':        '통상 1~3월 지자체 오픈',
+        'ins-support':        '통상 1~3월 집중 오픈',
+        'ksure-dplus':        '연중 상시(비대면)',
+        'ksure-plus':         '연중 상시',
+        'ksure-agri':         '연중 상시 · aT 1~2월 연계',
+        'at-ops':             '통상 1~2월 공고',
+        'at-ins':             '통상 1월 말~2월 초 공고',
+        'agri':               '통상 1~2월 공고',
+        'cert':               '통상 2·5·8·10월 공고',
+        'cert-medical':       '통상 2·5·8·10월 공고',
+        'cert-elec':          '통상 2·5·8·10월 공고',
+        'gm-kosmes':          '통상 2~3월 공고',
+        'op-semas':           '연도별 공고 확인',
+        'ip-help':            '통상 2~3월 공고',
+        'ip-desk':            '통상 2~3월 공고',
+        'rnd':                '통상 1~2월 공고',
+        'innovation-voucher': '통상 1~2월 공고',
+        'women-accel':        '통상 2~3월 공고',
+        'c-more':             '통상 2월 공고'
+    };
 
     // 애로사항(Q6) 19개 + 기타 1개
     var ISSUES = {
@@ -191,7 +242,7 @@
         s6: ['buyer', 'market', 'cert', 'fx', 'collect', 'importer', 'factoring', 'tclaim', 'fund']
     };
     var ISSUE_HELP = {
-        s0: '어디서부터 시작할지 막막하신가요? 가장 가까운 것을 골라 주세요.',
+        s0: '어디서부터 시작할지 막막하신가요? 시작 단계에서 자주 겪는 어려움부터 먼저 보여 드립니다.',
         s1: '샘플·소량 거래를 정식 거래로 키우는 단계입니다.',
         s2: '거래를 늘리며 서류·대금을 다지는 단계입니다.',
         s3: '바이어가 늘고 외상·자금 문제가 생기는 단계입니다.',
@@ -244,12 +295,12 @@
             }
         },
         {
-            id: 'q2', type: 'multi', title: '회사는 어느 쪽인가요? (복수 선택 가능)',
-            help: '창업 연차와 기업 규모는 하나씩, 우대 조건은 해당하는 것을 모두 고를 수 있습니다. 해당하는 항목만 골라도 됩니다.',
+            id: 'q2', type: 'multi', regionSelect: true, title: '회사는 어느 쪽인가요? (복수 선택 가능)',
+            help: '창업 연차와 기업 규모는 하나씩, 업종·인증·우대 조건은 해당하는 것을 모두 고를 수 있습니다. 아래에서 사업장 소재지(시·도)도 고르시면 관할 지역신보·지자체 지원까지 맞춰 안내합니다.',
             // 창업 연차·기업 규모는 같은 묶음 안에서 하나만(모순 조합 방지), 우대 조건(multi: true)은 복수 선택
             groups: [
                 { label: '창업 연차', vs: ['pre', 'startup', 'y7', 'y7p'] },
-                { label: '우대 조건 (복수 선택 가능)', multi: true, vs: PREF_VALS },
+                { label: '업종·인증·우대 조건 (복수 선택 가능)', multi: true, vs: PREF_VALS },
                 {
                     label: '기업 규모',
                     vs: ['smallbiz', 'small', 'medium', 'mid', 'large', 'etc'],
@@ -276,13 +327,13 @@
                 { v: 'restart', label: '재창업기업' },
                 { v: 'senior', label: '중장년기업' },
                 { v: 'proc_cert', label: '혁신·녹색·우수조달제품' },
-                { v: 'pref_etc', label: '기타' },
+                { v: 'pref_etc', label: '기타 우대조건(직접 입력)' },
                 { v: 'smallbiz', label: '소상공인' },
                 { v: 'small', label: '소기업(소상공인 제외)' },
                 { v: 'medium', label: '중기업' },
                 { v: 'mid', label: '중견기업' },
                 { v: 'large', label: '대기업' },
-                { v: 'etc', label: '기타' },
+                { v: 'etc', label: '기타(비영리·협동조합 등)' },
                 // 옛 결과용(2026-11-30 묶기 전 값). groups에 없어 화면에는 나오지 않는다
                 { v: 'disabled', label: '장애인기업' },
                 { v: 'social', label: '사회적기업' }
@@ -308,13 +359,13 @@
             ]
         },
         {
-            id: 'q4', type: 'multi', title: '(희망하는) 무역 거래 형태는?', help: '여러 개를 고를 수 있습니다. 원자재·상품을 들여오는 경우 \'수입\'도 골라 주세요.',
+            id: 'q4', type: 'multi', title: '(희망하는) 무역 거래 형태는?', help: '여러 개를 고를 수 있습니다. 원자재·상품을 들여오는 경우 수입도 함께 골라 주세요.',
             options: [
-                { v: 'local', label: '로컬 수출' },
+                { v: 'local', label: '로컬 수출(국내 수출업체 납품·구매확인서)' },
                 { v: 'b2c', label: 'B2C 온라인 판매' },
                 { v: 'b2b', label: '일반수출(B2B)' },
                 { v: 'relay', label: '중계무역' },
-                { v: 'import', label: '수입' },
+                { v: 'import', label: '원자재·상품 수입(수입보험 등)' },
                 { v: 'other', label: '기타' }
             ]
         },
@@ -331,19 +382,19 @@
             ]
         },
         {
-            id: 'q6', type: 'multi', title: '지금 어려운 점은 무엇인가요? (복수 선택 가능)', help: '해당하는 것을 모두 골라 주세요.', selectAll: true,
+            id: 'q6', type: 'multi', title: '지금 어려운 점은 무엇인가요? (복수 선택 가능)', help: '해당하는 것을 모두 골라 주세요.',
             options: Object.keys(ISSUES).map(function (k) { return { v: k, label: ISSUES[k] }; })
         },
         {
             id: 'q7', type: 'multi', title: '대금은 어떤 방식으로 받나요?', titlePlan: '계획 중인 대금 결제 방식은 무엇인가요?',
-            help: '여러 개를 고를 수 있습니다.', exclusive: ['unknown'],
+            help: '여러 개를 고를 수 있습니다. 아직 협의 전이면 ‘아직 모름(협의 전)’을 골라 주세요.', exclusive: ['unknown'],
             options: [
-                { v: 'prepay', label: '선수금' },
-                { v: 'lc', label: '신용장(L/C)' },
-                { v: 'collection', label: '추심방식(D/P, D/A)' },
-                { v: 'deferred', label: '외상거래(선적 후 결제)' },
-                { v: 'other', label: '기타' },
-                { v: 'unknown', label: '아직 모름', planOnly: true }
+                { v: 'prepay', label: '선수금', sub: '선적 전 미리 송금(T/T 사전결제)' },
+                { v: 'lc', label: '신용장(L/C)', sub: '바이어 은행이 대금 지급을 보증' },
+                { v: 'collection', label: '추심방식(D/P, D/A)', sub: '은행을 통해 선적서류를 넘기고 결제' },
+                { v: 'deferred', label: '외상거래(선적 후 결제)', sub: '물건을 먼저 보내고 나중에 송금(O/A·T/T 후불)' },
+                { v: 'other', label: '기타', sub: '카드·페이팔·PG 정산·혼합 결제 등' },
+                { v: 'unknown', label: '아직 모름(협의 전)', sub: '결제 조건을 아직 정하지 않은 경우', planOrNegoOnly: true }
             ]
         },
         {
@@ -361,7 +412,7 @@
 
     // 안내할 곳. ext: 새 탭
     var LINKS = {
-        'smb-strategy':{ t: '소상공인 첫수출 전략 (6단계 실전 로드맵)', u: 'global-expansion.html#smb-export-lecture', d: '하이브리드 진출 전략·HS Code/인코텀즈/적재이행등록·지재권/무역사기 차단·트라이빅/공공 B2B·범부처 5대 기관 지원사업·단계별 마스터 로드맵까지 소상공인·소기업의 첫 수출을 6단계로 정리했습니다.' },
+        'smb-strategy':{ t: '소상공인·소기업 첫수출 전략 (6단계 실전 로드맵)', u: 'global-expansion.html#smb-export-lecture', d: '하이브리드 진출 전략·HS Code/인코텀즈/적재이행등록·지재권/무역사기 차단·트라이빅/공공 B2B·범부처 5대 기관 지원사업·단계별 마스터 로드맵까지 소상공인·소기업의 첫 수출을 6단계로 정리했습니다.' },
         'c-amazon':    { t: '아마존 입점전략 (아마존 통해서 첫 수출하기)', u: 'global-expansion.html#c-amazon', d: '아마존 글로벌 셀링 4단계 핵심 프로세스(계정 생성·카테고리 승인·FBA 물류 세팅·브랜드 레지스트리), 초기 비용·B2B 도약 전략과 정부 지원사업 연계를 정리했습니다.' },
         'gm-kosmes':   { t: '글로벌 쇼핑몰 판매지원(중진공·고비즈코리아)', u: 'global-mall.html', d: '아마존·쇼피 등 글로벌 쇼핑몰 입점과 마케팅을 수행기관을 통해 지원하는 중기부·중진공(고비즈코리아) 사업입니다(중소기업 대상). 2026년 모집은 마감되었으니 다음 모집 시기는 공고 확인이 필요합니다.' },
         'c-perf':      { t: 'B2C 수출실적 인정받기 (목록통관 vs 간이수출신고)', u: 'global-expansion.html#c-perf', d: 'B2C 해외 배송을 정책자금·지원사업 신청 때 수출실적으로 인정받는 3가지 경로(관세청 정식 통관·간이수출신고 등)와 준비 순서를 정리했습니다. 일부 수치·제도는 공고 확인이 필요합니다.' },
@@ -484,8 +535,8 @@
         'kibo-pre':    { t: '기술보증기금 예비창업자 사전보증', u: 'policy-finance.html?org=kibo#kibo-menu', d: '창업 전 예비창업자의 기술사업성을 사전 평가해 창업 후 보증 지원으로 연계하는 기보 성장단계별 창업 프로그램입니다(세부 요건은 기보 원문 확인).' },
         'kibo-youth':  { t: '기술보증기금 청년창업기업 우대 프로그램', u: 'policy-finance.html?org=kibo#kibo-menu', d: '청년 기술창업기업을 위한 기보 성장단계별 창업 우대 보증 프로그램입니다(세부 요건은 기보 원문 확인).' },
         'kibo-social': { t: '기술보증기금 소셜벤처 임팩트 보증', u: 'policy-finance.html?org=kibo#kibo-menu', d: '사회적 가치와 혁신성을 갖춘 사회적기업·소셜벤처 대상 기보 우대 보증입니다(세부 요건은 기보 원문 확인).' },
-        'seoul-shinbo':{ t: '지역신용보증재단(서울신용보증재단) 보증', u: 'policy-finance.html?org=seoul#seoul-products', d: '창업·장애인·일자리/사회적·ESG·미래성장·모바일 자동심사 보증상품 안내(서울 외 지역은 소재지 신용보증재단 공고 확인).' },
-        'kita-fund':   { t: '무역협회 무역진흥자금', u: 'policy-finance.html?org=kita#kita-fund', d: '회비를 완납한 무역협회 회원사(전년도 수출실적 2천만 달러 이하) 대상 수출마케팅·수출이행 자금(최고 3억 원, 연 2.5~3.0% 고정금리).' },
+        'seoul-shinbo':{ t: '지역신용보증재단 보증 (전국 17개 재단)', u: 'policy-finance.html?org=seoul#shinbo-all', d: '사업장 소재지 관할 지역신용보증재단의 일반보증·협약보증·수출 특례보증 안내 (전국 17개 시·도 재단 바로가기 및 비대면 보증드림).' },
+        'kita-fund':   { t: '무역협회 무역진흥자금', u: 'policy-finance.html?org=kita#kita-fund', d: '회비를 완납한 무역협회 회원사(전년도 수출실적 2천만 달러 이하) 대상 수출마케팅·수출이행 자금(최고 3억 원, 연 2.5~3.0% 고정금리 · 회비 납부기간별 차등).' },
         'ksure-direct':{ t: '무보 수출신용보증(다이렉트-선적전)', u: 'policy-finance.html?org=ksure#ksure-direct', d: '매출 1억~100억 원·직수출 1만~200만 달러 미만(1만 달러 미만 시 간접수출 인정) 수출초보 중소기업용 비대면 100% 보증(한도 5천만~1억 원).' },
         'trade-sure':  { t: '무역보험공사 TRADE-SURE 컨설팅(무료)', u: 'https://ksure.or.kr/rh-kr/cntnts/i-287/web.do', ext: true, d: '연간 수출실적 US$1천만 미만 수출(예정) 중소기업에 무역·법무·회계·관세 등 1:1 맞춤형 무료 컨설팅을 기업당 총 6회 제공합니다. 신청 절차는 무보 안내를 확인하세요.' },
         // 한국은행 무역금융(2026-11-26 작가님: 모든 수출기업에 기업은행보다 앞에서 추천, 로컬 수출기업에는 내국신용장·구매확인서 안내)
@@ -577,9 +628,9 @@
             return (c.youth && c.under7 && c.sme)
                 ? '청년·창업기업이라서(최우선 추천 · 연 2.5% 고정금리)' : '';
         }},
-        { id: 'kita-fund', pri: 1, match: function (c) {
+        { id: 'kita-fund', pri: 2, match: function (c) {
             return c.sme
-                ? '수출 2천만 달러 이하 무역협회 회원사 대상(최우선 추천 · 연평균 2.75% 고정금리)' : '';
+                ? '수출 2천만 달러 이하 무역협회 회원사 대상(회비 완납 필수 · 연 2.5~3.0% 고정금리, 회비 납부기간별 차등)' : '';
         }},
 
         // ── 소상공인시장진흥공단 (소진공) ──
@@ -591,17 +642,15 @@
         }},
         { id: 'semas-general', pri: 2, match: function (c) {
             if (c.smallbiz) return c.mfg ? '' : '소상공인(제조업 아님)이라서'; // 제조업 소상공인은 소공인특화자금(2026-11-25 작가님)
-            if (c.rev === 2 && c.sme) return '매출 1억~5억 원 미만 소상공인·소기업 대상이라서';
             return '';
         }},
         { id: 'semas-retry', pri: 2, match: function (c) {
-            return (c.restart && (c.smallbiz || (!c.has2('medium') && !c.has2('mid') && !c.has2('large'))))
+            return (c.restart && (c.smallbiz || (!c.has2('small') && !c.has2('medium') && !c.has2('mid') && !c.has2('large'))))
                 ? '재도전·재창업 소상공인이라서' : '';
         }},
         { id: 'hope', pri: 2, match: function (c) {
-            if (c.restart) return '재도전·재창업 기업이라서';
-            if (c.rev === 2 && c.sme) return '매출 1억~5억 원 미만 소상공인·소기업 재기·전환 지원 대상이라서';
-            if (c.smallbiz && c.wantsFund) return '소상공인 재기·전환 지원 대상이라서';
+            if (c.smallbiz && c.restart) return '재도전·재창업 소상공인이라서';
+            if (c.smallbiz && c.wantsFund) return '소상공인 경영위기·재기·전환 지원 참고 대상이라서';
             return '';
         }},
         { id: 'semas-online', pri: 2, match: function (c) {
@@ -751,7 +800,10 @@
         }},
         { id: 'ksure-agri', pri: 2, match: function (c) {
             // 중소·중견기업 대상 제도
-            return (c.agri && c.smeOrMid) ? '농수산식품 수출(예정) 중소·중견기업이라서' : '';
+            if (!(c.agri && c.smeOrMid)) return '';
+            return c.dealFund
+                ? '농수산식품 수출(예정) 중소·중견기업이라서(첫 계약 확정·선적 전 대금미회수·검역위험 가입 검토)'
+                : '농수산식품 수출(예정) 중소·중견기업이라서';
         }},
 
         // ── 한국무역보험공사 (무보) ──
@@ -771,14 +823,25 @@
             return (c.st >= 3 && c.st <= 5 && c.sme && (c.rev === 0 || (c.rev >= 2 && c.rev <= 4)))
                 ? '매출 1억~100억 원·수출실적 1만~200만 달러 미만 수출초보 중소기업 대상이라서' : '';
         }},
-        { id: 'ksure-plus', pri: 2, match: function (c) {
-            // 2026-11-26 작가님: 로컬 수출·신용장·선수금 외의 거래면 대금 미회수 담보 보험 추천(중소·중견기업 대상 상품)
-            if (c.unpaidRisk && c.smeOrMid) return '선수금·신용장 외 결제 방식(' + c.unpaidRisk + ')이 있어 대금 미회수 위험을 담보하는 무보 보험이라서';
-            return (c.rev === 4 && c.smeOrMid) ? '매출 20억~100억 원 미만 본격 성장 중소기업(단기수출보험)이라서' : '';
-        }},
         { id: 'ksure-dplus', pri: 2, match: function (c) {
             // 다이렉트-중소Plus+는 중소기업 전용(K-SURE ON 비대면)
-            return (c.unpaidRisk && c.sme) ? '선수금·신용장 외 결제 방식(' + c.unpaidRisk + ')이 있어 대금 미회수 위험을 담보하는 무보 비대면 보험(중소기업 전용)이라서' : '';
+            if (!(c.sme && (c.unpaidRisk || c.hasAny(['collect'])))) return '';
+            var base = c.unpaidRisk
+                ? '선수금·신용장 외 결제 방식(' + c.unpaidRisk + ')이 있어 대금 미회수 위험을 담보하는 무보 비대면 보험(중소기업 전용)'
+                : "'대금을 못 받을까 걱정된다'를 골라서(수입자 신용조사 없이 비대면 간편 가입)";
+            return c.dealFund ? base + '(첫 계약 확정·선적 전 가입 검토)' : base + '이라서';
+        }},
+        { id: 'ksure-group', pri: 2, match: function (c) {
+            if (!(c.sme && c.st <= 3 && (c.unpaidRisk || c.hasAny(['collect'])))) return '';
+            var regTxt = c.region ? c.region.short + ' 지자체·유관기관' : '지자체·유관기관';
+            return regTxt + '이 보험료를 대신 지원하는 단체보험 대상이라서(수입자 신용조사 생략 · 연초 예산 조기 소진 주의' + (c.dealFund ? ' · 첫 계약 전 가입 검토' : '') + ')';
+        }},
+        { id: 'ksure-plus', pri: 2, match: function (c) {
+            // 2026-11-26 작가님: 로컬 수출·신용장·선수금 외의 거래면 대금 미회수 담보 보험 추천(중소·중견기업 대상 상품)
+            if (c.unpaidRisk && c.smeOrMid) {
+                return '선수금·신용장 외 결제 방식(' + c.unpaidRisk + ')이 있어 대금 미회수 위험을 담보하는 무보 보험' + (c.dealFund ? '(첫 계약 확정·선적 전 가입 검토)' : '이라서');
+            }
+            return (c.rev === 4 && c.smeOrMid) ? '매출 20억~100억 원 미만 본격 성장 중소기업(단기수출보험)이라서' : '';
         }},
         { id: 'fx', pri: 2, match: function (c) {
             return (c.rev === 5) ? '매출 100억 원 이상 중기업·강소기업(환변동보험 설계)이라서' : '';
@@ -1042,9 +1105,10 @@
         title: '수출계약을 준비 중인 기업을 위한 자금 안내',
         // 위 안내와 겹쳐서 아래 '조건에 맞는 정책금융' 등에서 빼는 항목
         coveredIds: ['kodit-export', 'kodit', 'kibo', 'kosmes-dom', 'kosmes-startup', 'kosmes-growth', 'semas-general', 'semas-maker', 'semas-youth', 'semas-innov', 'seoul-shinbo', 'exim-perform', 'ibk-export'],
-        // 무보 금융·보험 상품(이 구간에서 추천 제외). TRADE-SURE 무료 컨설팅·K-SIGHT 바이어 검색·국외기업 신용조사는 계약만 있는 기업에도 계속 추천한다(2026-11-24 작가님 확정).
-        excludeIds: ['guarantee', 'claim', 'claim-exempt', 'ksure-direct', 'ksure-postship', 'ksure-after', 'ksure-plus', 'ksure-dplus', 'ksure-group', 'ksure-agri', 'ksure-service', 'ins-support', 'kon', 'qna-f', 'fx', 'qna-fx', 'import-ins'],
-        excludeUrl: ['trade-insurance.html#ksure', 'org=ksure'],
+        // 무보 '수출신용보증(대출 보증)' 상품만 이 구간에서 추천 제외(2026-12-05 수정: 단기수출보험·단체보험·다이렉트-중소Plus+·농수산물패키지 등 대금 미회수 보험과
+        // TRADE-SURE 무료 컨설팅·K-SIGHT·국외기업 신용조사는 첫 계약·선적 전부터 검토할 수 있도록 제외 목록에서 풀었다).
+        excludeIds: ['guarantee', 'ksure-direct', 'ksure-postship', 'ksure-after'],
+        excludeUrl: ['trade-insurance.html#ksure-guarantee', 'org=ksure'],
         statusLabel: { ok: '가능', cond: '조건부 가능', alt: '수출 전용은 아직 불가 · 일반자금', deal: '계약서가 있으면' },
         rows: [
             { org: '신용보증기금(신보)', st: 'ok', product: '수출중소기업 종합지원보증 — 수출희망 단계', link: 'kodit-export',
@@ -1078,12 +1142,12 @@
                   { t: '청년 대표이거나 청년을 고용했다면 청년고용연계자금(한도 7천만 원)도 볼 수 있습니다.', youth: true }
               ],
               where: '소상공인정책자금 누리집 신청 → 대리대출은 은행 창구' },
-            { org: '지역신용보증재단(지역신보)', st: 'alt', stText: '수출 특례는 아직 불가 · 일반보증', product: '일반 신용보증 · 소기업·소상공인 협약보증', link: 'seoul-shinbo',
+            { org: '지역신용보증재단(전국 17개 재단)', st: 'alt', stText: '수출 특례는 지역별 확인 · 일반보증', product: '일반 신용보증 · 소기업·소상공인 협약보증', link: 'seoul-shinbo', regional: true,
               pts: [
-                  { t: '수출유망 중소기업 지원 특례보증의 일반 수출기업 트랙은 당기 또는 최근 1년 이내 수출실적이 있어야 합니다(광주신용보증재단 공고 기준, 지역마다 다를 수 있음).' },
-                  { t: '지금은 사업장 소재지 재단의 일반 신용보증이나 소기업·소상공인 협약보증으로 운전자금을 마련하세요. 한도와 신용평점 기준은 재단 공고를 확인하세요.', chk: true }
+                  { t: '지역별 수출유망 중소기업 특례보증은 지자체·재단마다 당기 또는 최근 1년 이내 수출실적 요건이 다릅니다.' },
+                  { t: '수출실적이 아직 없다면 사업장 소재지 관할 지역신용보증재단의 일반 신용보증이나 지자체 협약보증으로 운전자금을 마련하세요(비대면 신청: 보증드림).', chk: true }
               ],
-              where: '사업장 소재지 신용보증재단 지점 또는 앱' },
+              where: '사업장 소재지 관할 지역신용보증재단 지점 또는 보증드림 앱' },
             { org: '시중은행', st: 'deal', product: '무역금융(수출신용장·수출계약서 기준)', link: 'ibk-export', contract: true,
               pts: [
                   { t: '수출신용장이나 수출계약서를 근거로 원자재 구매, 제조·가공, 완제품 구매에 드는 자금을 단계별로 빌리는 은행 대출입니다.' },
@@ -1128,7 +1192,7 @@
             { t: '회사·제품 소개서와 바이어 정보(나라·회사명·거래 조건)' },
             { t: '(있으면) 수출바우처 등 선정 확인서, 특허·벤처·이노비즈 등 기술 서류' }
         ],
-        ksureNote: '무역보험공사(무보) 보증 상품은 기본적으로 수출실적 근거로 보증한도가 산출되니 수출실적이 어느 정도 쌓이면 그때 무보 보증서 활용을 고려해보세요. 다만 TRADE-SURE 무료 컨설팅·K-SIGHT 바이어 검색·국외기업 신용조사는 실적이 없어도 바로 이용할 수 있어 아래 추천에 포함했습니다.',
+        ksureNote: '무역보험공사(무보) 수출신용보증(대출 보증)은 기본적으로 수출실적 근거로 보증한도가 산출되니 실적이 쌓인 뒤 검토하세요. 반면 단기수출보험(다이렉트-중소Plus+·단체보험·중소중견Plus+·농수산물패키지 등 대금 미회수 보험)과 TRADE-SURE 무료 컨설팅·K-SIGHT·국외기업 신용조사는 첫 계약·선적 전부터 검토할 수 있어 아래 추천에 포함했습니다.',
         bigNote: '이번 건 계약금액이 10만 달러 이상이면 기관마다 한도·심사 방식이 달라질 수 있습니다. 아래 안내를 출발점으로 보시고, 금액에 맞춘 조합은 상담에서 함께 짜 드립니다.',
         negoNote: '아직 계약 전이라면, ‘계약서가 있으면’ 표시가 붙은 자금지원은 양 당사자의 서명이 완료된 뒤 신청할 수 있습니다. 보증 상담은 지금 바로 시작하셔도 됩니다.',
         disclaimer: '이 안내는 각 기관이 공개한 자료를 바탕으로 정리한 참고용이며, 보증·대출 승인을 보장하지 않습니다. \'공고 확인\' 표시가 붙은 내용은 최신 공고 원문으로 아직 확인하지 못한 것이니, 신청 전에 해당 기관에 꼭 확인하세요.'
@@ -1374,6 +1438,8 @@
         stages: STAGES,
         revenues: REVENUES,
         deals: DEALS,
+        regions: REGIONS,
+        calendarHints: CALENDAR_HINTS,
         issues: ISSUES,
         issueOrder: ISSUE_ORDER,
         issueHelp: ISSUE_HELP,
