@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 74;
+    var MAP_VERSION = 75;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -58,14 +58,6 @@
         { v: 'gyeongbuk', label: '경상북도',         short: '경북', shinbo: '경북신용보증재단', url: 'https://gbsinbo.co.kr/',         nonCapital: true },
         { v: 'gyeongnam', label: '경상남도',         short: '경남', shinbo: '경남신용보증재단', url: 'https://www.gnsinbo.or.kr/',     nonCapital: true },
         { v: 'jeju',      label: '제주특별자치도',   short: '제주', shinbo: '제주신용보증재단', url: 'https://jcgf.or.kr/',            nonCapital: true }
-    ];
-
-    // 수출 준비도 체크(Q2 선택 사항 — 부족한 항목에 따라 '이번 주 먼저 할 일' 및 도구 추천 조정, 2026-12-06)
-    var READINESS = [
-        { v: 'cat',  label: '영문 카탈로그·소개서 보유' },
-        { v: 'lang', label: '외국어(영어 등) 응대 가능' },
-        { v: 'hs',   label: 'HS코드 확정 완료' },
-        { v: 'cert', label: '수출국 필수 인증 보유' }
     ];
 
     // 주요 제도별 통상 공고 시기(수출캘린더 data/support-calendar.json 연동 표시용, 2026-12-05)
@@ -162,7 +154,7 @@
         { k: ['우수조달', '우수제품'], ids: ['pp-excellent', 'iso-cert'] },
         { k: ['직접생산', '중소기업자간', '중소기업간'], ids: ['pp-sme-mfg'] },
         { k: ['벤처나라'], ids: ['pp-venture'] },
-        { k: ['지방소재', '비수도권', '지방기업'], ids: ['pref-cond', 'seoul-shinbo', 'voucher'] },
+        { k: ['지방소재', '비수도권', '지방기업'], ids: ['pref-local', 'seoul-shinbo', 'voucher'] },
         { k: ['여성기업', '액셀러레이팅', '엑셀러레이팅'], ids: ['women-accel', 'pp-women'] },
         { k: ['채권', '팩토링', '현금화', '유동화', '네고'], ids: ['ksure-postship'] },
         { k: ['농산물', '수산물', '식품', '농식품'], ids: ['agri', 'at'] },
@@ -189,7 +181,7 @@
     var Q2_ETC_KEYWORDS = [
         { k: ['지방', '비수도권', '수도권 외', '수도권외', '지역', '글로컬', '지방소재', '지방기업', '지역특화'],
           flags: ['localBiz', 'esg'],
-          ids: ['pref-cond', 'seoul-shinbo', 'voucher', 'policy-fund', 'exim-promo'],
+          ids: ['pref-local', 'seoul-shinbo', 'voucher', 'policy-fund', 'exim-promo'],
           why: '지방소재·비수도권 기업 지역 우대·보증·수출지원 추천' },
         { k: ['소부장', '소재부품', '소재·부품', '뿌리', '부품장비'],
           flags: ['esg'],
@@ -303,8 +295,8 @@
             }
         },
         {
-            id: 'q2', type: 'multi', regionSelect: true, readinessCheck: true, title: '회사는 어느 쪽인가요? (복수 선택 가능)',
-            help: '창업 연차와 기업 규모는 하나씩, 업종·인증·우대 조건은 해당하는 것을 모두 고를 수 있습니다. 아래에서 사업장 소재지(시·도)도 고르시면 관할 지역신보·지자체 지원까지 맞춰 안내합니다.',
+            id: 'q2', type: 'multi', regionSelect: true, title: '회사는 어느 쪽인가요? (복수 선택 가능)',
+            help: '창업 연차와 기업 규모는 하나씩, 업종·인증·우대 조건은 해당하는 것을 모두 고를 수 있습니다. 아래에서 사업장 소재지(시·도)도 고르시면 관할 지역신보·지자체 지원과 비수도권 지역우대 혜택까지 맞춰 안내합니다.',
             // 창업 연차·기업 규모는 같은 묶음 안에서 하나만(모순 조합 방지), 우대 조건(multi: true)은 복수 선택
             groups: [
                 { label: '창업 연차', vs: ['pre', 'startup', 'y7', 'y7p'] },
@@ -472,6 +464,7 @@
         'policy-fund': { t: '정책자금 안내', u: 'policy-finance.html?org=kosmes', d: '기관별 정책자금의 대상·한도·금리를 정리했습니다.' },
         'pref-lab':    { t: '기업부설연구소·전담부서 우대지원', u: 'policy-finance.html#pref-lab', d: '중진공 개발기술사업화자금 연계, 기보 R&D보증, 연구인력 채용 지원, R&D 세액공제 등 기업부설연구소·연구개발전담부서 보유 기업의 금융·비금융 우대를 정리한 카드입니다.' },
         'pref-mfg':    { t: '제조업 · 수출 제조기업 우대지원', u: 'policy-finance.html#pref-mfg', d: '무보 수출패키지 우대금융·인증기업 우대, 기보·신보·수출입은행 제조·수출기업 보증, 중진공 제조업 중점지원, 소진공 소공인특화자금, KOTRA·조달청 등 제조업 우대 제도를 한 카드에 모았습니다. 수치는 기관 공고를 확인하세요.' },
+        'pref-local':  { t: '비수도권·지방 소재 기업 지역우대 혜택', u: 'policy-finance.html#pref-local', d: '서울·경기·인천 외 비수도권 기업에 적용되는 중진공 정책자금 일반 한도 확대(60억→70억), 신보 지역성장형 창업보증·이차보전, 중소기업 혁신바우처 지역 보조율 우대, TIPS 선투자 완화(1억), 지역특화 프로젝트(레전드 50+), 이노비즈·메인비즈 지방 세무조사 3년 유예 등을 정리했습니다.' },
         'pref-cond':   { t: '기업 금융 우대조건·지원제도 매칭', u: 'policy-finance.html#preferential-conditions', d: '창업·청년·여성·장애인·사회적기업·벤처·이노비즈·메인비즈·연구소 등 우대조건별 금리 인하·보증료 감면·한도 확대와 공공조달·세제·R&D 혜택을 한눈에 비교합니다.' },
         // 핵심 기업인증 · ISO 인증 (2026-11-26 작가님: 제조업에는 벤처·이노비즈·메인비즈 및 ISO 인증 추천, 비제조업에는 메인비즈 추천)
         'biz-cert':    { t: '벤처/이노비즈/메인비즈 기업인증 가이드', u: 'biz-cert.html', d: '제조·기술 중소기업이 세제 감면, 정책자금 한도·금리 우대, R&D·수출·공공입찰 가점을 확보하는 3대 핵심 기업인증(벤처·이노비즈·메인비즈)과 기업부설연구소 요건을 한눈에 비교합니다.' },
@@ -684,13 +677,17 @@
         }},
         { id: 'kosmes-startup', pri: 2, match: function (c) {
             if (!c.under7 || !c.sme) return '';
-            return c.pre ? '예비창업자(창업기반지원자금) 대상이라서' : '창업 7년 미만 중소기업이라서';
+            var loc = c.localBiz ? ' · 비수도권 일반 대출한도 70억 확대 우대' : '';
+            return c.pre ? '예비창업자(창업기반지원자금' + loc + ') 대상이라서' : '창업 7년 미만 중소기업이라서' + (loc ? '(비수도권 일반 대출한도 60억→70억 확대 우대)' : '');
         }},
         { id: 'kosmes-devtech', pri: 2, match: function (c) {
             return ((c.lab || c.venture || c.innobiz) && c.sme) ? '기술·연구소·혁신인증 보유 중소기업이라서' : '';
         }},
         { id: 'kosmes-growth', pri: 2, match: function (c) {
-            return (c.over7 && c.sme) ? '창업 7년 이상 중소기업이라서' : '';
+            if (!(c.over7 && c.sme)) return '';
+            return c.localBiz
+                ? '창업 7년 이상 비수도권 중소기업이라서(일반 대출한도 60억→70억 확대 우대)'
+                : '창업 7년 이상 중소기업이라서';
         }},
         { id: 'kosmes-smart', pri: 2, match: function (c) {
             return (c.esg && c.sme) ? '소부장·스마트공장·ESG 우대조건이라서' : '';
@@ -704,6 +701,11 @@
         }},
 
         // ── 기업 금융 우대조건 종합 매칭 ──
+        { id: 'pref-local', pri: 2, match: function (c) {
+            if (!c.localBiz) return '';
+            var regTxt = (c.region && c.region.nonCapital) ? (c.region.label + ' 소재 비수도권 기업이라서') : '비수도권·지방 소재 기업이라서';
+            return regTxt + '(중진공 한도 70억 확대 · 신보·기보 지역우대 · 혁신바우처 보조율 우대 · TIPS 선투자 1억 완화 · 레전드 50+ 등)';
+        }},
         { id: 'pref-lab', pri: 2, match: function (c) {
             return c.lab ? "우대 조건('기업부설연구소·전담부서')을 골라서" : '';
         }},
@@ -712,14 +714,15 @@
         }},
         { id: 'innovation-voucher', pri: 2, match: function (c) {
             if (!c.mfg || !c.sme) return '';
+            var locNote = c.localBiz ? ' · 비수도권·인구감소지역 보조율 추가 우대' : '';
             if (c.hasAny(['promo'])) {
-                return "제조업 중소기업 + '해외 마케팅·영문 홍보물이 없다'를 골라서(중진공 중소기업 혁신바우처 마케팅·홍보 분야 지원 · 최대 5,000만 원)";
+                return "제조업 중소기업 + '해외 마케팅·영문 홍보물이 없다'를 골라서(중진공 중소기업 혁신바우처 마케팅·홍보 분야 지원 · 최대 5,000만 원" + locNote + ')';
             }
             if (c.has2('medium') || c.rev === 5) {
-                return '제조업 중소기업이라서(일반바우처는 평균 매출 140억 이하 소기업, 중대재해예방·탄소중립 바우처는 140억 초과~1,800억 원 이하 중소기업까지 신청 가능 · 최대 5,000만 원)';
+                return '제조업 중소기업이라서(일반바우처는 평균 매출 140억 이하 소기업, 중대재해예방·탄소중립 바우처는 140억 초과~1,800억 원 이하 중소기업까지 신청 가능 · 최대 5,000만 원' + locNote + ')';
             }
             if (c.localBiz) {
-                return '제조업 중소기업(비수도권·지방소재)이라서(컨설팅·기술지원·마케팅 바우처 최대 5,000만 원 · 지역 보조율 우대 적용 가능)';
+                return '제조업 중소기업(비수도권·지방소재)이라서(컨설팅·기술지원·마케팅 바우처 최대 5,000만 원 · 비수도권·인구감소지역 보조율 추가 우대 적용 가능)';
             }
             return '제조업 중소기업이라서(일반바우처 평균 매출 140억 이하 소기업 · 탄소·중대재해 바우처 1,800억 이하 중소기업 · 최대 5,000만 원)';
         }},
@@ -729,8 +732,9 @@
 
         // ── 핵심 기업인증 · ISO 인증 (2026-11-26 작가님) ──
         { id: 'biz-cert', pri: 2, match: function (c) {
-            if (c.mfg && c.smeOrMid) return '제조업 기업이라서(벤처·이노비즈·메인비즈 3대 기업인증 및 기업부설연구소 추천)';
-            if (c.procCert && c.smeOrMid) return '혁신·녹색·우수조달제품 기업이라서(벤처·이노비즈·기업부설연구소 등 기술인증 연계로 공공조달 가점 확대 추천)';
+            var taxNote = c.localBiz ? ' · 지방 소재 이노비즈·메인비즈 세무조사 3년 유예' : '';
+            if (c.mfg && c.smeOrMid) return '제조업 기업이라서(벤처·이노비즈·메인비즈 3대 기업인증 및 기업부설연구소 추천' + taxNote + ')';
+            if (c.procCert && c.smeOrMid) return '혁신·녹색·우수조달제품 기업이라서(벤처·이노비즈·기업부설연구소 등 기술인증 연계로 공공조달 가점 확대 추천' + taxNote + ')';
             return '';
         }},
         { id: 'iso-cert', pri: 2, match: function (c) {
@@ -742,10 +746,11 @@
         }},
         { id: 'biz-cert-mainbiz', pri: 2, match: function (c) {
             if (c.mfg || !c.sme) return '';
-            if (c.mainbiz) return '비제조업 중소기업(메인비즈 보유 · 연장 및 우대 혜택 확인)이라서';
+            var taxNote = c.localBiz ? ' · 지방 소재 정기 세무조사 3년 유예(수도권 2년)' : '';
+            if (c.mainbiz) return '비제조업 중소기업(메인비즈 보유 · 연장 및 우대 혜택 확인' + taxNote + ')이라서';
             return c.under3
-                ? '비제조업 중소기업이라서(경영혁신형 메인비즈 인증 추천 · 업력 3년 이상 취득 가능)'
-                : '비제조업 중소기업이라서(경영혁신형 메인비즈 인증 추천)';
+                ? '비제조업 중소기업이라서(경영혁신형 메인비즈 인증 추천 · 업력 3년 이상 취득 가능' + taxNote + ')'
+                : '비제조업 중소기업이라서(경영혁신형 메인비즈 인증 추천' + taxNote + ')';
         }},
 
         // ── 공공조달 우대지원 · 여성기업 글로벌 액셀러레이팅 (2026-11-26 작가님) ──
@@ -906,6 +911,11 @@
         }},
         { id: 'kodit-startup', pri: 2, match: function (c) {
             if (!c.under7 || !c.sme) return '';
+            if (c.localBiz) {
+                return c.pre
+                    ? '비수도권 예비창업자라서(신보 예비창업·지역성장형 창업보증 보증비율 90~95% · 보증료 0.2~0.3%p 인하)'
+                    : '비수도권 창업 7년 미만 중소기업이라서(신보 지역성장형: 지역정착·지역확장·지역활력 창업보증 보증비율 90~95% · 보증료 0.2~0.3%p 인하)';
+            }
             return c.pre ? '예비창업자(예비창업·창업단계 보증) 대상이라서' : '창업 7년 미만 중소기업이라서';
         }},
         { id: 'kodit-youth', pri: 2, match: function (c) {
@@ -962,8 +972,12 @@
             return (c.social && c.sme) ? '사회적기업·소셜벤처 우대조건(기보 소셜벤처 임팩트 보증)이라서' : '';
         }},
 
-        // ── 지역신용보증재단 (서울신용보증재단) ──
+        // ── 지역신용보증재단 (전국 17개 지역신보) ──
         { id: 'seoul-shinbo', pri: 2, match: function (c) {
+            var regNonCap = c.region && c.region.nonCapital;
+            if (regNonCap && (c.smallbiz || c.disabled || c.social || c.has2('small') || c.under7 || c.esg || (c.rev === 2 && c.sme))) {
+                return c.region.label + ' 소재 비수도권 기업이라서(' + c.region.shinbo + ' 지자체 협약보증·이차보전·수출 특례보증 확인)';
+            }
             if (c.smallbiz || c.disabled || c.social) return '소상공인·장애인·사회적기업 보증 대상이라서';
             if (c.rev === 2 && c.sme) return '매출 1억~5억 원 미만 소상공인·소기업 지역신용보증 대상이라서';
             if (c.has2('small') || c.under7 || c.esg) return '소기업·창업·ESG 기업 지역신용보증 검토 대상이라서';
@@ -1081,10 +1095,12 @@
             return '';
         }},
         { id: 'rnd', pri: 2, match: function (c) {
-            if (c.pre) return '예비창업자(예비창업패키지·창업지원사업)라서';
-            if (c.rev === 1) return c.noRev ? '매출 없음 초기 기업(창업지원사업)이라서' : '매출 1억 원 미만 초기 기업(창업지원사업)이라서';
-            if (c.rev === 3 && c.sme) return '매출 5억~20억 원 미만 성장 초입 소기업(디딤돌 R&D 자격 구간)이라서';
+            var tipsNote = c.localBiz ? ' · TIPS 비수도권 선투자 요건 완화(수도권 2억→1억 이상) 및 R&D 우대 가점' : '';
+            if (c.pre) return '예비창업자(예비창업패키지·창업지원사업' + tipsNote + ')라서';
+            if (c.rev === 1) return (c.noRev ? '매출 없음 초기 기업(창업지원사업' : '매출 1억 원 미만 초기 기업(창업지원사업') + tipsNote + ')이라서';
+            if (c.rev === 3 && c.sme) return '매출 5억~20억 원 미만 성장 초입 소기업(디딤돌 R&D 자격 구간' + tipsNote + ')이라서';
             if (!c.under7) return '';
+            if (c.localBiz && c.sme) return '비수도권 창업 7년 이내 중소기업이라서(TIPS 선투자 1억 이상 완화 · 비수도권 R&D·연구인력 우대 가점)';
             if (c.hasAny(['support', 'fund', 'need:fund'])) return c.whyTags(['support', 'fund', 'need:fund']);
             if (c.venture || c.lab || c.youth) return '창업 7년 이내·기술/청년 기업이라서';
             return '';
@@ -1489,7 +1505,6 @@
         revenues: REVENUES,
         deals: DEALS,
         regions: REGIONS,
-        readiness: READINESS,
         calendarHints: CALENDAR_HINTS,
         issues: ISSUES,
         issueOrder: ISSUE_ORDER,

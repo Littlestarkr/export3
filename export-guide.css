@@ -1339,14 +1339,138 @@ body.eg-res-open .eg-faq-section { display: none; }
     .eg-reg-select { max-width: 100%; }
 }
 
-/* Q2 수출 준비도 체크 (선택) */
-.eg-ready-box { margin-top: 14px; padding: 14px 16px; border: 1px dashed #cbd5e1; border-radius: 10px; background: #f8fafc; }
-.eg-ready-label { display: block; font-size: 0.9rem; font-weight: 700; color: #0d1e38; margin-bottom: 8px; }
-.eg-ready-label small { font-weight: 400; color: #64748b; }
-.eg-ready-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.eg-ready-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1.5px solid #cbd5e1; background: #fff; color: #334155; font-family: inherit; font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: all 0.16s ease; }
-.eg-ready-chip:hover { border-color: #c5a059; }
-.eg-ready-chip.is-on { background: #0d1e38; border-color: #0d1e38; color: #fff; font-weight: 600; }
+/* Q2 비수도권 선택 안내 힌트 */
+.eg-reg-hint {
+    margin: 9px 0 0;
+    padding: 8px 11px;
+    border-radius: 8px;
+    background: #fdf9ef;
+    border: 1px solid #e7d5a5;
+    color: #5b4312;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    font-weight: 500;
+}
+.eg-reg-hint[hidden] { display: none; }
+
+/* 결과 화면 비수도권 지역우대 혜택 상자 */
+.eg-local {
+    margin: 18px 0 20px;
+    padding: 18px 20px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #fdfaf2 0%, #f9f4e6 100%);
+    border: 1.5px solid #e2cc92;
+}
+.eg-local[hidden] { display: none; }
+.eg-local-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+.eg-local-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--primary-color, #0d1e38);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.eg-local-title i { color: #b5892a; }
+.eg-local-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #0d1e38;
+    color: #f6e3a8;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+.eg-local-intro {
+    margin: 0 0 12px;
+    font-size: 0.88rem;
+    color: #475569;
+    line-height: 1.55;
+}
+.eg-local-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+}
+.eg-local-item {
+    background: #fff;
+    border: 1px solid #eadbb4;
+    border-radius: 10px;
+    padding: 12px 14px;
+}
+.eg-local-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    margin-bottom: 5px;
+}
+.eg-local-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #eef4fc;
+    color: #1a3a6c;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.eg-local-name {
+    font-size: 0.94rem;
+    color: #0d1e38;
+    line-height: 1.4;
+}
+.eg-local-desc {
+    margin: 0 0 7px;
+    font-size: 0.86rem;
+    color: #334155;
+    line-height: 1.55;
+}
+.eg-local-go {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #1a3a6c;
+    text-decoration: none;
+}
+.eg-local-go:hover { color: #8a6a1f; text-decoration: underline; }
+.eg-local-foot {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed #e0cb93;
+    text-align: right;
+}
+.eg-local-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #0d1e38;
+    text-decoration: none;
+}
+.eg-local-all:hover { color: #8a6a1f; text-decoration: underline; }
+@media (max-width: 768px) {
+    .eg-local { padding: 14px 13px; }
+    .eg-local-item { padding: 11px 12px; }
+    .eg-local-foot { text-align: left; }
+}
+@media print {
+    .eg-local { background: #fff; border: 1px solid #cbd5e1; break-inside: avoid; }
+    .eg-local-item { break-inside: avoid; }
+}
 
 /* 결과 화면 바로 쓰는 실무 도구 바 */
 .eg-tools-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 14px 0 18px; padding: 12px 14px; border-radius: 10px; background: #f8fafc; border: 1px solid #dbe2ec; }
