@@ -39,12 +39,13 @@
  */
 
 var SHEET_NAME = 'Responses';
-var HEAD = ['접수번호', '저장시각', '수출실적', '진행거래', '연차·규모', '품목', '수출형태', '시장', '어려운점', '결제방식', '필요', '추천', '매핑버전', '상담이동', '상태', '어려운점_기타', '매출실적', '이번건_계약금액', '소재지'];
+var HEAD = ['접수번호', '저장시각', '수출실적', '진행거래', '연차·규모', '품목', '수출형태', '시장', '어려운점', '결제방식', '필요', '추천', '매핑버전', '상담이동', '상태', '어려운점_기타', '매출실적', '이번건_계약금액', '소재지', '수출준비도'];
 var COL_CONTACT = 14;
 var COL_ETC = 16;   // 2026-11-22 맨 끝에 추가: 기존 열(상담이동 14·상태 15) 위치는 그대로
 var COL_REV = 17;   // 2026-11-23 맨 끝에 추가: 전년도 매출실적 5단계(기존 열 위치 유지)
 var COL_DEAL = 18;  // 2026-11-24 맨 끝(R열)에 추가: 진행 거래 계약금액 5구간. 그 전 행은 빈칸
 var COL_REG = 19;   // 2026-12-05 맨 끝(S열)에 추가: 사업장 소재지(17개 시·도, 선택). 그 전 행은 빈칸
+var COL_READY = 20; // 2026-12-06 맨 끝(T열)에 추가: 수출 준비도(선택). 그 전 행은 빈칸
 var MAX_TOTAL = 2000;
 var BURST = 30;   // 1분 동안 이보다 많이 들어오면 '검토대기'
 
@@ -64,6 +65,7 @@ var L = {
   q1c: { d1: '1천 달러 미만', d2: '1천~1만 달러 미만', d3: '1만~10만 달러 미만', d4: '10만~50만 달러 미만', d5: '50만 달러 이상' },
   q2: { pre: '예비창업자', startup: '창업 3년 이내', y7: '3년 초과~7년 이내', y7p: '7년 초과', youth: '청년기업(만 39세 이하)', women: '여성기업', dis_social: '장애인·사회적기업', disabled: '장애인기업', social: '사회적기업', venture: '벤처기업', innobiz: '이노비즈', mainbiz: '메인비즈', lab: '기업부설연구소·전담부서', mfg: '제조업', restart: '재창업기업', senior: '중장년기업', proc_cert: '혁신·녹색·우수조달제품', pref_etc: '우대조건 기타', esg_local: '소부장·ESG·비수도권 등', smallbiz: '소상공인', small: '소기업(소상공인 제외)', medium: '중기업', mid: '중견기업', large: '대기업', etc: '기타' },
   q2reg: { seoul: '서울', gyeonggi: '경기', incheon: '인천', busan: '부산', daegu: '대구', gwangju: '광주', daejeon: '대전', ulsan: '울산', sejong: '세종', gangwon: '강원', chungbuk: '충북', chungnam: '충남', jeonbuk: '전북', jeonnam: '전남', gyeongbuk: '경북', gyeongnam: '경남', jeju: '제주' },
+  q2ready: { cat: '영문 카탈로그·소개서', lang: '외국어 응대', hs: 'HS코드 확정', cert: '수출국 인증 보유' },
   q3: { cosmetic: '화장품·뷰티', agri: '농수산·가공식품', fashion: '패션·의류·섬유', living: '생활·리빙·일반소비재', medical: '의료기기·바이오·헬스케어', electronics: '전기·전자·IT기기', machinery: '기계·장비·산업설비', materials: '소재·부품·화학', service: '서비스·SW·콘텐츠', etc: '기타', consumer: '생활·패션·일반소비재', industrial: '기계·장비·소재·부품' },
   q4: { local: '로컬 수출', b2c: 'B2C 온라인 판매', b2b: '일반수출(B2B)', relay: '중계무역', import: '수입', other: '기타' },
   q5: { undecided: '미정', cnjp: '중국·일본', sea: '동남아', na: '미국·캐나다', eu: '유럽', mea: '중동·아프리카', other: '그 밖의 지역' },
@@ -852,7 +854,8 @@ function doPost(e) {
       String(p.q6 || '').split(',').indexOf('etc') >= 0 ? text_(p.q6etc) : '',
       one_('q1r', p.q1r),
       (p.q1b === 'nego' || p.q1b === 'order') ? one_('q1c', p.q1c) : '',
-      one_('q2reg', p.q2reg)
+      one_('q2reg', p.q2reg),
+      many_('q2ready', p.q2ready)
     ]);
     return json_({ result: 'success' });
   } finally {

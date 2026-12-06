@@ -444,6 +444,39 @@
                     regBox.appendChild(regSel);
                     box.appendChild(regBox);
                 }
+                if (q.readinessCheck && (M.readiness || []).length) {
+                    var rdBox = el('div', 'eg-ready-box');
+                    var rdLab = el('span', 'eg-ready-label');
+                    rdLab.appendChild(document.createTextNode('현재 수출 준비 현황 '));
+                    rdLab.appendChild(el('small', null, '선택 사항 · 이미 갖춘 항목만 누르시면 부족한 부분부터 첫 할 일에 맞춰 드립니다'));
+                    var rdChips = el('div', 'eg-ready-chips');
+                    rdChips.id = 'egReadiness';
+                    M.readiness.forEach(function (rd) {
+                        var cur = arr(a.q2ready);
+                        var isOn = cur.indexOf(rd.v) >= 0;
+                        var cb = el('button', 'eg-ready-chip' + (isOn ? ' is-on' : ''));
+                        cb.type = 'button';
+                        cb.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+                        cb.setAttribute('data-ready', rd.v);
+                        cb.textContent = (isOn ? '✓ ' : '') + rd.label;
+                        cb.addEventListener('click', function () {
+                            var list = arr(a.q2ready).slice();
+                            var idx = list.indexOf(rd.v);
+                            if (idx >= 0) list.splice(idx, 1);
+                            else list.push(rd.v);
+                            a.q2ready = list;
+                            a.q2readyTouched = true;
+                            var nowOn = idx < 0;
+                            cb.classList.toggle('is-on', nowOn);
+                            cb.setAttribute('aria-pressed', nowOn ? 'true' : 'false');
+                            cb.textContent = (nowOn ? '✓ ' : '') + rd.label;
+                        });
+                        rdChips.appendChild(cb);
+                    });
+                    rdBox.appendChild(rdLab);
+                    rdBox.appendChild(rdChips);
+                    box.appendChild(rdBox);
+                }
             } else {
                 opts.forEach(function (o) { box.appendChild(optBtn(q, o)); });
             }
@@ -2264,7 +2297,19 @@
             pushTodo('K-SIGHT·트라이빅으로 타깃 바이어 발굴', '무료 공공 무역데이터와 B2B 플랫폼으로 유망 바이어 리스트부터 확보하세요.', 'buyer');
         }
 
-        // 3) 품목·지역·지원사업 1건
+        // 3) 수출 준비도 보완(초보·준비 단계이거나 준비도 항목을 체크한 경우) > 품목·지역·지원사업 1건
+        var rdList = arr(a.q2ready);
+        var checkReady = !!a.q2readyTouched || (stageIdx(a.q1) === 0 && a.q1b === 'prep');
+        var hasRd = function (v) { return rdList.indexOf(v) >= 0; };
+        if (todos.length < 3 && checkReady) {
+            if (!hasRd('hs') && M.links['export-calc']) {
+                pushTodo('HS코드 확정 및 FOB·CIF 수출 단가 산정', 'HS코드가 확정되어야 관세율·인증을 알 수 있고, 단가 계산기로 FOB·CIF 견적을 미리 뽑아 두어야 바이어 문의에 즉시 답할 수 있습니다.', 'export-calc', 'export-tools.html#calc', '수출 단가 계산기 열기');
+            } else if ((!hasRd('cat') || !hasRd('lang')) && M.links['export-mail']) {
+                pushTodo('영문 소개서·바이어 첫 문의 메일 준비', '영문 카탈로그·소개서(수출바우처 활용 가능)와 바로 복사해 쓰는 영문 바이어 메일 템플릿을 먼저 챙겨 두세요.', 'export-mail', 'export-tools.html#mail', '영문 바이어 메일 템플릿 보기');
+            } else if (!hasRd('cert') && (hasItem('agri') || hasItem('cosmetic') || hasItem('medical')) && M.links.cert) {
+                pushTodo('수출국 필수 해외인증 사전 조회', '식품·화장품·의료기기는 필수 인증 없이는 통관이 막히므로 선적·계약 전에 해외인증 조회 가이드부터 확인하세요.', 'cert', 'cert-guide.html', '해외인증 조회 가이드 보기');
+            }
+        }
         if (todos.length < 3 && hasItem('agri') && M.links['at-ops']) {
             pushTodo('aT 농식품 지원사업 vs 수출바우처 비교', '농식품 기업은 aT 농식품글로벌성장패키지(국고 90%)와 수출바우처가 중복 불가하므로 유리한 쪽을 고르세요.', 'at-ops', '', 'aT 농식품 자금·지원 보기');
         }
@@ -2675,6 +2720,7 @@
         body.set('q1c', dealObj() ? a.q1c : '');   // 진행 거래 계약금액(2026-11-24, 시트 18열 R)
         body.set('q2', arr(a.q2).join(',')); body.set('q3', items().join(','));
         if (a.q2reg) body.set('q2reg', a.q2reg);
+        if (arr(a.q2ready).length) body.set('q2ready', arr(a.q2ready).join(','));
         if (has2('pref_etc') && q2EtcValue()) body.set('q2etc', q2EtcValue());
         body.set('q4', arr(a.q4).join(',')); body.set('q5', arr(a.q5).join(','));
         body.set('q6', arr(a.q6).join(','));

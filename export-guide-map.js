@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 72;
+    var MAP_VERSION = 73;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -58,6 +58,14 @@
         { v: 'gyeongbuk', label: '경상북도',         short: '경북', shinbo: '경북신용보증재단', url: 'https://gbsinbo.co.kr/',         nonCapital: true },
         { v: 'gyeongnam', label: '경상남도',         short: '경남', shinbo: '경남신용보증재단', url: 'https://www.gnsinbo.or.kr/',     nonCapital: true },
         { v: 'jeju',      label: '제주특별자치도',   short: '제주', shinbo: '제주신용보증재단', url: 'https://jcgf.or.kr/',            nonCapital: true }
+    ];
+
+    // 수출 준비도 체크(Q2 선택 사항 — 부족한 항목에 따라 '이번 주 먼저 할 일' 및 도구 추천 조정, 2026-12-06)
+    var READINESS = [
+        { v: 'cat',  label: '영문 카탈로그·소개서 보유' },
+        { v: 'lang', label: '외국어(영어 등) 응대 가능' },
+        { v: 'hs',   label: 'HS코드 확정 완료' },
+        { v: 'cert', label: '수출국 필수 인증 보유' }
     ];
 
     // 주요 제도별 통상 공고 시기(수출캘린더 data/support-calendar.json 연동 표시용, 2026-12-05)
@@ -295,7 +303,7 @@
             }
         },
         {
-            id: 'q2', type: 'multi', regionSelect: true, title: '회사는 어느 쪽인가요? (복수 선택 가능)',
+            id: 'q2', type: 'multi', regionSelect: true, readinessCheck: true, title: '회사는 어느 쪽인가요? (복수 선택 가능)',
             help: '창업 연차와 기업 규모는 하나씩, 업종·인증·우대 조건은 해당하는 것을 모두 고를 수 있습니다. 아래에서 사업장 소재지(시·도)도 고르시면 관할 지역신보·지자체 지원까지 맞춰 안내합니다.',
             // 창업 연차·기업 규모는 같은 묶음 안에서 하나만(모순 조합 방지), 우대 조건(multi: true)은 복수 선택
             groups: [
@@ -493,6 +501,9 @@
         'exim-growth': { t: '수출입은행 수출성장자금', u: 'policy-finance.html?org=exim#exim-growth', d: '과거 수출실적(또는 원부자재 공급실적) 범위 내 수출 운전자금 일괄 지원(중소 350억~500억, 중견 500억~800억 원 이내).' },
         'exim-perform':{ t: '수출입은행 수출이행자금', u: 'policy-finance.html?org=exim#exim-perform', d: '수출계약별 제작이행~대금회수 자금((계약금액-기수령액)×90% 이내). 대·중견·중소기업 모두 이용 가능.' },
         'lawsearch':   { t: '법령 길잡이', u: 'https://www.littlestar.co.kr/lawsearch/', ext: true, d: '대외무역법·관세법 등 수출 관련 법령을 쉽게 찾아봅니다.' },
+        'export-calc': { t: '수출 단가 계산기 (FOB·CIF 견적)', u: 'export-tools.html#calc', d: '원가·마진·국내물류비·통관비·국제운임·적하보험료를 넣어 EXW·FOB·CFR·CIF 견적 단가를 자동 계산합니다.' },
+        'export-mail': { t: '영문 바이어 메일 템플릿 5종', u: 'export-tools.html#mail', d: '첫 문의 답장·샘플 발송·PI 송부·선적 통지·대금 확인 요청 영문 메일과 국문 해석을 바로 복사해 쓰세요.' },
+        'export-glossary': { t: '초보용 수출 용어사전 (32개 핵심 용어)', u: 'export-tools.html#glossary', d: 'L/C·D/A·D/P·FOB·CIF·적재이행·구매확인서·간이수출신고 등 초보 수출기업 필수 용어를 쉽게 풀었습니다.' },
         'customs':     { t: '통관·FTA·원산지증명(C/O)·전략물자 안내', u: 'global-expansion.html#customs', d: '관세청 유니패스(수출입 통관·HS코드 품목분류), FTA강국 KOREA(협정별 관세율·원산지증명 C/O 활용), Trade NAVI(품목별 관세·규제), uTradeHub·전략물자(YesTrade)를 안내합니다.' },
         'fta-portal':  { t: 'FTA강국 KOREA (협정별 관세혜택·원산지증명 C/O 안내)', u: 'https://www.fta.go.kr', ext: true, d: '정부 FTA 종합 포털입니다. 수출국별 체결 FTA 현황, HS코드별 협정관세율, 원산지 결정기준 및 원산지증명서(C/O) 발급·활용 절차를 확인할 수 있습니다.' },
         'trade-navi':  { t: 'Trade NAVI (국가·HS코드별 관세율·FTA·규제 조회)', u: 'https://kita.net/tradeNavi/tariffRegulation/main.do', ext: true, d: '한국무역협회 Trade NAVI에서 수출 대상국의 품목(HS코드)별 기본·FTA 협정 관세율, 원산지 기준과 통관·비관세 규제를 조회합니다.' },
@@ -1439,6 +1450,7 @@
         revenues: REVENUES,
         deals: DEALS,
         regions: REGIONS,
+        readiness: READINESS,
         calendarHints: CALENDAR_HINTS,
         issues: ISSUES,
         issueOrder: ISSUE_ORDER,
