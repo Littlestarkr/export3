@@ -846,6 +846,10 @@ html {
 .ti-steps li { background: #fff; border: 1px solid #e6e1d4; border-top: 3px solid var(--gold, #c5a059); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 6px; font-size: 0.92rem; line-height: 1.5; color: #444; }
 .ti-steps strong { color: var(--navy, #0d1e38); font-size: 1rem; }
 .ti-steps li::before { counter-increment: tistep; content: counter(tistep); width: 26px; flex: none; height: 26px; border-radius: 50%; background: var(--navy, #0d1e38); color: #fff; font-size: 0.8rem; display: inline-flex; align-items: center; justify-content: center; }
+.ti-step-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.ti-step-link { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border: 1px solid #d6deeb; border-radius: 999px; background: #f6f8fc; color: var(--navy, #0d1e38); font-size: 0.85rem; font-weight: 500; line-height: 1.35; text-decoration: none; transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+.ti-step-link:hover, .ti-step-link:focus-visible { background: var(--navy, #0d1e38); border-color: var(--navy, #0d1e38); color: #fff; }
+.ti-step-link .pf-ext { font-size: 0.72em; opacity: 0.72; }
 .pf-kon { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; background: #fff; border: 1px solid #e6e1d4; border-left: 4px solid var(--gold, #c5a059); border-radius: 8px; padding: 22px 24px; }
 .pf-kon h6 { margin: 0 0 6px; font-size: 1.1rem; color: var(--navy, #0d1e38); }
 .pf-kon p { margin: 0; color: #555; }
