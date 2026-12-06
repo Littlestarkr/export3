@@ -3,7 +3,25 @@
     'use strict';
     function reduceMotion() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
 
+    var returnScrollY = null;
+
+    function restoreScrollY(y) {
+        var de = document.documentElement;
+        function apply() {
+            de.style.scrollBehavior = 'auto';
+            window.scrollTo(0, y);
+            de.style.scrollBehavior = '';
+        }
+        apply();
+        requestAnimationFrame(apply);
+        setTimeout(apply, 60);
+    }
+
     function goBack() {
+        if (history.state && history.state.pfReturn) {
+            history.back();
+            return;
+        }
         var sameSite = false;
         try { sameSite = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
         if (sameSite && history.length > 1) {
@@ -73,16 +91,60 @@
         setTimeout(stop, 2000);
     })();
 
-    // 페이지 안 이동은 history 항목을 쌓지 않아서, '이전 화면'이 항상 직전 페이지로 간다
+    // 페이지 안 이동은 기본적으로 history 항목을 쌓지 않아 '이전 화면'이 직전 페이지로 간다.
+    // 단, data-back-return 속성이 붙은 링크(예: 단계별 도표 버튼)는 history를 1단계 쌓아
+    // '이전 화면'·브라우저 뒤로가기로 방금 보던 위치로 바로 돌아올 수 있게 한다.
     document.addEventListener('click', function (e) {
         var a = e.target.closest && e.target.closest('a[href^="#"]');
         if (!a || a.getAttribute('href').length < 2) return;
-        var t = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+        var href = a.getAttribute('href');
+        var t = document.getElementById(decodeURIComponent(href.slice(1)));
         if (!t || t.hidden) return;
         e.preventDefault();
+        if (a.hasAttribute('data-back-return')) {
+            var y = window.scrollY;
+            returnScrollY = y;
+            try {
+                if (history.state && history.state.pfReturn) {
+                    history.replaceState({ pfReturn: true }, '', href);
+                } else {
+                    var prev = {};
+                    if (history.state && typeof history.state === 'object') {
+                        Object.keys(history.state).forEach(function (k) { prev[k] = history.state[k]; });
+                    }
+                    prev.pfScrollY = y;
+                    history.replaceState(prev, '', location.href);
+                    history.pushState({ pfReturn: true }, '', href);
+                }
+            } catch (err) {}
+        } else {
+            try { history.replaceState(history.state, '', href); } catch (err) {}
+        }
         t.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
         if (a.classList.contains('skip-link')) { try { t.focus({ preventScroll: true }); } catch (err) {} }
-        try { history.replaceState(history.state, '', a.getAttribute('href')); } catch (err) {}
+    });
+
+    window.addEventListener('popstate', function (e) {
+        var st = e.state;
+        if (st && st.pfReturn) {
+            if (location.hash.length > 1) {
+                var id;
+                try { id = decodeURIComponent(location.hash.slice(1)); } catch (err) { return; }
+                var t = document.getElementById(id);
+                if (t && !t.hidden) {
+                    var de = document.documentElement;
+                    de.style.scrollBehavior = 'auto';
+                    t.scrollIntoView();
+                    de.style.scrollBehavior = '';
+                }
+            }
+            return;
+        }
+        var y = (returnScrollY !== null) ? returnScrollY : (st && typeof st.pfScrollY === 'number' ? st.pfScrollY : null);
+        if (y !== null) {
+            returnScrollY = null;
+            restoreScrollY(y);
+        }
     });
 })();
 
