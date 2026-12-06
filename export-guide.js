@@ -424,7 +424,7 @@
                     var regLab = el('label', 'eg-reg-label');
                     regLab.setAttribute('for', 'egRegion');
                     regLab.appendChild(document.createTextNode('사업장 소재지 (시·도) '));
-                    regLab.appendChild(el('small', null, '선택 사항 · 관할 지역신보·지자체 단체보험 매칭'));
+                    regLab.appendChild(el('small', null, '선택 사항 · 관할 지역신보·지자체 단체보험·비수도권 지역우대 매칭'));
                     var regSel = el('select', 'eg-reg-select');
                     regSel.id = 'egRegion';
                     var defOpt = el('option', null, '선택 안 함 (전국 공통 안내)');
@@ -435,47 +435,29 @@
                         op.value = rg.v;
                         regSel.appendChild(op);
                     });
+                    var regHint = el('p', 'eg-reg-hint');
+                    regHint.id = 'egRegHint';
+                    function syncRegHint() {
+                        var curRg = regionObj(regSel.value);
+                        if (curRg && curRg.nonCapital) {
+                            regHint.textContent = '✓ ' + curRg.label + ' (비수도권) — 결과에서 중진공 한도 확대(60억→70억)·신보 지역성장형 보증·혁신바우처 보조율 우대·TIPS 선투자 완화 등 지역우대 혜택도 함께 추천합니다.';
+                            regHint.hidden = false;
+                        } else {
+                            regHint.textContent = '';
+                            regHint.hidden = true;
+                        }
+                    }
                     regSel.value = a.q2reg || '';
+                    syncRegHint();
                     regSel.addEventListener('change', function () {
                         if (this.value) a.q2reg = this.value;
                         else delete a.q2reg;
+                        syncRegHint();
                     });
                     regBox.appendChild(regLab);
                     regBox.appendChild(regSel);
+                    regBox.appendChild(regHint);
                     box.appendChild(regBox);
-                }
-                if (q.readinessCheck && (M.readiness || []).length) {
-                    var rdBox = el('div', 'eg-ready-box');
-                    var rdLab = el('span', 'eg-ready-label');
-                    rdLab.appendChild(document.createTextNode('현재 수출 준비 현황 '));
-                    rdLab.appendChild(el('small', null, '선택 사항 · 이미 갖춘 항목만 누르시면 부족한 부분부터 첫 할 일에 맞춰 드립니다'));
-                    var rdChips = el('div', 'eg-ready-chips');
-                    rdChips.id = 'egReadiness';
-                    M.readiness.forEach(function (rd) {
-                        var cur = arr(a.q2ready);
-                        var isOn = cur.indexOf(rd.v) >= 0;
-                        var cb = el('button', 'eg-ready-chip' + (isOn ? ' is-on' : ''));
-                        cb.type = 'button';
-                        cb.setAttribute('aria-pressed', isOn ? 'true' : 'false');
-                        cb.setAttribute('data-ready', rd.v);
-                        cb.textContent = (isOn ? '✓ ' : '') + rd.label;
-                        cb.addEventListener('click', function () {
-                            var list = arr(a.q2ready).slice();
-                            var idx = list.indexOf(rd.v);
-                            if (idx >= 0) list.splice(idx, 1);
-                            else list.push(rd.v);
-                            a.q2ready = list;
-                            a.q2readyTouched = true;
-                            var nowOn = idx < 0;
-                            cb.classList.toggle('is-on', nowOn);
-                            cb.setAttribute('aria-pressed', nowOn ? 'true' : 'false');
-                            cb.textContent = (nowOn ? '✓ ' : '') + rd.label;
-                        });
-                        rdChips.appendChild(cb);
-                    });
-                    rdBox.appendChild(rdLab);
-                    rdBox.appendChild(rdChips);
-                    box.appendChild(rdBox);
                 }
             } else {
                 opts.forEach(function (o) { box.appendChild(optBtn(q, o)); });
@@ -1159,6 +1141,7 @@
             if (id === 'guarantee') return (ctx.rev === 4 && ctx.wantsFund) ? 81 : 69;
             if (id === 'credit') return (ctx.issues.indexOf('importer') >= 0 || ctx.dealFund || (ctx.st === 0 && ctx.directExport) || wantsIns) ? 91 : 80;
             if (id === 'ksight') return (ctx.dealFund || (ctx.st === 0 && ctx.directExport)) ? 82 : 65;
+            if (id === 'pref-local') return ctx.wantsFund ? 78 : 74;
             if (id === 'pref-lab' || id === 'pref-mfg' || id === 'pref-cond') return ctx.wantsFund ? 74 : 68;
             if (id === 'hope') return ctx.restart ? 82 : 50;
             if (id.indexOf('ibk-') === 0) return 56;
@@ -1201,6 +1184,7 @@
             progs: progs,
             progTiers: { core: coreProgs, sub: subProgs, ref: refProgs },
             more: moreIds.map(function (id) { return { id: id, why: why(id) }; }),
+            localBiz: !!ctx.localBiz,
             consultTop: consultTop,
             urgentConsult: urgentConsult,
             etcNoMatch: etcNoMatch
@@ -1287,7 +1271,7 @@
         if (dealObj()) s1 += ' / 이번 건 계약금액: ' + dealObj().label;
         L.push(s1);
         if (a.q1r) L.push('매출실적(최근 1년 또는 전년도): ' + label('q1r', a.q1r));
-        if (rg) L.push('사업장 소재지: ' + rg.label + ' (' + rg.shinbo + ')');
+        if (rg) L.push('사업장 소재지: ' + rg.label + ' (' + rg.shinbo + (rg.nonCapital ? ' · 비수도권 지역우대 대상' : '') + ')');
         if (dealFundOn()) L.push('안내: 수출실적 0 + 수출계약 보유 기업 자금 안내 대상(무보 보증 제외·단기수출보험 포함, ' + (has2('smallbiz') ? '소상공인 경로' : '일반 중소기업 경로') + ')');
         L.push('거래 형태(희망 포함): ' + (listLabels('q4', a.q4) || '-'));
         L.push('창업 연차·우대 조건·규모: ' + (listLabels('q2', Array.isArray(a.q2) ? a.q2 : (a.q2 ? [a.q2] : [])) || '-') + ' / 품목: ' + (listLabels('q3', items()) || '-') + ' / 시장: ' + (listLabels('q5', a.q5) || '-'));
@@ -1361,7 +1345,13 @@
             if (r.ins && dfInsFit) { var fIns = '대금 미회수·바이어 신용 확인에 대비해 선적 전 단기수출보험과 국외기업 신용조사를 꼭 함께 챙기세요.'; card.appendChild(el('p', 'eg-df-fit', fIns)); fits.push(fIns); }
             if (r.tech && tech) { var f1 = '벤처·이노비즈·연구소를 고르셔서 기보가 잘 맞을 수 있습니다.'; card.appendChild(el('p', 'eg-df-fit', f1)); fits.push(f1); }
             if (r.small && small) { var f2 = '소상공인을 고르셔서 지금 바로 볼 수 있는 자금입니다.'; card.appendChild(el('p', 'eg-df-fit', f2)); fits.push(f2); }
-            if (r.regional && rg) { var fReg = rg.label + ' 소재 기업이라 관할 재단인 ' + rg.shinbo + '에서 상담·신청합니다.'; card.appendChild(el('p', 'eg-df-fit', fReg)); fits.push(fReg); }
+            if (r.regional && rg) {
+                var fReg = rg.nonCapital
+                    ? (rg.label + ' 소재 비수도권 기업이라 관할 ' + rg.shinbo + ' 지자체 협약보증·이차보전과 비수도권 지역우대 혜택을 함께 확인하세요.')
+                    : (rg.label + ' 소재 기업이라 관할 재단인 ' + rg.shinbo + '에서 상담·신청합니다.');
+                card.appendChild(el('p', 'eg-df-fit', fReg));
+                fits.push(fReg);
+            }
             if (r.contract && nego) { var f3 = '계약서에 서명한 뒤 신청할 수 있습니다.'; card.appendChild(el('p', 'eg-df-fit is-wait', f3)); fits.push(f3); }
             var ul = el('ul', 'eg-df-pts');
             var ptTexts = [];
@@ -2193,6 +2183,20 @@
             });
         }
 
+        if (rep.localBenefit && (rep.localBenefit.items || []).length) {
+            var lb = rep.localBenefit;
+            L.push('');
+            L.push(sub);
+            L.push('■ ' + lb.title);
+            L.push(sub);
+            if (lb.intro) L.push(lb.intro);
+            lb.items.forEach(function (it, idx) {
+                L.push((idx + 1) + '. ' + it.name);
+                if (it.desc) L.push('   내용: ' + it.desc);
+                if (it.url) L.push('   URL: ' + it.url);
+            });
+        }
+
         if (rep.progs) {
             var cList = rep.progs.core || [], sList = rep.progs.sub || [], rList = rep.progs.ref || [];
             var totalP = cList.length + sList.length + rList.length;
@@ -2273,6 +2277,156 @@
         return L.join('\n');
     }
 
+    /* ---------- 비수도권(서울·경기·인천 외) 지역우대 혜택 안내 (2026-12-06) ---------- */
+    function renderLocalBenefit(rec) {
+        var box = $('egLocalBenefit');
+        if (!box) return null;
+        box.textContent = '';
+        var rg = regionObj();
+        var isNonCap = !!(rg && rg.nonCapital);
+        if (!isNonCap && !(rec && rec.localBiz)) {
+            box.hidden = true;
+            return null;
+        }
+        var sme = !has2('mid') && !has2('large');
+        var under3 = has2('pre') || has2('startup');
+        var under7 = under3 || has2('y7');
+        var mfg = has2('mfg');
+        var regName = isNonCap ? rg.label : '비수도권·지방';
+
+        var itemsData = [];
+        if (isNonCap) {
+            itemsData.push({
+                tag: '지역신보·지자체',
+                name: rg.shinbo + ' 지자체 협약보증·이차보전 및 ' + rg.short + ' 단체보험',
+                desc: rg.label + ' 소재 기업은 관할 ' + rg.shinbo + '의 지자체 이차보전(이자 지원)·수출유망 특례보증과 지자체 무역보험료(단체보험) 지원을 함께 활용할 수 있습니다(연초 예산 조기 소진 주의).',
+                href: rg.url,
+                label: rg.shinbo + ' 바로가기',
+                ext: true
+            });
+        }
+        if (sme) {
+            itemsData.push({
+                tag: '중진공 정책자금',
+                name: '비수도권 중소기업 일반 대출한도 확대 (60억 → 70억 원)',
+                desc: '중소벤처기업진흥공단 정책자금에서 비수도권(지방) 소재 기업은 일반 대출한도가 60억 원에서 70억 원으로 확대되고 비수도권 중점 지원 대상에 포함됩니다.',
+                href: 'policy-finance.html#pref-local',
+                label: '비수도권 금융우대 보기',
+                ext: false
+            });
+            itemsData.push({
+                tag: '신보·기보 보증',
+                name: under7 ? '신보 지역성장형 창업보증 및 신보·기보 비수도권 우대' : '신보·기보 비수도권·인구감소지역 보증 및 이차보전 연계',
+                desc: under7
+                    ? '창업 7년 이내 비수도권 기업은 신보 지역성장형 창업보증(지역정착·지역확장·지역활력: 보증비율 90~95%, 보증료 0.2~0.3%p 인하)과 지자체 이차보전 연계를 검토하세요.'
+                    : '비수도권 및 89개 인구감소지역 소재 기업은 신보·기보 보증비율·보증료 우대 및 지자체 이차보전 연계 혜택을 받을 수 있습니다(세부 기준 공고 확인).',
+                href: under7 ? 'policy-finance.html?org=kodit#kodit-start' : 'policy-finance.html#pref-local',
+                label: under7 ? '신보 창업보증 보기' : '지역우대 상세 보기',
+                ext: false
+            });
+        }
+        if (mfg && sme) {
+            itemsData.push({
+                tag: '혁신바우처 우대',
+                name: '중소기업 혁신바우처 비수도권·인구감소지역 보조율 추가 우대',
+                desc: '제조 중소기업(최대 5,000만 원)이 컨설팅·기술지원·마케팅 바우처를 신청할 때 비수도권 및 인구감소지역은 정부지원 보조율이 추가로 우대됩니다(지역별 보조율은 최신 공고 확인).',
+                href: 'government-support.html#innovation-voucher',
+                label: '중소기업 혁신바우처 보기',
+                ext: false
+            });
+        }
+        if (under7 && sme) {
+            itemsData.push({
+                tag: '창업·R&D 우대',
+                name: 'TIPS 비수도권 선투자 요건 완화(2억 → 1억) · R&D/인력 가점',
+                desc: 'TIPS 일반트랙 운영사 선투자 요건이 수도권 2억 원에서 비수도권 1억 원 이상으로 완화되며, 비수도권·인구감소지역 기업은 R&D·연구인력 채용·수출지원사업 가점이 부여됩니다.',
+                href: 'government-support.html#rnd',
+                label: '창업·R&D 지원사업 보기',
+                ext: false
+            });
+        } else if (sme) {
+            itemsData.push({
+                tag: '지역특화·수출 가점',
+                name: '지역특화 프로젝트(레전드 50+) · 비수도권 수출·R&D 우대 가점',
+                desc: '중기부·광역자치단체 지역특화 프로젝트(레전드 50+) 선정 시 수출바우처·혁신바우처 별도 트랙 우대가 있으며, 비수도권·89개 인구감소지역은 수출·R&D·연구인력 채용 가점을 받을 수 있습니다.',
+                href: 'policy-finance.html#pref-local',
+                label: '지역우대 상세 보기',
+                ext: false
+            });
+        }
+        if (sme && (has2('innobiz') || has2('mainbiz') || !under3)) {
+            itemsData.push({
+                tag: '세제·인증 우대',
+                name: '이노비즈·메인비즈 지방 기업 정기 세무조사 3년 유예',
+                desc: '이노비즈·메인비즈 인증을 보유(또는 취득)한 지방 소재 중소기업은 국세청 정기 세무조사 유예 기간이 수도권 2년보다 긴 3년으로 우대됩니다.',
+                href: 'biz-cert.html',
+                label: '기업인증 가이드 보기',
+                ext: false
+            });
+        }
+
+        if (!itemsData.length) {
+            box.hidden = true;
+            return null;
+        }
+        box.hidden = false;
+
+        var titleTxt = '비수도권 지역우대 혜택 (' + regName + ' 소재)';
+        var introTxt = '서울·경기·인천 외 비수도권(' + regName + ') 소재 기업이 추가로 챙길 수 있는 지역우대 제도를 추렸습니다. 세부 요건·보조율·모집 일정은 각 기관 최신 공고를 확인하세요.';
+
+        var head = el('div', 'eg-local-head');
+        var h4 = el('h4', 'eg-local-title');
+        var ic = el('i', 'fa-solid fa-map-location-dot');
+        ic.setAttribute('aria-hidden', 'true');
+        h4.appendChild(ic);
+        h4.appendChild(document.createTextNode(titleTxt));
+        head.appendChild(h4);
+        head.appendChild(el('span', 'eg-local-badge', '비수도권 우대'));
+        box.appendChild(head);
+        box.appendChild(el('p', 'eg-local-intro', introTxt));
+
+        var ul = el('ul', 'eg-local-list');
+        var repItems = [];
+        itemsData.forEach(function (it) {
+            var li = el('li', 'eg-local-item');
+            var topRow = el('div', 'eg-local-top');
+            topRow.appendChild(el('span', 'eg-local-tag', it.tag));
+            topRow.appendChild(el('strong', 'eg-local-name', it.name));
+            li.appendChild(topRow);
+            li.appendChild(el('p', 'eg-local-desc', it.desc));
+            var go = el('a', 'eg-local-go', it.label + ' ');
+            go.href = it.href;
+            go.dataset.egLink = 'local:' + it.tag;
+            if (it.ext) {
+                go.target = '_blank';
+                go.rel = 'noopener noreferrer';
+                var eic = el('i', 'fa-solid fa-arrow-up-right-from-square');
+                eic.setAttribute('aria-hidden', 'true');
+                go.appendChild(eic);
+            } else {
+                var aic = el('i', 'fa-solid fa-arrow-right');
+                aic.setAttribute('aria-hidden', 'true');
+                go.appendChild(aic);
+            }
+            li.appendChild(go);
+            ul.appendChild(li);
+            repItems.push({ name: '[' + it.tag + '] ' + it.name, desc: it.desc, url: absUrl(it.href) });
+        });
+        box.appendChild(ul);
+
+        var foot = el('div', 'eg-local-foot');
+        var allLink = el('a', 'eg-local-all', '지방·비수도권 금융·수출 우대조건 카드 바로 보기 ');
+        allLink.href = 'policy-finance.html#pref-local';
+        allLink.dataset.egLink = 'local:pref-local';
+        var fic = el('i', 'fa-solid fa-arrow-right');
+        fic.setAttribute('aria-hidden', 'true');
+        allLink.appendChild(fic);
+        foot.appendChild(allLink);
+        box.appendChild(foot);
+
+        return { title: titleTxt, intro: introTxt, items: repItems };
+    }
+
     /* ---------- 이번 주 먼저 할 일 3가지 + 요약/상세 보기 전환 + PDF 머리말 (2026-12-05) ---------- */
     function renderQuickTodo(rec) {
         var box = $('egQuickTodo');
@@ -2332,24 +2486,20 @@
             pushTodo('K-SIGHT·트라이빅으로 타깃 바이어 발굴', '무료 공공 무역데이터와 B2B 플랫폼으로 유망 바이어 리스트부터 확보하세요.', 'buyer');
         }
 
-        // 3) 수출 준비도 보완(초보·준비 단계이거나 준비도 항목을 체크한 경우) > 품목·지역·지원사업 1건
-        var rdList = arr(a.q2ready);
-        var checkReady = !!a.q2readyTouched || (stageIdx(a.q1) === 0 && a.q1b === 'prep');
-        var hasRd = function (v) { return rdList.indexOf(v) >= 0; };
-        if (todos.length < 3 && checkReady) {
-            if (!hasRd('hs') && M.links['export-calc']) {
-                pushTodo('HS코드 확정 및 FOB·CIF 수출 단가 산정', 'HS코드가 확정되어야 관세율·인증을 알 수 있고, 단가 계산기로 FOB·CIF 견적을 미리 뽑아 두어야 바이어 문의에 즉시 답할 수 있습니다.', 'export-calc', 'export-tools.html#calc', '수출 단가 계산기 열기');
-            } else if ((!hasRd('cat') || !hasRd('lang')) && M.links['export-mail']) {
-                pushTodo('영문 소개서·바이어 첫 문의 메일 준비', '영문 카탈로그·소개서(수출바우처 활용 가능)와 바로 복사해 쓰는 영문 바이어 메일 템플릿을 먼저 챙겨 두세요.', 'export-mail', 'export-tools.html#mail', '영문 바이어 메일 템플릿 보기');
-            } else if (!hasRd('cert') && (hasItem('agri') || hasItem('cosmetic') || hasItem('medical')) && M.links.cert) {
-                pushTodo('수출국 필수 해외인증 사전 조회', '식품·화장품·의료기기는 필수 인증 없이는 통관이 막히므로 선적·계약 전에 해외인증 조회 가이드부터 확인하세요.', 'cert', 'cert-guide.html', '해외인증 조회 가이드 보기');
-            }
-        }
+        // 3) 품목·지역(비수도권 우대 포함)·지원사업 1건
         if (todos.length < 3 && hasItem('agri') && M.links['at-ops']) {
             pushTodo('aT 농식품 지원사업 vs 수출바우처 비교', '농식품 기업은 aT 농식품글로벌성장패키지(국고 90%)와 수출바우처가 중복 불가하므로 유리한 쪽을 고르세요.', 'at-ops', '', 'aT 농식품 자금·지원 보기');
         }
         if (todos.length < 3 && rg) {
-            pushTodo(rg.shinbo + ' 및 ' + rg.short + ' 지자체 지원 확인', rg.label + ' 소재 기업 관할 지역신보 보증과 연초 지자체 무역보험료·수출지원 공고를 확인하세요.', 'seoul-shinbo', rg.url, rg.shinbo + ' 바로가기', true);
+            if (rg.nonCapital) {
+                pushTodo(
+                    rg.shinbo + ' 및 ' + rg.short + ' 비수도권 지역우대 확인',
+                    rg.label + ' 소재 비수도권 기업은 관할 지역신보 협약보증·이차보전, 지자체 단체보험과 함께 중진공 한도 확대(70억)·신보 지역우대·혁신바우처 보조율 우대 등을 확인하세요.',
+                    'seoul-shinbo', rg.url, rg.shinbo + ' 바로가기', true
+                );
+            } else {
+                pushTodo(rg.shinbo + ' 및 ' + rg.short + ' 지자체 지원 확인', rg.label + ' 소재 기업 관할 지역신보 보증과 연초 지자체 무역보험료·수출지원 공고를 확인하세요.', 'seoul-shinbo', rg.url, rg.shinbo + ' 바로가기', true);
+            }
         }
         if (todos.length < 3 && M.links.voucher) {
             pushTodo('수출바우처·KOTRA 내수기업 수출기업화 공고 확인', '마케팅·인증·물류·통번역 비용을 줄여 주는 핵심 지원사업의 신청 시기를 챙기세요.', stageIdx(a.q1) === 0 && M.links['k-domestic'] ? 'k-domestic' : 'voucher');
@@ -2470,6 +2620,7 @@
 
         var rAiPicks = renderAiPicks();
         var rItemGuide = renderItemGuide();
+        var rLocalBenefit = renderLocalBenefit(rec);
         var rPractice = renderPractice();
 
         var top = $('egTop');
@@ -2707,6 +2858,7 @@
             top: topData,
             aiPicks: rAiPicks,
             itemGuide: rItemGuide,
+            localBenefit: rLocalBenefit,
             practice: rPractice,
             progs: {
                 core: mapProgData(tiers.core),
@@ -2755,7 +2907,6 @@
         body.set('q1c', dealObj() ? a.q1c : '');   // 진행 거래 계약금액(2026-11-24, 시트 18열 R)
         body.set('q2', arr(a.q2).join(',')); body.set('q3', items().join(','));
         if (a.q2reg) body.set('q2reg', a.q2reg);
-        if (arr(a.q2ready).length) body.set('q2ready', arr(a.q2ready).join(','));
         if (has2('pref_etc') && q2EtcValue()) body.set('q2etc', q2EtcValue());
         body.set('q4', arr(a.q4).join(',')); body.set('q5', arr(a.q5).join(','));
         body.set('q6', arr(a.q6).join(','));
