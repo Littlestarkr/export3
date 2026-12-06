@@ -48,9 +48,10 @@
         });
     });
 
-    // ?org=kosmes 로 특정 기관을 바로 열기
+    // ?org=kosmes 로 특정 기관을 바로 열기 (?org=shinbo 는 지역신보 탭 별칭)
     try {
         var org = new URLSearchParams(window.location.search).get('org');
+        if (org === 'shinbo') org = 'seoul';
         if (org) show(org);
     } catch (e) { /* 무시 */ }
 })();

@@ -26,7 +26,7 @@
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="stylesheet" href="styles.css?v=61">
     <link rel="stylesheet" href="policy-finance.css?v=24">
-    <link rel="stylesheet" href="export-guide.css?v=32">
+    <link rel="stylesheet" href="export-guide.css?v=33">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -250,27 +250,46 @@
 
                 <!-- 결과 화면 -->
                 <div class="eg-view" id="egResult" hidden>
-                    <h3 class="eg-h" id="egResTitle" tabindex="-1">가이드 결과</h3>
+                    <div class="eg-print-header" id="egPrintHeader" hidden>
+                        <div class="eg-ph-top">
+                            <span class="eg-ph-brand">초보수출 가이드 리틀스타 · Happy Oh Consulting</span>
+                            <span class="eg-ph-date" id="egPhDate"></span>
+                        </div>
+                        <h2 class="eg-ph-title" id="egPhTitle">초보수출기업 맞춤 수출 가이드 진단 보고서</h2>
+                        <p class="eg-ph-meta" id="egPhMeta"></p>
+                        <p class="eg-ph-memo" id="egPhMemo" hidden></p>
+                    </div>
+
+                    <div class="eg-res-head">
+                        <h3 class="eg-h" id="egResTitle" tabindex="-1">가이드 결과</h3>
+                        <div class="eg-view-bar" id="egViewBar" role="tablist" aria-label="결과 보기 방식">
+                            <button type="button" class="eg-vtab is-on" id="egViewSummary" role="tab" aria-selected="true" data-view="summary"><i class="fa-solid fa-list-check" aria-hidden="true"></i> 핵심 요약 보기</button>
+                            <button type="button" class="eg-vtab" id="egViewFull" role="tab" aria-selected="false" data-view="full"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> 전체 상세 보기</button>
+                        </div>
+                    </div>
+
                     <p class="eg-summary" id="egSummary"></p>
                     <p class="eg-save" id="egSaveMsg" role="status" aria-live="polite"></p>
                     <p class="eg-roadmap" id="egRoadmap"></p>
 
-                    <section class="eg-plan" id="egActionPlan" aria-label="한눈에 보는 확인 순서" hidden></section>
-                    <nav class="eg-sbar" id="egStickyBar" aria-label="결과 섹션 빠른 이동" hidden></nav>
+                    <section class="eg-todo" id="egQuickTodo" aria-label="이번 주 먼저 할 일 3가지" hidden></section>
 
-                    <section class="eg-df" id="egDealFund" aria-label="수출계약을 준비 중인 기업을 위한 자금 안내" hidden></section>
+                    <section class="eg-plan eg-detail-only" id="egActionPlan" aria-label="한눈에 보는 확인 순서" hidden></section>
+                    <nav class="eg-sbar eg-detail-only" id="egStickyBar" aria-label="결과 섹션 빠른 이동" hidden></nav>
+
+                    <section class="eg-df eg-detail-only" id="egDealFund" aria-label="수출계약을 준비 중인 기업을 위한 자금 안내" hidden></section>
 
                     <div id="egTopWrap">
                         <h4 class="eg-sub">먼저 볼 곳</h4>
                         <div class="eg-cards" id="egTop"></div>
-                        <div class="eg-ai" id="egAiBox" hidden>
+                        <div class="eg-ai eg-detail-only" id="egAiBox" hidden>
                             <p class="eg-ai-t"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> 먼저 찾아볼 정보 사이트</p>
                             <div class="eg-ai-grid" id="egAiList"></div>
                             <p class="eg-ai-note">각 기관 사이트로 새 창에서 연결됩니다. 서비스 내용·이용 방법은 해당 기관 공식 사이트에서 확인하세요.</p>
                         </div>
                     </div>
 
-                    <section class="eg-more-box eg-item-guide" id="egItemGuide" aria-label="품목별 핵심 체크와 추천 기관" hidden></section>
+                    <section class="eg-more-box eg-item-guide eg-detail-only" id="egItemGuide" aria-label="품목별 핵심 체크와 추천 기관" hidden></section>
 
                     <div class="eg-more-box" id="egProgBox" hidden>
                         <h4 class="eg-sub">조건에 맞는 정책금융·지원사업<span class="eg-prog-cnt" id="egProgCnt"></span></h4>
@@ -279,7 +298,7 @@
                             <p class="eg-tier-head"><span class="eg-tier-badge">핵심 추천</span> <strong>지금 바로 검토할 주요 제도</strong><span class="eg-tier-cnt" id="egProgCoreCnt"></span></p>
                             <ul class="eg-tier-list" id="egProgList"></ul>
                         </div>
-                        <details class="eg-fold" id="egProgSubFold" hidden>
+                        <details class="eg-fold eg-detail-only" id="egProgSubFold" hidden>
                             <summary>
                                 <span class="eg-fold-head">
                                     <span class="eg-fold-top">
@@ -297,7 +316,7 @@
                                 <ul class="eg-more-list" id="egProgSubList"></ul>
                             </div>
                         </details>
-                        <details class="eg-fold is-ref" id="egProgRefFold" hidden>
+                        <details class="eg-fold is-ref eg-detail-only" id="egProgRefFold" hidden>
                             <summary>
                                 <span class="eg-fold-head">
                                     <span class="eg-fold-top">
@@ -318,12 +337,17 @@
                         </details>
                     </div>
 
-                    <div class="eg-more-box" id="egMoreBox">
+                    <div class="eg-expand-banner" id="egExpandBanner" hidden>
+                        <p class="eg-expand-txt" id="egExpandTxt">기관별 맞춤 자금 순서·품목 체크·추가 지원사업과 관련 포털이 더 있습니다.</p>
+                        <button type="button" class="btn btn-primary eg-expand-btn" id="egExpandBtn"><i class="fa-solid fa-angles-down" aria-hidden="true"></i> 전체 상세 결과 펼쳐 보기</button>
+                    </div>
+
+                    <div class="eg-more-box eg-detail-only" id="egMoreBox">
                         <h4 class="eg-sub">함께 보면 좋은 곳</h4>
                         <ul class="eg-more-list" id="egMoreList"></ul>
                     </div>
 
-                    <div class="eg-more-box" id="egExtraBox" hidden>
+                    <div class="eg-more-box eg-detail-only" id="egExtraBox" hidden>
                         <h4 class="eg-sub">더 찾아볼 곳<span class="eg-prog-cnt" id="egExtraCnt"></span></h4>
                         <details class="eg-fold" id="egExtraFold">
                             <summary>
@@ -346,13 +370,13 @@
                         </details>
                     </div>
 
-                    <div class="eg-more-box" id="egForms" hidden>
+                    <div class="eg-more-box eg-detail-only" id="egForms" hidden>
                         <h4 class="eg-sub">거래 형태별 참고</h4>
                         <ul class="eg-more-list" id="egFormList"></ul>
                         <p class="eg-note" id="egLocalNote" hidden>로컬 수출만 하시는 경우: 기관 지원사업은 통관 실적만 수출실적으로 인정하는 경우가 많습니다. 신청 전 공고의 실적 기준을 확인하세요.</p>
                     </div>
 
-                    <p class="eg-foot-links"><strong>최신 공고·사례</strong><span id="egFootLinks"></span></p>
+                    <p class="eg-foot-links eg-detail-only"><strong>최신 공고·사례</strong><span id="egFootLinks"></span></p>
 
                     <a class="eg-cal-banner" href="support-calendar.html#now" id="egCalBanner" data-eg-link="support-calendar">
                         <span class="eg-cal-ic" aria-hidden="true"><i class="fa-regular fa-calendar-days"></i></span>
@@ -373,15 +397,33 @@
                         <p class="eg-copy-msg" id="egCopyMsg" role="status" aria-live="polite"></p>
                     </div>
 
+                    <details class="eg-consultant-box" id="egConsultantBox">
+                        <summary><i class="fa-solid fa-briefcase" aria-hidden="true"></i> <strong>컨설턴트·기업 보관용 설정</strong> <span>기업명·메모를 넣어 PDF 보고서 출력 및 이 기기 저장(최대 20건)</span></summary>
+                        <div class="eg-consultant-body">
+                            <div class="eg-cb-row">
+                                <label for="egClientName">기업명 (PDF 표지·파일명·로컬 저장용)</label>
+                                <input type="text" id="egClientName" maxlength="50" placeholder="예: (주)리틀스타푸드" autocomplete="off">
+                            </div>
+                            <div class="eg-cb-row">
+                                <label for="egClientMemo">컨설턴트 메모 (PDF 보고서 상단 출력용)</label>
+                                <textarea id="egClientMemo" rows="2" maxlength="300" placeholder="예: 1차 미팅 결과 — 1월 중 신보 수출희망 보증·지자체 단체보험 우선 진행"></textarea>
+                            </div>
+                            <div class="eg-cb-actions">
+                                <button type="button" class="btn btn-outline eg-cb-save" id="egSaveLocal"><i class="fa-solid fa-bookmark" aria-hidden="true"></i> 이 기기에 고객사 결과 저장</button>
+                                <span class="eg-note">입력한 기업명·메모는 서버로 전송되지 않으며 이 기기 브라우저에만 보관됩니다.</span>
+                            </div>
+                        </div>
+                    </details>
+
                     <div class="eg-res-btns">
                         <button type="button" class="btn btn-outline" id="egCopy"><i class="fa-regular fa-copy" aria-hidden="true"></i> 결과 복사</button>
                         <button type="button" class="btn btn-outline" id="egDownloadTxt"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> 전체 결과 저장 (.txt)</button>
-                        <button type="button" class="btn btn-outline" id="egPrint"><i class="fa-solid fa-print" aria-hidden="true"></i> 인쇄 / PDF 저장</button>
+                        <button type="button" class="btn btn-outline" id="egPrint"><i class="fa-solid fa-print" aria-hidden="true"></i> 인쇄 / PDF 보고서</button>
                         <button type="button" class="btn btn-outline" id="egRestart"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> 다시 하기</button>
                     </div>
 
                     <aside class="eg-disclaimer" aria-label="면책 안내">
-                        <p>이 결과는 고르신 답을 미리 정한 규칙에 맞춰 연결한 <strong>일반 안내</strong>이며, 기업별 진단이나 법률·세무·금융 자문이 아닙니다. 안내한 제도의 지원 대상·한도·보험료·일정은 기관 사정에 따라 수시로 바뀌므로, 신청 전에 반드시 해당 기관의 최신 공고와 원문을 확인하세요. 지원 대상 선정과 심사는 각 기관이 결정하며, 이 안내가 지원을 보장하지 않습니다. 구체적인 판단이 필요하면 상담을 신청해 주세요.</p>
+                        <p>이 결과는 고르신 답을 미리 정한 규칙에 맞춰 연결한 <strong>일반 안내</strong>이며, 기업별 진단이나 법률·세무·금융 자문이 아닙니다. 안내한 제도의 지원 대상·한도·보험료·일정은 기관 사정에 따라 수시로 바뀌므로, 신청 전에 반드시 해당 기관의 최신 공고와 원문을 확인하세요. 지원 대상 선정과 심사는 각 기관이 결정하며, 이 안내가 지원을 보장하지 않습니다. 구체적인 판단이 필요하면 상담을 신청해 주세요. (최종 점검일: 2026-12-05)</p>
                     </aside>
                 </div>
 
@@ -557,8 +599,8 @@
         </div>
     </footer>
 
-    <script src="export-guide-map.js?v=84"></script>
-    <script src="export-guide.js?v=75"></script>
+    <script src="export-guide-map.js?v=85"></script>
+    <script src="export-guide.js?v=76"></script>
     <script src="back-nav.js?v=7"></script>
 </body>
 

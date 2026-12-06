@@ -25,7 +25,7 @@
     var LAST_KEY = 'egLast';
     var HAND_KEY = 'egHandoff';
     var REPORT_KEY = 'egReport'; // 상담 신청 시 작가님 메일 첨부용 전체 추천 결과(sessionStorage)
-    var HIST_MAX = 5;
+    var HIST_MAX = 20;
 
     var a = {};          // 답
     var step = 0;        // 보이는 질문 중 현재 위치
@@ -34,6 +34,7 @@
     var saved = null;    // { id } 저장 성공 시
     var lastSummary = '';
     var lastReport = null;
+    var viewMode = 'summary'; // 'summary' (핵심 요약) | 'full' (전체 상세)
 
     function absUrl(u) {
         u = String(u || '').trim();
@@ -98,6 +99,12 @@
         var rv = revObj(v);
         return rv ? (rv.tier || 0) : 0;
     }
+    function regionObj(v) {
+        var list = M.regions || [];
+        var code = v !== undefined ? v : a.q2reg;
+        for (var i = 0; i < list.length; i++) if (list[i].v === code) return list[i];
+        return null;
+    }
     function qById(id) {
         for (var i = 0; i < M.questions.length; i++) {
             if (M.questions[i].id === id) return M.questions[i];
@@ -128,6 +135,7 @@
     }
     function dealFundOn() { return !!(M.dealFund && M.dealFund.when(a)); }
     function isPlan() { return a.q1 === 's0' && a.q1b === 'prep'; }
+    function canUnknownPay() { return a.q1 === 's0' || a.q1b === 'prep' || a.q1b === 'nego'; }
     function mainCount() { return M.questions.filter(function (q) { return !q.sub && !q.retired; }).length; }
     function visible() {
         return M.questions.filter(function (q) { return !q.retired && (!q.when || q.when(a)); });
@@ -139,6 +147,7 @@
         // 질문에 답하는 동안에는 떠 있는 '이전 화면'·'홈' 단추(back-nav.js)를 숨긴다. 휴대폰에서 보기 단추 위에 겹쳐
         // 화면을 넘기다 잘못 눌리거나 질문의 '이전'으로 착각해 홈으로 나가 버리던 문제(2026-11-24)
         document.body.classList.toggle('eg-asking', view === vQ);
+        document.body.classList.toggle('eg-res-open', view === vRes);
         var sbar = $('egStickyBar');
         if (sbar && view !== vRes) { sbar.hidden = true; sbar.classList.remove('is-show'); }
     }
@@ -181,22 +190,36 @@
         var list = $('egHistoryList');
         list.textContent = '';
         box.hidden = !hist.length;
-        hist.forEach(function (h) {
-            var li = el('li');
+        hist.forEach(function (h, idx) {
+            var li = el('li', 'eg-hist-row');
             var b = el('button', 'eg-hist-item');
             b.type = 'button';
             var st = M.stages[stageIdx(h.a && h.a.q1)];
             var rv = revObj(h.a && h.a.q1r);
-            b.textContent = (h.t || '') + ' · ' + h.id + ' · 수출 ' + st.short + (rv ? ' · 매출 ' + rv.short : '');
+            var rg = regionObj(h.a && h.a.q2reg);
+            var prefix = h.client ? '[' + h.client + '] ' : '';
+            b.textContent = prefix + (h.t || '') + ' · ' + h.id + ' · 수출 ' + st.short + (rv ? ' · 매출 ' + rv.short : '') + (rg ? ' · ' + rg.short : '');
             b.addEventListener('click', function () {
                 a = JSON.parse(JSON.stringify(h.a || {}));
                 a.q3 = items(a);
-                saved = { id: h.id, fromHistory: true };
+                saved = { id: h.id, fromHistory: true, client: h.client || '', memo: h.memo || '' };
+                if ($('egClientName')) $('egClientName').value = h.client || '';
+                if ($('egClientMemo')) $('egClientMemo').value = h.memo || '';
                 rid = newRid();
                 hPush('res', { fh: true });
                 renderResult(true);
             });
+            var del = el('button', 'eg-hist-del', '삭제');
+            del.type = 'button';
+            del.setAttribute('aria-label', '이 저장 결과 삭제');
+            del.addEventListener('click', function () {
+                var cur = arr(lsGet(HIST_KEY));
+                cur.splice(idx, 1);
+                lsSet(HIST_KEY, cur);
+                renderStart();
+            });
             li.appendChild(b);
+            li.appendChild(del);
             list.appendChild(li);
         });
     }
@@ -206,7 +229,9 @@
         renderStart();
     });
     $('egBegin').addEventListener('click', function () {
-        a = {}; step = 0; moreViewed = false; saved = null; nowClear();
+        a = {}; step = 0; moreViewed = false; saved = null; viewMode = 'summary'; nowClear();
+        if ($('egClientName')) $('egClientName').value = '';
+        if ($('egClientMemo')) $('egClientMemo').value = '';
         if (!started) { started = true; ga('guide_start'); }
         rid = newRid(); baseDepth = curDepth();
         hReplace('start');
@@ -265,7 +290,13 @@
         var opts = q.options.slice();
         if (q.id === 'q1b' && a.q1 !== 's0') opts = opts.map(function (o) { return o.labelExp ? { v: o.v, label: o.labelExp } : o; });
         opts = opts.filter(function (o) { return !o.retired; });
-        if (q.id === 'q7' && !isPlan()) opts = opts.filter(function (o) { return !o.planOnly; });
+        if (q.id === 'q7') {
+            opts = opts.filter(function (o) {
+                if (o.planOrNegoOnly) return canUnknownPay();
+                if (o.planOnly) return isPlan();
+                return true;
+            });
+        }
         var more = [];
         if (q.id === 'q6') {
             var order = M.issueOrder[a.q1] || M.issueOrder.s0;
@@ -388,6 +419,31 @@
                         box.appendChild(q2eb);
                     }
                 });
+                if (q.regionSelect && (M.regions || []).length) {
+                    var regBox = el('div', 'eg-reg-box');
+                    var regLab = el('label', 'eg-reg-label');
+                    regLab.setAttribute('for', 'egRegion');
+                    regLab.appendChild(document.createTextNode('사업장 소재지 (시·도) '));
+                    regLab.appendChild(el('small', null, '선택 사항 · 관할 지역신보·지자체 단체보험 매칭'));
+                    var regSel = el('select', 'eg-reg-select');
+                    regSel.id = 'egRegion';
+                    var defOpt = el('option', null, '선택 안 함 (전국 공통 안내)');
+                    defOpt.value = '';
+                    regSel.appendChild(defOpt);
+                    M.regions.forEach(function (rg) {
+                        var op = el('option', null, rg.label + ' (' + rg.shinbo + ')');
+                        op.value = rg.v;
+                        regSel.appendChild(op);
+                    });
+                    regSel.value = a.q2reg || '';
+                    regSel.addEventListener('change', function () {
+                        if (this.value) a.q2reg = this.value;
+                        else delete a.q2reg;
+                    });
+                    regBox.appendChild(regLab);
+                    regBox.appendChild(regSel);
+                    box.appendChild(regBox);
+                }
             } else {
                 opts.forEach(function (o) { box.appendChild(optBtn(q, o)); });
             }
@@ -445,7 +501,7 @@
             // '아직 없음(준비 중)'으로 바꾸면 꼬리 질문(계약금액)에서 고른 값을 지운다
             if (q.followOne && !q.followOne.when(a)) delete a[q.followOne.id];
             if (q.id === 'q1' && changed) { delete a.q6; moreViewed = false; }
-            if ((q.id === 'q1' || q.id === 'q1b') && changed && arr(a.q7).indexOf('unknown') >= 0 && !isPlan()) {
+            if ((q.id === 'q1' || q.id === 'q1b') && changed && arr(a.q7).indexOf('unknown') >= 0 && !canUnknownPay()) {
                 a.q7 = arr(a.q7).filter(function (x) { return x !== 'unknown'; });
             }
             var fw = $('egFollow');
@@ -545,22 +601,6 @@
         if (!q) return;
         if (!answered(q)) {
             $('egMsg').textContent = '하나 이상 골라 주세요.';
-            return;
-        }
-        // 2026-11-28: Q6 '다른 어려움 더 보기'를 한 번도 펼쳐 보지 않고 '다음'을 누르면
-        // 먼저 자동으로 펼쳐 주의 문구를 보여 주고, 선택하지 않더라도 한 번 더 누르면 넘어가게 한다.
-        var moreWrap = $('egMore');
-        if (q.id === 'q6' && moreWrap && !moreWrap.hidden && !moreViewed && !moreWrap.open) {
-            moreViewed = true;
-            moreWrap.open = true;
-            moreWrap.classList.add('is-warn-open');
-            var moreWarn = $('egMoreWarn');
-            if (moreWarn) moreWarn.hidden = false;
-            $('egMsg').textContent = '아직 확인하지 않은 추가 어려움 항목을 펼쳤습니다. 해당 사항이 없다면 선택하지 않고 ‘다음’을 한 번 더 눌러 주세요.';
-            var hdr = document.querySelector('header');
-            var hh = (hdr && window.innerWidth > 768) ? hdr.offsetHeight + 12 : 12;
-            var y = moreWrap.getBoundingClientRect().top + window.pageYOffset - hh;
-            window.scrollTo({ top: Math.max(0, y), behavior: (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth' });
             return;
         }
         step++;
@@ -836,8 +876,9 @@
         var tags = issues.slice();
         needs.forEach(function (n) { tags.push('need:' + n); });
         forms.forEach(function (f) { tags.push('form:' + f); });
+        var reg = regionObj();
         var ctx = {
-            st: st, rev: rev, noRev: noRev, dealFund: dealFundOn(), a: a, has2: has2, hasItem: hasItem,
+            st: st, rev: rev, noRev: noRev, dealFund: dealFundOn(), region: reg, a: a, has2: has2, hasItem: hasItem,
             forms: forms, issues: issues, pays: pays, needs: needs, tags: tags,
             pref: prefPicked, prefLabels: prefPicked.length ? listLabels('q2', prefPicked) : '',
             mkRegion: mk.some(function (v) { return v !== 'undecided'; }),
@@ -866,7 +907,7 @@
             restart: has2('restart'),
             senior: has2('senior'),
             esg: has2('esg_local') || procGreen || !!q2Flags.esg,
-            localBiz: !!q2Flags.localBiz,
+            localBiz: !!q2Flags.localBiz || !!(reg && reg.nonCapital),
             procCert: procCert,
             procInnov: procInnov,
             procGreen: procGreen,
@@ -1036,12 +1077,18 @@
             if (id === 'debt-collect') return 100;
             if (id === 'claim') return 93;
             if (id === 'debt-writeoff') return 90;
-            if (r.pri === 1) return id === 'kita-fund' ? (ctx.st === 0 ? 78 : 88) : 96;
+            if (r.pri === 1) return 96;
+            if (id === 'kita-fund') return ctx.st === 0 ? 72 : 82;
+            var wantsIns = !!(ctx.unpaidRisk || ctx.issues.indexOf('collect') >= 0);
+            if (id === 'ksure-dplus') return (wantsIns && ctx.sme && (ctx.st <= 3 || ctx.rev <= 2)) ? 92 : (wantsIns && ctx.sme ? 86 : 70);
+            if (id === 'ksure-group') return (wantsIns && ctx.sme && ctx.st <= 3) ? 90 : 72;
+            if (id === 'ksure-agri') return (ctx.agri && wantsIns) ? 91 : 86;
+            if (id === 'ksure-plus') return (wantsIns && (ctx.st >= 4 || ctx.rev >= 3 || !ctx.sme)) ? 90 : (wantsIns ? 85 : 71);
             var fixed = {
                 'semas-innov': 91, 'semas-maker': 89, 'kosmes-dom': 89, 'kosmes-glb': 89,
                 'women-accel': 88, 'at-ins': 88, 'ksure-service': 88,
                 'semas-retry': 87, 'kosmes-restart': 87, 'kodit-retry': 87, 'kibo-retry': 87, 'voucher': 87,
-                'ksure-agri': 86, 'ksure-direct': 86, 'gm-kosmes': 86, 'op-semas': 86, 'c-amazon': 86,
+                'ksure-direct': 86, 'gm-kosmes': 86, 'op-semas': 86, 'c-amazon': 86,
                 'semas-youth': 85, 'kodit-youth': 85, 'kibo-youth': 85, 'kibo-pre': 85, 'kibo-social': 85,
                 'ip-help': 85, 'ip-desk': 85, 'logi-support': 85, 'op-semas-logi': 85,
                 'utradehub': 85, 'bok-local': 85, 'kita-perf': 85, 'customs': 85, 'fta-portal': 85,
@@ -1052,8 +1099,6 @@
             if (fixed[id]) return fixed[id];
             if (id === 'kodit-senior') return (ctx.senior || ctx.restart) ? 85 : 62;
             if (id === 'k-domestic') return ctx.st <= 3 ? 85 : 70;
-            if (id === 'ksure-dplus') return (ctx.unpaidRisk && ctx.sme && (ctx.st <= 3 || ctx.rev <= 2)) ? 85 : 70;
-            if (id === 'ksure-plus') return (ctx.unpaidRisk && (ctx.st >= 4 || ctx.rev >= 3 || !ctx.sme)) ? 86 : 71;
             if (id === 'semas-general') return ctx.smallbiz ? 84 : 62;
             if (id === 'semas-online') return (ctx.smallbiz && ctx.b2c) ? 84 : 65;
             if (id === 'fx') return (ctx.issues.indexOf('fx') >= 0 || ctx.rev === 5) ? 85 : 68;
@@ -1119,15 +1164,42 @@
             if (has2('mid') || has2('large')) return 'policy-finance.html';
             return 'policy-finance.html?org=kosmes';
         }
+        if (id === 'seoul-shinbo') {
+            var rg = regionObj();
+            if (rg) return rg.url;
+        }
         return M.links[id].u;
     }
+    function linkTitle(id) {
+        if (id === 'seoul-shinbo') {
+            var rg = regionObj();
+            if (rg) return rg.shinbo + ' (' + rg.short + ' 지역신보)';
+        }
+        return M.links[id].t;
+    }
+    function isExtLink(id) {
+        if (id === 'seoul-shinbo' && regionObj()) return true;
+        return !!(M.links[id] && M.links[id].ext);
+    }
     function linkEl(id, cls, text) {
-        var L = M.links[id];
-        var x = el('a', cls, text || L.t);
+        var x = el('a', cls, text || linkTitle(id));
         x.href = linkUrl(id);
         x.dataset.egLink = id;
-        if (L.ext) { x.target = '_blank'; x.rel = 'noopener noreferrer'; }
+        if (isExtLink(id)) { x.target = '_blank'; x.rel = 'noopener noreferrer'; }
         return x;
+    }
+    function calBadgeEl(id) {
+        var hint = M.calendarHints && M.calendarHints[id];
+        if (!hint) return null;
+        var aCal = el('a', 'eg-cal-tag');
+        aCal.href = 'support-calendar.html#now';
+        aCal.dataset.egLink = 'cal-hint:' + id;
+        aCal.title = '수출캘린더에서 공고 일정 확인';
+        var ic = el('i', 'fa-regular fa-calendar');
+        ic.setAttribute('aria-hidden', 'true');
+        aCal.appendChild(ic);
+        aCal.appendChild(document.createTextNode(' ' + hint));
+        return aCal;
     }
 
     /* ---------- 요약 문장 ---------- */
@@ -1142,7 +1214,8 @@
     function oneLine() {
         var st = M.stages[stageIdx(a.q1)];
         var rv = revObj(a.q1r);
-        var who = q2Short() || '기업';
+        var rg = regionObj();
+        var who = (rg ? rg.short + ' 소재 ' : '') + (q2Short() || '기업');
         var bits = [listLabels('q3', items()), listLabels('q4', a.q4), listLabels('q5', a.q5)].filter(Boolean).join(' · ');
         var rvTxt = rv ? (rv.v === 'r0' ? '매출 없음' : '매출 ' + rv.short) : '';
         var s = '최근 1년(또는 전년도) 수출실적 ' + st.short + (rvTxt ? ' · ' + rvTxt : '') + ' 단계';
@@ -1157,6 +1230,7 @@
     }
     function summaryText(withId) {
         var st = M.stages[stageIdx(a.q1)];
+        var rg = regionObj();
         var L = [];
         L.push('[수출 가이드 결과]' + (withId && saved && saved.id ? ' 접수번호 ' + saved.id : ''));
         var s1 = '수출실적(최근 1년 또는 전년도): ' + st.label;
@@ -1164,7 +1238,8 @@
         if (dealObj()) s1 += ' / 이번 건 계약금액: ' + dealObj().label;
         L.push(s1);
         if (a.q1r) L.push('매출실적(최근 1년 또는 전년도): ' + label('q1r', a.q1r));
-        if (dealFundOn()) L.push('안내: 수출실적 0 + 수출계약 보유 기업 자금 안내 대상(무보 제외, ' + (has2('smallbiz') ? '소상공인 경로' : '일반 중소기업 경로') + ')');
+        if (rg) L.push('사업장 소재지: ' + rg.label + ' (' + rg.shinbo + ')');
+        if (dealFundOn()) L.push('안내: 수출실적 0 + 수출계약 보유 기업 자금 안내 대상(무보 보증 제외·단기수출보험 포함, ' + (has2('smallbiz') ? '소상공인 경로' : '일반 중소기업 경로') + ')');
         L.push('거래 형태(희망 포함): ' + (listLabels('q4', a.q4) || '-'));
         L.push('창업 연차·우대 조건·규모: ' + (listLabels('q2', Array.isArray(a.q2) ? a.q2 : (a.q2 ? [a.q2] : [])) || '-') + ' / 품목: ' + (listLabels('q3', items()) || '-') + ' / 시장: ' + (listLabels('q5', a.q5) || '-'));
         if (has2('proc_cert') && arr(a.q2proc).length) {
@@ -1187,6 +1262,8 @@
         box.hidden = !dealFundOn();
         if (box.hidden) return null;
         var small = has2('smallbiz');
+        var nonSmallBiz = !small && (has2('small') || has2('medium') || has2('mid') || has2('large'));
+        var rg = regionObj();
         var tech = has2('venture') || has2('innobiz') || has2('lab');
         var youth = has2('youth');
         var under7 = has2('pre') || has2('startup') || has2('y7');
@@ -1217,17 +1294,20 @@
         var grid = el('div', 'eg-df-grid');
         var rowData = [];
         D.rows.forEach(function (r) {
+            if (r.small && nonSmallBiz) return;
             var card = el('article', 'eg-df-card is-' + r.st);
-            if ((r.tech && tech) || (r.small && small)) card.classList.add('is-fit');
+            if ((r.tech && tech) || (r.small && small) || (r.regional && rg)) card.classList.add('is-fit');
             var top = el('div', 'eg-df-card-top');
             var stTxt = r.stText || D.statusLabel[r.st];
-            top.appendChild(el('strong', 'eg-df-org', r.org));
+            var orgName = (r.regional && rg) ? (rg.shinbo + ' (' + rg.label + ')') : r.org;
+            top.appendChild(el('strong', 'eg-df-org', orgName));
             top.appendChild(el('span', 'eg-df-st is-' + r.st, stTxt));
             card.appendChild(top);
             card.appendChild(el('p', 'eg-df-prod', r.product));
             var fits = [];
             if (r.tech && tech) { var f1 = '벤처·이노비즈·연구소를 고르셔서 기보가 잘 맞을 수 있습니다.'; card.appendChild(el('p', 'eg-df-fit', f1)); fits.push(f1); }
             if (r.small && small) { var f2 = '소상공인을 고르셔서 지금 바로 볼 수 있는 자금입니다.'; card.appendChild(el('p', 'eg-df-fit', f2)); fits.push(f2); }
+            if (r.regional && rg) { var fReg = rg.label + ' 소재 기업이라 관할 재단인 ' + rg.shinbo + '에서 상담·신청합니다.'; card.appendChild(el('p', 'eg-df-fit', fReg)); fits.push(fReg); }
             if (r.contract && nego) { var f3 = '계약서에 서명한 뒤 신청할 수 있습니다.'; card.appendChild(el('p', 'eg-df-fit is-wait', f3)); fits.push(f3); }
             var ul = el('ul', 'eg-df-pts');
             var ptTexts = [];
@@ -1246,21 +1326,23 @@
                 ptTexts.push(ptStr);
             });
             card.appendChild(ul);
+            var whereTxt = (r.regional && rg) ? (rg.shinbo + ' 관할 지점 또는 비대면 보증드림 앱') : r.where;
             var wh = el('p', 'eg-df-where');
             wh.appendChild(ic('fa-solid fa-location-dot'));
-            wh.appendChild(document.createTextNode(' 신청: ' + r.where));
+            wh.appendChild(document.createTextNode(' 신청: ' + whereTxt));
             card.appendChild(wh);
             var rUrl = '';
             if (r.link && M.links[r.link]) {
                 rUrl = absUrl(linkUrl(r.link));
-                var go = linkEl(r.link, 'eg-df-go', '자세히 보기');
+                var goLabel = (r.regional && rg) ? (rg.shinbo + ' 바로가기') : (r.regional ? '전국 17개 지역신보 보기' : '자세히 보기');
+                var go = linkEl(r.link, 'eg-df-go', goLabel);
                 go.dataset.egLink = 'deal-fund:' + r.link;
                 go.appendChild(document.createTextNode(' '));
-                go.appendChild(ic('fa-solid fa-arrow-right'));
+                go.appendChild(ic(isExtLink(r.link) ? 'fa-solid fa-arrow-up-right-from-square' : 'fa-solid fa-arrow-right'));
                 card.appendChild(go);
             }
             grid.appendChild(card);
-            rowData.push({ org: r.org, status: stTxt, product: r.product, fits: fits, pts: ptTexts, where: r.where, url: rUrl });
+            rowData.push({ org: orgName, status: stTxt, product: r.product, fits: fits, pts: ptTexts, where: whereTxt, url: rUrl });
         });
         box.appendChild(grid);
 
@@ -1287,12 +1369,15 @@
         }
         var main = small ? D.paths.small : D.paths.sme;
         var other = small ? D.paths.sme : D.paths.small;
+        var showOther = small || (!has2('medium') && !has2('mid') && !has2('large'));
         box.appendChild(el('h5', 'eg-df-sub', '② ' + main.t));
         box.appendChild(pathEl(main));
-        var det = el('details', 'eg-df-other');
-        det.appendChild(el('summary', null, small ? '일반 중소기업(소상공인이 아닌 경우) 순서 보기' : '소상공인이라면? 순서 보기'));
-        det.appendChild(pathEl(other));
-        box.appendChild(det);
+        if (showOther) {
+            var det = el('details', 'eg-df-other');
+            det.appendChild(el('summary', null, small ? '일반 중소기업(소상공인이 아닌 경우) 순서 보기' : '상시근로자 5~10인 미만(소상공인)에 해당한다면? 순서 보기'));
+            det.appendChild(pathEl(other));
+            box.appendChild(det);
+        }
 
         // 3) 준비 서류
         box.appendChild(el('h5', 'eg-df-sub', '③ 미리 준비하면 좋은 서류'));
@@ -1877,13 +1962,14 @@
             li.appendChild(el('span', 'eg-ig-badge', t.label));
             li.appendChild(document.createTextNode(t.text));
             var ins = null;
-            if (t.insure && !dealFundOn()) {
-                li.appendChild(document.createTextNode(' ' + t.insure.text + ' '));
+            if (t.insure) {
+                var insNote = dealFundOn() ? '첫 계약 확정·선적 전 무역보험 가입도 함께 검토하세요.' : t.insure.text;
+                li.appendChild(document.createTextNode(' ' + insNote + ' '));
                 var x = el('a', 'eg-practice-link', t.insure.t);
                 x.href = t.insure.u;
                 x.dataset.egLink = 'practice:' + t.label;
                 li.appendChild(x);
-                ins = { text: t.insure.text, title: t.insure.t, url: absUrl(t.insure.u) };
+                ins = { text: insNote, title: t.insure.t, url: absUrl(t.insure.u) };
             }
             ul.appendChild(li);
             out.push({ label: t.label, text: t.text, insure: ins });
@@ -2120,6 +2206,178 @@
         return L.join('\n');
     }
 
+    /* ---------- 이번 주 먼저 할 일 3가지 + 요약/상세 보기 전환 + PDF 머리말 (2026-12-05) ---------- */
+    function renderQuickTodo(rec) {
+        var box = $('egQuickTodo');
+        if (!box) return;
+        box.textContent = '';
+        var todos = [];
+        var usedIds = {};
+        var rg = regionObj();
+        var iss = arr(a.q6), pays = arr(a.q7);
+        var wantsIns = pays.some(function (p) { return p !== 'prepay' && p !== 'lc'; }) || iss.indexOf('collect') >= 0;
+
+        function pushTodo(title, desc, id, customHref, customLabel, isExt) {
+            if (todos.length >= 3) return;
+            if (id && usedIds[id]) return;
+            if (id) usedIds[id] = true;
+            todos.push({ title: title, desc: desc, id: id || '', href: customHref || '', label: customLabel || '', ext: !!isExt });
+        }
+
+        // 1) 가장 시급한 첫 액션: 연체 회수 > 첫 계약 자금(보증) > 최상단 핵심 추천
+        if (iss.indexOf('overdue') >= 0 && M.links['debt-collect']) {
+            pushTodo(
+                '미수채권 추심·사고 통지 즉시 착수',
+                '계약서·B/L·인보이스·독촉 메일을 확보하고 무보 해외채권 회수지원(무료 컨설팅·성공불 추심)부터 접수하세요.',
+                'debt-collect', '', '해외채권 회수지원 바로 보기'
+            );
+        } else if (dealFundOn()) {
+            var fundTitle = has2('smallbiz')
+                ? ((rg ? rg.shinbo : '지역신보') + ' 일반보증·소진공 자금 상담 예약')
+                : ((has2('venture') || has2('innobiz') || has2('lab')) ? '기보(수출예상)·신보(수출희망) 보증 상담 예약' : '신보(수출희망)·기보(수출예상) 보증 상담 예약');
+            var fundDesc = has2('smallbiz')
+                ? '수출실적이 아직 없어도 소상공인 일반보증·정책자금으로 초기 운전자금을 먼저 마련할 수 있습니다.'
+                : '수출실적 0인 협상·첫 계약 단계에서도 열려 있는 수출 전용 보증부터 상담해 두세요.';
+            pushTodo(fundTitle, fundDesc, 'kodit-export', '#egDealFund', '기관별 맞춤 자금 순서 보기');
+        } else if (rec.top.length) {
+            var t0 = rec.top[0];
+            pushTodo(linkTitle(t0.id) + ' 먼저 확인', t0.why || M.links[t0.id].d, t0.id);
+        }
+
+        // 2) 대금 미회수·외상거래 리스크 > 해외인증/HS/서류/바이어
+        if (wantsIns) {
+            var insId = hasItem('agri') ? 'ksure-agri' : (stageIdx(a.q1) <= 3 ? 'ksure-dplus' : 'ksure-plus');
+            if (!M.links[insId]) insId = 'ksure-dplus';
+            var insDesc = dealFundOn()
+                ? '외상·추심 거래는 첫 계약 확정 후 선적 전에 ' + (rg ? rg.short + ' 지자체 단체보험·' : '지자체 단체보험·') + '다이렉트-중소Plus+ 가입과 바이어 신용조사를 꼭 챙기세요.'
+                : '대금 미회수에 대비해 ' + (rg ? rg.short + ' 지자체 단체보험·' : '') + '단기수출보험 가입과 바이어 신용조사를 우선 확인하세요.';
+            pushTodo(
+                '외상거래 안전망: 무역보험·바이어 신용조사 확인',
+                insDesc,
+                insId, '', M.links[insId].t + ' 보기'
+            );
+        } else if (iss.indexOf('cert') >= 0 && M.links.cert) {
+            pushTodo('수출국 필수 해외인증·규제 사전 조회', '견적·선적 전에 목표국 강제인증과 해외규격인증획득지원사업 공고를 먼저 확인하세요.', 'cert');
+        } else if (iss.indexOf('hs') >= 0 && M.links.customs) {
+            pushTodo('HS코드 확정 및 FTA 관세율 조회', '품목 HS코드를 확정해 상대국 관세율·원산지증명(C/O) 요건을 확인하세요.', 'customs');
+        } else if (iss.indexOf('buyer') >= 0 && M.links.buyer) {
+            pushTodo('K-SIGHT·트라이빅으로 타깃 바이어 발굴', '무료 공공 무역데이터와 B2B 플랫폼으로 유망 바이어 리스트부터 확보하세요.', 'buyer');
+        }
+
+        // 3) 품목·지역·지원사업 1건
+        if (todos.length < 3 && hasItem('agri') && M.links['at-ops']) {
+            pushTodo('aT 농식품 지원사업 vs 수출바우처 비교', '농식품 기업은 aT 농식품글로벌성장패키지(국고 90%)와 수출바우처가 중복 불가하므로 유리한 쪽을 고르세요.', 'at-ops', '', 'aT 농식품 자금·지원 보기');
+        }
+        if (todos.length < 3 && rg) {
+            pushTodo(rg.shinbo + ' 및 ' + rg.short + ' 지자체 지원 확인', rg.label + ' 소재 기업 관할 지역신보 보증과 연초 지자체 무역보험료·수출지원 공고를 확인하세요.', 'seoul-shinbo', rg.url, rg.shinbo + ' 바로가기', true);
+        }
+        if (todos.length < 3 && M.links.voucher) {
+            pushTodo('수출바우처·KOTRA 내수기업 수출기업화 공고 확인', '마케팅·인증·물류·통번역 비용을 줄여 주는 핵심 지원사업의 신청 시기를 챙기세요.', stageIdx(a.q1) === 0 && M.links['k-domestic'] ? 'k-domestic' : 'voucher');
+        }
+        // 남은 칸은 core/top에서 채움
+        rec.top.concat((rec.progTiers && rec.progTiers.core) || []).forEach(function (r) {
+            if (todos.length < 3 && M.links[r.id]) {
+                pushTodo(linkTitle(r.id) + ' 검토', r.why || M.links[r.id].d, r.id);
+            }
+        });
+
+        if (!todos.length) { box.hidden = true; return; }
+        box.hidden = false;
+        var hd = el('div', 'eg-todo-head');
+        var h4 = el('h4', 'eg-todo-title');
+        var ic = el('i', 'fa-solid fa-bolt');
+        ic.setAttribute('aria-hidden', 'true');
+        h4.appendChild(ic);
+        h4.appendChild(document.createTextNode('이번 주 먼저 할 일 ' + todos.length + '가지'));
+        hd.appendChild(h4);
+        hd.appendChild(el('span', 'eg-todo-sub', '복잡한 목록 대신 지금 바로 움직일 핵심만 추렸습니다'));
+        box.appendChild(hd);
+
+        var ul = el('ul', 'eg-todo-list');
+        todos.forEach(function (td, i) {
+            var li = el('li', 'eg-todo-item');
+            var chk = el('input', 'eg-todo-chk');
+            chk.type = 'checkbox';
+            chk.id = 'egTodoChk' + i;
+            chk.setAttribute('aria-label', td.title + ' 완료 표시');
+            chk.addEventListener('change', function () { li.classList.toggle('is-done', chk.checked); });
+            li.appendChild(chk);
+
+            var bd = el('div', 'eg-todo-body');
+            var topRow = el('div', 'eg-todo-top');
+            topRow.appendChild(el('span', 'eg-todo-num', 'STEP ' + (i + 1)));
+            var lbl = el('label', 'eg-todo-h', td.title);
+            lbl.setAttribute('for', chk.id);
+            topRow.appendChild(lbl);
+            bd.appendChild(topRow);
+            if (td.desc) bd.appendChild(el('p', 'eg-todo-d', td.desc));
+
+            var goHref = td.href || (td.id ? linkUrl(td.id) : '');
+            var goLabel = td.label || (td.id ? linkTitle(td.id) + ' 보기' : '바로 가기');
+            if (goHref) {
+                var go = el('a', 'eg-todo-go', goLabel + ' ');
+                go.href = goHref;
+                go.dataset.egLink = 'todo:' + (td.id || i);
+                if (td.ext || (td.id && !td.href && isExtLink(td.id))) {
+                    go.target = '_blank';
+                    go.rel = 'noopener noreferrer';
+                    var eic = el('i', 'fa-solid fa-arrow-up-right-from-square');
+                    eic.setAttribute('aria-hidden', 'true');
+                    go.appendChild(eic);
+                } else {
+                    var aic = el('i', 'fa-solid fa-arrow-right');
+                    aic.setAttribute('aria-hidden', 'true');
+                    go.appendChild(aic);
+                }
+                // #egDealFund 같은 내부 섹션 링크 클릭 시 전체 상세 보기로 자동 전환
+                if (goHref.charAt(0) === '#') {
+                    go.addEventListener('click', function () {
+                        if (viewMode === 'summary') setViewMode('full');
+                    });
+                }
+                bd.appendChild(go);
+            }
+            li.appendChild(bd);
+            ul.appendChild(li);
+        });
+        box.appendChild(ul);
+    }
+
+    function setViewMode(mode) {
+        viewMode = (mode === 'full') ? 'full' : 'summary';
+        var isSum = viewMode === 'summary';
+        vRes.classList.toggle('is-summary', isSum);
+        var bSum = $('egViewSummary'), bFull = $('egViewFull');
+        if (bSum) { bSum.classList.toggle('is-on', isSum); bSum.setAttribute('aria-selected', isSum ? 'true' : 'false'); }
+        if (bFull) { bFull.classList.toggle('is-on', !isSum); bFull.setAttribute('aria-selected', !isSum ? 'true' : 'false'); }
+        var eb = $('egExpandBanner');
+        if (eb) eb.hidden = !isSum;
+        var sbar = $('egStickyBar');
+        if (sbar && isSum) { sbar.hidden = true; sbar.classList.remove('is-show'); }
+        else if (!isSum) updateStickyBar();
+    }
+
+    function syncPrintHeader() {
+        var ph = $('egPrintHeader');
+        if (!ph) return;
+        var cName = $('egClientName') ? String($('egClientName').value || '').trim() : '';
+        var cMemo = $('egClientMemo') ? String($('egClientMemo').value || '').trim() : '';
+        var rg = regionObj();
+        if ($('egPhDate')) $('egPhDate').textContent = '작성일: ' + today() + (saved && saved.id ? ' · 접수번호: ' + saved.id : '');
+        if ($('egPhTitle')) $('egPhTitle').textContent = cName ? (cName + ' — 맞춤 수출 가이드 진단 보고서') : '초보수출기업 맞춤 수출 가이드 진단 보고서';
+        var metaBits = ['수출실적: ' + M.stages[stageIdx(a.q1)].short];
+        var rv = revObj(a.q1r);
+        if (rv) metaBits.push('매출: ' + rv.short);
+        if (rg) metaBits.push('소재지: ' + rg.label);
+        metaBits.push('기준: 리틀스타(littlestar.co.kr)');
+        if ($('egPhMeta')) $('egPhMeta').textContent = metaBits.join('  |  ');
+        var memoEl = $('egPhMemo');
+        if (memoEl) {
+            memoEl.hidden = !cMemo;
+            memoEl.textContent = cMemo ? ('[컨설턴트 메모] ' + cMemo) : '';
+        }
+    }
+
     function renderResult(fromHistory, restoring) {
         show(vRes);
         nowSet({ a: a, saved: saved, fromHistory: !!fromHistory });
@@ -2139,6 +2397,7 @@
         var topData = [];
         rec.top.forEach(function (r, i) {
             var L = M.links[r.id];
+            var tName = linkTitle(r.id);
             var card = el('article', 'eg-card' + (r.featured ? ' is-featured' : ''));
             card.appendChild(el('span', 'eg-card-n', String(i + 1)));
             var body = el('div', 'eg-card-body');
@@ -2146,19 +2405,21 @@
             var badge = r.featured ? '지금 필수' : (r.pri === 1 ? '우선 검토' : '');
             if (r.featured) h.appendChild(el('span', 'eg-pri-badge is-featured', '지금 필수'));
             else if (r.pri === 1) h.appendChild(el('span', 'eg-pri-badge', '우선 검토'));
-            h.appendChild(document.createTextNode(L.t));
+            h.appendChild(document.createTextNode(tName));
+            var cBadge = calBadgeEl(r.id);
+            if (cBadge) h.appendChild(cBadge);
             body.appendChild(h);
             body.appendChild(el('p', 'eg-card-why', r.why));
             body.appendChild(el('p', 'eg-card-d', L.d));
             var go = linkEl(r.id, 'eg-card-go', '바로 가기');
-            var ic = el('i', L.ext ? 'fa-solid fa-arrow-up-right-from-square' : 'fa-solid fa-arrow-right');
+            var ic = el('i', isExtLink(r.id) ? 'fa-solid fa-arrow-up-right-from-square' : 'fa-solid fa-arrow-right');
             ic.setAttribute('aria-hidden', 'true');
             go.appendChild(document.createTextNode(' '));
             go.appendChild(ic);
             body.appendChild(go);
             card.appendChild(body);
             top.appendChild(card);
-            topData.push({ badge: badge, title: L.t, why: r.why || '', desc: L.d || '', url: absUrl(linkUrl(r.id)) });
+            topData.push({ badge: badge, title: tName, why: r.why || '', desc: L.d || '', url: absUrl(linkUrl(r.id)) });
         });
 
         // 정책금융·지원사업: 3단계 강약(핵심 펼침 / 추가 검토 접힘 / 특수·향후 참고 접힘)
@@ -2179,13 +2440,15 @@
             if (r.id === 'debt-collect') li.appendChild(el('span', 'eg-pri-badge is-featured', '지금 필수'));
             else if (r.pri === 1) li.appendChild(el('span', 'eg-pri-badge', '우선 검토'));
             var aEl = linkEl(r.id, 'eg-more-link');
-            if (M.links[r.id].ext) {
+            if (isExtLink(r.id)) {
                 var ic = el('i', 'fa-solid fa-arrow-up-right-from-square pf-ext');
                 ic.setAttribute('aria-hidden', 'true');
                 aEl.appendChild(document.createTextNode(' '));
                 aEl.appendChild(ic);
             }
             li.appendChild(aEl);
+            var cb = calBadgeEl(r.id);
+            if (cb) li.appendChild(cb);
             li.appendChild(el('span', 'eg-more-why', ' — ' + r.why));
             li.appendChild(el('span', 'eg-prog-d', M.links[r.id].d));
             return li;
@@ -2194,17 +2457,35 @@
             return (list || []).map(function (r) {
                 var L = M.links[r.id];
                 var badge = r.id === 'debt-collect' ? '지금 필수' : (r.pri === 1 ? '우선 검토' : '');
-                return { badge: badge, title: L.t, why: r.why || '', desc: L.d || '', url: absUrl(linkUrl(r.id)) };
+                return { badge: badge, title: linkTitle(r.id), why: r.why || '', desc: L.d || '', url: absUrl(linkUrl(r.id)) };
             });
         }
         function previewNames(list) {
-            var names = list.slice(0, 3).map(function (r) { return M.links[r.id].t; });
+            var names = list.slice(0, 3).map(function (r) { return linkTitle(r.id); });
             return names.join(' · ') + (list.length > 3 ? ' 외 ' + (list.length - 3) + '건' : '');
         }
         var coreWrap = $('egProgCoreWrap'), coreCnt = $('egProgCoreCnt');
         if (coreWrap) coreWrap.hidden = !tiers.core.length;
         if (coreCnt) coreCnt.textContent = tiers.core.length ? ' (' + tiers.core.length + '건)' : '';
         tiers.core.forEach(function (r) { pl.appendChild(makeProgLi(r, true)); });
+
+        renderQuickTodo(rec);
+        var hiddenProgsCnt = tiers.sub.length + tiers.ref.length;
+        var extraCntSum = 0;
+        rec.extra.forEach(function (g) { extraCntSum += g.ids.length; });
+        var expTxt = $('egExpandTxt');
+        if (expTxt) {
+            var parts = [];
+            if (dealFundOn()) parts.push('기관별 맞춤 자금 순서');
+            if (rItemGuide) parts.push('품목별 규제·실무 체크');
+            if (hiddenProgsCnt) parts.push('추가·참고 제도 ' + hiddenProgsCnt + '건');
+            if (extraCntSum) parts.push('관련 기관·포털 ' + extraCntSum + '건');
+            expTxt.textContent = parts.length
+                ? ('지금은 핵심만 요약해 보여 드리고 있습니다. 아래에는 ' + parts.join(', ') + '이 더 정리되어 있습니다.')
+                : '세부 안내와 관련 기관·포털 전체를 펼쳐 보실 수 있습니다.';
+        }
+        setViewMode(viewMode);
+        syncPrintHeader();
 
         var subFold = $('egProgSubFold');
         if (subFold && sl) {
@@ -2393,6 +2674,7 @@
         body.set('q1', a.q1 || ''); body.set('q1b', a.q1b || ''); body.set('q1r', a.q1r || '');
         body.set('q1c', dealObj() ? a.q1c : '');   // 진행 거래 계약금액(2026-11-24, 시트 18열 R)
         body.set('q2', arr(a.q2).join(',')); body.set('q3', items().join(','));
+        if (a.q2reg) body.set('q2reg', a.q2reg);
         if (has2('pref_etc') && q2EtcValue()) body.set('q2etc', q2EtcValue());
         body.set('q4', arr(a.q4).join(',')); body.set('q5', arr(a.q5).join(','));
         body.set('q6', arr(a.q6).join(','));
@@ -2416,6 +2698,7 @@
                 lsSet(HIST_KEY, hist.slice(0, HIST_MAX));
                 lastSummary = summaryText(true);
                 if (lastReport) { lastReport.id = id; lastReport.summary = lastSummary; }
+                syncPrintHeader();
                 msg.textContent = '접수번호 ' + id + '로 익명 저장했습니다. 이 결과는 이 기기에서만 다시 볼 수 있습니다.';
             })
             .catch(function () {
@@ -2445,6 +2728,33 @@
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(t).then(function () { done(true); }, fallback);
         } else fallback();
+    }
+    if ($('egViewSummary')) $('egViewSummary').addEventListener('click', function () { setViewMode('summary'); });
+    if ($('egViewFull')) $('egViewFull').addEventListener('click', function () { setViewMode('full'); });
+    if ($('egExpandBtn')) {
+        $('egExpandBtn').addEventListener('click', function () {
+            setViewMode('full');
+            var target = dealFundOn() ? $('egDealFund') : ($('egItemGuide') && !$('egItemGuide').hidden ? $('egItemGuide') : $('egProgBox'));
+            if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    }
+    if ($('egClientName')) $('egClientName').addEventListener('input', syncPrintHeader);
+    if ($('egClientMemo')) $('egClientMemo').addEventListener('input', syncPrintHeader);
+    if ($('egSaveLocal')) {
+        $('egSaveLocal').addEventListener('click', function () {
+            var cName = $('egClientName') ? String($('egClientName').value || '').trim().slice(0, 50) : '';
+            var cMemo = $('egClientMemo') ? String($('egClientMemo').value || '').trim().slice(0, 300) : '';
+            var hist = arr(lsGet(HIST_KEY));
+            var lid = (saved && saved.id) ? saved.id : ('LOCAL-' + today().replace(/-/g, '').slice(2) + '-' + Math.random().toString(36).slice(2, 5).toUpperCase());
+            if (!saved) saved = { id: lid };
+            var entry = { id: lid, t: today(), a: JSON.parse(JSON.stringify(a)), v: M.version, client: cName, memo: cMemo };
+            hist = hist.filter(function (x) { return x.id !== lid; });
+            hist.unshift(entry);
+            lsSet(HIST_KEY, hist.slice(0, HIST_MAX));
+            syncPrintHeader();
+            $('egCopyMsg').textContent = (cName ? '[' + cName + '] ' : '') + '결과를 이 기기에 저장했습니다(시작 화면의 이전 결과에서 다시 열 수 있습니다).';
+            ga('guide_to_contact', { method: 'save_local_client' });
+        });
     }
     $('egToForm').addEventListener('click', function () {
         pingContact('form');
@@ -2479,13 +2789,20 @@
         dlTxtBtn.addEventListener('click', function () {
             if (!lastReport) return;
             try {
-                var txt = formatReportTxt(lastReport);
+                var cName = $('egClientName') ? String($('egClientName').value || '').trim() : '';
+                var cMemo = $('egClientMemo') ? String($('egClientMemo').value || '').trim() : '';
+                var headExtra = '';
+                if (cName || cMemo) {
+                    headExtra = (cName ? '기업명: ' + cName + '\n' : '') + (cMemo ? '컨설턴트 메모: ' + cMemo + '\n' : '') + '\n';
+                }
+                var txt = headExtra + formatReportTxt(lastReport);
                 var blob = new Blob(['\uFEFF' + txt], { type: 'text/plain;charset=utf-8' });
                 var url = URL.createObjectURL(blob);
                 var aEl = document.createElement('a');
                 var tag = (lastReport.id || today().replace(/-/g, ''));
+                var safeName = cName ? cName.replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 20) + '_' : '';
                 aEl.href = url;
-                aEl.download = '수출가이드_결과_' + tag + '.txt';
+                aEl.download = '수출가이드_' + safeName + tag + '.txt';
                 document.body.appendChild(aEl);
                 aEl.click();
                 document.body.removeChild(aEl);
@@ -2501,8 +2818,10 @@
     var printOpened = [];
     function openFoldsForPrint() {
         if (vRes.hidden) return;
+        syncPrintHeader();
         printOpened = [];
         [].forEach.call(vRes.querySelectorAll('details'), function (d) {
+            if (d.id === 'egConsultantBox') return;
             if (!d.hidden && !d.open) { d.open = true; printOpened.push(d); }
         });
     }
@@ -2518,7 +2837,9 @@
         ga('guide_to_contact', { method: 'print_pdf' });
     });
     $('egRestart').addEventListener('click', function () {
-        a = {}; step = 0; moreViewed = false; saved = null; lastReport = null; nowClear();
+        a = {}; step = 0; moreViewed = false; saved = null; lastReport = null; viewMode = 'summary'; nowClear();
+        if ($('egClientName')) $('egClientName').value = '';
+        if ($('egClientMemo')) $('egClientMemo').value = '';
         rid = newRid();
         // 시작 화면 항목까지 되돌아가 이번 회차 항목을 지운다(뒤로가기를 눌러도 지난 질문으로 돌아가지 않게)
         var back = curDepth() - baseDepth;

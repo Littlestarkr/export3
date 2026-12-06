@@ -1058,10 +1058,281 @@ body.eg-asking .pf-floatnav { display: none; }
     .eg-sbar, .eg-step-sec { transition: none; }
 }
 @media print {
-    .eg-plan, .eg-sbar, .eg-step-nav, .eg-step-picked { display: none !important; }
+    .eg-plan, .eg-sbar, .eg-step-nav, .eg-step-picked,
+    .eg-view-bar, .eg-expand-banner, .eg-consultant-box, .eg-res-head { display: none !important; }
+    #egResult.is-summary .eg-detail-only { display: block !important; }
+    #egResult.is-summary .eg-detail-only[hidden] { display: none !important; }
+    .eg-print-header { display: block !important; }
     .eg-step-sec:not(.eg-df) { border: 0; padding: 0; background: #fff; box-shadow: none; }
     .eg-fold:not([open]) > :not(summary) { display: block; }
     .eg-fold-cta { display: none; }
+}
+
+/* ===== 2026-12-05 고도화: 지역 선택 · 요약/상세 토글 · 이번 주 할 일 3가지 · 공고 배지 · 컨설턴트 모드 ===== */
+body.eg-res-open .eg-faq-section { display: none; }
+
+/* Q2 사업장 소재지 선택 */
+.eg-reg-box {
+    margin-top: 16px;
+    padding: 13px 15px;
+    background: #f5f8fd;
+    border: 1px solid #d4dfef;
+    border-radius: 10px;
+}
+.eg-reg-label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--primary-color, #0d1e38);
+    margin-bottom: 6px;
+}
+.eg-reg-label small { font-weight: 500; color: #5b6575; margin-left: 4px; }
+.eg-reg-select {
+    width: 100%;
+    max-width: 340px;
+    padding: 9px 12px;
+    border: 1.5px solid #c5cfe0;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.95rem;
+    color: #1f2937;
+    background: #fff;
+}
+.eg-reg-select:focus { outline: 2px solid var(--secondary-color, #c5a059); outline-offset: 1px; }
+
+/* 결과 헤더 + 핵심 요약 / 전체 상세 토글 */
+.eg-res-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+    margin-bottom: 10px;
+}
+.eg-res-head .eg-h { margin-bottom: 0; }
+.eg-view-bar {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 999px;
+    background: #eef2f8;
+    border: 1px solid #d5dcea;
+    gap: 3px;
+}
+.eg-vtab {
+    border: 0;
+    background: transparent;
+    color: #475569;
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.eg-vtab:hover { color: var(--primary-color, #0d1e38); }
+.eg-vtab.is-on {
+    background: var(--primary-color, #0d1e38);
+    color: #f6e3a8;
+    box-shadow: 0 2px 6px rgba(13, 30, 56, 0.18);
+}
+
+#egResult.is-summary .eg-detail-only { display: none !important; }
+#egResult:not(.is-summary) .eg-expand-banner { display: none !important; }
+
+/* 이번 주 먼저 할 일 3가지 체크리스트 */
+.eg-todo {
+    margin: 0 0 18px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    border: 2px solid #c5a059;
+    background: linear-gradient(135deg, #fffdf5 0%, #fbf5e2 100%);
+    box-shadow: 0 4px 16px rgba(13, 30, 56, 0.06);
+}
+.eg-todo[hidden] { display: none; }
+.eg-todo-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 10px;
+    margin-bottom: 10px;
+}
+.eg-todo-title {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--primary-color, #0d1e38);
+}
+.eg-todo-title i { color: #9c7420; margin-right: 5px; }
+.eg-todo-sub { font-size: 0.82rem; color: #6b5723; font-weight: 600; }
+.eg-todo-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.eg-todo-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid #e6d7ad;
+    transition: background 0.15s, border-color 0.15s;
+}
+.eg-todo-item.is-done { background: #f8fafc; border-color: #d6dfe9; opacity: 0.78; }
+.eg-todo-chk {
+    margin-top: 3px;
+    width: 18px;
+    height: 18px;
+    flex: none;
+    accent-color: var(--primary-color, #0d1e38);
+    cursor: pointer;
+}
+.eg-todo-body { flex: 1 1 auto; min-width: 0; }
+.eg-todo-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 2px; }
+.eg-todo-num {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--primary-color, #0d1e38);
+    color: #f6e3a8;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+.eg-todo-h { font-size: 0.94rem; font-weight: 700; color: var(--primary-color, #0d1e38); }
+.eg-todo-item.is-done .eg-todo-h { text-decoration: line-through; color: #64748b; }
+.eg-todo-d { margin: 2px 0 4px; font-size: 0.85rem; color: #475569; line-height: 1.5; }
+.eg-todo-go {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #1a3a6c;
+    text-decoration: underline;
+    text-decoration-color: var(--secondary-color, #c5a059);
+    text-underline-offset: 2px;
+}
+
+/* 요약 모드 → 전체 상세 펼침 배너 */
+.eg-expand-banner {
+    margin: 18px 0 6px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: #f3f6fb;
+    border: 1.5px dashed #9fb3d1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.eg-expand-banner[hidden] { display: none; }
+.eg-expand-txt { margin: 0; font-size: 0.92rem; color: #26354d; line-height: 1.55; flex: 1 1 260px; }
+.eg-expand-btn { padding: 10px 18px; font-size: 0.9rem; white-space: nowrap; }
+
+/* 제도별 다음 공고 시기 배지 (수출캘린더 연동) */
+.eg-cal-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    vertical-align: middle;
+    margin-left: 6px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: #eef4fc;
+    border: 1px solid #c5d7f2;
+    color: #1a3a6c;
+    font-size: 0.74rem;
+    font-weight: 700;
+    line-height: 1.45;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.eg-cal-tag:hover { background: #dfeafa; border-color: #1a3a6c; }
+.eg-cal-tag i { font-size: 0.7rem; color: #8a6a1f; }
+
+/* 컨설턴트·기업 보관용 설정 */
+.eg-consultant-box {
+    margin: 16px 0 4px;
+    border: 1px solid #cfd9e8;
+    border-radius: 10px;
+    background: #f8fafd;
+    overflow: hidden;
+}
+.eg-consultant-box > summary {
+    cursor: pointer;
+    padding: 12px 15px;
+    font-size: 0.92rem;
+    color: var(--primary-color, #0d1e38);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    list-style: none;
+}
+.eg-consultant-box > summary::-webkit-details-marker { display: none; }
+.eg-consultant-box > summary i { color: #8a6a1f; }
+.eg-consultant-box > summary span { font-size: 0.82rem; color: #5b6575; font-weight: 400; }
+.eg-consultant-body {
+    padding: 12px 15px 14px;
+    border-top: 1px solid #dce4f0;
+    background: #fff;
+    display: grid;
+    gap: 10px;
+}
+.eg-cb-row label { display: block; font-size: 0.84rem; font-weight: 700; color: #26354d; margin-bottom: 4px; }
+.eg-cb-row input, .eg-cb-row textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.92rem;
+    color: #1e293b;
+}
+.eg-cb-row input:focus, .eg-cb-row textarea:focus { outline: 2px solid var(--secondary-color, #c5a059); outline-offset: 1px; }
+.eg-cb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.eg-cb-save { padding: 8px 14px; font-size: 0.88rem; }
+
+/* 이전 결과 목록: 기업명 표시 + 개별 삭제 버튼 */
+.eg-hist-row { display: flex; align-items: stretch; gap: 6px; }
+.eg-hist-row .eg-hist-item { flex: 1 1 auto; }
+.eg-hist-del {
+    flex: none;
+    padding: 0 11px;
+    border: 1px solid #e0dccf;
+    border-radius: 8px;
+    background: #fff;
+    color: #777;
+    cursor: pointer;
+    font-size: 0.84rem;
+}
+.eg-hist-del:hover { border-color: #c0392b; color: #c0392b; background: #fff5f5; }
+
+/* PDF / 인쇄 전용 보고서 머리말 */
+.eg-print-header {
+    display: none;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #0d1e38;
+}
+.eg-ph-top { display: flex; justify-content: space-between; font-size: 0.82rem; color: #555; margin-bottom: 4px; }
+.eg-ph-brand { font-weight: 700; color: #0d1e38; }
+.eg-ph-title { margin: 0 0 6px; font-size: 1.35rem; color: #0d1e38; }
+.eg-ph-meta { margin: 0; font-size: 0.88rem; color: #333; }
+.eg-ph-memo { margin: 8px 0 0; padding: 8px 10px; background: #f8fafc; border-left: 3px solid #c5a059; font-size: 0.88rem; color: #222; white-space: pre-wrap; }
+
+@media (max-width: 768px) {
+    .eg-res-head { flex-direction: column; align-items: stretch; }
+    .eg-view-bar { width: 100%; }
+    .eg-vtab { flex: 1 1 50%; justify-content: center; padding: 8px 10px; font-size: 0.82rem; }
+    .eg-todo { padding: 14px 13px; }
+    .eg-expand-banner { padding: 14px 13px; }
+    .eg-expand-btn { width: 100%; text-align: center; }
+    .eg-reg-select { max-width: 100%; }
 }
 
 
