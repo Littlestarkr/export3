@@ -1335,6 +1335,26 @@ body.eg-res-open .eg-faq-section { display: none; }
     .eg-reg-select { max-width: 100%; }
 }
 
+/* Q2 수출 준비도 체크 (선택) */
+.eg-ready-box { margin-top: 14px; padding: 14px 16px; border: 1px dashed #cbd5e1; border-radius: 10px; background: #f8fafc; }
+.eg-ready-label { display: block; font-size: 0.9rem; font-weight: 700; color: #0d1e38; margin-bottom: 8px; }
+.eg-ready-label small { font-weight: 400; color: #64748b; }
+.eg-ready-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.eg-ready-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1.5px solid #cbd5e1; background: #fff; color: #334155; font-family: inherit; font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: all 0.16s ease; }
+.eg-ready-chip:hover { border-color: #c5a059; }
+.eg-ready-chip.is-on { background: #0d1e38; border-color: #0d1e38; color: #fff; font-weight: 600; }
+
+/* 결과 화면 바로 쓰는 실무 도구 바 */
+.eg-tools-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 14px 0 18px; padding: 12px 14px; border-radius: 10px; background: #f8fafc; border: 1px solid #dbe2ec; }
+.eg-tools-lbl { font-size: 0.84rem; font-weight: 700; color: #0d1e38; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.eg-tools-lbl i { color: #c5a059; }
+.eg-tools-links { display: flex; flex-wrap: wrap; gap: 7px; }
+.eg-tool-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; background: #fff; border: 1px solid #cbd5e1; color: #1e293b; font-size: 0.82rem; font-weight: 600; text-decoration: none; transition: all 0.16s ease; }
+.eg-tool-pill i { color: #0d1e38; font-size: 0.8rem; }
+.eg-tool-pill:hover { border-color: #0d1e38; background: #0d1e38; color: #fff; }
+.eg-tool-pill:hover i { color: #f6e3a8; }
+@media print { .eg-tools-bar { display: none !important; } }
+
 
 
 
