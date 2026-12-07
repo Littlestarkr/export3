@@ -9,7 +9,9 @@
         var de = document.documentElement;
         function apply() {
             de.style.scrollBehavior = 'auto';
-            window.scrollTo(0, y);
+            void de.offsetHeight;
+            try { window.scrollTo({ top: y, left: 0, behavior: 'instant' }); }
+            catch (err) { window.scrollTo(0, y); }
             de.style.scrollBehavior = '';
         }
         apply();
@@ -91,8 +93,27 @@
         setTimeout(stop, 2000);
     })();
 
+    function pushBackReturn(href, scrollY) {
+        var y = (typeof scrollY === 'number') ? scrollY : window.scrollY;
+        try {
+            if (history.state && history.state.pfReturn) {
+                history.replaceState({ pfReturn: true }, '', href);
+            } else {
+                returnScrollY = y;
+                var prev = {};
+                if (history.state && typeof history.state === 'object') {
+                    Object.keys(history.state).forEach(function (k) { prev[k] = history.state[k]; });
+                }
+                prev.pfScrollY = y;
+                history.replaceState(prev, '', location.href);
+                history.pushState({ pfReturn: true }, '', href);
+            }
+        } catch (err) {}
+    }
+    window.pfPushBackReturn = pushBackReturn;
+
     // 페이지 안 이동은 기본적으로 history 항목을 쌓지 않아 '이전 화면'이 직전 페이지로 간다.
-    // 단, data-back-return 속성이 붙은 링크(예: 단계별 도표 버튼)는 history를 1단계 쌓아
+    // 단, data-back-return 속성이 붙은 링크(예: 단계별 도표·수출캘린더 버튼)는 history를 1단계 쌓아
     // '이전 화면'·브라우저 뒤로가기로 방금 보던 위치로 바로 돌아올 수 있게 한다.
     document.addEventListener('click', function (e) {
         var a = e.target.closest && e.target.closest('a[href^="#"]');
@@ -102,21 +123,7 @@
         if (!t || t.hidden) return;
         e.preventDefault();
         if (a.hasAttribute('data-back-return')) {
-            var y = window.scrollY;
-            returnScrollY = y;
-            try {
-                if (history.state && history.state.pfReturn) {
-                    history.replaceState({ pfReturn: true }, '', href);
-                } else {
-                    var prev = {};
-                    if (history.state && typeof history.state === 'object') {
-                        Object.keys(history.state).forEach(function (k) { prev[k] = history.state[k]; });
-                    }
-                    prev.pfScrollY = y;
-                    history.replaceState(prev, '', location.href);
-                    history.pushState({ pfReturn: true }, '', href);
-                }
-            } catch (err) {}
+            pushBackReturn(href);
         } else {
             try { history.replaceState(history.state, '', href); } catch (err) {}
         }
