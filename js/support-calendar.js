@@ -5,7 +5,7 @@
 (function () {
     'use strict';
 
-    var DATA_URL = 'data/support-calendar.json';
+    var DATA_URL = 'data/support-calendar.json?v=2';
     var CONSULT_DEFAULT = 'index.html#contact';
     var PINNED_LIMIT = 4;
 
@@ -499,7 +499,7 @@
         if (!filtering && pinned.length > PINNED_LIMIT) {
             more.hidden = false;
             more.setAttribute('aria-expanded', state.pinnedOpen ? 'true' : 'false');
-            more.textContent = state.pinnedOpen ? '접기' : '상시 사업 전체 보기 (' + pinned.length + '개 중 ' + PINNED_LIMIT + '개 표시 중)';
+            more.textContent = state.pinnedOpen ? '접기' : '상시·수시 사업 전체 보기 (' + pinned.length + '개 중 ' + PINNED_LIMIT + '개 표시 중)';
         } else {
             more.hidden = true;
         }
@@ -508,6 +508,7 @@
         var box = $('scMonths');
         box.textContent = '';
         var guides = data.monthGuides || {};
+        var tasksMap = data.monthTasks || {};
         for (var m = 1; m <= 12; m++) {
             var items = monthly.filter(function (p) { return p._months.indexOf(m) >= 0; });
             var nb = document.querySelector('.sc-mn[data-month="' + m + '"]');
@@ -527,21 +528,34 @@
             else if (m === nextMonth(NOW)) h.appendChild(el('span', 'sc-month-next', '다음 달'));
             h.appendChild(el('span', 'sc-month-cnt', items.length + '건'));
             sec.appendChild(h);
-            if (guides[m] || guides[String(m)]) {
-                var g = el('p', 'sc-guide');
-                var gk = el('strong', null);
-                gk.appendChild(icon('fa-solid fa-compass'));
-                gk.appendChild(document.createTextNode(' 컨설턴트 액션 가이드 '));
-                g.appendChild(gk);
-                g.appendChild(document.createTextNode(guides[m] || guides[String(m)]));
-                sec.appendChild(g);
+            var guideTxt = guides[m] || guides[String(m)] || '';
+            var mTasks = arr(tasksMap[m] || tasksMap[String(m)]);
+            if (guideTxt || mTasks.length) {
+                var gWrap = el('div', 'sc-guide');
+                if (guideTxt) {
+                    var gp = el('p', 'sc-guide-lead');
+                    var gk = el('strong', null);
+                    gk.appendChild(icon('fa-solid fa-compass'));
+                    gk.appendChild(document.createTextNode(' 컨설턴트 액션 가이드 '));
+                    gp.appendChild(gk);
+                    gp.appendChild(document.createTextNode(guideTxt));
+                    gWrap.appendChild(gp);
+                }
+                if (mTasks.length) {
+                    var tul = el('ul', 'sc-guide-tasks');
+                    mTasks.forEach(function (t) { tul.appendChild(el('li', null, t)); });
+                    gWrap.appendChild(tul);
+                }
+                sec.appendChild(gWrap);
             }
             if (items.length) {
                 var grid = el('div', 'sc-grid');
                 items.forEach(function (p) { grid.appendChild(buildCard(p, { now: m === NOW })); });
                 sec.appendChild(grid);
             } else {
-                sec.appendChild(el('p', 'sc-empty', '이 달에 새로 열리는 정기 공고는 없습니다. 위의 상시·수시 사업과 이미 선정된 사업의 협약·집행 일정을 점검하세요.'));
+                sec.appendChild(el('p', 'sc-empty', mTasks.length
+                    ? '이 달에 새로 열리는 정기 공고는 없습니다. 위의 월별 실무 체크포인트와 상시·수시 사업을 함께 점검하세요.'
+                    : '이 달에 새로 열리는 정기 공고는 없습니다. 위의 상시·수시 사업과 이미 선정된 사업의 협약·집행 일정을 점검하세요.'));
             }
             // 검색·필터 결과가 0건인 달은 숨긴다(PRD 4.3). 조건 없이 볼 때는 빈 달도 액션 가이드와 함께 보여 준다.
             if (filtering && !items.length) sec.hidden = true;

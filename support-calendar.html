@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="stylesheet" href="styles.css?v=61">
-    <link rel="stylesheet" href="policy-finance.css?v=24">
+    <link rel="stylesheet" href="policy-finance.css?v=35">
     <link rel="stylesheet" href="cert-guide.css?v=1">
-    <link rel="stylesheet" href="css/support-calendar.css?v=2">
+    <link rel="stylesheet" href="css/support-calendar.css?v=3">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -116,11 +116,12 @@
         <div class="container">
             <span class="section-subtitle">Export Support Calendar</span>
             <h2>정부 수출지원사업 <br class="pf-br">연간 캘린더</h2>
-            <p>공고가 뜬 뒤에는 늦습니다. <br class="pf-br">매년 열리는 핵심 수출지원사업의 통상 공고 시기와 사전 준비 포인트를 한눈에 확인하세요.</p>
+            <p>연초 예산 오픈부터 하반기 대형 전시·상담회, 연말 정산 및 차년도 선오픈까지<br class="pf-br"> 1~12월 공고 시기와 수출바우처·부서별 준비 사항을 한눈에 확인하세요.</p>
             <div class="pf-hero-btns">
                 <a href="#months" class="btn btn-primary" id="scNowBtn"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <span id="scNowLabel">이번 달 주목할 사업 바로 보기</span></a>
                 <a href="#months" class="btn btn-outline" id="scNextBtn">다음 달 미리 보기</a>
-                <a href="#pinned" class="btn btn-outline">상시·긴급 사업</a>
+                <a href="#pinned" class="btn btn-outline">상시·수시·긴급 사업</a>
+                <a href="#prep-checklist" class="btn btn-outline">부서별 준비 체크리스트</a>
             </div>
             <p class="pf-asof"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> 데이터 기준일: <time id="scAsof" datetime="">불러오는 중</time> · 통상 공고 시기 기준이며, 실제 공고일·예산 소진 여부는 각 기관 공고가 우선합니다.</p>
         </div>
@@ -129,7 +130,7 @@
     <div class="container">
         <aside class="cg-warn" aria-label="이용 전 꼭 읽어 주세요">
             <p class="cg-warn-title"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 이용 전 꼭 읽어 주세요</p>
-            <p id="scNotice">본 캘린더는 매년 반복되는 주요 수출지원사업의 통상 공고 시기를 기준으로 정리되었습니다. 기관별 세부 공고일과 예산 소진 여부는 반드시 공식 신청처에서 최종 확인하시기 바랍니다.</p>
+            <p id="scNotice">본 캘린더는 매년 반복되는 주요 수출지원사업의 통상 공고 시기와 보유 자료를 바탕으로 정리한 참고 초안입니다. 기관별 세부 일정·지원한도·기업부담금·중복수혜 제한은 2027년 각 기관 공식 공고(기업마당, 수출바우처 포털, KOTRA, 중진공, aT, K-SURE 등)에서 반드시 최종 확인하시기 바랍니다.</p>
             <p>사업명·금액·기간·연락처는 <strong>지난 공고를 바탕으로 정리한 참고 정보</strong>이며 해마다 바뀝니다. 신청 전 <strong>해당 연도 공고문</strong>으로 꼭 확인하십시오.</p>
         </aside>
     </div>
@@ -202,12 +203,95 @@
         </section>
     </div>
 
+    <!-- Section C-2: 수출바우처·부서별 준비 체크리스트 -->
+    <section id="prep-checklist" class="pf-section sc-section sc-prep-sec" tabindex="-1">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Preparation Checklist</span>
+                <h3>수출바우처·부서별 준비 체크리스트</h3>
+                <div class="divider"></div>
+                <p class="pf-lead">연초 공고가 열리면 바로 신청할 수 있도록 수출바우처 매칭 포인트와 부서별 선행 자료를 미리 정리해 두세요.</p>
+            </div>
+
+            <div class="sc-voucher-box">
+                <h4 class="sc-voucher-head"><i class="fa-solid fa-ticket" aria-hidden="true"></i> 수출바우처 활용 포인트</h4>
+                <p>기존 일률 지원에서 <strong>수출기반바우처</strong>와 <strong>수출성장패키지</strong>로 개편·확대되었으므로, 기존에 계획된 지출 항목(미국 마케팅·인플루언서 시딩·패키지/PDQ 디자인·해외 인증·물류비 등)과 매칭해 공고 즉시 신청할 수 있도록 준비합니다.</p>
+                <div class="sc-voucher-tracks">
+                    <div class="sc-voucher-track">
+                        <strong>수출기반바우처</strong>
+                        <p>진입장벽 해소·물류·통관 등 수출 기초 인프라 및 통관·운송 애로 해소 중심</p>
+                    </div>
+                    <div class="sc-voucher-track">
+                        <strong>수출성장패키지</strong>
+                        <p>해외 마케팅·인플루언서 시딩·브랜드/패키지/PDQ 디자인·해외 인증·바이어 발굴 등 수출 확대 중심</p>
+                    </div>
+                </div>
+            </div>
+
+            <h4 class="sc-dept-sub"><i class="fa-solid fa-list-check" aria-hidden="true"></i> 부서별 선행 자료 체크리스트</h4>
+            <div class="sc-dept-grid">
+                <article class="sc-dept-card">
+                    <div class="sc-dept-head">
+                        <i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i>
+                        <h4>경영지원·재무</h4>
+                    </div>
+                    <ul class="sc-dept-list">
+                        <li><label><input type="checkbox"><span>사업자등록증 · 법인등기부등본</span></label></li>
+                        <li><label><input type="checkbox"><span>중소기업확인서</span></label></li>
+                        <li><label><input type="checkbox"><span>3개년 재무제표</span></label></li>
+                        <li><label><input type="checkbox"><span>국세·지방세 완납증명서</span></label></li>
+                        <li><label><input type="checkbox"><span>기존 지원사업·정책자금·보증 이력 정리</span></label></li>
+                    </ul>
+                </article>
+
+                <article class="sc-dept-card">
+                    <div class="sc-dept-head">
+                        <i class="fa-solid fa-earth-asia" aria-hidden="true"></i>
+                        <h4>수출·영업</h4>
+                    </div>
+                    <ul class="sc-dept-list">
+                        <li><label><input type="checkbox"><span>3개년 수출실적 (수출실적증명서 등)</span></label></li>
+                        <li><label><input type="checkbox"><span>2027년 수출·매출 계획</span></label></li>
+                        <li><label><input type="checkbox"><span>해외 거래처·유통망 현황</span></label></li>
+                        <li><label><input type="checkbox"><span>계약서·발주서 증빙</span></label></li>
+                        <li><label><input type="checkbox"><span>전시회·상담회 및 수출물류비 예상액</span></label></li>
+                    </ul>
+                </article>
+
+                <article class="sc-dept-card">
+                    <div class="sc-dept-head">
+                        <i class="fa-solid fa-bullhorn" aria-hidden="true"></i>
+                        <h4>마케팅·디자인</h4>
+                    </div>
+                    <ul class="sc-dept-list">
+                        <li><label><input type="checkbox"><span>해외 마케팅·인플루언서 시딩·콘텐츠 계획</span></label></li>
+                        <li><label><input type="checkbox"><span>브랜드·패키지·PDQ·홈페이지 개발 계획</span></label></li>
+                        <li><label><input type="checkbox"><span>전시·판촉 예산안</span></label></li>
+                    </ul>
+                </article>
+
+                <article class="sc-dept-card">
+                    <div class="sc-dept-head">
+                        <i class="fa-solid fa-flask" aria-hidden="true"></i>
+                        <h4>상품기획·제품개발</h4>
+                    </div>
+                    <ul class="sc-dept-list">
+                        <li><label><input type="checkbox"><span>신규 제품·원료/제형 공동개발 계획</span></label></li>
+                        <li><label><input type="checkbox"><span>해외 인증·안전성 시험 항목 목록</span></label></li>
+                        <li><label><input type="checkbox"><span>해외 상표·특허 출원 계획</span></label></li>
+                    </ul>
+                </article>
+            </div>
+            <p class="sc-prep-note"><i class="fa-regular fa-circle-check" aria-hidden="true"></i> 체크 표시는 이 화면에서만 임시 표시되며 외부로 저장·전송되지 않습니다.</p>
+        </div>
+    </section>
+
     <!-- Section D: 면책·상담 -->
     <section id="notice" class="sc-notice-sec">
         <div class="container">
             <div class="cg-disclaimer sc-disclaimer">
                 <p class="cg-warn-title"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> 면책 안내</p>
-                <p id="scNotice2">본 캘린더는 매년 반복되는 주요 수출지원사업의 통상 공고 시기를 기준으로 정리되었습니다. 기관별 세부 공고일과 예산 소진 여부는 반드시 공식 신청처 링크에서 최종 확인하시기 바랍니다.</p>
+                <p id="scNotice2">본 캘린더는 매년 반복되는 주요 수출지원사업의 통상 공고 시기와 보유 자료를 바탕으로 정리한 참고 초안입니다. 기관별 세부 일정·지원한도·기업부담금·중복수혜 제한은 2027년 각 기관 공식 공고(기업마당, 수출바우처 포털, KOTRA, 중진공, aT, K-SURE 등)에서 반드시 최종 확인하시기 바랍니다.</p>
                 <p>이 캘린더는 매년 반복되는 수출지원사업의 <strong>통상적인 공고 시기</strong>를 정리한 참고 자료입니다. 사업 명칭·지원 금액·자격·접수 기간·연락처는 해마다 바뀌며, 예산이 일찍 소진되면 안내한 시기보다 먼저 마감될 수 있습니다. 반드시 각 기관의 <strong>해당 연도 공고문과 공식 신청처</strong>에서 확인하십시오. 이 페이지는 법률·금융 자문이 아니며, 이 안내를 근거로 한 판단의 결과에 대해 리틀스타는 책임지지 않습니다.</p>
             </div>
         </div>
@@ -243,7 +327,7 @@
         </div>
     </footer>
 
-    <script src="js/support-calendar.js?v=2"></script>
+    <script src="js/support-calendar.js?v=3"></script>
     <script src="back-nav.js?v=6"></script>
 </body>
 
