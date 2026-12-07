@@ -1019,6 +1019,15 @@
             priMap['smb-strategy'] = 1;
             featuredMap['smb-strategy'] = true;
             pinned.push('smb-strategy');
+            // 2026-12-07 작가님: 소상공인·소기업은 관할 지역신용보증재단을 앞쪽에서 우선 추천
+            var rgPin = regionObj();
+            var sizePin = has2('smallbiz') ? '소상공인' : '소기업';
+            var wShinbo = rgPin
+                ? (rgPin.label + ' 소재 ' + sizePin + '이라서(' + rgPin.shinbo + ' 일반보증·협약보증·특례보증 우선 확인)')
+                : (sizePin + '이 가장 먼저 활용할 수 있는 관할 지역신용보증재단(전국 17개 재단) 보증이라서');
+            add('seoul-shinbo', 11, wShinbo);
+            priMap['seoul-shinbo'] = 1;
+            pinned.push('seoul-shinbo');
         }
         if (forms.indexOf('b2c') >= 0) {
             var wAmz = "거래 형태로 'B2C 온라인 판매'를 골라서(필수 추천)";
@@ -1140,6 +1149,7 @@
             if (fixed[id]) return fixed[id];
             if (id === 'kodit-senior') return (ctx.senior || ctx.restart) ? 85 : 62;
             if (id === 'k-domestic') return ctx.st <= 3 ? 85 : 70;
+            if (id === 'seoul-shinbo') return (ctx.smallbiz || ctx.has2('small')) ? 94 : (ctx.region && ctx.region.nonCapital ? 84 : 74);
             if (id === 'semas-general') return ctx.smallbiz ? 84 : 62;
             if (id === 'semas-online') return (ctx.smallbiz && ctx.b2c) ? 84 : 65;
             if (id === 'fx') return (ctx.issues.indexOf('fx') >= 0 || ctx.rev === 5) ? 85 : 68;
@@ -1340,11 +1350,20 @@
         box.appendChild(el('h5', 'eg-df-sub', '① 기관별로 한눈에 보기'));
         var grid = el('div', 'eg-df-grid');
         var rowData = [];
-        D.rows.forEach(function (r) {
+        var isSmallOrBiz = small || has2('small');
+        var orderedRows = D.rows.slice();
+        if (isSmallOrBiz) {
+            orderedRows.sort(function (x, y) {
+                var rx = x.regional ? 0 : (x.ins ? 1 : (x.small ? 2 : 3));
+                var ry = y.regional ? 0 : (y.ins ? 1 : (y.small ? 2 : 3));
+                return rx - ry;
+            });
+        }
+        orderedRows.forEach(function (r) {
             if (r.small && nonSmallBiz) return;
             if (r.directOnly && !dfDirect) return;
             var card = el('article', 'eg-df-card is-' + r.st);
-            if ((r.tech && tech) || (r.small && small) || (r.regional && rg) || (r.ins && dfInsFit)) card.classList.add('is-fit');
+            if ((r.tech && tech) || (r.small && small) || (r.regional && (rg || isSmallOrBiz)) || (r.ins && dfInsFit)) card.classList.add('is-fit');
             var top = el('div', 'eg-df-card-top');
             var stTxt = r.stText || D.statusLabel[r.st];
             var orgName = (r.regional && rg) ? (rg.shinbo + ' (' + rg.label + ')') : r.org;
@@ -1356,10 +1375,13 @@
             if (r.ins && dfInsFit) { var fIns = '대금 미회수·바이어 신용 확인에 대비해 선적 전 단기수출보험과 국외기업 신용조사를 꼭 함께 챙기세요.'; card.appendChild(el('p', 'eg-df-fit', fIns)); fits.push(fIns); }
             if (r.tech && tech) { var f1 = '벤처·이노비즈·연구소를 고르셔서 기보가 잘 맞을 수 있습니다.'; card.appendChild(el('p', 'eg-df-fit', f1)); fits.push(f1); }
             if (r.small && small) { var f2 = '소상공인을 고르셔서 지금 바로 볼 수 있는 자금입니다.'; card.appendChild(el('p', 'eg-df-fit', f2)); fits.push(f2); }
-            if (r.regional && rg) {
-                var fReg = rg.nonCapital
-                    ? (rg.label + ' 소재 비수도권 기업이라 관할 ' + rg.shinbo + ' 지자체 협약보증·이차보전과 비수도권 지역우대 혜택을 함께 확인하세요.')
-                    : (rg.label + ' 소재 기업이라 관할 재단인 ' + rg.shinbo + '에서 상담·신청합니다.');
+            if (r.regional && (rg || isSmallOrBiz)) {
+                var sizeName = small ? '소상공인' : (has2('small') ? '소기업' : '기업');
+                var fReg = rg
+                    ? (rg.nonCapital
+                        ? (rg.label + ' 소재 비수도권 ' + sizeName + '이라 관할 ' + rg.shinbo + ' 지자체 협약보증·이차보전과 비수도권 지역우대 혜택을 우선 확인하세요.')
+                        : (rg.label + ' 소재 ' + sizeName + '이라 관할 ' + rg.shinbo + ' 일반보증·협약보증·특례보증을 우선 확인하세요.'))
+                    : (sizeName + '이 가장 먼저 활용할 수 있는 관할 지역신용보증재단 일반보증·협약보증·특례보증을 우선 확인하세요.');
                 card.appendChild(el('p', 'eg-df-fit', fReg));
                 fits.push(fReg);
             }

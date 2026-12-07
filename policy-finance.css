@@ -2440,3 +2440,119 @@ button.pf-hero-rate { font-family: inherit; line-height: inherit; cursor: pointe
 .qa-item.b2b-more[open] > .qa-q .qa-btn::before { content: "접기 ▴"; }
 #b2b-guide .b2b-chk { margin: 0 0 16px; }
 #b2b-guide .pf-list li, #b2b-guide p { overflow-wrap: anywhere; }
+
+/* 전국 17개 지역신용보증재단 권역별 주요 보증상품 카드 (#shinbo-all, 2026-12-07) */
+.pf-shinbo-region {
+    margin: 28px 0 14px;
+    padding: 8px 14px;
+    border-left: 4px solid var(--secondary-color);
+    background: #f8f6f0;
+    border-radius: 0 6px 6px 0;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    scroll-margin-top: 90px;
+}
+
+.pf-shinbo-region small {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #666;
+    margin-left: 8px;
+}
+
+.pf-shinbo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.pf-shinbo-card {
+    background: #fff;
+    border: 1px solid #e6e1d4;
+    border-top: 3px solid var(--primary-color);
+    border-radius: 10px;
+    padding: 20px 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    scroll-margin-top: 90px;
+}
+
+.pf-shinbo-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f0ece2;
+}
+
+.pf-shinbo-head h6 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.pf-shinbo-head .pf-site-url {
+    margin: 0;
+    font-size: 0.8rem;
+}
+
+.pf-shinbo-body {
+    font-size: 0.89rem;
+    color: #3f3f46;
+    line-height: 1.66;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+.pf-shinbo-body p {
+    margin: 0;
+}
+
+.pf-shinbo-cat {
+    background: #faf9f5;
+    border: 1px solid #ede8dc;
+    border-radius: 6px;
+    padding: 9px 12px;
+}
+
+.pf-shinbo-cat-title {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    background: #eef3fa;
+    padding: 1px 8px;
+    border-radius: 4px;
+    margin-bottom: 5px;
+}
+
+.pf-shinbo-card .pf-site-link {
+    margin-top: auto;
+    padding-top: 4px;
+    align-self: flex-start;
+}
+
+@media (max-width: 768px) {
+    .pf-shinbo-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .pf-shinbo-card {
+        padding: 16px;
+        scroll-margin-top: 12px;
+    }
+
+    .pf-shinbo-region {
+        scroll-margin-top: 12px;
+    }
+}
+
