@@ -436,12 +436,17 @@
     function goMonth(m, instant) {
         var t = $('m-' + m);
         if (!t) return;
+        var prevY = window.scrollY;
         // 필터 때문에 숨은 달이면 조건을 풀고 이동한다
         if (t.hidden) { resetAll(); t = $('m-' + m); if (!t) return; }
         // 펼친 필터 칩이 화면을 가리지 않게, 달로 이동할 때는 접는다(고른 조건은 그대로, 버튼에 개수 표시)
         if (!$('scChips').hidden) setChips(false);
+        if (!instant && typeof window.pfPushBackReturn === 'function') {
+            window.pfPushBackReturn('#m-' + m, prevY);
+        } else {
+            try { history.replaceState(history.state, '', '#m-' + m); } catch (e) {}
+        }
         scrollToEl(t, instant);
-        try { history.replaceState(null, '', '#m-' + m); } catch (e) {}
         track('calendar_month_jump', { month: m });
     }
 
