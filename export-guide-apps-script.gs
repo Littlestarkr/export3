@@ -16,7 +16,8 @@
  *
  * [열] 접수번호 / 저장시각 / 수출실적(Q1) / 진행 거래(2번 질문, 2026-11-24부터 모두에게) / 창업 연차·규모(Q2, 복수) / 품목(Q3, 복수) / 수출형태(Q4) /
  *      시장(Q5) / 어려운 점(Q6) / 결제방식(Q7) / 필요(Q8) / 추천(먼저 볼 곳 id) / 매핑버전 / 상담이동 / 상태 / 어려운점_기타(Q6 '기타'에 적은 글, 100자) /
- *      매출실적(Q1, 17열 Q) / 이번건_계약금액(진행 거래가 협상·주문일 때 그 한 건의 금액, 18열 R)
+ *      매출실적(Q1, 17열 Q) / 이번건_계약금액(진행 거래가 협상·주문일 때 그 한 건의 금액, 18열 R) /
+ *      소재지(17개 시·도, 19열 S) / 수출준비도(구버전 호환, 20열 T) / 우대조건_기타(Q2 '기타 우대조건'에 적은 글, 21열 U)
  *   상담이동: 결과 화면에서 '상담 신청서로' 누르면 form, '카카오톡' 누르면 kakao 가 적힌다.
  *   상태: 정상 / 검토대기(1분에 30건 넘게 몰릴 때 자동) — 통계 낼 때 검토대기 행은 걸러 본다.
  * [삭제 요청] 방문자가 접수번호로 삭제를 요청하면 해당 행을 지운다(처리방침 안내).
@@ -39,13 +40,14 @@
  */
 
 var SHEET_NAME = 'Responses';
-var HEAD = ['접수번호', '저장시각', '수출실적', '진행거래', '연차·규모', '품목', '수출형태', '시장', '어려운점', '결제방식', '필요', '추천', '매핑버전', '상담이동', '상태', '어려운점_기타', '매출실적', '이번건_계약금액', '소재지', '수출준비도'];
+var HEAD = ['접수번호', '저장시각', '수출실적', '진행거래', '연차·규모', '품목', '수출형태', '시장', '어려운점', '결제방식', '필요', '추천', '매핑버전', '상담이동', '상태', '어려운점_기타', '매출실적', '이번건_계약금액', '소재지', '수출준비도', '우대조건_기타'];
 var COL_CONTACT = 14;
 var COL_ETC = 16;   // 2026-11-22 맨 끝에 추가: 기존 열(상담이동 14·상태 15) 위치는 그대로
 var COL_REV = 17;   // 2026-11-23 맨 끝에 추가: 전년도 매출실적 5단계(기존 열 위치 유지)
 var COL_DEAL = 18;  // 2026-11-24 맨 끝(R열)에 추가: 진행 거래 계약금액 5구간. 그 전 행은 빈칸
 var COL_REG = 19;   // 2026-12-05 맨 끝(S열)에 추가: 사업장 소재지(17개 시·도, 선택). 그 전 행은 빈칸
-var COL_READY = 20; // 2026-12-06 맨 끝(T열)에 추가: 수출 준비도(선택). 그 전 행은 빈칸
+var COL_READY = 20; // 2026-12-06 맨 끝(T열)에 추가: 수출 준비도(구버전 호환). 그 전 행은 빈칸
+var COL_Q2ETC = 21; // 2026-12-07 맨 끝(U열)에 추가: Q2 기타 우대조건 직접 입력(100자). 그 전 행은 빈칸
 var MAX_TOTAL = 2000;
 var BURST = 30;   // 1분 동안 이보다 많이 들어오면 '검토대기'
 
@@ -92,6 +94,8 @@ function sheet_() {
   if (!sh.getRange(1, COL_REV).getValue()) sh.getRange(1, COL_REV).setValue(HEAD[COL_REV - 1]);
   if (!sh.getRange(1, COL_DEAL).getValue()) sh.getRange(1, COL_DEAL).setValue(HEAD[COL_DEAL - 1]);
   if (!sh.getRange(1, COL_REG).getValue()) sh.getRange(1, COL_REG).setValue(HEAD[COL_REG - 1]);
+  if (!sh.getRange(1, COL_READY).getValue()) sh.getRange(1, COL_READY).setValue(HEAD[COL_READY - 1]);
+  if (!sh.getRange(1, COL_Q2ETC).getValue()) sh.getRange(1, COL_Q2ETC).setValue(HEAD[COL_Q2ETC - 1]);
   return sh;
 }
 
@@ -117,7 +121,7 @@ function text_(v) {
 }
 
 function ids_(v) {
-  return String(v || '').split(',').slice(0, 7).filter(function (c) {
+  return String(v || '').split(',').slice(0, 12).filter(function (c) {
     return /^[a-z0-9-]{1,30}$/.test(c);
   }).join(', ');
 }
@@ -248,6 +252,7 @@ function buildReportTxt_(rep, p, nowStr) {
         (r.pts || []).forEach(function (pt) { L.push('     - ' + pt); });
         if (r.where) L.push('     - 신청: ' + r.where);
         if (r.url) L.push('     - URL: ' + r.url);
+        if (r.subUrl) L.push('     - 추가 URL: ' + r.subUrl);
       });
     }
     if (df.mainPath && (df.mainPath.steps || []).length) {
@@ -336,13 +341,27 @@ function buildReportTxt_(rep, p, nowStr) {
     });
   }
 
+  if (rep.localBenefit && (rep.localBenefit.items || []).length) {
+    var lb = rep.localBenefit;
+    L.push('');
+    L.push(sub);
+    L.push('■ ' + (lb.title || '비수도권 지역우대 혜택'));
+    L.push(sub);
+    if (lb.intro) L.push(lb.intro);
+    lb.items.forEach(function (it, idx) {
+      L.push((idx + 1) + '. ' + it.name);
+      if (it.desc) L.push('   내용: ' + it.desc);
+      if (it.url) L.push('   URL: ' + it.url);
+    });
+  }
+
   if (rep.progs) {
     var cList = rep.progs.core || [], sList = rep.progs.sub || [], rList = rep.progs.ref || [];
     var totalP = cList.length + sList.length + rList.length;
     if (totalP) {
       L.push('');
       L.push(sub);
-      L.push('■ 조건에 맞는 정책금융·지원사업 (총 ' + totalP + '건)');
+      L.push('■ 조건에 맞는 정책금융·무역보험·지원사업 (총 ' + totalP + '건)');
       L.push(sub);
       var pushTier = function (title, list) {
         if (!list.length) return;
@@ -509,6 +528,8 @@ function buildReportHtml_(rep, p, nowStr) {
         if (r.where) h.push('<div class="item-desc">신청: ' + esc_(r.where) + '</div>');
         var rSafe = safeUrl_(r.url);
         if (rSafe) h.push('<div class="item-url">' + linkHtml(rSafe, rSafe) + '</div>');
+        var rSubSafe = safeUrl_(r.subUrl);
+        if (rSubSafe) h.push('<div class="item-url">추가: ' + linkHtml(rSubSafe, rSubSafe) + '</div>');
         h.push('</div>');
       });
     }
@@ -594,11 +615,23 @@ function buildReportHtml_(rep, p, nowStr) {
     h.push('</ul>');
   }
 
+  if (rep.localBenefit && (rep.localBenefit.items || []).length) {
+    var lb = rep.localBenefit;
+    h.push('<h2>' + esc_(lb.title || '비수도권 지역우대 혜택') + '</h2>');
+    if (lb.intro) h.push('<p>' + esc_(lb.intro) + '</p>');
+    lb.items.forEach(function (it, idx) {
+      h.push('<div class="item"><div class="item-title">' + (idx + 1) + '. ' + linkHtml(it.name, it.url) + '</div>');
+      if (it.desc) h.push('<div class="item-desc">' + esc_(it.desc) + '</div>');
+      h.push(urlLine(it.url));
+      h.push('</div>');
+    });
+  }
+
   if (rep.progs) {
     var cList = rep.progs.core || [], sList = rep.progs.sub || [], rList = rep.progs.ref || [];
     var totalP = cList.length + sList.length + rList.length;
     if (totalP) {
-      h.push('<h2>조건에 맞는 정책금융·지원사업 (총 ' + totalP + '건)</h2>');
+      h.push('<h2>조건에 맞는 정책금융·무역보험·지원사업 (총 ' + totalP + '건)</h2>');
       var renderTier = function (title, list) {
         if (!list.length) return;
         h.push('<h3>' + esc_(title) + ' (' + list.length + '건)</h3>');
@@ -855,7 +888,8 @@ function doPost(e) {
       one_('q1r', p.q1r),
       (p.q1b === 'nego' || p.q1b === 'order') ? one_('q1c', p.q1c) : '',
       one_('q2reg', p.q2reg),
-      many_('q2ready', p.q2ready)
+      many_('q2ready', p.q2ready),
+      String(p.q2 || '').split(',').indexOf('pref_etc') >= 0 ? text_(p.q2etc) : ''
     ]);
     return json_({ result: 'success' });
   } finally {
