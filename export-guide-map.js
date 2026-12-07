@@ -110,7 +110,7 @@
         mall:    '해외 온라인 쇼핑몰(아마존·쇼피 등) 입점이 어렵다',
         ip:      '해외 상표권·특허(IP) 보호가 필요하다',
         promo:   '해외 마케팅·영문 홍보물(카탈로그·홈페이지)이 없다',
-        indirect: '구매확인서·부가세 영세율·수출실적 인정이 어렵다',
+        esg:     'ESG 대응',
         etc:     '기타(찾는 서비스 직접 적기)'
     };
     // '기타'(2026-11-22 작가님): '더 보기' 목록 맨 끝에 있고(2026-11-24), 고르면 입력칸(100자)이 열린다. 전체 선택에는 넣지 않는다.
@@ -169,6 +169,7 @@
         { k: ['트라이빅', 'tribig', '해외경제정보', 'dream'], ids: ['tribig', 'kotra-dream', 'kita-portal'] },
         { k: ['내국신용장', '구매확인서', '로컬', 'local', '간접수출', '영세율', '부가세', '수출실적', '실적증명', 'utradehub', 'ktnet'], ids: ['utradehub', 'bok-local', 'kita-perf'] },
         { k: ['기업은행', 'ibk', '무역금융', '관세피해'], ids: ['bok-tf', 'ibk-export', 'ibk-smallbiz'] },
+        { k: ['esg', 'csddd', 'cbam', 'scope', '지속가능경영', '공급망 실사', '탄소국경', 'mrv', '에코바디스', 'ecovadis'], ids: ['esg-guide', 'iso-cert'] },
         { k: ['최신', '공고', '소식'], ids: ['notices'] }
     ];
     // Q2 '혁신·녹색·우수조달제품' 세부 선택(선택 안 하면 3종 모두 추천, 2026-11-26)
@@ -189,8 +190,8 @@
           why: '소부장·뿌리기업 우대 보증·공급망·인증 지원 추천' },
         { k: ['esg', '친환경', '탄소', 're100', '넷제로'],
           flags: ['esg'],
-          ids: ['pref-cond', 'iso-cert', 'pp-green'],
-          why: 'ESG·친환경 기업 우대 보증·ISO 14001·녹색조달 추천' },
+          ids: ['esg-guide', 'pref-cond', 'iso-cert', 'pp-green'],
+          why: 'ESG·친환경 기업 대응 가이드·우대 보증·ISO 14001·녹색조달 추천' },
         { k: ['스마트공장', '스마트제조', '자동화'],
           flags: ['esg'],
           ids: ['pref-cond', 'iso-cert', 'biz-cert'],
@@ -470,6 +471,7 @@
         'biz-cert':    { t: '벤처/이노비즈/메인비즈 기업인증 가이드', u: 'biz-cert.html', d: '제조·기술 중소기업이 세제 감면, 정책자금 한도·금리 우대, R&D·수출·공공입찰 가점을 확보하는 3대 핵심 기업인증(벤처·이노비즈·메인비즈)과 기업부설연구소 요건을 한눈에 비교합니다.' },
         'biz-cert-mainbiz': { t: '메인비즈(Main-Biz) 경영혁신형 중소기업 인증', u: 'biz-cert.html?tab=mainbiz#detail', d: '비제조업(유통·무역·서비스 등)도 기술 특허나 연구소 없이 마케팅·조직·경영혁신 역량으로 취득할 수 있는 인증입니다. 보증·금리 우대, 정기 세무조사 유예, 수출바우처·공공입찰 가점 혜택을 정리했습니다(업력 3년 이상 중소기업 대상).' },
         'iso-cert':    { t: 'ISO 인증 안내 및 정부 지원사업 연계', u: 'government-support.html#iso-certification', d: 'ISO 9001·14001·45001·22000·13485·37001 6대 핵심 경영시스템 규격, 5단계 취득 절차, 수출바우처·중진공 ESG 통합플랫폼 등 인증비 지원사업 연계 방법을 정리했습니다.' },
+        'esg-guide':   { t: '수출 중소기업 ESG 대응 가이드', u: 'esg-guide.html', d: 'EU 공급망 실사 지침(CSDDD)·탄소국경조정제도(CBAM)·Scope 3 대응부터 EU·미국·일본·중국별 공급망 ESG 항목, 지속가능경영보고서 준비, 정부 지원사업과 3가지 액션 플랜을 정리했습니다.' },
         // 공공조달 우대지원 · 여성기업 글로벌 액셀러레이팅 (2026-11-26 작가님)
         'public-proc': { t: '공공조달 우대지원 (B2G 수의계약·우선구매)', u: 'government-support.html#public-procurement', d: '연간 약 200조 원 공공조달(B2G) 시장에서 여성·장애인·청년창업·사회적배려기업과 녹색·혁신·우수조달물품에 주어지는 수의계약 특례·우선구매·적격심사 가점을 정리했습니다.' },
         'pp-women':    { t: '공공조달 우대지원 (여성기업 특례)', u: 'government-support.html#public-procurement', d: '추정가격 5,000만 원 이하(부가세 포함 5,500만 원) 1인 견적 수의계약 특례, 공공기관 물품·용역 5%·공사 3% 이상 의무 구매, 적격심사 신인도 가점 등 여성기업 공공조달 우대 혜택을 정리했습니다.' },
@@ -1031,6 +1033,10 @@
             return c.hasAny(['promo'])
                 ? "'해외 마케팅·영문 홍보물이 없다'를 골라서(중진공 고비즈코리아 영문 상품페이지·홍보 동영상 제작 지원)" : '';
         }},
+        { id: 'esg-guide', pri: 1, match: function (c) {
+            return c.hasAny(['esg'])
+                ? "'ESG 대응'을 골라서(EU CSDDD·CBAM·Scope 3, 주요 수출국별 ESG 항목, 지속가능경영보고서·정부 지원사업·3가지 액션 플랜)" : '';
+        }},
         { id: 'utradehub', pri: 2, match: function (c) {
             if (c.hasAny(['indirect'])) return "'구매확인서·부가세 영세율·수출실적 인정' 어려움을 골라서(KTNET uTradeHub 구매확인서·간접수출실적증명 발급)";
             if (c.hasAny(['form:local'])) return '로컬 수출(간접수출) 기업이라서(KTNET uTradeHub 구매확인서·간접수출실적증명 발급)';
@@ -1307,6 +1313,8 @@
               { id: 'buykorea' },
               { id: 'voucher-portal' }
           ] },
+        { t: 'ESG 대응·공급망 규제·지속가능경영', on: ['esg'],
+          items: [{ id: 'esg-guide' }, { id: 'iso-cert' }, { id: 'ibk-esg' }] },
         { t: '간접수출·구매확인서·수출실적 인정', on: ['indirect', 'form:local'],
           items: [{ id: 'utradehub' }, { id: 'bok-local' }, { id: 'kita-perf' }, { id: 'customs' }, { id: 'qna-fx' }] },
         { t: '통관·HS코드·FTA·원산지증명(C/O)', on: ['hs', 'form:import'],
@@ -1350,7 +1358,7 @@
         stage: { s0: 1, s1: 2, s2: 2, s3: 3, s4: 4, s5: 4, s6: 4 },
         s0Deal: { nego: 3, order: 3 },
         // 어려운 점(Q6) → 관련 단계
-        issue: { market: 1, cert: 1, hs: 1, support: 1, ip: 1, promo: 1, buyer: 2, mall: 2, docs: 3, importer: 3, fraud: 3, tclaim: 3, fund: 4, collect: 4, factoring: 4, fx: 4, logistics: 5, overdue: 5, indirect: 5 }
+        issue: { market: 1, cert: 1, hs: 1, support: 1, ip: 1, promo: 1, esg: 1, buyer: 2, mall: 2, docs: 3, importer: 3, fraud: 3, tclaim: 3, fund: 4, collect: 4, factoring: 4, fx: 4, logistics: 5, overdue: 5, indirect: 5 }
     };
 
     // 결과 맨 앞 '먼저 찾아볼 정보 사이트'(2026-11-24 작가님). 조건은 '또는', 이 순서대로 보인다.
