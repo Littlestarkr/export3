@@ -771,6 +771,10 @@
                 }
                 add('buykorea', 5, w);
             },
+            esg: function () {
+                add('esg-guide', 12, "'" + M.issues.esg + "'을 골라서(EU CSDDD·CBAM·Scope 3, 주요 수출국별 ESG 항목, 지속가능경영보고서·정부 지원사업·3가지 액션 플랜)");
+                add('iso-cert', 4, "'" + M.issues.esg + "'을 골라서(환경·안전보건 ISO 14001·45001 경영시스템 인증 연계)");
+            },
             indirect: function (w) {
                 add('utradehub', 8, w); add('bok-local', 8, w); add('kita-perf', 7, w);
                 add('customs', 3, w);
@@ -999,6 +1003,13 @@
             priMap['debt-collect'] = 1;
             featuredMap['debt-collect'] = true;
             pinned.push('debt-collect');
+        }
+        if (issues.indexOf('esg') >= 0) {
+            var wEsg = "'" + M.issues.esg + "'을 골라서(EU CSDDD·CBAM·Scope 3, 주요 수출국별 ESG 항목, 지속가능경영보고서·정부 지원사업·액션 플랜)";
+            add('esg-guide', 12, wEsg);
+            priMap['esg-guide'] = 1;
+            featuredMap['esg-guide'] = true;
+            pinned.push('esg-guide');
         }
         if (has2('smallbiz') || has2('small')) {
             var wSmb = has2('smallbiz')
