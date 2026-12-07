@@ -52,7 +52,18 @@
     try {
         var org = new URLSearchParams(window.location.search).get('org');
         if (org === 'shinbo') org = 'seoul';
-        if (org) show(org);
+        if (org && show(org)) {
+            var hashId = (window.location.hash || '').slice(1);
+            if (hashId) {
+                var targetEl = document.getElementById(hashId);
+                if (targetEl) {
+                    if (targetEl.classList.contains('pf-shinbo-card') || hashId === 'seoul-products') {
+                        targetEl.classList.add('is-targeted');
+                    }
+                    setTimeout(function () { targetEl.scrollIntoView({ block: 'start' }); }, 60);
+                }
+            }
+        }
     } catch (e) { /* 무시 */ }
 })();
 
@@ -121,15 +132,24 @@
     window.addEventListener('hashchange', openFromHash);
 })();
 
-/* 상단 '주요 기준금리' 버튼: 누르면 바로가기 목록을 펼치고 접는다 (2026-12-03) */
+/* 상단 '금리·환율 조회' 버튼: 누르면 바로가기 목록을 펼치고 접으며, #pfRates 주소로 열면 자동 펼침 (2026-12-07) */
 (function () {
     'use strict';
     var btn = document.getElementById('pfRatesToggle');
     var box = document.getElementById('pfRates');
     if (!btn || !box) return;
-    btn.addEventListener('click', function () {
-        var open = btn.getAttribute('aria-expanded') !== 'true';
+    function setOpen(open) {
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
         box.hidden = !open;
+    }
+    btn.addEventListener('click', function () {
+        setOpen(btn.getAttribute('aria-expanded') !== 'true');
     });
+    function openRatesFromHash() {
+        if (location.hash !== '#pfRates' && location.hash !== '#pfRatesToggle') return;
+        setOpen(true);
+        setTimeout(function () { box.scrollIntoView({ block: 'center' }); }, 60);
+    }
+    openRatesFromHash();
+    window.addEventListener('hashchange', openRatesFromHash);
 })();
