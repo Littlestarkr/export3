@@ -541,7 +541,7 @@
         'kibo-pre':    { t: '기술보증기금 예비창업자 사전보증', u: 'policy-finance.html?org=kibo#kibo-menu', d: '창업 전 예비창업자의 기술사업성을 사전 평가해 창업 후 보증 지원으로 연계하는 기보 성장단계별 창업 프로그램입니다(세부 요건은 기보 원문 확인).' },
         'kibo-youth':  { t: '기술보증기금 청년창업기업 우대 프로그램', u: 'policy-finance.html?org=kibo#kibo-menu', d: '청년 기술창업기업을 위한 기보 성장단계별 창업 우대 보증 프로그램입니다(세부 요건은 기보 원문 확인).' },
         'kibo-social': { t: '기술보증기금 소셜벤처 임팩트 보증', u: 'policy-finance.html?org=kibo#kibo-menu', d: '사회적 가치와 혁신성을 갖춘 사회적기업·소셜벤처 대상 기보 우대 보증입니다(세부 요건은 기보 원문 확인).' },
-        'seoul-shinbo':{ t: '지역신용보증재단 보증 (전국 17개 재단)', u: 'policy-finance.html?org=seoul#shinbo-all', d: '사업장 소재지 관할 지역신용보증재단의 일반보증·협약보증·수출 특례보증 안내 (전국 17개 시·도 재단 바로가기 및 비대면 보증드림).' },
+        'seoul-shinbo':{ t: '지역신용보증재단 보증 (전국 17개 재단)', u: 'policy-finance.html?org=seoul#shinbo-all', d: '전국 17개 시·도 지역신용보증재단별 주요 보증상품(일반보증·지자체 협약보증·특례보증·이차보전)과 비대면 신청(보증드림)을 한곳에 정리했습니다.' },
         'kita-fund':   { t: '무역협회 무역진흥자금', u: 'policy-finance.html?org=kita#kita-fund', d: '회비를 완납한 무역협회 회원사(전년도 수출실적 2천만 달러 이하) 대상 수출마케팅·수출이행 자금(최고 3억 원, 연 2.5~3.0% 고정금리 · 회비 납부기간별 차등).' },
         'ksure-direct':{ t: '무보 수출신용보증(다이렉트-선적전)', u: 'policy-finance.html?org=ksure#ksure-direct', d: '매출 1억~100억 원·직수출 1만~200만 달러 미만(1만 달러 미만 시 간접수출 인정) 수출초보 중소기업용 비대면 100% 보증(한도 5천만~1억 원).' },
         'trade-sure':  { t: '무역보험공사 TRADE-SURE 컨설팅(무료)', u: 'https://ksure.or.kr/rh-kr/cntnts/i-287/web.do', ext: true, d: '연간 수출실적 US$1천만 미만 수출(예정) 중소기업에 무역·법무·회계·관세 등 1:1 맞춤형 무료 컨설팅을 기업당 총 6회 제공합니다. 신청 절차는 무보 안내를 확인하세요.' },
@@ -974,15 +974,21 @@
             return (c.social && c.sme) ? '사회적기업·소셜벤처 우대조건(기보 소셜벤처 임팩트 보증)이라서' : '';
         }},
 
-        // ── 지역신용보증재단 (전국 17개 지역신보) ──
+        // ── 지역신용보증재단 (전국 17개 지역신보 · 소상공인·소기업 앞쪽 우선 추천) ──
         { id: 'seoul-shinbo', pri: 2, match: function (c) {
             var regNonCap = c.region && c.region.nonCapital;
             if (regNonCap && (c.smallbiz || c.disabled || c.social || c.has2('small') || c.under7 || c.esg || (c.rev === 2 && c.sme))) {
-                return c.region.label + ' 소재 비수도권 기업이라서(' + c.region.shinbo + ' 지자체 협약보증·이차보전·수출 특례보증 확인)';
+                return c.region.label + ' 소재 비수도권 기업이라서(' + c.region.shinbo + ' 지자체 협약보증·이차보전·수출 특례보증 우선 확인)';
             }
-            if (c.smallbiz || c.disabled || c.social) return '소상공인·장애인·사회적기업 보증 대상이라서';
+            if (c.smallbiz || c.has2('small')) {
+                var sizeTxt = c.smallbiz ? '소상공인' : '소기업';
+                return c.region
+                    ? (c.region.label + ' 소재 ' + sizeTxt + '이라서(' + c.region.shinbo + ' 일반보증·협약보증·특례보증 우선 확인)')
+                    : (sizeTxt + '이 가장 먼저 활용할 수 있는 관할 지역신용보증재단 보증 대상이라서');
+            }
+            if (c.disabled || c.social) return '장애인·사회적기업 지역신용보증 대상이라서';
             if (c.rev === 2 && c.sme) return '매출 1억~5억 원 미만 소상공인·소기업 지역신용보증 대상이라서';
-            if (c.has2('small') || c.under7 || c.esg) return '소기업·창업·ESG 기업 지역신용보증 검토 대상이라서';
+            if (c.under7 || c.esg) return '창업·ESG 기업 지역신용보증 검토 대상이라서';
             return '';
         }},
 
@@ -1275,9 +1281,9 @@
     var EXTRA = [
         { t: '자금·보증 기관', on: ['fund', 'need:fund'],
           items: [
-              { id: 'policy-fund' }, { id: 'guarantee' },
+              { id: 'policy-fund' }, { id: 'seoul-shinbo' }, { id: 'guarantee' },
               { id: 'kodit', skipIf: ['kodit-export', 'kodit-startup', 'kodit-youth', 'kodit-senior', 'kodit-retry'] },
-              { id: 'kibo', skipIf: ['kibo-rnd', 'kibo-retry', 'kibo-pre', 'kibo-youth', 'kibo-social'] }, { id: 'seoul-shinbo' }, { id: 'kita-fund' },
+              { id: 'kibo', skipIf: ['kibo-rnd', 'kibo-retry', 'kibo-pre', 'kibo-youth', 'kibo-social'] }, { id: 'kita-fund' },
               { id: 'ksure-direct', st: [3, 4, 5] },
               { id: 'exim', skipIf: ['exim-promo', 'exim-growth', 'exim-perform'] }
           ] },
