@@ -2540,6 +2540,12 @@ button.pf-hero-rate { font-family: inherit; line-height: inherit; cursor: pointe
     align-self: flex-start;
 }
 
+.pf-shinbo-card.is-targeted,
+#seoul-products.is-targeted {
+    border-color: var(--gold, #c5a059);
+    box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.24);
+}
+
 @media (max-width: 768px) {
     .pf-shinbo-grid {
         grid-template-columns: minmax(0, 1fr);

@@ -35,6 +35,7 @@
     var lastSummary = '';
     var lastReport = null;
     var viewMode = 'summary'; // 'summary' (핵심 요약) | 'full' (전체 상세)
+    var curCtx = null;   // 최근 추천 계산 컨텍스트(지역신보 맞춤 매칭용)
 
     function absUrl(u) {
         u = String(u || '').trim();
@@ -713,9 +714,10 @@
                 add('trade-claim', 6, w); add('ksure-plus', 3, w); add('kcab', 4, w); add('ksure-agri', hasItem('agri') ? 3 : 1, w);
                 add('contract', 1, w); add('law-adr', 1, w); consultTop = true;
             },
-            fx:      function (w) { add('fx', 3, w); add('qna-fx', 2, w); },
+            fx:      function (w) { add('fx', 3, w); add('rate-fx', 3, w + '(하나은행 현재환율 PC·모바일 조회 및 주요 기준금리)'); add('qna-fx', 2, w); },
             fund:    function (w) {
                 add('policy-fund', 3, w); add('guarantee', 2, w); add('semas-innov', 3, w);
+                add('rate-fx', 2, w + '(소진공·중진공 정책금융 기준금리 및 시중은행 금리 조회)');
                 if (hasItem('agri')) add('at', 2, w);
             },
             // '해외인증·규제를 모른다'(2026-11-24): 고르면 해외인증 조회 가이드가 '먼저 볼 곳'에 오도록 6점(전엔 3점이라 상위 3곳에 못 들었다)
@@ -914,6 +916,7 @@
             pref: prefPicked, prefLabels: prefPicked.length ? listLabels('q2', prefPicked) : '',
             mkRegion: mk.some(function (v) { return v !== 'undecided'; }),
             mkAny: mk.length > 0,
+            mkEu: mk.indexOf('eu') >= 0,
             smallbiz: has2('smallbiz'),
             sme: !has2('mid') && !has2('large'),
             smeOrMid: !has2('large'),
@@ -938,6 +941,7 @@
             restart: has2('restart'),
             senior: has2('senior'),
             esg: has2('esg_local') || procGreen || !!q2Flags.esg,
+            esgNeed: has2('esg_local') || procGreen || !!q2Flags.esg || issues.indexOf('esg') >= 0,
             localBiz: !!q2Flags.localBiz || !!(reg && reg.nonCapital),
             procCert: procCert,
             procInnov: procInnov,
@@ -961,6 +965,8 @@
             hasAny: function (list) { return list.some(function (t) { return tags.indexOf(t) >= 0; }); },
             whyTags: function (list) { return tagWhy(list.filter(function (t) { return tags.indexOf(t) >= 0; })); }
         };
+        ctx.regionMatch = (reg && M.matchRegionalShinbo) ? M.matchRegionalShinbo(reg, ctx) : null;
+        curCtx = ctx;
         var matchedProgs = [];
         var matchedIds = {};
         var priMap = {};
@@ -994,6 +1000,7 @@
         // 8-2) 무조건 추천(고정 최상단, 2026-11-25):
         // - 연체된 수출대금(미수금) 회수 선택: 한국무역보험공사(K-SURE) 해외채권 회수지원 서비스를 최우선 강조 카드로 맨 앞 고정
         // - 소상공인·소기업: 소상공인 첫수출 전략을 비중있게(#1 강조 카드) 무조건 추천
+        // - 지역신보 우대조건(장애인기업·사회적기업·청년·창업·재창업·ESG·혁신 등) 매칭 또는 소상공인·소기업: 관할 지역신보 우선 추천
         // - B2C 선택 기업: 아마존 입점전략·글로벌 쇼핑몰 판매지원(중진공)·해외 온라인 플랫폼 판로지원(소진공)을 무조건 추천
         var pinned = [];
         var featuredMap = {};
@@ -1011,6 +1018,7 @@
             featuredMap['esg-guide'] = true;
             pinned.push('esg-guide');
         }
+        var rmPin = ctx.regionMatch;
         if (has2('smallbiz') || has2('small')) {
             var wSmb = has2('smallbiz')
                 ? '소상공인을 위한 핵심 첫수출 6단계 실전 전략이라서(필수 추천)'
@@ -1019,13 +1027,24 @@
             priMap['smb-strategy'] = 1;
             featuredMap['smb-strategy'] = true;
             pinned.push('smb-strategy');
-            // 2026-12-07 작가님: 소상공인·소기업은 관할 지역신용보증재단을 앞쪽에서 우선 추천
+            // 2026-12-07 작가님: 소상공인·소기업은 관할 지역신용보증재단(해당 지역 우대·특례보증 포함)을 앞쪽에서 우선 추천
             var rgPin = regionObj();
             var sizePin = has2('smallbiz') ? '소상공인' : '소기업';
-            var wShinbo = rgPin
-                ? (rgPin.label + ' 소재 ' + sizePin + '이라서(' + rgPin.shinbo + ' 일반보증·협약보증·특례보증 우선 확인)')
-                : (sizePin + '이 가장 먼저 활용할 수 있는 관할 지역신용보증재단(전국 17개 재단) 보증이라서');
+            var wShinbo = (rmPin && rmPin.hasQ2Pref)
+                ? (rgPin.label + ' 소재 ' + rmPin.q2Tags.slice(0, 2).join('·') + '·' + sizePin + '이라서(' + rgPin.shinbo + ' ' + rmPin.q2Names.slice(0, 2).join(', ') + ' 우선 확인)')
+                : (rmPin && rmPin.names.length)
+                    ? (rgPin.label + ' 소재 ' + sizePin + '이라서(' + rgPin.shinbo + ' ' + rmPin.names.slice(0, 2).join(', ') + ' 우선 확인)')
+                    : rgPin
+                        ? (rgPin.label + ' 소재 ' + sizePin + '이라서(' + rgPin.shinbo + ' 일반보증·협약보증·특례보증 우선 확인)')
+                        : (sizePin + '이 가장 먼저 활용할 수 있는 관할 지역신용보증재단(전국 17개 재단) 보증이라서');
             add('seoul-shinbo', 11, wShinbo);
+            priMap['seoul-shinbo'] = 1;
+            pinned.push('seoul-shinbo');
+        } else if (ctx.sme && rmPin && rmPin.hasQ2Pref) {
+            // 2026-12-07 작가님: 지역신보에 장애인기업·사회적기업·청년·창업·재창업·ESG 등 해당 지역 우대보증이 있으면 바로 추천
+            var wShinboPref = rmPin.rg.label + ' 소재 ' + rmPin.q2Tags.slice(0, 2).join('·') + ' 우대 해당이라서(' +
+                rmPin.rg.shinbo + ' ' + rmPin.q2Names.slice(0, 2).join(', ') + ' 우선 확인)';
+            add('seoul-shinbo', 11, wShinboPref);
             priMap['seoul-shinbo'] = 1;
             pinned.push('seoul-shinbo');
         }
@@ -1149,7 +1168,8 @@
             if (fixed[id]) return fixed[id];
             if (id === 'kodit-senior') return (ctx.senior || ctx.restart) ? 85 : 62;
             if (id === 'k-domestic') return ctx.st <= 3 ? 85 : 70;
-            if (id === 'seoul-shinbo') return (ctx.smallbiz || ctx.has2('small')) ? 94 : (ctx.region && ctx.region.nonCapital ? 84 : 74);
+            if (id === 'seoul-shinbo') return (ctx.smallbiz || ctx.has2('small') || (ctx.regionMatch && ctx.regionMatch.hasQ2Pref)) ? 94 : (ctx.region && ctx.region.nonCapital ? 84 : 74);
+            if (id === 'esg-guide') return ctx.issues.indexOf('esg') >= 0 ? 95 : 81;
             if (id === 'semas-general') return ctx.smallbiz ? 84 : 62;
             if (id === 'semas-online') return (ctx.smallbiz && ctx.b2c) ? 84 : 65;
             if (id === 'fx') return (ctx.issues.indexOf('fx') >= 0 || ctx.rev === 5) ? 85 : 68;
@@ -1212,6 +1232,14 @@
         };
     }
 
+    function curRegionMatch() {
+        var rg = regionObj();
+        if (!rg) return null;
+        if (curCtx && curCtx.regionMatch && curCtx.regionMatch.rg && curCtx.regionMatch.rg.v === rg.v) {
+            return curCtx.regionMatch;
+        }
+        return M.matchRegionalShinbo ? M.matchRegionalShinbo(rg, curCtx) : null;
+    }
     function linkUrl(id) {
         if (id === 'policy-fund') {
             if (has2('smallbiz')) return 'policy-finance.html?org=semas';
@@ -1219,20 +1247,27 @@
             return 'policy-finance.html?org=kosmes';
         }
         if (id === 'seoul-shinbo') {
-            var rg = regionObj();
-            if (rg) return rg.url;
+            var rm = curRegionMatch();
+            if (rm) return rm.pageUrl;
         }
         return M.links[id].u;
     }
     function linkTitle(id) {
         if (id === 'seoul-shinbo') {
-            var rg = regionObj();
-            if (rg) return rg.shinbo + ' (' + rg.short + ' 지역신보)';
+            var rm = curRegionMatch();
+            if (rm && rm.hasQ2Pref) return rm.rg.shinbo + ' (' + rm.q2Tags.slice(0, 2).join('·') + ' 우대)';
+            if (rm) return rm.rg.shinbo + ' (' + rm.rg.short + ' 지역신보)';
         }
         return M.links[id].t;
     }
+    function linkDesc(id) {
+        if (id === 'seoul-shinbo') {
+            var rm = curRegionMatch();
+            if (rm && rm.desc) return rm.desc;
+        }
+        return (M.links[id] && M.links[id].d) || '';
+    }
     function isExtLink(id) {
-        if (id === 'seoul-shinbo' && regionObj()) return true;
         return !!(M.links[id] && M.links[id].ext);
     }
     function linkEl(id, cls, text) {
@@ -1350,9 +1385,10 @@
         box.appendChild(el('h5', 'eg-df-sub', '① 기관별로 한눈에 보기'));
         var grid = el('div', 'eg-df-grid');
         var rowData = [];
-        var isSmallOrBiz = small || has2('small');
+        var rmDf = curRegionMatch();
+        var isSmallOrBiz = small || has2('small') || !!(rmDf && rmDf.hasQ2Pref && !nonSmallBiz);
         var orderedRows = D.rows.slice();
-        if (isSmallOrBiz) {
+        if (isSmallOrBiz || (rmDf && rmDf.hasQ2Pref)) {
             orderedRows.sort(function (x, y) {
                 var rx = x.regional ? 0 : (x.ins ? 1 : (x.small ? 2 : 3));
                 var ry = y.regional ? 0 : (y.ins ? 1 : (y.small ? 2 : 3));
@@ -1366,22 +1402,29 @@
             if ((r.tech && tech) || (r.small && small) || (r.regional && (rg || isSmallOrBiz)) || (r.ins && dfInsFit)) card.classList.add('is-fit');
             var top = el('div', 'eg-df-card-top');
             var stTxt = r.stText || D.statusLabel[r.st];
-            var orgName = (r.regional && rg) ? (rg.shinbo + ' (' + rg.label + ')') : r.org;
+            var orgName = (r.regional && rg)
+                ? (rmDf && rmDf.hasQ2Pref ? (rg.shinbo + ' (' + rmDf.q2Tags.slice(0, 2).join('·') + ' 우대)') : (rg.shinbo + ' (' + rg.label + ')'))
+                : r.org;
             top.appendChild(el('strong', 'eg-df-org', orgName));
             top.appendChild(el('span', 'eg-df-st is-' + r.st, stTxt));
             card.appendChild(top);
-            card.appendChild(el('p', 'eg-df-prod', r.product));
+            var prodTxt = (r.regional && rmDf && rmDf.names.length)
+                ? rmDf.names.slice(0, 3).join(' · ')
+                : r.product;
+            card.appendChild(el('p', 'eg-df-prod', prodTxt));
             var fits = [];
             if (r.ins && dfInsFit) { var fIns = '대금 미회수·바이어 신용 확인에 대비해 선적 전 단기수출보험과 국외기업 신용조사를 꼭 함께 챙기세요.'; card.appendChild(el('p', 'eg-df-fit', fIns)); fits.push(fIns); }
             if (r.tech && tech) { var f1 = '벤처·이노비즈·연구소를 고르셔서 기보가 잘 맞을 수 있습니다.'; card.appendChild(el('p', 'eg-df-fit', f1)); fits.push(f1); }
             if (r.small && small) { var f2 = '소상공인을 고르셔서 지금 바로 볼 수 있는 자금입니다.'; card.appendChild(el('p', 'eg-df-fit', f2)); fits.push(f2); }
             if (r.regional && (rg || isSmallOrBiz)) {
                 var sizeName = small ? '소상공인' : (has2('small') ? '소기업' : '기업');
-                var fReg = rg
-                    ? (rg.nonCapital
-                        ? (rg.label + ' 소재 비수도권 ' + sizeName + '이라 관할 ' + rg.shinbo + ' 지자체 협약보증·이차보전과 비수도권 지역우대 혜택을 우선 확인하세요.')
-                        : (rg.label + ' 소재 ' + sizeName + '이라 관할 ' + rg.shinbo + ' 일반보증·협약보증·특례보증을 우선 확인하세요.'))
-                    : (sizeName + '이 가장 먼저 활용할 수 있는 관할 지역신용보증재단 일반보증·협약보증·특례보증을 우선 확인하세요.');
+                var fReg = (rmDf && rmDf.hasQ2Pref)
+                    ? (rg.label + ' 소재 ' + rmDf.q2Tags.slice(0, 2).join('·') + ' 우대 해당 — 관할 ' + rg.shinbo + '의 ' + rmDf.q2Names.slice(0, 2).join(', ') + '을 우선 확인하세요.')
+                    : rg
+                        ? (rg.nonCapital
+                            ? (rg.label + ' 소재 비수도권 ' + sizeName + '이라 관할 ' + rg.shinbo + ' 지자체 협약보증·이차보전과 비수도권 지역우대 혜택을 우선 확인하세요.')
+                            : (rg.label + ' 소재 ' + sizeName + '이라 관할 ' + rg.shinbo + ' 일반보증·협약보증·특례보증을 우선 확인하세요.'))
+                        : (sizeName + '이 가장 먼저 활용할 수 있는 관할 지역신용보증재단 일반보증·협약보증·특례보증을 우선 확인하세요.');
                 card.appendChild(el('p', 'eg-df-fit', fReg));
                 fits.push(fReg);
             }
@@ -1411,7 +1454,7 @@
             var rUrl = '', rSubUrl = '';
             if (r.link && M.links[r.link]) {
                 rUrl = absUrl(linkUrl(r.link));
-                var goLabel = r.linkLabel || ((r.regional && rg) ? (rg.shinbo + ' 바로가기') : (r.regional ? '전국 17개 지역신보 보기' : '자세히 보기'));
+                var goLabel = r.linkLabel || ((r.regional && rg) ? (rg.shinbo + ' 주요 상품 보기') : (r.regional ? '전국 17개 지역신보 보기' : '자세히 보기'));
                 var go = linkEl(r.link, 'eg-df-go', goLabel);
                 go.dataset.egLink = 'deal-fund:' + r.link;
                 go.appendChild(document.createTextNode(' '));
@@ -1431,7 +1474,7 @@
                 }
             }
             grid.appendChild(card);
-            rowData.push({ org: orgName, status: stTxt, product: r.product, fits: fits, pts: ptTexts, where: whereTxt, url: rUrl, subUrl: rSubUrl });
+            rowData.push({ org: orgName, status: stTxt, product: prodTxt, fits: fits, pts: ptTexts, where: whereTxt, url: rUrl, subUrl: rSubUrl });
         });
         box.appendChild(grid);
 
@@ -1739,7 +1782,7 @@
             });
         }
         if (rec.top.length) {
-            var topNames = rec.top.slice(0, 2).map(function (r) { return M.links[r.id].t; });
+            var topNames = rec.top.slice(0, 2).map(function (r) { return linkTitle(r.id); });
             var topDesc = topNames.join(' · ') + (rec.top.length > 2 ? ' 외 ' + (rec.top.length - 2) + '건' : '');
             steps.push({
                 title: rec.urgentConsult ? '긴급 대응 먼저 확인' : '먼저 볼 핵심 가이드',
@@ -1751,7 +1794,7 @@
             });
         }
         if (itemBox && !itemBox.hidden && itemLabels) {
-            var moreHint = rec.more.length ? ' · ' + M.links[rec.more[0].id].t : '';
+            var moreHint = rec.more.length ? ' · ' + linkTitle(rec.more[0].id) : '';
             steps.push({
                 title: '품목 규제·실무 체크',
                 short: '품목·실무',
@@ -1761,7 +1804,7 @@
             });
         }
         if (!dealFundOn() && tiers.core.length) {
-            var coreNames = tiers.core.slice(0, 2).map(function (r) { return M.links[r.id].t; });
+            var coreNames = tiers.core.slice(0, 2).map(function (r) { return linkTitle(r.id); });
             var coreDesc = coreNames.join(' · ') + (tiers.core.length > 2 ? ' 등 핵심 ' + tiers.core.length + '건' : '') +
                 (rec.progs.length > tiers.core.length ? ' (전체 ' + rec.progs.length + '건 중)' : '');
             steps.push({
@@ -1772,7 +1815,7 @@
                 go: '핵심 ' + tiers.core.length + '건 보기'
             });
         } else if (dealFundOn() && tiers.core.length) {
-            var dfCoreNames = tiers.core.slice(0, 2).map(function (r) { return M.links[r.id].t; });
+            var dfCoreNames = tiers.core.slice(0, 2).map(function (r) { return linkTitle(r.id); });
             steps.push({
                 title: '무역보험·추가 지원사업',
                 short: '보험·지원',
@@ -1782,7 +1825,7 @@
             });
         }
         if (rec.more.length && steps.length < 3) {
-            var moreNames = rec.more.slice(0, 2).map(function (r) { return M.links[r.id].t; }).join(' · ');
+            var moreNames = rec.more.slice(0, 2).map(function (r) { return linkTitle(r.id); }).join(' · ');
             steps.push({
                 title: '함께 챙길 실무 도구',
                 short: '실무 도구',
@@ -2329,13 +2372,22 @@
 
         var itemsData = [];
         if (isNonCap) {
+            var rmLoc = curRegionMatch();
+            var locName = (rmLoc && rmLoc.hasQ2Pref)
+                ? (rg.shinbo + ' — ' + rmLoc.q2Names.slice(0, 2).join(' · '))
+                : (rg.shinbo + ' 지자체 협약보증·이차보전 및 ' + rg.short + ' 단체보험');
+            var locDesc = (rmLoc && rmLoc.hasQ2Pref)
+                ? (rg.label + ' 소재 ' + rmLoc.q2Tags.slice(0, 2).join('·') + ' 우대 해당 기업은 관할 ' + rg.shinbo + '의 ' + rmLoc.names.slice(0, 3).join(', ') + '과 지자체 무역보험료(단체보험) 지원을 함께 활용할 수 있습니다(연초 예산 조기 소진 주의).')
+                : (rmLoc && rmLoc.names.length)
+                    ? (rg.label + ' 소재 기업은 관할 ' + rg.shinbo + '의 ' + rmLoc.names.slice(0, 3).join(', ') + '과 지자체 무역보험료(단체보험) 지원을 함께 활용할 수 있습니다(연초 예산 조기 소진 주의).')
+                    : (rg.label + ' 소재 기업은 관할 ' + rg.shinbo + '의 지자체 이차보전(이자 지원)·수출유망 특례보증과 지자체 무역보험료(단체보험) 지원을 함께 활용할 수 있습니다(연초 예산 조기 소진 주의).');
             itemsData.push({
-                tag: '지역신보·지자체',
-                name: rg.shinbo + ' 지자체 협약보증·이차보전 및 ' + rg.short + ' 단체보험',
-                desc: rg.label + ' 소재 기업은 관할 ' + rg.shinbo + '의 지자체 이차보전(이자 지원)·수출유망 특례보증과 지자체 무역보험료(단체보험) 지원을 함께 활용할 수 있습니다(연초 예산 조기 소진 주의).',
-                href: rg.url,
-                label: rg.shinbo + ' 바로가기',
-                ext: true
+                tag: (rmLoc && rmLoc.hasQ2Pref) ? ('지역신보 우대 · ' + rmLoc.q2Tags[0]) : '지역신보·지자체',
+                name: locName,
+                desc: locDesc,
+                href: rmLoc ? rmLoc.pageUrl : rg.url,
+                label: rg.shinbo + ' 주요 상품 보기',
+                ext: !rmLoc
             });
         }
         if (sme) {
@@ -2496,10 +2548,10 @@
             pushTodo(fundTitle, fundDesc, 'kodit-export', '#egDealFund', '기관별 맞춤 자금 순서 보기');
         } else if (rec.top.length) {
             var t0 = rec.top[0];
-            pushTodo(linkTitle(t0.id) + ' 먼저 확인', t0.why || M.links[t0.id].d, t0.id);
+            pushTodo(linkTitle(t0.id) + ' 먼저 확인', t0.why || linkDesc(t0.id), t0.id);
         }
 
-        // 2) 대금 미회수·외상거래 리스크 > 해외인증/HS/서류/바이어
+        // 2) 대금 미회수·외상거래 리스크 > ESG/해외인증/HS/서류/바이어
         if (wantsIns) {
             var insId = hasItem('agri') ? 'ksure-agri' : (stageIdx(a.q1) <= 3 ? 'ksure-dplus' : 'ksure-plus');
             if (!M.links[insId]) insId = 'ksure-dplus';
@@ -2511,6 +2563,8 @@
                 insDesc,
                 insId, '', M.links[insId].t + ' 보기'
             );
+        } else if (iss.indexOf('esg') >= 0 && M.links['esg-guide']) {
+            pushTodo('수출 공급망 ESG 규제·대응 전략 확인', 'EU CSDDD·CBAM·Scope 3, 수출국별 ESG 항목과 정부 지원사업·3가지 액션 플랜을 먼저 점검하세요.', 'esg-guide');
         } else if (iss.indexOf('cert') >= 0 && M.links.cert) {
             pushTodo('수출국 필수 해외인증·규제 사전 조회', '견적·선적 전에 목표국 강제인증과 해외규격인증획득지원사업 공고를 먼저 확인하세요.', 'cert');
         } else if (iss.indexOf('hs') >= 0 && M.links.customs) {
@@ -2519,19 +2573,29 @@
             pushTodo('K-SIGHT·트라이빅으로 타깃 바이어 발굴', '무료 공공 무역데이터와 B2B 플랫폼으로 유망 바이어 리스트부터 확보하세요.', 'buyer');
         }
 
-        // 3) 품목·지역(비수도권 우대 포함)·지원사업 1건
+        // 3) 품목·지역(우대보증·비수도권 우대 포함)·지원사업 1건
         if (todos.length < 3 && hasItem('agri') && M.links['at-ops']) {
             pushTodo('aT 농식품 지원사업 vs 수출바우처 비교', '농식품 기업은 aT 농식품글로벌성장패키지(국고 90%)와 수출바우처가 중복 불가하므로 유리한 쪽을 고르세요.', 'at-ops', '', 'aT 농식품 자금·지원 보기');
         }
         if (todos.length < 3 && rg) {
-            if (rg.nonCapital) {
+            var rmTd = curRegionMatch();
+            var tdHref = rmTd ? rmTd.pageUrl : rg.url;
+            var tdLabel = rg.shinbo + ' 주요 상품 보기';
+            if (rmTd && rmTd.hasQ2Pref) {
+                pushTodo(
+                    rg.shinbo + ' ' + rmTd.q2Tags.slice(0, 2).join('·') + ' 우대보증 확인',
+                    rg.label + ' 소재 기업 맞춤 보증(' + rmTd.q2Names.slice(0, 2).join(', ') + ')과 지자체 무역보험료·수출지원 공고를 확인하세요.',
+                    'seoul-shinbo', tdHref, tdLabel, !rmTd
+                );
+            } else if (rg.nonCapital) {
+                var nonCapList = (rmTd && rmTd.names.length) ? rmTd.names.slice(0, 2).join(', ') : '지자체 협약보증·이차보전';
                 pushTodo(
                     rg.shinbo + ' 및 ' + rg.short + ' 비수도권 지역우대 확인',
-                    rg.label + ' 소재 비수도권 기업은 관할 지역신보 협약보증·이차보전, 지자체 단체보험과 함께 중진공 한도 확대(70억)·신보 지역우대·혁신바우처 보조율 우대 등을 확인하세요.',
-                    'seoul-shinbo', rg.url, rg.shinbo + ' 바로가기', true
+                    rg.label + ' 소재 비수도권 기업은 관할 지역신보(' + nonCapList + '), 지자체 단체보험과 함께 중진공 한도 확대(70억)·신보 지역우대·혁신바우처 보조율 우대 등을 확인하세요.',
+                    'seoul-shinbo', tdHref, tdLabel, !rmTd
                 );
             } else {
-                pushTodo(rg.shinbo + ' 및 ' + rg.short + ' 지자체 지원 확인', rg.label + ' 소재 기업 관할 지역신보 보증과 연초 지자체 무역보험료·수출지원 공고를 확인하세요.', 'seoul-shinbo', rg.url, rg.shinbo + ' 바로가기', true);
+                pushTodo(rg.shinbo + ' 및 ' + rg.short + ' 지자체 지원 확인', rg.label + ' 소재 기업 관할 지역신보 보증과 연초 지자체 무역보험료·수출지원 공고를 확인하세요.', 'seoul-shinbo', tdHref, tdLabel, !rmTd);
             }
         }
         if (todos.length < 3 && M.links.voucher) {
@@ -2540,7 +2604,7 @@
         // 남은 칸은 core/top에서 채움
         rec.top.concat((rec.progTiers && rec.progTiers.core) || []).forEach(function (r) {
             if (todos.length < 3 && M.links[r.id]) {
-                pushTodo(linkTitle(r.id) + ' 검토', r.why || M.links[r.id].d, r.id);
+                pushTodo(linkTitle(r.id) + ' 검토', r.why || linkDesc(r.id), r.id);
             }
         });
 
@@ -2660,8 +2724,8 @@
         top.textContent = '';
         var topData = [];
         rec.top.forEach(function (r, i) {
-            var L = M.links[r.id];
             var tName = linkTitle(r.id);
+            var tDesc = linkDesc(r.id);
             var card = el('article', 'eg-card' + (r.featured ? ' is-featured' : ''));
             card.appendChild(el('span', 'eg-card-n', String(i + 1)));
             var body = el('div', 'eg-card-body');
@@ -2674,7 +2738,7 @@
             if (cBadge) h.appendChild(cBadge);
             body.appendChild(h);
             body.appendChild(el('p', 'eg-card-why', r.why));
-            body.appendChild(el('p', 'eg-card-d', L.d));
+            body.appendChild(el('p', 'eg-card-d', tDesc));
             var go = linkEl(r.id, 'eg-card-go', '바로 가기');
             var ic = el('i', isExtLink(r.id) ? 'fa-solid fa-arrow-up-right-from-square' : 'fa-solid fa-arrow-right');
             ic.setAttribute('aria-hidden', 'true');
@@ -2683,7 +2747,7 @@
             body.appendChild(go);
             card.appendChild(body);
             top.appendChild(card);
-            topData.push({ badge: badge, title: tName, why: r.why || '', desc: L.d || '', url: absUrl(linkUrl(r.id)) });
+            topData.push({ badge: badge, title: tName, why: r.why || '', desc: tDesc, url: absUrl(linkUrl(r.id)) });
         });
 
         // 정책금융·지원사업: 3단계 강약(핵심 펼침 / 추가 검토 접힘 / 특수·향후 참고 접힘)
@@ -2714,14 +2778,13 @@
             var cb = calBadgeEl(r.id);
             if (cb) li.appendChild(cb);
             li.appendChild(el('span', 'eg-more-why', ' — ' + r.why));
-            li.appendChild(el('span', 'eg-prog-d', M.links[r.id].d));
+            li.appendChild(el('span', 'eg-prog-d', linkDesc(r.id)));
             return li;
         }
         function mapProgData(list) {
             return (list || []).map(function (r) {
-                var L = M.links[r.id];
                 var badge = r.id === 'debt-collect' ? '지금 필수' : (r.pri === 1 ? '우선 검토' : '');
-                return { badge: badge, title: linkTitle(r.id), why: r.why || '', desc: L.d || '', url: absUrl(linkUrl(r.id)) };
+                return { badge: badge, title: linkTitle(r.id), why: r.why || '', desc: linkDesc(r.id), url: absUrl(linkUrl(r.id)) };
             });
         }
         function previewNames(list) {
@@ -2782,7 +2845,7 @@
             li.appendChild(linkEl(r.id, 'eg-more-link'));
             li.appendChild(el('span', 'eg-more-why', ' — ' + r.why));
             more.appendChild(li);
-            moreData.push({ title: M.links[r.id].t, why: r.why || '', desc: M.links[r.id].d || '', url: absUrl(linkUrl(r.id)) });
+            moreData.push({ title: linkTitle(r.id), why: r.why || '', desc: linkDesc(r.id), url: absUrl(linkUrl(r.id)) });
         });
 
         renderActionPlan(rec);
@@ -2807,16 +2870,17 @@
             g.ids.forEach(function (id) {
                 var x = el('li');
                 var aEl = linkEl(id, 'eg-more-link');
-                if (M.links[id].ext) {
+                if (isExtLink(id)) {
                     var ic = el('i', 'fa-solid fa-arrow-up-right-from-square pf-ext');
                     ic.setAttribute('aria-hidden', 'true');
                     aEl.appendChild(document.createTextNode(' '));
                     aEl.appendChild(ic);
                 }
                 x.appendChild(aEl);
-                if (M.links[id].d) x.appendChild(el('span', 'eg-prog-d', M.links[id].d));
+                var dTxt = linkDesc(id);
+                if (dTxt) x.appendChild(el('span', 'eg-prog-d', dTxt));
                 ul.appendChild(x);
-                gItems.push({ title: M.links[id].t, desc: M.links[id].d || '', url: absUrl(linkUrl(id)) });
+                gItems.push({ title: linkTitle(id), desc: dTxt, url: absUrl(linkUrl(id)) });
             });
             li.appendChild(ul);
             xl.appendChild(li);

@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 75;
+    var MAP_VERSION = 76;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -39,26 +39,210 @@
         { v: 'd5', label: '50만 달러 이상', short: '50만 달러 이상' }
     ];
 
-    // 전국 17개 시·도 사업장 소재지 및 관할 지역신용보증재단(2026-12-05 신용보증재단중앙회 유관 사이트 기준)
+    // 전국 17개 시·도 사업장 소재지 및 관할 지역신용보증재단(2026-12-07 policy-finance.html #shinbo-all / #seoul-products 기준)
+    // specials: 해당 지역신보에 등재된 우대·특례·협약보증 조건 매칭(q2Pref: 장애인·사회적·청년·창업·재창업·ESG·혁신·장수 등 우대조건 직접 해당)
     var REGIONS = [
-        { v: 'seoul',     label: '서울특별시',       short: '서울', shinbo: '서울신용보증재단', url: 'https://www.seoulshinbo.co.kr/', nonCapital: false },
-        { v: 'gyeonggi',  label: '경기도',           short: '경기', shinbo: '경기신용보증재단', url: 'https://www.gcgf.or.kr/',        nonCapital: false },
-        { v: 'incheon',   label: '인천광역시',       short: '인천', shinbo: '인천신용보증재단', url: 'https://www.icsinbo.or.kr/',     nonCapital: false },
-        { v: 'busan',     label: '부산광역시',       short: '부산', shinbo: '부산신용보증재단', url: 'https://www.busansinbo.or.kr/',  nonCapital: true },
-        { v: 'daegu',     label: '대구광역시',       short: '대구', shinbo: '대구신용보증재단', url: 'https://www.dgsinbo.or.kr/',     nonCapital: true },
-        { v: 'gwangju',   label: '광주광역시',       short: '광주', shinbo: '광주신용보증재단', url: 'https://www.gjsinbo.or.kr/',     nonCapital: true },
-        { v: 'daejeon',   label: '대전광역시',       short: '대전', shinbo: '대전신용보증재단', url: 'https://www.sinbo.or.kr/',       nonCapital: true },
-        { v: 'ulsan',     label: '울산광역시',       short: '울산', shinbo: '울산신용보증재단', url: 'https://www.ulsanshinbo.co.kr/', nonCapital: true },
-        { v: 'sejong',    label: '세종특별자치시',   short: '세종', shinbo: '세종신용보증재단', url: 'https://www.sjsinbo.or.kr/',     nonCapital: true },
-        { v: 'gangwon',   label: '강원특별자치도',   short: '강원', shinbo: '강원신용보증재단', url: 'https://www.gwsinbo.or.kr/',     nonCapital: true },
-        { v: 'chungbuk',  label: '충청북도',         short: '충북', shinbo: '충북신용보증재단', url: 'https://www.cbsinbo.or.kr/',     nonCapital: true },
-        { v: 'chungnam',  label: '충청남도',         short: '충남', shinbo: '충남신용보증재단', url: 'https://www.cnsinbo.co.kr/',     nonCapital: true },
-        { v: 'jeonbuk',   label: '전북특별자치도',   short: '전북', shinbo: '전북신용보증재단', url: 'https://www.jbcredit.or.kr/',    nonCapital: true },
-        { v: 'jeonnam',   label: '전라남도',         short: '전남', shinbo: '전남신용보증재단', url: 'https://www.jnsinbo.or.kr/',     nonCapital: true },
-        { v: 'gyeongbuk', label: '경상북도',         short: '경북', shinbo: '경북신용보증재단', url: 'https://gbsinbo.co.kr/',         nonCapital: true },
-        { v: 'gyeongnam', label: '경상남도',         short: '경남', shinbo: '경남신용보증재단', url: 'https://www.gnsinbo.or.kr/',     nonCapital: true },
-        { v: 'jeju',      label: '제주특별자치도',   short: '제주', shinbo: '제주신용보증재단', url: 'https://jcgf.or.kr/',            nonCapital: true }
+        {
+            v: 'seoul', label: '서울특별시', short: '서울', shinbo: '서울신용보증재단', url: 'https://www.seoulshinbo.co.kr/', nonCapital: false, anchor: 'shinbo-seoul',
+            specials: [
+                { pref: true, q2Pref: true, tag: '장애인기업', name: '장애인 기업 보증(BUSI5388)', anchor: 'seoul-products', when: function (c) { return c.disabled; } },
+                { pref: true, q2Pref: true, tag: '사회적기업', name: '일자리 창출 / 사회적 기업 보증(BUSI4763)', anchor: 'seoul-products', when: function (c) { return c.social; } },
+                { pref: true, q2Pref: true, tag: 'ESG', name: 'ESG 실천기업 보증(BUSI5389)', anchor: 'seoul-products', when: function (c) { return c.esgNeed; } },
+                { pref: true, q2Pref: true, tag: '창업', name: '창업자금 특별보증·창업기업 보증(BUSI5337)', anchor: 'seoul-products', when: function (c) { return c.under7; } },
+                { pref: true, q2Pref: true, tag: '혁신기업', name: '미래성장산업 보증(BUSI4617)', anchor: 'seoul-products', when: function (c) { return c.venture || c.innobiz || c.lab; } }
+            ],
+            general: ['사업장 임차자금 특별보증', '모바일 앱 자동심사(BUSI2346)']
+        },
+        {
+            v: 'gyeonggi', label: '경기도', short: '경기', shinbo: '경기신용보증재단', url: 'https://www.gcgf.or.kr/', nonCapital: false, anchor: 'shinbo-gyeonggi',
+            specials: [
+                { pref: false, q2Pref: false, tag: '소상공인', name: '소상공인지원자금 보증·비즈플러스 카드보증(Easy-One 비대면 연계)', when: function (c) { return c.smallbiz; } },
+                { pref: false, q2Pref: false, tag: '중소기업', name: '경기도 중소기업육성자금 연계 보증', when: function (c) { return c.sme && !c.smallbiz; } }
+            ],
+            general: ['경기도 중소기업육성자금 연계 보증', '소상공인지원자금 보증', '비즈플러스 카드보증(Easy-One 비대면 연계)']
+        },
+        {
+            v: 'incheon', label: '인천광역시', short: '인천', shinbo: '인천신용보증재단', url: 'https://www.icsinbo.or.kr/', nonCapital: false, anchor: 'shinbo-incheon',
+            specials: [],
+            general: ['2026 미래 성장 협약보증', '2026 하나은행 나눔통장(마이너스 통장) 협약보증', '2026 인천 하나·이음 협약보증', '성장대로']
+        },
+        {
+            v: 'busan', label: '부산광역시', short: '부산', shinbo: '부산신용보증재단', url: 'https://www.busansinbo.or.kr/', nonCapital: true, anchor: 'shinbo-busan',
+            specials: [
+                { pref: true, q2Pref: true, tag: '창업', name: '2026년 부산시 창업 특례보증', when: function (c) { return c.under7; } },
+                { pref: true, q2Pref: false, tag: '수출·통상', name: '글로벌 리스크 대응 협약보증', when: function (c) { return c.st >= 1 || c.directExport || c.dealFund; } },
+                { pref: false, q2Pref: false, tag: '소상공인', name: '부산시 3無 희망잇기 카드 특례보증·2026년 부산시 임차 소상공인 지원 협약보증·민생안심 협약보증', when: function (c) { return c.smallbiz; } }
+            ],
+            general: ['민생안심 협약보증(민생112 특별자금)', '소상공인 희망채움기금 금융지원 협약보증', '모두 비타민 PLUS 협약보증']
+        },
+        {
+            v: 'daegu', label: '대구광역시', short: '대구', shinbo: '대구신용보증재단', url: 'https://www.dgsinbo.or.kr/', nonCapital: true, anchor: 'shinbo-daegu',
+            specials: [
+                { pref: true, q2Pref: true, tag: '장애인기업', name: '장애인기업 특례보증', when: function (c) { return c.disabled; } },
+                { pref: true, q2Pref: true, tag: '사회적기업', name: '사회적경제기업 특례보증', when: function (c) { return c.social; } },
+                { pref: true, q2Pref: true, tag: '예비창업', name: '유망 예비창업자 사전보증', when: function (c) { return c.pre; } },
+                { pref: true, q2Pref: true, tag: '창업', name: '대구형 창업·성장 플러스 특별보증', when: function (c) { return c.under7 && !c.pre; } },
+                { pref: true, q2Pref: true, tag: '재창업', name: '재도전지원 특례보증·창업실패자 재도약 특례보증·브릿지보증', when: function (c) { return c.restart; } },
+                { pref: true, q2Pref: true, tag: '혁신기업', name: '대구형 특화·혁신기업 우대 특별보증', when: function (c) { return c.venture || c.innobiz || c.mainbiz || c.lab; } },
+                { pref: true, q2Pref: true, tag: '제조·소재부품', name: '대구 중소기업 시설및 경쟁력 강화 특례보증·자동차부품 협력업체 상생 특례보증', when: function (c) { return c.mfg || c.hasItem('materials'); } },
+                { pref: true, q2Pref: false, tag: '수출', name: '수출유망 중소기업 지원 특례보증', when: function (c) { return c.st >= 1 || c.directExport || c.dealFund; } },
+                { pref: false, q2Pref: false, tag: '소상공인', name: '기업가형 소상공인 육성 협약보증·소상공인 비즈+카드보증·소상공인 성장촉진 보증대출', when: function (c) { return c.smallbiz; } }
+            ],
+            general: ['온택트 특례보증', '미래성과연동 특례보증', '금융기관 특별출연 협약보증']
+        },
+        {
+            v: 'gwangju', label: '광주광역시', short: '광주', shinbo: '광주신용보증재단', url: 'https://www.gjsinbo.or.kr/', nonCapital: true, anchor: 'shinbo-gwangju',
+            specials: [
+                { pref: true, q2Pref: true, tag: '장애인기업', name: '장애인기업 특례보증', when: function (c) { return c.disabled; } },
+                { pref: true, q2Pref: true, tag: '사회적기업', name: '사회적경제기업 특례보증', when: function (c) { return c.social; } },
+                { pref: true, q2Pref: true, tag: '재창업', name: '재도전지원 특례보증·브릿지보증', when: function (c) { return c.restart; } },
+                { pref: true, q2Pref: false, tag: '수출', name: '수출유망 중소기업 지원 특례보증', when: function (c) { return c.st >= 1 || c.directExport || c.dealFund; } },
+                { pref: false, q2Pref: false, tag: '소상공인', name: '2026년 광주광역시 희망통장 특별보증·소상공인 성장촉진 보증대출·비즈 플러스 카드보증', when: function (c) { return c.smallbiz; } }
+            ],
+            general: ['온택트 특례보증(비대면 자동심사)', '민생회복 통합(대환)보증', '금융기관 특별출연 협약보증']
+        },
+        {
+            v: 'daejeon', label: '대전광역시', short: '대전', shinbo: '대전신용보증재단', url: 'https://www.sinbo.or.kr/', nonCapital: true, anchor: 'shinbo-daejeon',
+            specials: [],
+            general: ['대전시 소기업·소상공인 신용보증', '정책자금 특례보증']
+        },
+        {
+            v: 'ulsan', label: '울산광역시', short: '울산', shinbo: '울산신용보증재단', url: 'https://www.ulsanshinbo.co.kr/', nonCapital: true, anchor: 'shinbo-ulsan',
+            specials: [
+                { pref: true, q2Pref: true, tag: '사회적기업', name: '사회적경제기업 특례보증', when: function (c) { return c.social; } }
+            ],
+            general: ['울산광역시 소기업·소상공인 및 중소기업 지원 보증']
+        },
+        {
+            v: 'sejong', label: '세종특별자치시', short: '세종', shinbo: '세종신용보증재단', url: 'https://www.sjsinbo.or.kr/', nonCapital: true, anchor: 'shinbo-sejong',
+            specials: [
+                { pref: false, q2Pref: false, tag: '소상공인', name: '세종특별자치시 소상공인 이차보전 연계 특례보증·온(溫, ON)택트 특례보증', when: function (c) { return c.smallbiz || c.has2('small'); } }
+            ],
+            general: ['희망어부바 특별보증', '온(溫, ON)택트 특례보증(비대면상품)', '세종특별자치시 소상공인 이차보전 연계 특례보증']
+        },
+        {
+            v: 'gangwon', label: '강원특별자치도', short: '강원', shinbo: '강원신용보증재단', url: 'https://www.gwsinbo.or.kr/', nonCapital: true, anchor: 'shinbo-gangwon',
+            specials: [
+                { pref: true, q2Pref: true, tag: '청년창업', name: '2026년 청년창업자금 무이자대출 지원사업 협약보증', when: function (c) { return c.youth; } },
+                { pref: false, q2Pref: false, tag: '소상공인', name: '2026 소상공인 경영안정자금 협약보증·2026 영세소상공인 경영안정자금 협약보증', when: function (c) { return c.smallbiz || c.has2('small'); } }
+            ],
+            general: ['2026 소상공인 경영안정자금 협약보증', '금융기관·시군 출연 소상공인 협약보증']
+        },
+        {
+            v: 'chungbuk', label: '충청북도', short: '충북', shinbo: '충북신용보증재단', url: 'https://www.cbsinbo.or.kr/', nonCapital: true, anchor: 'shinbo-chungbuk',
+            specials: [
+                { pref: true, q2Pref: true, tag: '장애인기업', name: '장애인기업 특례보증', when: function (c) { return c.disabled; } },
+                { pref: true, q2Pref: true, tag: '사회적기업', name: '사회적 경제기업 특례보증', when: function (c) { return c.social; } },
+                { pref: true, q2Pref: true, tag: '청년·창업', name: '옥천군 특별출연 청년·창업 소상공인 특례보증', when: function (c) { return c.youth && (c.smallbiz || c.under7); } },
+                { pref: true, q2Pref: true, tag: '창업', name: '충북 스타트업 활성화 지원 특별보증', when: function (c) { return c.under7; } },
+                { pref: true, q2Pref: true, tag: '재창업', name: '재도전지원 특례보증·브릿지 보증', when: function (c) { return c.restart; } },
+                { pref: true, q2Pref: false, tag: '수출', name: '수출유망 소상공인 지원 특례보증(수출 두드림 / 일반 수출기업)', when: function (c) { return c.st >= 1 || c.directExport || c.dealFund; } },
+                { pref: false, q2Pref: false, tag: '소상공인', name: '소상공인 성장촉진 보증대출·소상공인 비즈플러스 카드보증·기업가형 소상공인 육성 협약보증', when: function (c) { return c.smallbiz; } }
+            ],
+            general: ['충북경제 활력 제고 금융지원 특별보증', '온(溫, ON)택트 특례보증', '미래성과연동 특례보증']
+        },
+        {
+            v: 'chungnam', label: '충청남도', short: '충남', shinbo: '충남신용보증재단', url: 'https://www.cnsinbo.co.kr/', nonCapital: true, anchor: 'shinbo-chungnam',
+            specials: [
+                { pref: false, q2Pref: false, tag: '소상공인', name: '중소벤처기업부 소상공인자금 연계 보증·천안시 등 시·군 소상공인 특례보증', when: function (c) { return c.smallbiz || c.has2('small'); } }
+            ],
+            general: ['중소벤처기업부 소상공인자금 연계 보증', '천안시·금융기관 연계 소상공인 특례보증', '시·군 협약자금 보증']
+        },
+        {
+            v: 'jeonbuk', label: '전북특별자치도', short: '전북', shinbo: '전북신용보증재단', url: 'https://www.jbcredit.or.kr/', nonCapital: true, anchor: 'shinbo-jeonbuk',
+            specials: [],
+            general: ['희망더드림 특례보증', '도·시군 및 금융기관 연계 신용보증']
+        },
+        {
+            v: 'jeonnam', label: '전라남도', short: '전남', shinbo: '전남신용보증재단', url: 'https://www.jnsinbo.or.kr/', nonCapital: true, anchor: 'shinbo-jeonnam',
+            specials: [
+                { pref: true, q2Pref: true, tag: 'ESG', name: 'ESG경영 실천기업 특별보증', when: function (c) { return c.esgNeed; } },
+                { pref: true, q2Pref: true, tag: '창업', name: '2026 창업기업 지원 특별보증', when: function (c) { return c.under7; } },
+                { pref: true, q2Pref: true, tag: '소기업', name: '2026 소기업 지원 특별보증', when: function (c) { return c.has2('small'); } },
+                { pref: false, q2Pref: false, tag: '소상공인', name: '소상공인 버팀목 마이너스통장 보증·소상공인 성장촉진 보증대출', when: function (c) { return c.smallbiz; } }
+            ],
+            general: ['전남광주통합 더 큰성장 특별보증', '2026 지방소멸 위기 대응 특별보증', '2026 시설개선자금 지원 특별보증']
+        },
+        {
+            v: 'gyeongbuk', label: '경상북도', short: '경북', shinbo: '경북신용보증재단', url: 'https://gbsinbo.co.kr/', nonCapital: true, anchor: 'shinbo-gyeongbuk',
+            specials: [
+                { pref: true, q2Pref: true, tag: '장애인기업', name: '장애인기업 특례보증·소상공인 정책자금(장애인기업 지원자금)', when: function (c) { return c.disabled; } },
+                { pref: true, q2Pref: true, tag: '사회적기업', name: '사회적경제기업 특례보증', when: function (c) { return c.social; } },
+                { pref: true, q2Pref: true, tag: '청년', name: '소상공인 정책자금(청년고용연계자금)·2026 의성군 청년기업 융자지원 특례보증', when: function (c) { return c.youth; } },
+                { pref: true, q2Pref: true, tag: '재창업', name: '재도전지원 특례보증', when: function (c) { return c.restart; } },
+                { pref: true, q2Pref: false, tag: '수출', name: '수출유망 중소기업 특례보증', when: function (c) { return c.st >= 1 || c.directExport || c.dealFund; } },
+                { pref: false, q2Pref: false, tag: '소상공인', name: '2026 경북 버팀금융 이차보전·2025 경북 비상금 통장대출 특례보증·시·군 소상공인 특례보증', when: function (c) { return c.smallbiz; } }
+            ],
+            general: ['2026 경북 버팀금융 이차보전', '중소기업 운전자금 보증', '소상공인 성장촉진 보증대출(위탁보증)']
+        },
+        {
+            v: 'gyeongnam', label: '경상남도', short: '경남', shinbo: '경남신용보증재단', url: 'https://www.gnsinbo.or.kr/', nonCapital: true, anchor: 'shinbo-gyeongnam',
+            specials: [
+                { pref: true, q2Pref: true, tag: '장수기업', name: '장수기업 소상공인 특별보증', when: function (c) { return c.over7 && (c.smallbiz || c.has2('small')); } },
+                { pref: false, q2Pref: false, tag: '소상공인', name: '경상남도 비상금통장 특별보증·경상남도 소상공인 특별보증·시·군 소상공인 육성자금', when: function (c) { return c.smallbiz || c.has2('small'); } }
+            ],
+            general: ['재단 첫거래 기업 소액금융특별보증', '경상남도 비상금통장 특별보증', '시·군 소상공인 육성자금']
+        },
+        {
+            v: 'jeju', label: '제주특별자치도', short: '제주', shinbo: '제주신용보증재단', url: 'https://jcgf.or.kr/', nonCapital: true, anchor: 'shinbo-jeju',
+            specials: [],
+            general: ['제주 희망온 특별보증', '희망드림 특별보증']
+        }
     ];
+
+    // 선택한 지역(rg)과 기업 조건(c)에 맞는 지역신용보증재단 우대·특례·협약보증 매칭(2026-12-07)
+    function matchRegionalShinbo(rg, c) {
+        if (!rg) return null;
+        var prefHits = [], q2PrefHits = [], otherHits = [];
+        var customAnchor = '';
+        if (c) {
+            (rg.specials || []).forEach(function (sp) {
+                if (!sp.when || !sp.when(c)) return;
+                if (sp.anchor && !customAnchor) customAnchor = sp.anchor;
+                if (sp.q2Pref) q2PrefHits.push(sp);
+                if (sp.pref) prefHits.push(sp);
+                else otherHits.push(sp);
+            });
+        }
+        var allHits = prefHits.concat(otherHits);
+        var anchor = customAnchor || rg.anchor || 'shinbo-all';
+        var pageUrl = 'policy-finance.html?org=seoul#' + anchor;
+        var names = allHits.map(function (h) { return h.name; });
+        var q2Names = q2PrefHits.map(function (h) { return h.name; });
+        var q2Tags = [];
+        q2PrefHits.forEach(function (h) { if (q2Tags.indexOf(h.tag) < 0) q2Tags.push(h.tag); });
+        var prefNames = prefHits.map(function (h) { return h.name; });
+        var general = rg.general || [];
+        var desc = '';
+        if (names.length) {
+            var joinedNames = names.slice(0, 4).join(', ');
+            var extraGen = names.length < 3
+                ? general.filter(function (g) { return joinedNames.indexOf(g) < 0; }).slice(0, 2)
+                : [];
+            desc = rg.shinbo + ' 맞춤 보증: ' + joinedNames +
+                (names.length > 4 ? ' 등' : '') +
+                (extraGen.length ? ' · 주요 협약·특례(' + extraGen.join(', ') + ')' : '') +
+                '. 세부 요건·마감 여부는 관할 재단 공고를 확인하세요.';
+        } else if (general.length) {
+            var extraHint = (c && (c.disabled || c.social))
+                ? ' 장애인·사회적기업 특례보증 운영 여부는 관할 재단 공고에서 함께 확인하세요.'
+                : ' 세부 요건·마감 여부는 관할 재단 공고를 확인하세요.';
+            desc = rg.shinbo + ' 주요 보증: ' + general.join(', ') + ' 등.' + extraHint;
+        }
+        return {
+            rg: rg,
+            anchor: anchor,
+            pageUrl: pageUrl,
+            hasPref: prefHits.length > 0,
+            hasQ2Pref: q2PrefHits.length > 0,
+            q2Tags: q2Tags,
+            q2Names: q2Names,
+            prefNames: prefNames,
+            names: names,
+            general: general,
+            desc: desc
+        };
+    }
 
     // 주요 제도별 통상 공고 시기(수출캘린더 data/support-calendar.json 연동 표시용, 2026-12-05)
     var CALENDAR_HINTS = {
@@ -127,7 +311,8 @@
         { k: ['연체', '미수금', '미수채권', '회수대행', '회수지원', '추심', '회수불능', '대손', '떼인', '떼일'], ids: ['debt-collect', 'claim', 'debt-writeoff'] },
         { k: ['보험', '미수', '대금', '못 받', '못받'], ids: ['ksure-plus', 'claim', 'debt-collect'] },
         { k: ['신용조사', '신용 조사', '신용도'], ids: ['credit'] },
-        { k: ['환율', '환변동', '환리스크', '환 리스크'], ids: ['fx'] },
+        { k: ['환율', '환변동', '환리스크', '환 리스크', '현재환율', '매매기준율', '전신환'], ids: ['fx', 'rate-fx', 'fxinfo'] },
+        { k: ['금리', '기준금리', '대출금리', '하나은행', 'cofix'], ids: ['rate-fx', 'policy-fund'] },
         { k: ['인증', '규격', '할랄', 'fda', 'ce마크', 'ce 마크'], ids: ['cert'] },
         { k: ['hs', '관세', '통관', 'fta', '원산지', 'c/o', '원산지증명'], ids: ['trade-stats', 'customs', 'fta-portal', 'trade-navi'] },
         { k: ['법령', '법률', '대외무역법', '관세법'], ids: ['lawsearch'] },
@@ -163,7 +348,8 @@
         { k: ['전략물자', 'yestrade', '수출통제', '전기전자', 'ul', 'fcc'], ids: ['cert-elec', 'customs'] },
         { k: ['상표', '특허', '지재권', '지식재산', 'ip-desk', '디자인권', '위조품', 'ip'], ids: ['ip-help', 'ip-desk', 'voucher'] },
         { k: ['내수기업', '첫 수출', '첫수출', '처음 수출', '소상공인'], ids: ['smb-strategy', 'k-domestic'] },
-        { k: ['우대', '여성기업', '장애인기업', '사회적기업', '벤처', '이노비즈', '메인비즈', '청년기업', '기업부설연구소'], ids: ['pref-cond', 'policy-fund'] },
+        { k: ['우대', '여성기업', '장애인기업', '사회적기업', '벤처', '이노비즈', '메인비즈', '청년기업', '기업부설연구소'], ids: ['pref-cond', 'seoul-shinbo', 'policy-fund'] },
+        { k: ['지역신보', '신용보증재단', '특례보증', '협약보증', '이차보전', '보증드림'], ids: ['seoul-shinbo', 'policy-fund'] },
         { k: ['컨설팅', 'trade-sure', '트레이드슈어', '무료 자문', '무료자문'], ids: ['trade-sure'] },
         { k: ['고비즈', 'gobiz', '바이코리아', 'buykorea'], ids: ['gobizkorea', 'buykorea-portal'] },
         { k: ['트라이빅', 'tribig', '해외경제정보', 'dream'], ids: ['tribig', 'kotra-dream', 'kita-portal'] },
@@ -585,7 +771,8 @@
         'logi-support':{ t: '수출 물류·배송비 지원사업 (우체국 EMS·특송 할인 · 온라인 수출 바우처 · 풀필먼트)', u: 'global-expansion.html#c-support', d: '중기부·우정사업본부 우체국 EMS 이용료 지원·최대 30% 할인(DHL·한진 등 특송 15~66% 할인), 온라인 수출 바우처(풀필먼트 한도 확대), 소진공 해외 온라인 플랫폼 물류지원 등 배송비 절감 지원사업을 정리했습니다.' },
         'op-semas-logi': { t: '소진공 해외 온라인 플랫폼 물류지원 (B2C 국제특송·B2B 국제운송·국내 풀필먼트)', u: 'overseas-platform.html#types', d: '해외 온라인 플랫폼에서 주문이 발생한 소상공인에게 국내·외 배송 물류비와 풀필먼트 전 과정 처리 서비스를 지원합니다(세부 자격·모집 일정은 최신 공고 확인).' },
         'c-logi':      { t: '수출 물류·배송·통관·결제 가이드', u: 'global-expansion.html#c-logi', d: '우체국 EMS·DHL/FedEx 특송·아마존 FBA·풀필먼트 선택과 간이수출신고(관세청 유니패스)·관세·부가세·정산 실무를 정리했습니다.' },
-        'fxinfo':      { t: '환율 정보', u: 'trade-insurance.html#fxinfo', d: '무보 환변동보험 홈페이지의 환율 정보로 연결합니다.' },
+        'rate-fx':     { t: '금리·환율 조회 (정책금융 기준금리 · 하나은행 현재환율 PC/모바일)', u: 'policy-finance.html#pfRates', d: '소진공·중진공 정책자금 기준금리, 한국·미국 기준금리, 시중은행 금리 비교와 하나은행 현재환율(PC·모바일 분리)을 한곳에서 바로 조회할 수 있습니다.' },
+        'fxinfo':      { t: '환율 정보 (무보 환변동보험)', u: 'trade-insurance.html#fxinfo', d: '무보 환변동보험 홈페이지의 환율 정보로 연결합니다.' },
         'roadmap':     { t: '수출 5단계 로드맵', u: 'export-roadmap.html', d: '' },
         'notices':     { t: '핫이슈(최신 공고·수출 소식)', u: 'notices.html', d: '' },
         'ins-cases':   { t: '무역보험 활용사례', u: 'trade-insurance.html#cases', d: '' },
@@ -974,11 +1161,21 @@
             return (c.social && c.sme) ? '사회적기업·소셜벤처 우대조건(기보 소셜벤처 임팩트 보증)이라서' : '';
         }},
 
-        // ── 지역신용보증재단 (전국 17개 지역신보 · 소상공인·소기업 앞쪽 우선 추천) ──
+        // ── 지역신용보증재단 (전국 17개 지역신보 · 지역별 우대·특례보증 및 소상공인·소기업 앞쪽 우선 추천) ──
         { id: 'seoul-shinbo', pri: 2, match: function (c) {
+            if (!c.sme) return '';
+            var rm = c.region ? matchRegionalShinbo(c.region, c) : null;
+            if (rm && rm.hasQ2Pref) {
+                var q2List = rm.q2Names.slice(0, 2).join(', ');
+                return c.region.label + ' 소재 ' + rm.q2Tags.slice(0, 2).join('·') + ' 우대 해당이라서(' +
+                    c.region.shinbo + ' ' + q2List + ' 우선 확인)';
+            }
+            if (rm && rm.names.length && (c.smallbiz || c.has2('small') || c.region.nonCapital)) {
+                return c.region.label + ' 소재 기업이라서(' + c.region.shinbo + ' ' + rm.names.slice(0, 2).join(', ') + ' 우선 확인)';
+            }
             var regNonCap = c.region && c.region.nonCapital;
-            if (regNonCap && (c.smallbiz || c.disabled || c.social || c.has2('small') || c.under7 || c.esg || (c.rev === 2 && c.sme))) {
-                return c.region.label + ' 소재 비수도권 기업이라서(' + c.region.shinbo + ' 지자체 협약보증·이차보전·수출 특례보증 우선 확인)';
+            if (regNonCap && (c.smallbiz || c.disabled || c.social || c.has2('small') || c.under7 || c.esgNeed || (c.rev === 2 && c.sme))) {
+                return c.region.label + ' 소재 비수도권 기업이라서(' + c.region.shinbo + ' 지자체 협약보증·이차보전·특례보증 우선 확인)';
             }
             if (c.smallbiz || c.has2('small')) {
                 var sizeTxt = c.smallbiz ? '소상공인' : '소기업';
@@ -986,9 +1183,13 @@
                     ? (c.region.label + ' 소재 ' + sizeTxt + '이라서(' + c.region.shinbo + ' 일반보증·협약보증·특례보증 우선 확인)')
                     : (sizeTxt + '이 가장 먼저 활용할 수 있는 관할 지역신용보증재단 보증 대상이라서');
             }
-            if (c.disabled || c.social) return '장애인·사회적기업 지역신용보증 대상이라서';
+            if (c.disabled || c.social) {
+                return c.region
+                    ? (c.region.label + ' 소재 ' + c.disLabel + '이라서(' + c.region.shinbo + ' 장애인·사회적기업 특례보증 운영 여부 확인)')
+                    : '장애인·사회적기업 지역신용보증 대상이라서';
+            }
             if (c.rev === 2 && c.sme) return '매출 1억~5억 원 미만 소상공인·소기업 지역신용보증 대상이라서';
-            if (c.under7 || c.esg) return '창업·ESG 기업 지역신용보증 검토 대상이라서';
+            if (c.under7 || c.esgNeed) return '창업·ESG 기업 지역신용보증 검토 대상이라서';
             return '';
         }},
 
@@ -1039,9 +1240,17 @@
             return c.hasAny(['promo'])
                 ? "'해외 마케팅·영문 홍보물이 없다'를 골라서(중진공 고비즈코리아 영문 상품페이지·홍보 동영상 제작 지원)" : '';
         }},
-        { id: 'esg-guide', pri: 1, match: function (c) {
-            return c.hasAny(['esg'])
-                ? "'ESG 대응'을 골라서(EU CSDDD·CBAM·Scope 3, 주요 수출국별 ESG 항목, 지속가능경영보고서·정부 지원사업·3가지 액션 플랜)" : '';
+        { id: 'esg-guide', pri: 2, match: function (c) {
+            if (c.hasAny(['esg'])) {
+                return "'ESG 대응'을 골라서(EU CSDDD·CBAM·Scope 3, 주요 수출국별 ESG 항목, 지속가능경영보고서·정부 지원사업·3가지 액션 플랜)";
+            }
+            if (c.esg) {
+                return '녹색·ESG 우대조건을 골라서(EU·미국·일본·중국 공급망 ESG 규제, 지속가능경영보고서·정부 지원사업 대응)';
+            }
+            if (c.mkEu) {
+                return '목표 시장으로 유럽(EU)을 골라서(EU 공급망 실사 지침 CSDDD·탄소국경조정제도 CBAM·Scope 3 대응 필수 참고)';
+            }
+            return '';
         }},
         { id: 'utradehub', pri: 2, match: function (c) {
             if (c.hasAny(['indirect'])) return "'구매확인서·부가세 영세율·수출실적 인정' 어려움을 골라서(KTNET uTradeHub 구매확인서·간접수출실적증명 발급)";
@@ -1141,7 +1350,7 @@
             return ((c.venture || c.innobiz || c.lab) && c.sme) ? '벤처·이노비즈·연구소 보유 중소기업 대상(IBK벤처·첨단혁신 대출)이라서' : '';
         }},
         { id: 'ibk-esg', pri: 4, match: function (c) {
-            return (c.esg && c.sme) ? '소부장·ESG 우대조건(ESG경영 성공지원 대출)이라서' : '';
+            return (c.esgNeed && c.sme) ? 'ESG 대응·소부장 우대조건(IBK ESG경영 성공지원 대출)이라서' : '';
         }},
         { id: 'ibk-smallbiz', pri: 4, match: function (c) {
             return c.smallbiz ? '소상공인 대상(가치성장·경영안정·희망Dream·골목상권 대출)이라서' : '';
@@ -1281,7 +1490,7 @@
     var EXTRA = [
         { t: '자금·보증 기관', on: ['fund', 'need:fund'],
           items: [
-              { id: 'policy-fund' }, { id: 'seoul-shinbo' }, { id: 'guarantee' },
+              { id: 'policy-fund' }, { id: 'seoul-shinbo' }, { id: 'rate-fx' }, { id: 'guarantee' },
               { id: 'kodit', skipIf: ['kodit-export', 'kodit-startup', 'kodit-youth', 'kodit-senior', 'kodit-retry'] },
               { id: 'kibo', skipIf: ['kibo-rnd', 'kibo-retry', 'kibo-pre', 'kibo-youth', 'kibo-social'] }, { id: 'kita-fund' },
               { id: 'ksure-direct', st: [3, 4, 5] },
@@ -1327,7 +1536,7 @@
           items: [{ id: 'customs' }, { id: 'fta-portal' }, { id: 'trade-navi' }, { id: 'trade-stats' }, { id: 'lawsearch' }] },
         { t: '무역보험 이용', on: ['collect', 'overdue', 'importer', 'factoring', 'tclaim', 'need:fund', 'pay:deferred', 'pay:collection', 'pay:unknown', 'pay:other', 'pay:lc', 'form:b2b', 'form:b2c', 'form:relay', 'form:import'],
           items: [{ id: 'ksure-dplus', st: [0, 1, 2, 3] }, { id: 'ksure-group', st: [0, 1, 2, 3] }, { id: 'credit' }, { id: 'ins-support' }, { id: 'kon' }, { id: 'qna-f' }, { id: 'import-ins', on: ['form:relay', 'form:import'] }] },
-        { t: '환율', on: ['fx'], items: [{ id: 'fxinfo' }] },
+        { t: '금리·환율 조회', on: ['fx', 'fund', 'need:fund'], items: [{ id: 'rate-fx' }, { id: 'fxinfo' }] },
         // 낮은 순위(후순위) B2B·B2C·소상공인·소기업·중소기업 대상 주요 수출 플랫폼·정보·바우처 포털(2026-11-24)
         { t: function (c) {
             if (c.b2b && !c.b2c) return '바이어 매칭·온라인 수출 플랫폼 (B2B)';
@@ -1519,6 +1728,7 @@
         revenues: REVENUES,
         deals: DEALS,
         regions: REGIONS,
+        matchRegionalShinbo: matchRegionalShinbo,
         calendarHints: CALENDAR_HINTS,
         issues: ISSUES,
         issueOrder: ISSUE_ORDER,
