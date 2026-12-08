@@ -1486,3 +1486,28 @@ body.eg-res-open .eg-faq-section { display: none; }
 
 
 
+
+/* 우선순위 상자 아래 상담 한 줄 (2026-12-08) */
+.eg-plan-consult {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+    margin: 0 0 18px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: #fffaf0;
+    border: 1px solid #ecd9a8;
+    font-size: 0.92rem;
+    color: #333;
+}
+.eg-plan-consult-t { font-weight: 600; }
+.eg-plan-consult-go {
+    font-weight: 700;
+    color: var(--primary-color, #0d1e38);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+}
+@media print { .eg-plan-consult { display: none; } }
