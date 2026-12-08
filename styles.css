@@ -1245,6 +1245,7 @@ textarea:focus-visible,
 
 /* 소개 섹션(#about): 공식 명칭·비전 한 줄 (히어로에서 이동, 2026-11-27) */
 .about-tagline-wrap { text-align: center; margin: -24px 0 36px; }
+.about-intro { max-width: 760px; margin: 0 auto 16px; color: var(--text-color, #333); font-size: 1.02rem; line-height: 1.75; word-break: keep-all; }
 .about-tagline { display: inline-block; padding: 11px 24px; border: 1px solid rgba(197, 160, 89, 0.5); border-radius: 999px; background: #faf8f2; color: var(--primary-color); font-size: 0.98rem; line-height: 1.6; word-break: keep-all; }
 .about-tagline i { color: var(--secondary-color); margin-right: 6px; }
 .about-tagline strong { color: var(--gold-text, #8a6a1f); font-weight: 700; }
@@ -1252,6 +1253,7 @@ textarea:focus-visible,
 @media (max-width: 768px) {
     .about-tagline-wrap { margin: -28px 0 28px; }
     .about-tagline { padding: 10px 16px; border-radius: 12px; font-size: 0.9rem; }
+    .about-intro { font-size: 0.93rem; line-height: 1.7; margin-bottom: 12px; text-align: left; }
     .hero-btns { flex-wrap: wrap; gap: 12px; }
 }
 @media (max-width: 520px) {
