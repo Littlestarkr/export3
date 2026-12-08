@@ -1442,3 +1442,33 @@ textarea:focus-visible,
     .ls-faq-item .ls-faq-a { padding: 0 16px 16px !important; }
 }
 @media (max-width: 768px) { .voice-more { gap: 8px; } .voice-toggle, .voice-more a { padding: 9px 14px; font-size: 0.84rem; } }
+
+/* 상담 안내 세 줄: 해 드리는 일·비용·회신 (2026-12-08) */
+.contact-info .contact-guide {
+    list-style: none;
+    margin: 18px auto 0;
+    padding: 12px 16px;
+    max-width: 560px;
+    text-align: left;
+    background: #fff;
+    border: 1px solid #e4dccb;
+    border-left: 4px solid var(--secondary-color, #c5a059);
+    border-radius: 10px;
+}
+.contact-info .contact-guide li {
+    display: flex;
+    gap: 10px;
+    padding: 4px 0;
+    font-size: 0.98rem;
+    line-height: 1.5;
+    color: #444;
+}
+.contact-info .contact-guide strong {
+    flex: 0 0 6.2em;
+    color: var(--primary-color, #0d1e38);
+}
+@media (max-width: 768px) {
+    .contact-info .contact-guide { padding: 10px 12px; margin-top: 14px; }
+    .contact-info .contact-guide li { font-size: 0.92rem; gap: 8px; }
+    .contact-info .contact-guide strong { flex-basis: 5.6em; }
+}
