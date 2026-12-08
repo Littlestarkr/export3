@@ -139,7 +139,7 @@ There is no linter or test suite configured for this repo.
 
 **비엔알무역 협력사·수출 가이드 추천 (2026-12-02).** `showcase.html` 협력사 탭 글로벌이피 카드 바로 뒤에 비엔알무역 카드(`#partner-bnr`, 민병훈 대표, 중국 무역·주로 소재·부품·장비(소부장), 2026-12-02 대표 확인으로 '기계류'에서 정정; 이메일 링크 + 인스타그램 `tradeking_bighead` 링크, 전화·주소 없음)가 있다. 인스타그램은 자동으로 읽히지 않아 카드 문구는 작가님이 준 사실(중국무역전문가·취급 품목·대표 이름)만 썼다. 수출 가이드는 `export-guide-map.js`의 `PARTNER_PICKS`(품목 `items` 하나 이상 + 목표 시장 `markets` 하나 이상이 둘 다 맞을 때)로 '품목별 핵심 체크·추천 기관'(`#egItemGuide`) 맨 위에 '협력사' 배지로 붙인다. 같은 날 작가님 지시('B2C·B2C 지원업체가 아니니 추천하지 마')로 비엔알무역은 가이드 추천에서 빼서 `PARTNER_PICKS`는 비어 있다(카드·검색 색인은 그대로). 검색 색인 184항목.
 
-**협력사 K-up (2026-12-08).** `showcase.html` 협력사 탭 맨 끝(JW Consulting 다음)에 K-up 카드(`#partner-kup`, 대표 김정열, Growth & Investment Partner, 텍스트형 썸네일, 홈페이지 `k-up.kr`)가 있다. 문구는 작가님이 붙여 준 K-up 소개 내용 안에서만 썼다(실적·수치 없음). 수출 가이드 추천에는 넣지 않았다. 검색 색인 194항목(`DATA_URL` `?v=22`).
+**협력사 K-up (2026-12-08).** `showcase.html` 협력사 탭 맨 끝(JW Consulting 다음)에 K-up 카드(`#partner-kup`, 대표 김정열 행정사, Growth & Investment Partner, 텍스트형 썸네일, 홈페이지 `k-up.kr`)가 있다. 문구는 작가님이 붙여 준 K-up 소개 내용 안에서만 썼다(실적·수치 없음). 수출 가이드 추천에는 넣지 않았다. 검색 색인 194항목(`DATA_URL` `?v=22`).
 
 **고객사 형제인터내셔널 (2026-12-02).** `showcase.html` 고객사 탭 순서는 ① (주)형제인터내셔널(`#client-heungje`, 산업용 글러브, 대표 이해수, 컨설팅 '무역보험 활용전략 컨설팅', 텍스트형 썸네일 'HEUNGJE', 홈페이지 `hj-gloves.co.kr`) ② 헤이맨 ③ 아름다움을 짓는 사람(작가님 지정). 카드 문구는 회사 홈페이지 인사말(1960년 설립·1999 쉬메릭·2001 ISO 9001·2002 CE·2012 미국 조달청 주계약자·BATIA GSA Advantage 등록)에 있는 사실만 썼다. 검색 색인 185항목(`DATA_URL` `?v=15`).
 
