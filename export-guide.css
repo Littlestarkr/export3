@@ -1511,3 +1511,23 @@ body.eg-res-open .eg-faq-section { display: none; }
     white-space: nowrap;
 }
 @media print { .eg-plan-consult { display: none; } }
+
+/* 서비스 분류 배지·분야별 추천 수 (2026-12-09, 홈 서비스 4분류) */
+.eg-svc-badge { display: inline-block; vertical-align: middle; margin-right: 6px; padding: 1px 7px; border-radius: 4px; border: 1px solid; font-size: 0.74rem; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+.eg-svc-badge.is-fin { background: #e8f0fb; border-color: #9db8e0; color: #1d4a8a; }
+.eg-svc-badge.is-ins { background: #e7f6ef; border-color: #8fcaae; color: #1b6b47; }
+.eg-svc-badge.is-glb { background: #f3ecfa; border-color: #c2a6de; color: #5b3388; }
+.eg-svc-badge.is-gov { background: #fdf0e6; border-color: #e6b48c; color: #8a4a17; }
+.eg-svc-count { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 14px; padding: 10px 14px; background: #fff; border: 1px solid #e3e6ec; border-radius: 8px; font-size: 0.9rem; }
+.eg-svc-count[hidden] { display: none; }
+.eg-svc-count-t { font-weight: 700; color: var(--primary-color, #0d1e38); margin-right: 2px; }
+.eg-svc-count-i { display: inline-flex; align-items: center; white-space: nowrap; }
+.eg-svc-count-i .eg-svc-badge { margin-right: 4px; }
+.eg-svc-count-n { color: var(--primary-color, #0d1e38); }
+.eg-svc-count-i.is-zero { opacity: 0.5; }
+@media (max-width: 768px) {
+    .eg-svc-count { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 6px; padding: 10px 10px; font-size: 0.85rem; }
+    .eg-svc-count .eg-svc-badge { font-size: 0.7rem; padding: 1px 5px; }
+    .eg-svc-count-t { grid-column: 1 / -1; }
+}
+@media print { .eg-svc-badge { border-color: #999; background: #fff; color: #000; } }

@@ -1283,6 +1283,46 @@
     function isExtLink(id) {
         return !!(M.links[id] && M.links[id].ext);
     }
+    // 홈 서비스 분류 4개(2026-12-09 작가님 대안 1): 추천 순서는 그대로, 배지·개수만
+    var SVC_CATS = [
+        { k: 'fin', t: '정책자금·수출금융' },
+        { k: 'ins', t: '무역보험·수출안전망' },
+        { k: 'glb', t: '글로벌 진출' },
+        { k: 'gov', t: '정부사업 매칭' }
+    ];
+    function svcCat(id) {
+        var u = String(linkUrl(id) || '');
+        if (/^policy-finance\.html/.test(u)) return 'fin';
+        if (/^trade-insurance\.html/.test(u) || /ksure\.or\.kr/.test(u)) return 'ins';
+        if (/^(government-support|biz-cert)\.html/.test(u) || /exportvoucher\.com/.test(u)) return 'gov';
+        return 'glb';
+    }
+    function svcBadgeEl(id) {
+        var k = svcCat(id);
+        var c = SVC_CATS.filter(function (x) { return x.k === k; })[0];
+        var b = el('span', 'eg-svc-badge is-' + k, c.t);
+        return b;
+    }
+    function renderSvcCount(rec) {
+        var box = $('egSvcCount');
+        if (!box) return;
+        box.textContent = '';
+        var seen = {}, n = { fin: 0, ins: 0, glb: 0, gov: 0 }, total = 0;
+        var all = [].concat(rec.top || [], rec.progs || [], rec.more || []);
+        all.forEach(function (r) {
+            if (!r || seen[r.id] || !M.links[r.id]) return;
+            seen[r.id] = 1; n[svcCat(r.id)]++; total++;
+        });
+        box.hidden = !total;
+        if (!total) return;
+        box.appendChild(el('span', 'eg-svc-count-t', '분야별 추천'));
+        SVC_CATS.forEach(function (c) {
+            var it = el('span', 'eg-svc-count-i' + (n[c.k] ? '' : ' is-zero'));
+            it.appendChild(el('span', 'eg-svc-badge is-' + c.k, c.t));
+            it.appendChild(el('strong', 'eg-svc-count-n', n[c.k] + '건'));
+            box.appendChild(it);
+        });
+    }
     function linkEl(id, cls, text) {
         var x = el('a', cls, text || linkTitle(id));
         x.href = linkUrl(id);
@@ -2726,6 +2766,7 @@
         $('egSummary').textContent = oneLineTxt;
 
         var rRoadmap = renderRoadmap();
+        renderSvcCount(rec);
         var rDealFund = renderDealFund();
 
         var rAiPicks = renderAiPicks();
@@ -2746,6 +2787,7 @@
             var badge = r.featured ? '지금 필수' : (r.pri === 1 ? '우선 검토' : '');
             if (r.featured) h.appendChild(el('span', 'eg-pri-badge is-featured', '지금 필수'));
             else if (r.pri === 1) h.appendChild(el('span', 'eg-pri-badge', '우선 검토'));
+            h.appendChild(svcBadgeEl(r.id));
             h.appendChild(document.createTextNode(tName));
             var cBadge = calBadgeEl(r.id);
             if (cBadge) h.appendChild(cBadge);
@@ -2780,6 +2822,7 @@
             var li = el('li', isCore ? 'eg-tier-item' : null);
             if (r.id === 'debt-collect') li.appendChild(el('span', 'eg-pri-badge is-featured', '지금 필수'));
             else if (r.pri === 1) li.appendChild(el('span', 'eg-pri-badge', '우선 검토'));
+            li.appendChild(svcBadgeEl(r.id));
             var aEl = linkEl(r.id, 'eg-more-link');
             if (isExtLink(r.id)) {
                 var ic = el('i', 'fa-solid fa-arrow-up-right-from-square pf-ext');
@@ -2855,6 +2898,7 @@
         var moreData = [];
         rec.more.forEach(function (r) {
             var li = el('li');
+            li.appendChild(svcBadgeEl(r.id));
             li.appendChild(linkEl(r.id, 'eg-more-link'));
             li.appendChild(el('span', 'eg-more-why', ' — ' + r.why));
             more.appendChild(li);
@@ -2882,6 +2926,7 @@
             var gItems = [];
             g.ids.forEach(function (id) {
                 var x = el('li');
+                x.appendChild(svcBadgeEl(id));
                 var aEl = linkEl(id, 'eg-more-link');
                 if (isExtLink(id)) {
                     var ic = el('i', 'fa-solid fa-arrow-up-right-from-square pf-ext');
