@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 79;
+    var MAP_VERSION = 80;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -268,6 +268,9 @@
         'op-semas':           '연도별 공고 확인',
         'ip-help':            '통상 2~3월 공고',
         'ip-desk':            '통상 2~3월 공고',
+        'rnd-pre':            '통상 1~2월 공고',
+        'rnd-early':          '통상 12~2월 공고',
+        'rnd-leap':           '통상 12~1월 공고',
         'rnd':                '통상 1~2월 공고',
         'innovation-voucher': '통상 1~2월 공고',
         'women-accel':        '통상 2~3월 공고',
@@ -307,7 +310,7 @@
         { k: ['보증', '대출', '융자', '자금', '정책자금', '운전자금', '시설자금'], ids: ['policy-fund', 'guarantee', 'kodit', 'kibo'] },
         { k: ['무역진흥자금', '무역협회'], ids: ['kita-fund'] },
         { k: ['수출입은행'], ids: ['exim'] },
-        { k: ['서비스수출보험', '서비스보험', '서비스종합보험', '콘텐츠', '소프트웨어', '용역'], ids: ['ksure-service', 'kodit-service'] },
+        { k: ['서비스수출보험', '서비스보험', '서비스종합보험', '콘텐츠', '문화콘텐츠', '소프트웨어', '용역'], ids: ['ksure-service', 'kodit-service', 'kibo-content'] },
         { k: ['연체', '미수금', '미수채권', '회수대행', '회수지원', '추심', '회수불능', '대손', '떼인', '떼일'], ids: ['debt-collect', 'claim', 'debt-writeoff'] },
         { k: ['보험', '미수', '대금', '못 받', '못받'], ids: ['ksure-plus', 'claim', 'debt-collect'] },
         { k: ['신용조사', '신용 조사', '신용도'], ids: ['credit'] },
@@ -315,16 +318,28 @@
         { k: ['금리', '기준금리', '대출금리', '하나은행', 'cofix'], ids: ['rate-fx', 'policy-fund'] },
         { k: ['인증', '규격', '할랄', 'fda', 'ce마크', 'ce 마크'], ids: ['cert'] },
         { k: ['hs', '관세', '통관', 'fta', '원산지', 'c/o', '원산지증명'], ids: ['trade-stats', 'customs', 'fta-portal', 'trade-navi'] },
+        { k: ['통상변화', '무역조정', '관세피해', '관세 피해'], ids: ['kosmes-trade', 'ibk-export'] },
+        { k: ['사업전환', '업종전환'], ids: ['kosmes-transition'] },
+        { k: ['구조개선', '자율구조개선', '경영정상화'], ids: ['kosmes-restructure', 'kodit-revive'] },
+        { k: ['밸류업', '빌드업', '경영애로', '만기연장'], ids: ['kodit-revive', 'kosmes-urgent', 'kosmes-restructure'] },
         { k: ['법령', '법률', '대외무역법', '관세법'], ids: ['lawsearch'] },
         { k: ['계약'], ids: ['contract'] },
         { k: ['서류', '인보이스', 'invoice', '패킹', '오퍼', '선적통지'], ids: ['doc-builder', 'export-docs'] },
         { k: ['사기', '해킹', '계좌변경', '계좌 변경'], ids: ['fraud'] },
         { k: ['클레임', '분쟁', '중재', '조정'], ids: ['trade-claim', 'kcab'] },
-        { k: ['혁신바우처', '중대재해', '탄소바우처', '탄소중립'], ids: ['innovation-voucher'] },
+        { k: ['혁신바우처', '중대재해', '탄소바우처', '탄소중립'], ids: ['innovation-voucher', 'kibo-green'] },
         { k: ['바우처'], ids: ['voucher', 'innovation-voucher'] },
-        { k: ['창업', 'r&d', '연구개발', '팁스', 'tips'], ids: ['rnd', 'kibo-rnd'] },
+        { k: ['예비창업패키지', '예창패'], ids: ['rnd-pre', 'rnd'] },
+        { k: ['초기창업패키지', '초창패'], ids: ['rnd-early', 'rnd'] },
+        { k: ['창업도약패키지', '창도패'], ids: ['rnd-leap', 'rnd'] },
+        { k: ['창진원', '창업진흥원', 'k-startup'], ids: ['rnd-pre', 'rnd-early', 'rnd-leap', 'rnd'] },
+        { k: ['창업', 'r&d', '연구개발', '팁스', 'tips'], ids: ['rnd', 'rnd-early', 'rnd-leap', 'kibo-rnd'] },
         { k: ['재기', '재도전', '재창업', '채무조정'], ids: ['kibo-retry', 'kodit-retry', 'kosmes-restart', 'semas-retry'] },
-        { k: ['기보', '기술보증'], ids: ['kibo', 'kibo-rnd', 'kibo-retry'] },
+        { k: ['기보', '기술보증'], ids: ['kibo', 'kibo-rnd', 'kibo-ip', 'kibo-green', 'kibo-retry'] },
+        { k: ['탄소가치', '택소노미', '녹색보증', '녹색금융'], ids: ['kibo-green', 'kosmes-smart', 'esg-guide'] },
+        { k: ['스마트공장', '스마트제조'], ids: ['kosmes-smart', 'kibo-smart', 'kodit-esg'] },
+        { k: ['원클릭', '원클릭보증'], ids: ['kibo-oneclick'] },
+        { k: ['투자연계', '보증연계투자', '엔젤투자', 'vc투자'], ids: ['kibo-invest', 'kibo-star'] },
         { k: ['온라인', '쇼핑몰', '아마존', '쇼피', '이베이', '큐텐', '파워셀러', '역직구', '이커머스', 'b2c'], ids: ['c-amazon', 'gm-kosmes', 'op-semas', 'b2c', 'c-more'] },
         { k: ['b2b', '플랫폼'], ids: ['b-b2b', 'buykorea'] },
         { k: ['물류', '배송', '운송', '포워딩', '포워더', '풀필먼트', 'ems'], ids: ['logi-support', 'c-logi', 'customs'] },
@@ -341,12 +356,12 @@
         { k: ['벤처나라'], ids: ['pp-venture'] },
         { k: ['지방소재', '비수도권', '지방기업'], ids: ['pref-local', 'seoul-shinbo', 'voucher'] },
         { k: ['여성기업', '액셀러레이팅', '엑셀러레이팅'], ids: ['women-accel', 'pp-women'] },
-        { k: ['채권', '팩토링', '현금화', '유동화', '네고'], ids: ['ksure-postship'] },
+        { k: ['채권', '팩토링', '현금화', '유동화', '네고'], ids: ['ksure-postship', 'kibo-factoring'] },
         { k: ['농산물', '수산물', '식품', '농식품'], ids: ['agri', 'at'] },
         { k: ['화장품', '뷰티', '미용'], ids: ['cosmetic'] },
         { k: ['의료기기', '바이오', '헬스케어', '식약처'], ids: ['cert-medical', 'cert'] },
         { k: ['전략물자', 'yestrade', '수출통제', '전기전자', 'ul', 'fcc'], ids: ['cert-elec', 'customs'] },
-        { k: ['상표', '특허', '지재권', '지식재산', 'ip-desk', '디자인권', '위조품', 'ip'], ids: ['ip-help', 'ip-desk', 'voucher'] },
+        { k: ['상표', '특허', '지재권', '지식재산', 'ip-desk', '디자인권', '위조품', 'ip'], ids: ['ip-help', 'ip-desk', 'kibo-ip', 'voucher'] },
         { k: ['내수기업', '첫 수출', '첫수출', '처음 수출', '소상공인'], ids: ['smb-strategy', 'k-domestic'] },
         { k: ['우대', '여성기업', '장애인기업', '사회적기업', '벤처', '이노비즈', '메인비즈', '청년기업', '기업부설연구소'], ids: ['pref-cond', 'seoul-shinbo', 'policy-fund'] },
         { k: ['지역신보', '신용보증재단', '특례보증', '협약보증', '이차보전', '보증드림'], ids: ['seoul-shinbo', 'policy-fund'] },
@@ -354,8 +369,8 @@
         { k: ['고비즈', 'gobiz', '바이코리아', 'buykorea'], ids: ['gobizkorea', 'buykorea-portal'] },
         { k: ['트라이빅', 'tribig', '해외경제정보', 'dream'], ids: ['tribig', 'kotra-dream', 'kita-portal'] },
         { k: ['내국신용장', '구매확인서', '로컬', 'local', '간접수출', '영세율', '부가세', '수출실적', '실적증명', 'utradehub', 'ktnet'], ids: ['utradehub', 'bok-local', 'kita-perf'] },
-        { k: ['기업은행', 'ibk', '무역금융', '관세피해'], ids: ['bok-tf', 'ibk-export', 'ibk-smallbiz'] },
-        { k: ['esg', 'csddd', 'cbam', 'scope', '지속가능경영', '공급망 실사', '탄소국경', 'mrv', '에코바디스', 'ecovadis'], ids: ['esg-guide', 'iso-cert'] },
+        { k: ['기업은행', 'ibk', '무역금융', '관세피해'], ids: ['bok-tf', 'ibk-export', 'ibk-smallbiz', 'kosmes-trade'] },
+        { k: ['esg', 'csddd', 'cbam', 'scope', '지속가능경영', '공급망 실사', '탄소국경', 'mrv', '에코바디스', 'ecovadis'], ids: ['esg-guide', 'kibo-green', 'iso-cert'] },
         { k: ['최신', '공고', '소식'], ids: ['notices'] }
     ];
     // Q2 '혁신·녹색·우수조달제품' 세부 선택(선택 안 하면 3종 모두 추천, 2026-11-26)
@@ -376,12 +391,12 @@
           why: '소부장·뿌리기업 우대 보증·공급망·인증 지원 추천' },
         { k: ['esg', '친환경', '탄소', 're100', '넷제로'],
           flags: ['esg'],
-          ids: ['esg-guide', 'pref-cond', 'iso-cert', 'pp-green'],
-          why: 'ESG·친환경 기업 대응 가이드·우대 보증·ISO 14001·녹색조달 추천' },
+          ids: ['esg-guide', 'kibo-green', 'pref-cond', 'iso-cert', 'pp-green'],
+          why: 'ESG·친환경 기업 대응 가이드·기보 녹색 보증·우대 보증·ISO 14001·녹색조달 추천' },
         { k: ['스마트공장', '스마트제조', '자동화'],
           flags: ['esg'],
-          ids: ['pref-cond', 'iso-cert', 'biz-cert'],
-          why: '스마트공장·스마트제조 기업 정책자금·인증 우대 추천' },
+          ids: ['kosmes-smart', 'kibo-smart', 'pref-cond', 'iso-cert', 'biz-cert'],
+          why: '스마트공장·스마트제조 기업 정책자금·기보 보증·인증 우대 추천' },
         { k: ['iso', '9001', '14001', '45001', '22000', '13485', 'iatf', '품질경영', '환경경영', '안전보건', 'haccp', '해썹'],
           flags: ['q2EtcIso'],
           ids: ['iso-cert', 'cert', 'pref-cond'],
@@ -392,8 +407,8 @@
           why: '혁신제품 공공조달 3년 금액 제한 없는 수의계약·시범구매 추천' },
         { k: ['녹색', '환경표지', '저탄소', 'gr인증'],
           flags: ['procGreen', 'esg'],
-          ids: ['pp-green', 'iso-cert'],
-          why: '녹색제품 공공조달 의무구매·수의계약·ISO 14001 연계 추천' },
+          ids: ['pp-green', 'kibo-green', 'iso-cert'],
+          why: '녹색제품 공공조달 의무구매·수의계약·기보 녹색 보증·ISO 14001 연계 추천' },
         { k: ['우수조달', '우수제품'],
           flags: ['procExcl'],
           ids: ['pp-excellent', 'iso-cert'],
@@ -411,8 +426,11 @@
           ids: ['pref-cond', 'policy-fund', 'kodit-export', 'voucher', 'ksure-plus'],
           why: '우대 인증·선정기업 정책금융·보증·수출바우처 가점 추천' },
         { k: ['특허', '지재권', '지식재산', '실용신안', '디자인권', 'ip'],
-          ids: ['kibo-rnd', 'ip-help', 'biz-cert', 'pref-cond'],
-          why: '특허·지식재산 보유기업 기술보증·IP 지원·기업인증 추천' },
+          ids: ['kibo-ip', 'kibo-rnd', 'ip-help', 'biz-cert', 'pref-cond'],
+          why: '특허·지식재산 보유기업 기보 IP 평가·인수보증·기술보증·IP 지원·기업인증 추천' },
+        { k: ['투자유치', '투자 유치', '엔젤', 'vc', '벤처투자'],
+          ids: ['kibo-invest', 'kibo-star'],
+          why: '투자유치 기술기업 기보 투자연계보증·Kibo-Star 밸리 보증 추천' },
         { k: ['소공인', '소상공인'],
           ids: ['pp-small', 'smb-strategy'],
           why: '소상공인·소공인 공공조달 수의계약 우대·첫수출 전략 추천' }
@@ -637,9 +655,12 @@
         'kosmes-youth':{ t: '중진공 청년전용창업자금', u: 'policy-finance.html?org=kosmes#kosmes-startup', d: '대표자 만 39세 이하·업력 3년 미만(일부 우수기업 7년 미만) 청년창업기업 대상 직접대출. 고정금리 연 2.5%, 최대 1억 원(제조·중점 2억 원). 세부 요건은 중진공 공고를 확인하세요.' },
         'kosmes-startup':{ t: '중진공 혁신창업사업화자금(창업기반지원자금)', u: 'policy-finance.html?org=kosmes#kosmes-startup', d: '업력 7년 미만(예비창업자 포함, 신산업 창업 분야 10년 이내) 창업 중소기업 대상. 직접·대리대출 정책자금 기준금리-0.3%p, 연 60억 원(운전 5억 원) 이내. 세부 요건은 중진공 공고를 확인하세요.' },
         'kosmes-devtech':{ t: '중진공 개발기술사업화자금', u: 'policy-finance.html?org=kosmes#kosmes-startup', d: '정부 R&D 성공 기술·특허·인증 기술·연구소 개발 기술 등을 사업화하려는 중소기업 대상 직접대출(연 30억 원·운전 5억 원 이내, 혁신성장분야 일부 유형은 연 60억 원·운전 10억 원 이내). 세부 요건은 중진공 공고를 확인하세요.' },
-        'kosmes-growth':{ t: '중진공 신성장기반자금(혁신성장지원자금)', u: 'policy-finance.html?org=kosmes#kosmes-growth', d: '업력 7년 이상 중소기업의 생산성 향상·고부가가치화를 돕는 자금(연 60억 원·운전 5억 원 이내, 스케일업금융 포함). 세부 요건은 중진공 공고를 확인하세요.' },
+        'kosmes-growth':{ t: '중진공 신성장기반자금(혁신성장지원자금)', u: 'policy-finance.html?org=kosmes#kosmes-growth', d: '업력 7년 이상 중소기업의 생산성 향상·고부가가치화를 돕는 자금(연 60억·운전 5억 원 이내, 협동화 연 100억·운전 15억 원, 스케일업금융 P-CBO 60~120억 원 포함). 세부 요건은 중진공 공고를 확인하세요.' },
         'kosmes-smart':{ t: '중진공 신성장기반자금(제조현장스마트화·Net-Zero)', u: 'policy-finance.html?org=kosmes#kosmes-growth', d: '스마트공장·ICT 자동화(연 100억 원 이내) 및 저탄소·친환경 전환 Net-Zero 유망기업(연 60억 원 이내) 자금입니다.' },
-        'kosmes-restart':{ t: '중진공 재도약지원자금(재창업자금)', u: 'policy-finance.html?org=kosmes#kosmes-restart', d: '폐업 이력이 있는 성실 경영 재창업자 대상 운전·시설자금(성실경영 심층평가 통과 시 금리 -0.3%p 우대·운전 연 10억 원). 세부 요건은 중진공 공고를 확인하세요.' },
+        'kosmes-restart':{ t: '중진공 재도약지원자금(재창업자금)', u: 'policy-finance.html?org=kosmes#kosmes-restart', d: '폐업 이력이 있는 성실 경영 재창업자 대상 운전·시설자금(성실경영 심층평가 통과 시 금리 -0.3%p 우대·운전 연 10억 원). 재도약지원자금 묶음에서 구조개선·사업전환·통상변화대응도 함께 확인할 수 있습니다.' },
+        'kosmes-trade':{ t: '중진공 통상변화대응지원사업 (재도약지원자금)', u: 'policy-finance.html?org=kosmes#kosmes-trade', d: 'FTA 등 통상조약·무역환경 변화로 영향을 받았거나 받을 우려가 있는 제조·서비스 중소기업에 연 2.0% 고정금리 융자(시설 10년·운전 6년, 운전 연 5억·우대 10억)와 기술·경영 혁신지원(연 2,000만 원)을 지원합니다.' },
+        'kosmes-transition':{ t: '중진공 사업전환지원사업 (재도약지원자금)', u: 'policy-finance.html?org=kosmes#kosmes-transition', d: '신규 업종 전환·추가를 승인받은 중소기업에 시설·운전자금(최대 100억 원, 운전 연 5억·우대 10억)을 지원하는 재도약 자금입니다.' },
+        'kosmes-restructure':{ t: '중진공 구조개선전용·선제적 자율구조개선 (재도약지원자금)', u: 'policy-finance.html?org=kosmes#kosmes-restructure', d: '경영정상화 가능성이 있는 위기징후 중소기업의 구조개선전용자금(3년간 10억 운전)과 협약금융기관 연계 선제적 자율구조개선 프로그램(시설 60억·운전 15억, 고정 2.5%)을 정리했습니다.' },
         'kosmes-urgent':{ t: '중진공 긴급경영안정자금', u: 'policy-finance.html?org=kosmes#kosmes-urgent', d: '환율 피해·주요 거래처 도산·원자재 급등 등 일시적 경영애로(매출·영업이익 10% 이상 감소 등) 중소기업 대상 최대 10억 원.' },
         'semas-disabled':{ t: '소진공 장애인기업지원자금', u: 'policy-finance.html?org=semas#semas-proxy', d: '장애인기업확인서·장애인복지카드 소지 소상공인 대상 저금리 고정금리 자금(한도 1억 원, 7년·거치 2년). 최신 금리·요건은 소진공 공고를 확인하세요.' },
         'semas-youth': { t: '소진공 청년고용연계자금', u: 'policy-finance.html?org=semas#semas-proxy', d: '업력 3년 미만 만 39세 이하 청년 소상공인(또는 청년 고용 소상공인) 대상. 한도 7천만 원, 5년(거치 2년, 기준금리+0.0%p).' },
@@ -689,7 +710,10 @@
         'customs':     { t: '통관·FTA·원산지증명(C/O)·전략물자 안내', u: 'global-expansion.html#customs', d: '관세청 유니패스(수출입 통관·HS코드 품목분류), FTA강국 KOREA(협정별 관세율·원산지증명 C/O 활용), Trade NAVI(품목별 관세·규제), uTradeHub·전략물자(YesTrade)를 안내합니다.' },
         'fta-portal':  { t: 'FTA강국 KOREA (협정별 관세혜택·원산지증명 C/O 안내)', u: 'https://www.fta.go.kr', ext: true, d: '정부 FTA 종합 포털입니다. 수출국별 체결 FTA 현황, HS코드별 협정관세율, 원산지 결정기준 및 원산지증명서(C/O) 발급·활용 절차를 확인할 수 있습니다.' },
         'trade-navi':  { t: 'Trade NAVI (국가·HS코드별 관세율·FTA·규제 조회)', u: 'https://kita.net/tradeNavi/tariffRegulation/main.do', ext: true, d: '한국무역협회 Trade NAVI에서 수출 대상국의 품목(HS코드)별 기본·FTA 협정 관세율, 원산지 기준과 통관·비관세 규제를 조회합니다.' },
-        'rnd':         { t: '창업·R&D 지원사업', u: 'government-support.html#rnd', d: '예비창업패키지·TIPS 등 창업 기업용 지원사업입니다.' },
+        'rnd-pre':     { t: '창진원 예비창업패키지', u: 'government-support.html#rnd-pre', d: '혁신적인 기술창업 아이디어를 가진 예비창업자의 시제품(MVP)·마케팅·지재권 출원 등 사업화 자금(최대 8,000만 원, 평균 5,000만 원)과 창업 프로그램을 지원합니다(2026년 공고 기준, 차년도 일정 공고 확인).' },
+        'rnd-early':   { t: '창진원 초기창업패키지', u: 'government-support.html#rnd-early', d: '창업 3년 이내 초기창업기업의 시제품 제작·마케팅·지재권 출원 등 사업화 자금(일반형·투자연계형 최대 1억 원, 딥테크 최대 1.5억 원)과 시장진입·초기 투자유치·실증검증 프로그램을 지원합니다(2026년도 기준, 최신 공고 확인).' },
+        'rnd-leap':    { t: '창진원 창업도약패키지', u: 'government-support.html#rnd-leap', d: '창업 3년 초과~7년 이내 도약기 기업의 사업모델·제품 고도화 사업화 자금(최대 3억 원)과 후속투자 연계·글로벌 시장 확대 맞춤형 프로그램을 지원합니다(2026년도 기준, 최신 공고 확인).' },
+        'rnd':         { t: '창업·R&D 지원사업 (디딤돌·TIPS·딥테크 팁스)', u: 'government-support.html#rnd-f', d: '창업 초기 기술기업의 연구개발비를 지원하는 디딤돌 R&D·TIPS·딥테크 팁스 등 창업·R&D 대표 사업을 비교했습니다(공고·한도 최신 확인).' },
         'hope':        { t: '소진공 희망리턴패키지', u: 'government-support.html#hope', d: '폐업·재창업·재도전 소상공인의 재기·전환을 돕는 소진공 사업입니다.' },
         'agri':        { t: '농산물 수출 지원', u: 'global-expansion.html#agri', d: '농식품 수출 지원사업과 기관을 정리했습니다.' },
         'ksure-agri':  { t: '농수산물 패키지 보험', u: 'trade-insurance.html#ksure-agri', d: '농수산물 수출에 특화된 단기수출보험입니다. 대금미회수·수입국 검역·무역클레임비용 위험을 보험증권 하나로 보장합니다.' },
@@ -717,17 +741,27 @@
         'kodit-youth': { t: '신보 청년희망드림보증', u: 'policy-finance.html?org=kodit#kodit-start', d: '창업 7년 이내·대표자 만 17~39세 청년창업기업 우대 보증(한도 3억 원, 보증비율 95%, 보증료 연 0.3% 고정, 신보 공고 확인).' },
         'kodit-senior':{ t: '신보 신중년행복드림보증', u: 'policy-finance.html?org=kodit#kodit-start', d: '창업 7년 이내·대표자 만 49세 이상 중장년 기업(제조업·유망창업 등) 대상 우대 보증(한도 3억 원, 보증비율 95%, 보증료 0.3%p 차감, 신보 공고 확인).' },
         'kodit-mature':{ t: '신보 성숙단계 지속성장 지원보증', u: 'policy-finance.html?org=kodit#kodit-mature', d: '성장 궤도에 오른 기업의 중견기업 도약·안정 고용을 지원하는 유동화회사보증·혁신리딩기업·고용의 질 우수기업 보증입니다.' },
-        'kodit-retry': { t: '신보 재도전·재창업 지원보증', u: 'policy-finance.html?org=kodit#kodit-retry', d: '실패기업의 재도전·재창업 지원 프로그램 및 재창업지원특례보증입니다.' },
+        'kodit-retry': { t: '신보 재도전·재창업 지원보증', u: 'policy-finance.html?org=kodit#kodit-retry', d: '실패기업의 재도전지원 프로그램(회생지원·재기지원·법적 변제의무 종결, 보증비율 80~100%), 재창업지원 프로그램(다중채무·신복위 공동보증), 재창업지원특례보증(성실상환자) 3종 체계를 정리했습니다.' },
+        'kodit-revive':{ t: '신보 경영애로기업 재도약 지원 (밸류업·빌드업 프로그램)', u: 'policy-finance.html?org=kodit#kodit-revive', d: '복합적 위기(밸류업)나 일시적 경영애로(빌드업)를 겪는 수출·제조·혁신·녹색성장 중소기업에 최대 50억 원 신규보증, 감액 없는 만기연장 등 보증 재조정과 컨설팅을 지원합니다.' },
         'kodit-service':{ t: '신보 유망서비스·신한류 해외진출 지원보증', u: 'policy-finance.html?org=kodit#kodit-grow', d: '유망·특화 서비스기업 보증 및 문화콘텐츠 해외진출(신한류) 지원 보증입니다.' },
         'kodit-esg':   { t: '신보 소부장·스마트공장 특화보증', u: 'policy-finance.html?org=kodit#kodit-grow', d: '소재·부품·장비 경쟁력 강화 보증, 스마트공장 특화지원 및 신성장동력산업 보증입니다.' },
         'kodit-mainbiz':{ t: '신보 경영혁신형(메인비즈) 우대보증', u: 'policy-finance.html?org=kodit#kodit-grow', d: '메인비즈 인증 기업 보증료율 0.1~0.2%p 차감·보증비율 85~90% 우대 및 매출채권보험 할인입니다.' },
         // 후순위 '더 찾아볼 곳' 및 기보·지역신보·무역협회·무보 다이렉트
         'kibo':        { t: '기술보증기금 수출기업보증', u: 'policy-finance.html?org=kibo#kibo-export', d: '수출예상·실적·주력·선정 기술혁신선도형기업 대상 보증비율 90~95%·보증료 0.2~0.4%p 감면 및 심사 완화 우대 보증입니다.' },
         'kibo-rnd':    { t: '기술보증기금 R&D보증', u: 'policy-finance.html?org=kibo#kibo-rnd', d: '아이디어·개발 단계(연구개발·디자인·시제품 등 개발완성자금)부터 사업화 단계(개발 종료 후 3년 이내 운전·시설자금)까지 전주기 R&D 금융을 지원하는 보증입니다.' },
-        'kibo-retry':  { t: '기술보증기금 재도전 재기지원보증', u: 'policy-finance.html?org=kibo#kibo-retry', d: '기술력을 갖춘 실패 경영자(기보 단독채무자)의 재기·재창업 기업에 최대 75~90% 채무조정(또는 회생지원보증)과 재기자금 신규보증을 함께 지원합니다(기술평가료 무료).' },
+        'kibo-retry':  { t: '기술보증기금 재기지원보증 (재도전·재창업·채무조정완료)', u: 'policy-finance.html?org=kibo#kibo-retry', d: '기술력을 갖춘 실패 경영자(기보 단독채무자)의 재도전 재기지원보증(최대 75~90% 채무조정+신규보증), 다중채무 실패기업인의 재창업 재기지원보증(신복위 협업), 채무조정완료자 보증 등 3종 재기지원 체계를 정리했습니다(기술평가료 무료).' },
         'kibo-pre':    { t: '기술보증기금 예비창업자 사전보증', u: 'policy-finance.html?org=kibo#kibo-pre', d: '교수·연구원·기술사·대중견기업 기술경력자 등 예비창업자를 창업 전에 기술평가해 보증 가능금액(등급별 3억·7억·10억 원)을 미리 정하고, 창업 후 100% 전액보증·보증료 0.4%p 감면으로 지원합니다.' },
         'kibo-youth':  { t: '기술보증기금 청년창업기업 우대 프로그램', u: 'policy-finance.html?org=kibo#kibo-youth', d: '창업 후 5년 이내·경영주 만 17~39세 이하 기술창업기업에 보증금액 3억 원 이내, 보증료 연 0.3% 고정, 보증비율 95%(창업 1년 이내 또는 1억 원 이하 100% 가능)로 지원합니다.' },
         'kibo-social': { t: '기술보증기금 소셜벤처 임팩트 보증', u: 'policy-finance.html?org=kibo#kibo-social', d: '소셜벤처 판별기준(사회성·혁신성장성 각 70점 이상)을 충족한 기업에 보증비율 100%, 보증료 0.5%p 감면으로 지원하는 기보 우대 보증입니다.' },
+        'kibo-green':  { t: '기술보증기금 녹색 보증 (탄소가치평가·택소노미평가보증)', u: 'policy-finance.html?org=kibo#kibo-green', d: '온실가스 감축 성과·잠재력을 화폐가치로 평가하는 탄소가치평가보증과 한국형 녹색분류체계(K-택소노미) 적합 기업용 택소노미평가보증입니다. 정책자금 페이지 상단 기보 ESG 자가진단과 함께 검토하세요.' },
+        'kibo-content':{ t: '기술보증기금 문화콘텐츠산업 보증', u: 'policy-finance.html?org=kibo#kibo-content', d: '문화콘텐츠 제작사의 기획·개발 단계(고부가서비스프로젝트보증 등)부터 제작·사업화까지 프로젝트 전 과정을 연계 지원하는 기보 보증입니다.' },
+        'kibo-ip':     { t: '기술보증기금 지식재산(IP) 평가·인수보증', u: 'policy-finance.html?org=kibo#kibo-ip', d: '특허·실용신안·디자인·상표·저작권 등 지식재산 가치를 평가해 보증(보증비율 90~95%·보증료 0.3~0.5%p 감면)하거나 IP 인수·사업화 자금을 전단계 지원하는 보증입니다.' },
+        'kibo-smart':  { t: '기술보증기금 스마트제조서비스보증', u: 'policy-finance.html?org=kibo#kibo-smart', d: '스마트공장 보급사업 참여·구축확인 도입기업 및 공급기업을 대상으로 보증비율 90~100%, 보증료 0.3~0.5%p 감면(또는 고정 0.5~0.7%)을 지원하는 보증입니다.' },
+        'kibo-custom': { t: '기술보증기금 맞춤형 창업성장 프로그램', u: 'policy-finance.html?org=kibo#kibo-custom', d: '창업 7년 이내 지식문화창업·이공계챌린저·기술경력/뿌리창업(만 40~59세·동업계 10년 이상 제조업 경력) 등 맞춤형 기술창업 보증입니다.' },
+        'kibo-star':   { t: '기술보증기금 Kibo-Star 밸리 보증', u: 'policy-finance.html?org=kibo#kibo-star', d: '벤처·이노비즈·혁신성장·초광역권 선도기업 등 우수기술기업을 성장단계별(Level 1~3) 사전한도로 집중 육성하는 보증입니다.' },
+        'kibo-invest': { t: '기술보증기금 보증연계투자·투자연계보증', u: 'policy-finance.html?org=kibo#kibo-invest', d: '기보가 보증과 연계해 직접 투자하는 보증연계투자(설립 5년 이내 등)와 엔젤·VC 투자유치 기술기업의 스케일업을 돕는 투자연계보증입니다.' },
+        'kibo-oneclick':{ t: '기술보증기금 원클릭보증 (비대면)', u: 'policy-finance.html?org=kibo#kibo-oneclick', d: '신보·지역신보 보증잔액이 없는 기업이 영업점 방문 없이 온라인으로 보증결과를 예측·신청하는 운전자금 보증입니다(건별 최대 1억·기업당 최대 3억 원, 보증료 0.3%p 감면).' },
+        'kibo-factoring':{ t: '기술보증기금 중소기업 매출채권 팩토링 (국내 매출채권)', u: 'policy-finance.html?org=kibo#kibo-factoring', d: '우수기술 중소기업의 국내 매출채권을 기보가 상환청구권 없이 매입해 조기 현금화하는 단기금융상품입니다(수출채권 유동화는 무보 선적후 보증과 구분).' },
         'seoul-shinbo':{ t: '지역신용보증재단 보증 (전국 17개 재단)', u: 'policy-finance.html?org=seoul#shinbo-all', d: '전국 17개 시·도 지역신용보증재단별 주요 보증상품(일반보증·지자체 협약보증·특례보증·이차보전)과 비대면 신청(보증드림)을 한곳에 정리했습니다.' },
         'kita-fund':   { t: '무역협회 무역진흥자금', u: 'policy-finance.html?org=kita#kita-fund', d: '회비를 완납한 무역협회 회원사(전년도 수출실적 2천만 달러 이하) 대상 수출마케팅·수출이행 자금(최고 3억 원, 연 2.5~3.0% 고정금리 · 회비 납부기간별 차등).' },
         'ksure-direct':{ t: '무보 수출신용보증(다이렉트-선적전)', u: 'policy-finance.html?org=ksure#ksure-direct', d: '매출 1억~100억 원·직수출 1만~200만 달러 미만(1만 달러 미만 시 간접수출 인정) 수출초보 중소기업용 비대면 100% 보증(한도 5천만~1억 원).' },
@@ -832,7 +866,10 @@
             return (c.smallbiz && c.st >= 2) ? '최근 1년 수출실적 1천 달러 이상 소상공인이라서' : '';
         }},
         { id: 'semas-youth', pri: 1, match: function (c) {
-            return (c.smallbiz && c.youth) ? '청년 소상공인이라서(최우선 추천 · 한도 7천만 원, 기준금리 + 0.0%p)' : '';
+            if (!(c.smallbiz && c.youth)) return '';
+            return c.under3
+                ? '청년·초기 소상공인이라서(최우선 추천 · 한도 7천만 원, 기준금리 + 0.0%p)'
+                : '청년 소상공인이라서(최우선 추천 · 한도 7천만 원, 기준금리 + 0.0%p · 업력 3년 초과 시 청년 고용 요건 확인)';
         }},
         { id: 'semas-general', pri: 2, match: function (c) {
             if (c.smallbiz) return c.mfg ? '' : '소상공인(제조업 아님)이라서'; // 제조업 소상공인은 소공인특화자금(2026-11-25 작가님)
@@ -884,6 +921,10 @@
         }},
         { id: 'kosmes-restart', pri: 2, match: function (c) {
             return (c.restart && c.sme) ? '재도전·재창업 중소기업이라서' : '';
+        }},
+        { id: 'kosmes-trade', pri: 3, match: function (c) {
+            return ((c.issues.indexOf('fx') >= 0 || c.wantsFund) && c.sme && (c.mfg || c.service) && c.st >= 1)
+                ? '통상조약·관세·무역환경 변화 영향 검토 대상 제조·서비스 중소기업이라서(연 2.0% 고정금리 융자·혁신지원)' : '';
         }},
         { id: 'kosmes-urgent', pri: 3, match: function (c) {
             return ((c.issues.indexOf('fx') >= 0 || c.wantsFund) && c.sme && c.st >= 1)
@@ -1139,6 +1180,10 @@
             return ((c.over7 || c.st >= 5 || c.has2('mid')) && c.smeOrMid)
                 ? '업력 7년 이상·100만 달러 이상·중견 도약 기업이라서' : '';
         }},
+        { id: 'kodit-revive', pri: 3, match: function (c) {
+            return ((c.issues.indexOf('fx') >= 0 || c.wantsFund) && c.sme && c.st >= 1)
+                ? '일시적 경영애로·환율 변동 대응 수출·제조 중소기업(신보 밸류업·빌드업 보증) 참고 대상이라서' : '';
+        }},
 
         // ── 기술보증기금 (기보) ──
         { id: 'kibo', pri: 2, match: function (c) {
@@ -1153,7 +1198,7 @@
             return '';
         }},
         { id: 'kibo-retry', pri: 2, match: function (c) {
-            return (c.restart && c.sme) ? '재도전·재창업 중소기업(기보 재도전 재기지원보증)이라서' : '';
+            return (c.restart && c.sme) ? '재도전·재창업 중소기업(기보 재기지원보증 3종: 단독채무·다중채무·채무조정완료)이라서' : '';
         }},
         { id: 'kibo-pre', pri: 2, match: function (c) {
             return (c.pre && c.sme) ? '예비창업자(기보 예비창업자 사전보증)라서' : '';
@@ -1163,6 +1208,40 @@
         }},
         { id: 'kibo-social', pri: 2, match: function (c) {
             return (c.social && c.sme) ? '사회적기업·소셜벤처 우대조건(기보 소셜벤처 임팩트 보증)이라서' : '';
+        }},
+        { id: 'kibo-green', pri: 2, match: function (c) {
+            return (c.esgNeed && c.smeOrMid)
+                ? 'ESG 대응·녹색·탄소감축 우대조건이라서(기보 탄소가치평가보증·택소노미평가보증 · 기보 ESG 자가진단 연계)' : '';
+        }},
+        { id: 'kibo-content', pri: 2, match: function (c) {
+            return (c.service && c.sme)
+                ? '서비스·SW·콘텐츠 수출(예정) 중소기업이라서(기보 문화콘텐츠 제작 기획~사업화 연계보증)' : '';
+        }},
+        { id: 'kibo-ip', pri: 2, match: function (c) {
+            if (!c.sme) return '';
+            if (c.hasAny(['ip'])) return "'해외 상표권·특허(IP) 보호'를 골라서(특허·상표 등 지식재산 가치평가·인수 보증)";
+            if ((c.venture || c.innobiz || c.lab) && c.wantsFund) return '벤처·이노비즈·연구소 보유 기술기업 자금 확보(기보 지식재산 IP 평가·인수보증)라서';
+            return '';
+        }},
+        { id: 'kibo-smart', pri: 2, match: function (c) {
+            return (c.mfg && c.esg && c.sme)
+                ? '제조업 + 스마트공장·소부장·ESG 우대조건(기보 스마트제조서비스보증)이라서' : '';
+        }},
+        { id: 'kibo-custom', pri: 3, match: function (c) {
+            return (c.under7 && !c.pre && c.sme && (c.mfg || c.service || c.senior))
+                ? '창업 7년 이내 제조·지식문화·기술경력 기업(기보 맞춤형 창업성장 프로그램) 참고 대상이라서' : '';
+        }},
+        { id: 'kibo-star', pri: 3, match: function (c) {
+            return ((c.venture || c.innobiz) && c.under7 && c.sme)
+                ? '벤처·이노비즈 보유 우수기술기업(기보 Kibo-Star 밸리 사전한도 보증) 참고 대상이라서' : '';
+        }},
+        { id: 'kibo-invest', pri: 3, match: function (c) {
+            return ((c.venture || c.lab) && c.under7 && c.sme && c.wantsFund)
+                ? '기술혁신형 창업·벤처기업 투자·보증 연계(기보 보증연계투자·투자연계보증) 참고 대상이라서' : '';
+        }},
+        { id: 'kibo-oneclick', pri: 3, match: function (c) {
+            return (c.wantsFund && c.sme && c.rev <= 2 && !c.pre)
+                ? '신보·지역신보 보증잔액이 없는 초기 기업 비대면 운전자금(기보 원클릭보증) 참고 대상이라서' : '';
         }},
 
         // ── 지역신용보증재단 (전국 17개 지역신보 · 지역별 우대·특례보증 및 소상공인·소기업 앞쪽 우선 추천) ──
@@ -1319,15 +1398,26 @@
             if (c.rev === 4) return '매출 20억~100억 원 미만 본격 성장 중소기업(KOTRA 지사화사업)이라서';
             return '';
         }},
+        { id: 'rnd-pre', pri: 2, match: function (c) {
+            return c.pre
+                ? '예비창업자라서(창진원 예비창업패키지 최대 8,000만 원 · 시제품·마케팅·지재권 출원 지원)' : '';
+        }},
+        { id: 'rnd-early', pri: 2, match: function (c) {
+            return (c.has2('startup') && c.sme)
+                ? '창업 3년 이내 초기창업기업이라서(창진원 초기창업패키지 일반·투자연계형 최대 1억 · 딥테크 최대 1.5억 원)' : '';
+        }},
+        { id: 'rnd-leap', pri: 2, match: function (c) {
+            return (c.has2('y7') && c.sme)
+                ? '창업 3년 초과~7년 이내 도약기 기업이라서(창진원 창업도약패키지 최대 3억 원 · 글로벌 시장 확대 특화 프로그램)' : '';
+        }},
         { id: 'rnd', pri: 2, match: function (c) {
             var tipsNote = c.localBiz ? ' · TIPS 비수도권 선투자 요건 완화(수도권 2억→1억 이상) 및 R&D 우대 가점' : '';
-            if (c.pre) return '예비창업자(예비창업패키지·창업지원사업' + tipsNote + ')라서';
-            if (c.rev === 1) return (c.noRev ? '매출 없음 초기 기업(창업지원사업' : '매출 1억 원 미만 초기 기업(창업지원사업') + tipsNote + ')이라서';
             if (c.rev === 3 && c.sme) return '매출 5억~20억 원 미만 성장 초입 소기업(디딤돌 R&D 자격 구간' + tipsNote + ')이라서';
             if (!c.under7) return '';
             if (c.localBiz && c.sme) return '비수도권 창업 7년 이내 중소기업이라서(TIPS 선투자 1억 이상 완화 · 비수도권 R&D·연구인력 우대 가점)';
+            if (c.rev === 1 && c.sme) return (c.noRev ? '매출 없음 초기 기업(디딤돌·TIPS R&D' : '매출 1억 원 미만 초기 기업(디딤돌·TIPS R&D') + tipsNote + ')이라서';
             if (c.hasAny(['support', 'fund', 'need:fund'])) return c.whyTags(['support', 'fund', 'need:fund']);
-            if (c.venture || c.lab || c.youth) return '창업 7년 이내·기술/청년 기업이라서';
+            if (c.venture || c.lab || c.youth) return '창업 7년 이내·기술/청년 기업(디딤돌·TIPS R&D)이라서';
             return '';
         }},
 
@@ -1495,8 +1585,8 @@
         { t: '자금·보증 기관', on: ['fund', 'need:fund'],
           items: [
               { id: 'policy-fund' }, { id: 'seoul-shinbo' }, { id: 'rate-fx' }, { id: 'guarantee' },
-              { id: 'kodit', skipIf: ['kodit-export', 'kodit-startup', 'kodit-youth', 'kodit-senior', 'kodit-retry'] },
-              { id: 'kibo', skipIf: ['kibo-rnd', 'kibo-retry', 'kibo-pre', 'kibo-youth', 'kibo-social'] }, { id: 'kita-fund' },
+              { id: 'kodit', skipIf: ['kodit-export', 'kodit-startup', 'kodit-youth', 'kodit-senior', 'kodit-retry', 'kodit-revive'] },
+              { id: 'kibo', skipIf: ['kibo-rnd', 'kibo-retry', 'kibo-pre', 'kibo-youth', 'kibo-social', 'kibo-green', 'kibo-content', 'kibo-ip', 'kibo-smart', 'kibo-custom', 'kibo-star', 'kibo-invest', 'kibo-oneclick'] }, { id: 'kita-fund' },
               { id: 'ksure-direct', st: [3, 4, 5] },
               { id: 'exim', skipIf: ['exim-promo', 'exim-growth', 'exim-perform'] }
           ] },
@@ -1520,7 +1610,7 @@
         { t: '미수채권 회수·사후 대응', on: ['overdue', 'tclaim'],
           items: [{ id: 'debt-collect' }, { id: 'claim' }, { id: 'debt-writeoff' }, { id: 'trade-claim' }, { id: 'kcab' }, { id: 'trade-sure' }] },
         { t: '지재권·상표권 보호', on: ['ip'],
-          items: [{ id: 'ip-help' }, { id: 'ip-desk' }, { id: 'voucher' }, { id: 'trade-sure' }] },
+          items: [{ id: 'ip-help' }, { id: 'ip-desk' }, { id: 'kibo-ip' }, { id: 'voucher' }, { id: 'trade-sure' }] },
         { t: '해외 마케팅·영문 홍보물 제작', on: ['promo'],
           items: [
               { id: 'k-aitc' },
@@ -1533,7 +1623,7 @@
               { id: 'voucher-portal' }
           ] },
         { t: 'ESG 대응·공급망 규제·지속가능경영', on: ['esg'],
-          items: [{ id: 'esg-guide' }, { id: 'iso-cert' }, { id: 'ibk-esg' }] },
+          items: [{ id: 'esg-guide' }, { id: 'kibo-green' }, { id: 'iso-cert' }, { id: 'ibk-esg' }] },
         { t: '간접수출·구매확인서·수출실적 인정', on: ['indirect', 'form:local'],
           items: [{ id: 'utradehub' }, { id: 'bok-local' }, { id: 'kita-perf' }, { id: 'customs' }, { id: 'qna-fx' }] },
         { t: '통관·HS코드·FTA·원산지증명(C/O)', on: ['hs', 'form:import'],
