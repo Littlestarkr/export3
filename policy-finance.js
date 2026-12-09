@@ -99,9 +99,12 @@
 
             var filter = tab.getAttribute('data-filter');
             cards.forEach(function (card) {
-                var match = filter === 'all' || card.getAttribute('data-category') === filter;
+                var cats = (card.getAttribute('data-category') || '').split(/\s+/);
+                var match = filter === 'all' || cats.indexOf(filter) >= 0; // 카드 하나가 여러 탭에 보일 수 있다(예: 'extra mfg', 2026-12-09)
                 card.classList.toggle('is-hidden', !match);
             });
+            var list = section.querySelector('.pf-pref-list');
+            if (list) list.setAttribute('data-active', filter);
             updateToggleLabel();
         });
     });
@@ -125,6 +128,11 @@
         if (!/^pref-[a-z0-9-]+$/.test(id)) return;
         var card = document.getElementById(id);
         if (!card || card.tagName !== 'DETAILS') return;
+        var tabName = card.getAttribute('data-pref-tab'); // #pref-mfg는 제조업 탭 전체(카드 3개)를 보여 준다(2026-12-09)
+        if (tabName) {
+            var tab = document.querySelector('.pf-pref-tab[data-filter="' + tabName + '"]');
+            if (tab) tab.click();
+        }
         card.open = true;
         setTimeout(function () { card.scrollIntoView({ block: 'start' }); }, 60);
     }
