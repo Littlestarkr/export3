@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 84;
+    var MAP_VERSION = 85;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -1832,6 +1832,8 @@
         questions: QUESTIONS,
         links: LINKS,
         programs: PROGRAMS,
+        // 소기업(소상공인 제외)에게 소진공 자금을 맨 뒤 참고로 보여 줄 때 붙이는 단서(2026-12-09 작가님 원문)
+        smallSemasNote: '예외적으로 검토할 수 있는 경우 — 소상공인 유예기업 및 성장 연계: 소상공인 기준을 초과했더라도 법령상 소상공인 유예기업에 해당하거나, 소진공 지원사업(혁신성장촉진자금 졸업후보기업, 강한 소상공인, LIPSⅠ·Ⅱ 등)을 거쳐 소기업 규모로 성장한 기업은 중진공 마일스톤자금 등 연계 자금을 검토할 수 있습니다.',
         etcKeywords: ETC_KEYWORDS,
         q2ProcOpts: Q2_PROC_OPTS,
         q2EtcKeywords: Q2_ETC_KEYWORDS,
