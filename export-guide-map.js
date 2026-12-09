@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 81;
+    var MAP_VERSION = 82;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -809,6 +809,7 @@
         'rate-fx':     { t: '금리·환율 조회 (정책금융 기준금리 · 하나은행 현재환율 PC/모바일)', u: 'policy-finance.html#pfRates', d: '소진공·중진공 정책자금 기준금리, 한국·미국 기준금리, 시중은행 금리 비교와 하나은행 현재환율(PC·모바일 분리)을 한곳에서 바로 조회할 수 있습니다.' },
         'fxinfo':      { t: '환율 정보 (무보 환변동보험)', u: 'trade-insurance.html#fxinfo', d: '무보 환변동보험 홈페이지의 환율 정보로 연결합니다.' },
         'roadmap':     { t: '수출 5단계 로드맵', u: 'export-roadmap.html', d: '' },
+        'roadmap-must':{ t: '수출 5단계 로드맵 · 단계별 꼭 챙길 것', u: 'export-roadmap.html#must', d: '수출 준비 → 바이어 발굴 → 거래조건 → 금융·보험 → 선적·회수의 5단계마다 놓치면 안 되는 핵심을 짧은 목록으로 모았습니다. 단계 제목을 누르면 자세한 방법과 기관·도구로 이어집니다.' },
         'notices':     { t: '핫이슈(최신 공고·수출 소식)', u: 'notices.html', d: '' },
         'ins-cases':   { t: '무역보험 활용사례', u: 'trade-insurance.html#cases', d: '' },
         'k-cases':     { t: 'KOTRA 활용사례', u: 'global-expansion.html#k-cases', d: '' }
