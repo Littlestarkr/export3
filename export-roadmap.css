@@ -59,6 +59,8 @@
 .rm-overview small { font-size: .8rem; color: #666; line-height: 1.45; }
 .rm-hint { margin-top: 14px; font-size: .86rem; color: #666; text-align: center; }
 .rm-hint i { color: var(--secondary-color); margin-right: 4px; }
+.rm-hint-smb { margin-top: 6px; }
+.rm-hint-smb a { color: var(--primary-color); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
 /* 단계 카드 */
 .rm-steps { display: flex; flex-direction: column; gap: 28px; margin-top: 40px; }
