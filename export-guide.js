@@ -812,7 +812,8 @@
         if (has2('startup')) add('rnd', 2, '창업 3년 이내 기업이라서');
         if (has2('y7')) add('rnd', 1, '창업 7년 이내 기업이라서');
         if (has2('smallbiz')) { add('semas-innov', 3, '최근 1년 직·간접 수출실적 1천 달러 이상 소상공인이라서'); add('hope', 1, '소상공인이라서'); }
-        var prefPicked = (M.prefVals || []).filter(function (v) { return v !== 'mfg' && v !== 'lab' && v !== 'pref_etc' && has2(v); }); // 연구소·제조업은 아래 전용 카드(#pref-lab·#pref-mfg)로
+        var prefPicked = (M.prefVals || []).filter(function (v) { return v !== 'mfg' && v !== 'lab' && v !== 'youth' && v !== 'pref_etc' && has2(v); }); // 연구소·제조업·청년은 아래 전용 카드(#pref-lab·#pref-mfg·#pref-youth)로
+        if (has2('youth')) add('pref-youth', 3, "우대 조건('청년기업')을 골라서"); // 청년 우대 우선(2026-12-09 작가님)
         if (has2('lab')) add('pref-lab', (issues.indexOf('fund') >= 0 || issues.indexOf('support') >= 0) ? 3 : 2, "우대 조건('기업부설연구소·전담부서')을 골라서");
         if (has2('mfg')) add('pref-mfg', (issues.indexOf('fund') >= 0 || issues.indexOf('support') >= 0) ? 3 : 2, "우대 조건('제조업')을 골라서");
         if (prefPicked.length) {
@@ -1183,6 +1184,7 @@
             if (id === 'credit') return (ctx.issues.indexOf('importer') >= 0 || ctx.dealFund || (ctx.st === 0 && ctx.directExport) || wantsIns) ? 91 : 80;
             if (id === 'ksight') return (ctx.dealFund || (ctx.st === 0 && ctx.directExport)) ? 82 : 65;
             if (id === 'pref-local') return ctx.wantsFund ? 78 : 74;
+            if (id === 'pref-youth') return ctx.wantsFund ? 80 : 74;
             if (id === 'pref-lab' || id === 'pref-mfg' || id === 'pref-cond') return ctx.wantsFund ? 74 : 68;
             if (id === 'hope') return ctx.restart ? 82 : 50;
             if (id.indexOf('ibk-') === 0) return 56;
