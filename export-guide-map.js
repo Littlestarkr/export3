@@ -633,7 +633,7 @@
         'claim':       { t: '보상절차·면책사례', u: 'trade-insurance.html#claim', d: '무역보험 가입 건에서 연체·미수 사고가 났을 때의 사고 통지·보험금 청구 절차와 면책사례를 정리했습니다.' },
         'claim-exempt':{ t: '면책사례(중계무역 조달 차질 등)', u: 'trade-insurance.html#claim-exempt', d: '중계무역 등에서 자주 생기는 면책 사례를 정리했습니다.' },
         'kosmes-dom':  { t: '중진공 신시장진출지원자금(내수기업 수출기업화)', u: 'policy-finance.html?org=kosmes#kosmes-export', d: '최근 1년 직·간접 수출실적 1달러~10만 달러 미만 수출 초보 중소기업(소상공인 포함) 대상 직접대출(운전 연 10억 원 이내). 세부 요건은 중진공 공고를 확인하세요.' },
-        'kosmes-glb':  { t: '중진공 신시장진출지원자금(수출기업 글로벌화)', u: 'policy-finance.html?org=kosmes#kosmes-export', d: '최근 1년 직·간접 수출실적 10만 달러 이상 수출 유망 중소기업(소상공인 포함) 대상(연 30억 원·운전 10억·고성장기업 60억 이내). 세부 요건은 중진공 공고를 확인하세요.' },
+        'kosmes-glb':  { t: '중진공 신시장진출지원자금(수출기업 글로벌화)', u: 'policy-finance.html?org=kosmes#kosmes-export', d: '최근 1년 직·간접 수출실적 10만 달러 이상 수출 유망 중소기업(소상공인 포함) 대상 직접대출·이차보전(직접대출 연 30억 원 이내, 운전자금은 연 10억 원 이내, 수출 고성장기업은 연 60억 원 이내). 세부 요건은 중진공 공고를 확인하세요.' },
         'kosmes-youth':{ t: '중진공 청년전용창업자금', u: 'policy-finance.html?org=kosmes#kosmes-startup', d: '대표자 만 39세 이하·업력 3년 미만(일부 우수기업 7년 미만) 청년창업기업 대상 직접대출. 고정금리 연 2.5%, 최대 1억 원(제조·중점 2억 원). 세부 요건은 중진공 공고를 확인하세요.' },
         'kosmes-startup':{ t: '중진공 혁신창업사업화자금(창업기반지원자금)', u: 'policy-finance.html?org=kosmes#kosmes-startup', d: '업력 7년 미만(신산업 10년) 창업 중소기업 대상. 기준금리-0.3%p, 연 60억 원(운전 5억 원) 이내. 세부 요건은 중진공 공고를 확인하세요.' },
         'kosmes-devtech':{ t: '중진공 개발기술사업화자금', u: 'policy-finance.html?org=kosmes#kosmes-startup', d: '우수 기술·특허·R&D 성과를 사업화하려는 중소기업 대상 직접대출(연 30억~60억 원 이내). 세부 요건은 중진공 공고를 확인하세요.' },
