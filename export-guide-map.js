@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 77;
+    var MAP_VERSION = 78;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -724,9 +724,9 @@
         'kibo':        { t: '기술보증기금 수출기업보증', u: 'policy-finance.html?org=kibo#kibo-export', d: '수출예상·실적·주력·선정 기술혁신선도형기업 대상 보증비율 90~95%·보증료 0.2~0.4%p 감면 및 심사 완화 우대 보증입니다.' },
         'kibo-rnd':    { t: '기술보증기금 R&D보증', u: 'policy-finance.html?org=kibo#kibo-rnd', d: '아이디어·개발 단계(연구개발·디자인·시제품 등 개발완성자금)부터 사업화 단계(개발 종료 후 3년 이내 운전·시설자금)까지 전주기 R&D 금융을 지원하는 보증입니다.' },
         'kibo-retry':  { t: '기술보증기금 재도전 재기지원보증', u: 'policy-finance.html?org=kibo#kibo-retry', d: '기술력을 갖춘 실패 경영자(기보 단독채무자)의 재기·재창업 기업에 최대 75~90% 채무조정(또는 회생지원보증)과 재기자금 신규보증을 함께 지원합니다(기술평가료 무료).' },
-        'kibo-pre':    { t: '기술보증기금 예비창업자 사전보증', u: 'policy-finance.html?org=kibo#kibo-menu', d: '창업 전 예비창업자의 기술사업성을 사전 평가해 창업 후 보증 지원으로 연계하는 기보 성장단계별 창업 프로그램입니다(세부 요건은 기보 원문 확인).' },
-        'kibo-youth':  { t: '기술보증기금 청년창업기업 우대 프로그램', u: 'policy-finance.html?org=kibo#kibo-menu', d: '청년 기술창업기업을 위한 기보 성장단계별 창업 우대 보증 프로그램입니다(세부 요건은 기보 원문 확인).' },
-        'kibo-social': { t: '기술보증기금 소셜벤처 임팩트 보증', u: 'policy-finance.html?org=kibo#kibo-menu', d: '사회적 가치와 혁신성을 갖춘 사회적기업·소셜벤처 대상 기보 우대 보증입니다(세부 요건은 기보 원문 확인).' },
+        'kibo-pre':    { t: '기술보증기금 예비창업자 사전보증', u: 'policy-finance.html?org=kibo#kibo-pre', d: '교수·연구원·기술사·대중견기업 기술경력자 등 예비창업자를 창업 전에 기술평가해 보증 가능금액(등급별 3억·7억·10억 원)을 미리 정하고, 창업 후 100% 전액보증·보증료 0.4%p 감면으로 지원합니다.' },
+        'kibo-youth':  { t: '기술보증기금 청년창업기업 우대 프로그램', u: 'policy-finance.html?org=kibo#kibo-youth', d: '창업 후 5년 이내·경영주 만 17~39세 이하 기술창업기업에 보증금액 3억 원 이내, 보증료 연 0.3% 고정, 보증비율 95%(창업 1년 이내 또는 1억 원 이하 100% 가능)로 지원합니다.' },
+        'kibo-social': { t: '기술보증기금 소셜벤처 임팩트 보증', u: 'policy-finance.html?org=kibo#kibo-social', d: '소셜벤처 판별기준(사회성·혁신성장성 각 70점 이상)을 충족한 기업에 보증비율 100%, 보증료 0.5%p 감면으로 지원하는 기보 우대 보증입니다.' },
         'seoul-shinbo':{ t: '지역신용보증재단 보증 (전국 17개 재단)', u: 'policy-finance.html?org=seoul#shinbo-all', d: '전국 17개 시·도 지역신용보증재단별 주요 보증상품(일반보증·지자체 협약보증·특례보증·이차보전)과 비대면 신청(보증드림)을 한곳에 정리했습니다.' },
         'kita-fund':   { t: '무역협회 무역진흥자금', u: 'policy-finance.html?org=kita#kita-fund', d: '회비를 완납한 무역협회 회원사(전년도 수출실적 2천만 달러 이하) 대상 수출마케팅·수출이행 자금(최고 3억 원, 연 2.5~3.0% 고정금리 · 회비 납부기간별 차등).' },
         'ksure-direct':{ t: '무보 수출신용보증(다이렉트-선적전)', u: 'policy-finance.html?org=ksure#ksure-direct', d: '매출 1억~100억 원·직수출 1만~200만 달러 미만(1만 달러 미만 시 간접수출 인정) 수출초보 중소기업용 비대면 100% 보증(한도 5천만~1억 원).' },
