@@ -2637,3 +2637,7 @@ button.pf-hero-rate { font-family: inherit; line-height: inherit; cursor: pointe
 .kcg-eq-c { background: #2a5db0; color: #fff; }
 .kcg-eq-op { font-size: 1.4rem; font-weight: 700; color: #333; }
 @media (max-width: 768px) { .kcg-eq { flex-direction: column; } .kcg-eq-box { max-width: none; width: 100%; } }
+
+/* 금융 우대조건 '제조업' 탭: 제조업 카드 → 제조 창업 카드 → 소부장·스마트공장 카드 순 (2026-12-09) */
+.pf-pref-list[data-active="mfg"] #pref-mfg { order: -2; }
+.pf-pref-list[data-active="mfg"] #pref-mfg-start { order: -1; }
