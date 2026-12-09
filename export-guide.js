@@ -729,7 +729,13 @@
                 if (hasItem('electronics') || hasItem('industrial')) add('cert-elec', 2, w);
             },
             hs:      function (w) { add('customs', 8, w); add('trade-stats', 8, w); add('fta-portal', 6, w); add('trade-navi', 4, w); add('lawsearch', 2, w); },
-            support: function (w) { add('voucher', 3, w); add('k-domestic', 2, w); if (has2('pre') || has2('startup') || has2('y7')) add('rnd', 2, w); },
+            support: function (w) {
+                add('voucher', 3, w); add('k-domestic', 2, w);
+                if (has2('pre')) add('rnd-pre', 3, w);
+                else if (has2('startup')) add('rnd-early', 3, w);
+                else if (has2('y7')) add('rnd-leap', 3, w);
+                if (has2('pre') || has2('startup') || has2('y7')) add('rnd', 2, w);
+            },
             fraud:   function (w) { add('fraud', 3, w); add('export-docs', 2, w); },
             market:  function (w) { add('trade-stats', 3, w); add('k-market', 2, w); add('nationgrade', 2, w); },
             logistics: function (w) {
@@ -754,6 +760,7 @@
             ip: function (w) {
                 add('ip-help', 8, w); add('ip-desk', 7, w);
                 add('voucher', 6, "'" + M.issues.ip + "'를 골라서(수출바우처 '특허/지재권/시험' 메뉴 활용 추천)");
+                if (!has2('mid') && !has2('large')) add('kibo-ip', 3, w);
                 if (has2('venture') || has2('innobiz') || has2('lab')) add('kibo-rnd', 2, w);
             },
             promo: function (w) {
@@ -775,6 +782,7 @@
             },
             esg: function () {
                 add('esg-guide', 12, "'" + M.issues.esg + "'을 골라서(EU CSDDD·CBAM·Scope 3, 주요 수출국별 ESG 항목, 지속가능경영보고서·정부 지원사업·3가지 액션 플랜)");
+                if (!has2('large')) add('kibo-green', 4, "'" + M.issues.esg + "'을 골라서(기보 탄소가치평가보증·택소노미평가보증 · 기보 ESG 자가진단 연계)");
                 add('iso-cert', 4, "'" + M.issues.esg + "'을 골라서(환경·안전보건 ISO 14001·45001 경영시스템 인증 연계)");
             },
             indirect: function (w) {
@@ -808,9 +816,9 @@
         });
 
         // 4) 규모·우대 조건(Q2)·품목(Q3)
-        if (has2('pre')) add('rnd', 3, '예비창업자(예비창업패키지 등)라서');
-        if (has2('startup')) add('rnd', 2, '창업 3년 이내 기업이라서');
-        if (has2('y7')) add('rnd', 1, '창업 7년 이내 기업이라서');
+        if (has2('pre')) { add('rnd-pre', 3, '예비창업자(창진원 예비창업패키지)라서'); add('rnd', 1, '예비창업자(창업·R&D 지원사업)라서'); }
+        if (has2('startup')) { add('rnd-early', 3, '창업 3년 이내 기업(창진원 초기창업패키지)이라서'); add('rnd', 1, '창업 3년 이내 기업(디딤돌·TIPS R&D)이라서'); }
+        if (has2('y7')) { add('rnd-leap', 3, '창업 3년 초과~7년 이내 기업(창진원 창업도약패키지·글로벌 시장 확대)이라서'); add('rnd', 1, '창업 7년 이내 기업(디딤돌·TIPS R&D)이라서'); }
         if (has2('smallbiz')) { add('semas-innov', 3, '최근 1년 직·간접 수출실적 1천 달러 이상 소상공인이라서'); add('hope', 1, '소상공인이라서'); }
         var prefPicked = (M.prefVals || []).filter(function (v) { return v !== 'mfg' && v !== 'lab' && v !== 'youth' && v !== 'pref_etc' && has2(v); }); // 연구소·제조업·청년은 아래 전용 카드(#pref-lab·#pref-mfg·#pref-youth)로
         if (has2('youth')) add('pref-youth', 3, "우대 조건('청년기업')을 골라서"); // 청년 우대 우선(2026-12-09 작가님)
@@ -859,7 +867,7 @@
         if (hasItem('medical')) { add('cert-medical', 3, w3); add('cert', 2, w3); consultTop = true; }
         if (hasItem('electronics')) { add('cert-elec', 2, w3); add('customs', 2, w3); }
         if (hasItem('industrial')) { add('buyer', 1, w3); add('customs', 1, w3); add('guarantee', 1, w3); }
-        if (hasItem('service')) add('ksure-service', 3, w3);
+        if (hasItem('service')) { add('ksure-service', 3, w3); if (!has2('mid') && !has2('large')) add('kibo-content', 2, w3); }
         if (hasItem('etc')) consultTop = true;
 
         // 5) 시장(Q5)
@@ -1131,7 +1139,8 @@
         // core(핵심 추천, 기본 펼침 · 최대 6건) / sub(추가 검토, 기본 접힘) / ref(특수 조건·향후 참고, 기본 접힘)
         function isRefTier(r) {
             var id = r.id;
-            if (id === 'kosmes-urgent' || id === 'semas-temp') return true;
+            if (id === 'kosmes-urgent' || id === 'kosmes-trade' || id === 'semas-temp' || id === 'kodit-revive') return true;
+            if (id === 'kibo-custom' || id === 'kibo-star' || id === 'kibo-invest' || id === 'kibo-oneclick') return true;
             if (id === 'hope') return !ctx.restart;
             if (id === 'biz-cert-mainbiz') return ctx.under3 && !ctx.mainbiz;
             if (id === 'pp-small' || id === 'pp-sme-mfg') return true;
@@ -1160,6 +1169,8 @@
                 'semas-retry': 87, 'kosmes-restart': 87, 'kodit-retry': 87, 'kibo-retry': 87, 'voucher': 87,
                 'ksure-direct': 86, 'gm-kosmes': 86, 'op-semas': 86, 'c-amazon': 86,
                 'semas-youth': 85, 'kodit-youth': 85, 'kibo-youth': 85, 'kibo-pre': 85, 'kibo-social': 85,
+                'rnd-pre': 85, 'rnd-early': 84, 'rnd-leap': 85,
+                'kibo-green': 84, 'kibo-content': 83, 'kibo-ip': 82, 'kibo-smart': 81,
                 'ip-help': 85, 'ip-desk': 85, 'logi-support': 85, 'op-semas-logi': 85,
                 'utradehub': 85, 'bok-local': 85, 'kita-perf': 85, 'customs': 85, 'fta-portal': 85,
                 'at-ops': 83, 'innovation-voucher': 83, 'kosmes-devtech': 83, 'gobizkorea': 83,
@@ -1179,7 +1190,7 @@
             if (id === 'k-aitc') return ctx.hasAny(['promo']) ? 89 : (ctx.rev === 1 ? 81 : 65);
             if (id === 'kosmes-startup') return (ctx.pre || (!ctx.smallbiz && ctx.under3)) ? 82 : 68;
             if (id === 'kibo-rnd') return (ctx.lab || ctx.venture || ctx.innobiz) ? 81 : 68;
-            if (id === 'rnd') return ctx.pre ? 84 : 66;
+            if (id === 'rnd') return (ctx.venture || ctx.lab || ctx.rev === 3) ? 78 : 66;
             if (id === 'guarantee') return (ctx.rev === 4 && ctx.wantsFund) ? 81 : 69;
             if (id === 'credit') return (ctx.issues.indexOf('importer') >= 0 || ctx.dealFund || (ctx.st === 0 && ctx.directExport) || wantsIns) ? 91 : 80;
             if (id === 'ksight') return (ctx.dealFund || (ctx.st === 0 && ctx.directExport)) ? 82 : 65;
