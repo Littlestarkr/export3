@@ -267,3 +267,47 @@
 @media (prefers-reduced-motion: reduce) {
     .rm-more, .rm-orgs a { transition: none; }
 }
+
+/* 단계별 꼭 챙길 것 (#must, 2026-12-09) */
+.rm-must {
+    margin: 28px 0 8px;
+    padding: 22px 22px 18px;
+    background: #fffdf6;
+    border: 2px solid var(--secondary-color);
+    border-radius: 14px;
+}
+.rm-must h4 { margin: 0 0 4px; font-size: 1.15rem; color: var(--primary-color); }
+.rm-must h4 i { color: var(--secondary-color); margin-right: 6px; }
+.rm-must-lead { margin: 0 0 14px; font-size: .88rem; color: #666; }
+.rm-must-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.rm-must-h { margin: 0 0 8px; font-weight: 700; font-size: .95rem; }
+.rm-must-h a { color: var(--primary-color); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.rm-must-h a:hover { color: #8a6a1f; }
+.rm-must-h span {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--primary-color); color: #f6e3a8; font-size: .78rem;
+}
+.rm-must ul { list-style: none; margin: 0; padding: 0; }
+.rm-must li {
+    position: relative;
+    padding: 0 0 0 18px;
+    margin-bottom: 6px;
+    font-size: .88rem;
+    line-height: 1.55;
+    color: #333;
+    word-break: keep-all;
+}
+.rm-must li::before { content: "✓"; position: absolute; left: 0; top: 0; color: #b8892f; font-weight: 700; }
+@media (min-width: 769px) { #must { scroll-margin-top: 90px; } }
+@media (max-width: 1024px) and (min-width: 769px) { .rm-must-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 768px) {
+    .rm-must { padding: 18px 16px 12px; }
+    .rm-must-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+}
+@media print {
+    .rm-must { break-inside: avoid; page-break-inside: avoid; border: 1px solid #999; background: #fff; }
+    .rm-must-lead { display: none; }
+    .rm-must-h span { background: #fff; color: #000; border: 1px solid #000; }
+    .rm-must li::before { content: "☐"; color: #000; }
+}
