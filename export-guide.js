@@ -1101,11 +1101,36 @@
             var u = (M.links[id] && M.links[id].u) || '';
             return D.excludeUrl.some(function (x) { return u.indexOf(x) >= 0; });
         };
-        matchedProgs = matchedProgs.filter(function (r) { return !dfSkip(r.id); });
+        // 회사 규모별 기관 자금 거르기(2026-12-09 작가님):
+        // ① 소상공인은 중진공 자금 중 신시장진출지원자금(kosmes-dom·glb, 전체 소상공인 가능)만 추천하고, 그 밖의 중진공 자금은
+        //    가이드 응답으로 확인되는 적용 예외 요건(제조업 `mfg`, 사회적경제기업 `social`·`dis_social`)이 있을 때만 추천한다
+        //    (정책자금 #kosmes-smallbiz). 혁신성장·초격차·신산업 분야, 소상공인 유예기업, 마일스톤자금 대상은 응답으로 확인할 수 없어 추천하지 않는다.
+        // ② 중기업·중견·대기업에게는 소진공 자금(semas-*)을 추천하지 않는다. 소기업(소상공인 제외)은 아래에서
+        //    '특수 조건·향후 참고'(맨 뒤) 칸에만, 원칙적으로 대상이 아니라는 단서(M.smallSemasNote)와 함께 보여 준다(2026-12-09 작가님).
+        var KOSMES_SMALL_OK = ['kosmes-dom', 'kosmes-glb'];
+        var smallKosmesExc = has2('mfg') || has2('social') || has2('dis_social');
+        var nonSmallSize = !has2('smallbiz') && (has2('small') || has2('medium') || has2('mid') || has2('large'));
+        var sizeSkip = function (id) {
+            if (has2('smallbiz') && id.indexOf('kosmes-') === 0 && KOSMES_SMALL_OK.indexOf(id) < 0 && !smallKosmesExc) return true;
+            if (nonSmallSize && id.indexOf('semas-') === 0) return true;
+            return false;
+        };
+        matchedProgs = matchedProgs.filter(function (r) { return !dfSkip(r.id) && !sizeSkip(r.id); });
+        // 소기업: 소상공인이라고 가정해 소진공 자금 규칙을 다시 맞춰 보고, 맞는 자금을 맨 뒤 참고 칸(sizeRef)에 단서와 함께 붙인다
+        if (has2('small') && !has2('smallbiz')) {
+            var ctxSb = Object.assign({}, ctx, { smallbiz: true });
+            (M.programs || []).forEach(function (pg, idx) {
+                if (pg.id.indexOf('semas-') !== 0 || !M.links[pg.id] || typeof pg.match !== 'function' || dfSkip(pg.id)) return;
+                var w0 = pg.match(ctxSb) || '';
+                if (!w0) return;
+                matchedProgs.push({ id: pg.id, why: '소기업(소상공인 아님)이라 원칙적으로 대상이 아닙니다. ' + (M.smallSemasNote || ''), pri: 9, ord: 3000 + idx, sizeRef: true });
+            });
+        }
 
         // 자격 기준 거르기
         var list = order.filter(function (id) {
-            if (dfSkip(id)) return false;
+            if (dfSkip(id) || sizeSkip(id)) return false;
+            if (has2('small') && !has2('smallbiz') && id.indexOf('semas-') === 0) return false; // 소기업은 참고 칸에만
             var sm = M.stageMap[id];
             if (sm && sm.hard && sm.s[st] === 0) return false;
             if (sm && sm.size && !has2(sm.size)) return false;
@@ -1143,7 +1168,7 @@
             if (!g.on.some(function (t) { return tags.indexOf(t) >= 0; })) return;
             var ids = [];
             g.items.forEach(function (it) {
-                if (!M.links[it.id] || shown.indexOf(it.id) >= 0 || dfSkip(it.id)) return;
+                if (!M.links[it.id] || shown.indexOf(it.id) >= 0 || dfSkip(it.id) || sizeSkip(it.id) || (has2('small') && !has2('smallbiz') && it.id.indexOf('semas-') === 0)) return;
                 if (it.skipIf && it.skipIf.some(function (sid) { return shown.indexOf(sid) >= 0; })) return;
                 if (it.st && it.st.indexOf(st) < 0) return;
                 if (it.on && !it.on.some(function (t) { return tags.indexOf(t) >= 0; })) return;
@@ -1159,6 +1184,7 @@
         // core(핵심 추천, 기본 펼침 · 최대 6건) / sub(추가 검토, 기본 접힘) / ref(특수 조건·향후 참고, 기본 접힘)
         function isRefTier(r) {
             var id = r.id;
+            if (r.sizeRef) return true;
             if (id === 'kosmes-urgent' || id === 'kosmes-trade' || id === 'semas-temp' || id === 'kodit-revive') return true;
             if (id === 'kibo-custom' || id === 'kibo-star' || id === 'kibo-invest' || id === 'kibo-oneclick') return true;
             if (id === 'hope') return !ctx.restart;
@@ -1665,6 +1691,7 @@
             r.pts.forEach(function (p) {
                 if (p.youth && !youth) return;
                 if (p.small && !small) return;
+                if (p.age && small && !(has2('mfg') || has2('social') || has2('dis_social'))) return; // 소상공인은 예외 요건 확인 시에만 중진공 일반 자금(2026-12-09)
                 var li = el('li', null, p.t);
                 var ptStr = p.t;
                 if (p.age && (under7 || over7)) {
