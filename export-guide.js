@@ -1080,6 +1080,19 @@
             pinned.push('c-perf');
         }
 
+        // 2026-12-09 작가님: 수출 5단계 로드맵(단계별 꼭 챙길 것)을 모든 응답자에게 '먼저 볼 곳' 우선 추천(글로벌 진출 분야).
+        // '지금 필수' 고정 카드(연체·ESG·소상공인 첫수출 전략) 바로 뒤, 다른 고정 추천 앞에 둔다.
+        if (M.links['roadmap-must'] && M.roadmap) {
+            var rmStage = M.roadmap.stage[a.q1] || 1;
+            if (a.q1 === 's0' && M.roadmap.s0Deal[a.q1b]) rmStage = M.roadmap.s0Deal[a.q1b];
+            add('roadmap-must', 12, '수출 전 과정을 5단계로 보고 단계마다 꼭 챙길 것부터 확인하도록(우선 추천 · 지금은 ' +
+                rmStage + '단계 ' + M.roadmap.names[rmStage] + '부터)');
+            priMap['roadmap-must'] = 1;
+            var rmAt = 0;
+            pinned.forEach(function (id, i) { if (featuredMap[id]) rmAt = i + 1; });
+            pinned.splice(rmAt, 0, 'roadmap-must');
+        }
+
         // 수출실적 0 + 수출계약 보유 기업(DEAL_FUND): 전용 안내에 정리한 곳과 무보 금융·보험 상품은 다른 목록에서 뺀다
         var dfSkip = function (id) {
             if (!dealFundOn()) return false;
@@ -1104,7 +1117,8 @@
             R[id].forEach(function (r) { if (r[0] > best[0]) best = r; });
             return best[1];
         };
-        var topLimit = Math.max(3, pinned.length + 2);
+        // 로드맵 우선 추천(2026-12-09)은 한 칸을 더 늘려 기존 '먼저 볼 곳' 추천을 밀어내지 않는다
+        var topLimit = Math.max(3 + (pinned.indexOf('roadmap-must') >= 0 ? 1 : 0), pinned.length + 2);
         var unpinned = list.filter(function (id) { return pinned.indexOf(id) < 0; });
         var topIds = pinned.filter(function (id) { return !!M.links[id]; }).concat(unpinned).slice(0, topLimit);
         var progs = matchedProgs.filter(function (r) { return topIds.indexOf(r.id) < 0; });
