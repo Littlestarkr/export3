@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 76;
+    var MAP_VERSION = 77;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -712,9 +712,9 @@
         // 신용보증기금 상품별(2026-11-23)
         'kodit':       { t: '신용보증기금 보증', u: 'policy-finance.html?org=kodit#kodit-grow', d: '성장단계별 보증 중 수출중소기업 종합지원(희망·진입·확장·주력·스타 단계) 등 수출 우대 보증이 있습니다. 단계 기준·한도는 신보 공고를 확인하세요.' },
         'kodit-export':{ t: '신보 수출중소기업 종합지원보증', u: 'policy-finance.html?org=kodit#kodit-grow', d: '수출 역량 단계별(희망·진입·확장·주력·스타) 모든 수출 중소기업 우대 보증입니다. 세부 한도·요건은 신보 공고를 확인하세요.' },
-        'kodit-startup':{ t: '신보 창업기업 대상 보증(창업단계 프로그램)', u: 'policy-finance.html?org=kodit#kodit-start', d: '예비창업·창업 7년 이내 기업 대상 창업보증(Start-up Nest·유망창업·고용안전 등)입니다.' },
+        'kodit-startup':{ t: '신보 창업기업 대상 보증(창업단계 프로그램)', u: 'policy-finance.html?org=kodit#kodit-start', d: '예비창업(창업 전 6개월 이내)·창업 7년 이내(신산업은 10년) 기업 대상 지역성장형·고용확산형·전문·기술형 창업보증입니다(운전 최대 30억 원, 보증비율 90~100%, 보증료 0.2~0.7%p 차감).' },
         'kodit-youth': { t: '신보 청년희망드림보증', u: 'policy-finance.html?org=kodit#kodit-start', d: '창업 7년 이내·대표자 만 17~39세 청년창업기업 우대 보증(한도 3억 원, 보증비율 95%, 보증료 연 0.3% 고정, 신보 공고 확인).' },
-        'kodit-senior':{ t: '신보 신중년행복드림보증', u: 'policy-finance.html?org=kodit#kodit-start', d: '만 49세 이상 중장년 기업가 대상 우대 보증(한도 3억 원, 보증비율 95%·보증료 차감, 세부 업력·요건은 신보 공고 확인).' },
+        'kodit-senior':{ t: '신보 신중년행복드림보증', u: 'policy-finance.html?org=kodit#kodit-start', d: '창업 7년 이내·대표자 만 49세 이상 중장년 기업(제조업·유망창업 등) 대상 우대 보증(한도 3억 원, 보증비율 95%, 보증료 0.3%p 차감, 신보 공고 확인).' },
         'kodit-mature':{ t: '신보 성숙단계 지속성장 지원보증', u: 'policy-finance.html?org=kodit#kodit-mature', d: '성장 궤도에 오른 기업의 중견기업 도약·안정 고용을 지원하는 유동화회사보증·혁신리딩기업·고용의 질 우수기업 보증입니다.' },
         'kodit-retry': { t: '신보 재도전·재창업 지원보증', u: 'policy-finance.html?org=kodit#kodit-retry', d: '실패기업의 재도전·재창업 지원 프로그램 및 재창업지원특례보증입니다.' },
         'kodit-service':{ t: '신보 유망서비스·신한류 해외진출 지원보증', u: 'policy-finance.html?org=kodit#kodit-grow', d: '유망·특화 서비스기업 보증 및 문화콘텐츠 해외진출(신한류) 지원 보증입니다.' },
