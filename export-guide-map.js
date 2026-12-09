@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 78;
+    var MAP_VERSION = 79;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -649,6 +649,7 @@
         'semas-online':{ t: '소진공 상생성장지원자금', u: 'policy-finance.html?org=semas#semas-direct', d: '온라인 플랫폼 입점·TOPS·브랜드 소상공인 대상 운전·시설 직접대출.' },
         'semas-temp':  { t: '소진공 일시적경영애로자금', u: 'policy-finance.html?org=semas#semas-direct', d: '연매출 1억 4백만 원 미만·업력 7년 미만 일시적 경영애로 소상공인 대상(한도 7천만 원, 기준금리+0.0%p).' },
         'policy-fund': { t: '정책자금 안내', u: 'policy-finance.html?org=kosmes', d: '기관별 정책자금의 대상·한도·금리를 정리했습니다.' },
+        'pref-youth':  { t: '청년창업기업·청년기업 우대지원', u: 'policy-finance.html#pref-youth', d: '중진공 청년전용창업자금(고정 2.5%), 소진공 청년고용연계자금, 기보 청년창업기업 우대 프로그램·신보 청년희망드림보증(보증료 0.3% 고정) 등 청년 대표 기업의 금융·비금융 우대를 한 카드에 모았습니다.' },
         'pref-lab':    { t: '기업부설연구소·전담부서 우대지원', u: 'policy-finance.html#pref-lab', d: '중진공 개발기술사업화자금 연계, 기보 R&D보증, 연구인력 채용 지원, R&D 세액공제 등 기업부설연구소·연구개발전담부서 보유 기업의 금융·비금융 우대를 정리한 카드입니다.' },
         'pref-mfg':    { t: '제조업 · 수출 제조기업 우대지원', u: 'policy-finance.html#pref-mfg', d: '무보 수출패키지 우대금융·인증기업 우대, 기보·신보·수출입은행 제조·수출기업 보증, 중진공 제조업 중점지원, 소진공 소공인특화자금, KOTRA·조달청 등 제조업 우대 제도를 한 카드에 모았습니다. 수치는 기관 공고를 확인하세요.' },
         'pref-local':  { t: '비수도권·지방 소재 기업 지역우대 혜택', u: 'policy-finance.html#pref-local', d: '서울·경기·인천 외 비수도권 기업에 적용되는 중진공 정책자금 일반 한도 확대(60억→70억), 신보 지역성장형 창업보증·이차보전, 중소기업 혁신바우처 지역 보조율 우대, TIPS 선투자 완화(1억), 지역특화 프로젝트(레전드 50+), 이노비즈·메인비즈 지방 세무조사 3년 유예 등을 정리했습니다.' },
@@ -830,8 +831,8 @@
         { id: 'semas-innov', pri: 2, match: function (c) {
             return (c.smallbiz && c.st >= 2) ? '최근 1년 수출실적 1천 달러 이상 소상공인이라서' : '';
         }},
-        { id: 'semas-youth', pri: 2, match: function (c) {
-            return (c.smallbiz && c.youth) ? '청년 소상공인이라서' : '';
+        { id: 'semas-youth', pri: 1, match: function (c) {
+            return (c.smallbiz && c.youth) ? '청년 소상공인이라서(최우선 추천 · 한도 7천만 원, 기준금리 + 0.0%p)' : '';
         }},
         { id: 'semas-general', pri: 2, match: function (c) {
             if (c.smallbiz) return c.mfg ? '' : '소상공인(제조업 아님)이라서'; // 제조업 소상공인은 소공인특화자금(2026-11-25 작가님)
@@ -894,6 +895,9 @@
             if (!c.localBiz) return '';
             var regTxt = (c.region && c.region.nonCapital) ? (c.region.label + ' 소재 비수도권 기업이라서') : '비수도권·지방 소재 기업이라서';
             return regTxt + '(중진공 한도 70억 확대 · 신보·기보 지역우대 · 혁신바우처 보조율 우대 · TIPS 선투자 1억 완화 · 레전드 50+ 등)';
+        }},
+        { id: 'pref-youth', pri: 2, match: function (c) {
+            return c.youth ? "우대 조건('청년기업')을 골라서" : '';
         }},
         { id: 'pref-lab', pri: 2, match: function (c) {
             return c.lab ? "우대 조건('기업부설연구소·전담부서')을 골라서" : '';
@@ -1107,8 +1111,8 @@
             }
             return c.pre ? '예비창업자(예비창업·창업단계 보증) 대상이라서' : '창업 7년 미만 중소기업이라서';
         }},
-        { id: 'kodit-youth', pri: 2, match: function (c) {
-            return (c.youth && c.under7 && c.sme) ? '청년·창업 7년 이내 기업이라서' : '';
+        { id: 'kodit-youth', pri: 1, match: function (c) {
+            return (c.youth && c.under7 && c.sme) ? '청년·창업 7년 이내 기업이라서(최우선 추천 · 보증료 0.3% 고정)' : '';
         }},
         { id: 'kodit-senior', pri: 2, match: function (c) {
             if (c.senior && c.sme) return '중장년기업이라서';
@@ -1154,8 +1158,8 @@
         { id: 'kibo-pre', pri: 2, match: function (c) {
             return (c.pre && c.sme) ? '예비창업자(기보 예비창업자 사전보증)라서' : '';
         }},
-        { id: 'kibo-youth', pri: 2, match: function (c) {
-            return (c.youth && c.under7 && c.sme) ? '청년·창업 7년 이내 기업(기보 청년창업기업 우대 프로그램)이라서' : '';
+        { id: 'kibo-youth', pri: 1, match: function (c) {
+            return (c.youth && c.under7 && c.sme) ? '청년 기술창업기업이라서(최우선 추천 · 창업 5년 이내 대상, 보증료 연 0.3% 고정)' : '';
         }},
         { id: 'kibo-social', pri: 2, match: function (c) {
             return (c.social && c.sme) ? '사회적기업·소셜벤처 우대조건(기보 소셜벤처 임팩트 보증)이라서' : '';
