@@ -2562,3 +2562,33 @@ button.pf-hero-rate { font-family: inherit; line-height: inherit; cursor: pointe
     }
 }
 
+
+/* 신성장기반자금 스케일업금융(P-CBO) 발행구조 도표 (2026-12-09, 중진공 안내를 HTML로 다시 그림) */
+.pcbo-fig { margin: 18px 0; padding: 18px; border: 1px solid #e6e1d4; border-radius: 10px; background: #fbfaf6; }
+.pcbo-title { margin: 0 0 14px; font-weight: 700; color: var(--navy, #0d1e38); font-size: 1rem; }
+.pcbo-flow { display: flex; align-items: stretch; gap: 8px; }
+.pcbo-node { flex: 1 1 0; min-width: 0; padding: 12px; border: 1px solid #d6deeb; border-radius: 8px; background: #fff; text-align: center; display: flex; flex-direction: column; gap: 4px; justify-content: center; }
+.pcbo-node b { color: var(--navy, #0d1e38); font-size: 0.95rem; }
+.pcbo-node span, .pcbo-tr span { font-size: 0.84rem; color: #555; line-height: 1.5; }
+.pcbo-spc { border-color: var(--navy, #0d1e38); }
+.pcbo-arrow { flex: none; align-self: center; font-weight: 700; color: var(--gold, #c5a059); }
+.pcbo-arrow::after { content: " →"; }
+.pcbo-tranche { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin-top: 10px; }
+.pcbo-tr { padding: 12px; border-radius: 8px; display: flex; flex-direction: column; gap: 4px; }
+.pcbo-tr b { font-size: 0.92rem; }
+.pcbo-senior { background: #eef2f9; border: 1px solid #d6deeb; }
+.pcbo-senior b { color: var(--navy, #0d1e38); }
+.pcbo-junior { background: #faf3e3; border: 1px solid #ead8ae; }
+.pcbo-junior b { color: #7a5a1c; }
+.pcbo-back { margin: 10px 0 0; padding: 8px 12px; border: 1px dashed var(--gold, #c5a059); border-radius: 8px; background: #fff; font-size: 0.88rem; font-weight: 600; color: var(--navy, #0d1e38); text-align: center; }
+.pcbo-side { margin: 8px 0 0; font-size: 0.82rem; color: #666; text-align: center; }
+.pcbo-steps { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 4px; font-size: 0.86rem; color: #444; line-height: 1.6; }
+.pcbo-src { margin: 12px 0 0; font-size: 0.8rem; color: #777; text-align: right; }
+@media (max-width: 768px) {
+    .pcbo-fig { padding: 14px; }
+    .pcbo-flow { flex-direction: column; }
+    .pcbo-arrow { align-self: center; }
+    .pcbo-arrow::after { content: " ↓"; }
+    .pcbo-tranche { grid-template-columns: minmax(0, 1fr); }
+    .pcbo-src { text-align: left; }
+}
