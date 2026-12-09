@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="styles.css?v=61">
     <link rel="stylesheet" href="policy-finance.css?v=24">
     <link rel="stylesheet" href="cert-guide.css?v=1">
-    <link rel="stylesheet" href="export-roadmap.css?v=1">
+    <link rel="stylesheet" href="export-roadmap.css?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -122,7 +122,7 @@
                 <a href="export-guide.html" class="btn btn-outline" data-rm="guide">우리 회사 단계 찾기(수출 가이드)</a>
                 <button type="button" class="btn btn-outline rm-print" id="rmPrint"><i class="fa-solid fa-print" aria-hidden="true"></i> 인쇄·PDF 저장</button>
             </div>
-            <p class="pf-asof"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> 페이지 최종 수정 <time datetime="2026-11-22">2026년 11월 22일</time> · 일반적인 진행 순서를 정리한 안내이며, 제도·금액·자격은 각 기관의 최신 공고가 우선합니다.</p>
+            <p class="pf-asof"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> 페이지 최종 수정 <time datetime="2026-12-09">2026년 12월 9일</time> · 일반적인 진행 순서를 정리한 안내이며, 제도·금액·자격은 각 기관의 최신 공고가 우선합니다.</p>
         </div>
     </section>
 
@@ -151,6 +151,60 @@
                 </ol>
             </nav>
             <p class="rm-hint"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> 단계를 누르면 그 단계로 이동합니다. 인쇄하면 체크포인트 앞의 네모 칸을 종이 점검표로 쓸 수 있습니다.</p>
+
+            <!-- 단계별 꼭 챙길 것 (2026-12-09 작가님: 자세한 설명 없이 핵심만 짧게) -->
+            <section class="rm-must" id="must" aria-labelledby="mustTitle" tabindex="-1">
+                <h4 id="mustTitle"><i class="fa-solid fa-list-check" aria-hidden="true"></i> 단계별 꼭 챙길 것</h4>
+                <p class="rm-must-lead">이것만은 놓치지 마세요. 자세한 방법은 각 단계 제목을 눌러 보세요.</p>
+                <div class="rm-must-grid">
+                    <div class="rm-must-col">
+                        <p class="rm-must-h"><a href="#step1"><span>1</span>수출 준비</a></p>
+                        <ul>
+                            <li>우리 제품 HS코드 정하기</li>
+                            <li>팔 나라를 2~3곳으로 좁히기</li>
+                            <li>그 나라에서 꼭 필요한 인증·라벨 확인</li>
+                            <li>영문 제품 소개서와 수출 가격표 준비</li>
+                        </ul>
+                    </div>
+                    <div class="rm-must-col">
+                        <p class="rm-must-h"><a href="#step2"><span>2</span>바이어 발굴</a></p>
+                        <ul>
+                            <li>공공 B2B 플랫폼에 제품 올리기</li>
+                            <li>문의한 바이어가 실제 회사인지 확인</li>
+                            <li>샘플 비용·운송비 부담을 먼저 정하기</li>
+                            <li>만난 바이어는 기록하고 다시 연락하기</li>
+                        </ul>
+                    </div>
+                    <div class="rm-must-col">
+                        <p class="rm-must-h"><a href="#step3"><span>3</span>거래조건</a></p>
+                        <ul>
+                            <li>첫 거래 전 바이어 신용 확인</li>
+                            <li>인코텀즈는 지정 장소까지 적기</li>
+                            <li>결제조건(선금·외상 기간) 분명히 하기</li>
+                            <li>오퍼·PI·계약서 조건을 똑같이 맞추기</li>
+                            <li>계좌 변경 요청은 전화로 다시 확인</li>
+                        </ul>
+                    </div>
+                    <div class="rm-must-col">
+                        <p class="rm-must-h"><a href="#step4"><span>4</span>금융·보험</a></p>
+                        <ul>
+                            <li>외상이면 계약 전에 무역보험 가능 여부 확인</li>
+                            <li>생산 자금은 선적 전에 미리 신청</li>
+                            <li>환율 하락 위험 대비 검토</li>
+                            <li>자격·한도는 그해 공고로 확인</li>
+                        </ul>
+                    </div>
+                    <div class="rm-must-col">
+                        <p class="rm-must-h"><a href="#step5"><span>5</span>선적·회수</a></p>
+                        <ul>
+                            <li>송장·포장명세서·B/L 내용 일치 확인</li>
+                            <li>잔금 전에는 화물 넘기지 않기</li>
+                            <li>결제 만기 관리, 연체되면 바로 대응</li>
+                            <li>수출 서류 보관(영세율·관세환급용)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
 
             <div class="rm-steps">
 
@@ -333,7 +387,7 @@
                 <p class="cg-warn-title"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> 면책 안내</p>
                 <p>이 페이지는 수출 실무의 일반적인 순서와 공공 기관·도구를 안내할 뿐, 특정 기업의 거래에 대한 법률·세무·금융 자문이 아닙니다. 지원사업의 금액·자격·일정은 각 기관 공고에 따라, 무역보험·보증의 인수와 보상은 약관과 기관 심사에 따라 달라집니다. ‘공고 확인’ 표시가 붙은 내용은 신청 전 반드시 최신 공고로 확인하십시오. 이 안내를 근거로 한 판단의 결과에 대해 리틀스타는 책임지지 않습니다.</p>
             </div>
-            <p class="rm-print-foot" aria-hidden="true">리틀스타 · www.littlestar.co.kr/export-roadmap.html · 2026년 11월 22일 기준 · 일반 안내이며 자문이 아닙니다. 제도·금액은 각 기관 최신 공고를 확인하십시오.</p>
+            <p class="rm-print-foot" aria-hidden="true">리틀스타 · www.littlestar.co.kr/export-roadmap.html · 2026년 12월 9일 기준 · 일반 안내이며 자문이 아닙니다. 제도·금액은 각 기관 최신 공고를 확인하십시오.</p>
         </div>
     </section>
 
