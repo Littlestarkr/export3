@@ -645,6 +645,12 @@
         }
         // 다른 회차(처음부터 다시·새로 고침 전)의 항목이면 건너뛴다
         if (s.rid !== rid || !a.q1 && s.eg === 'res') { history.back(); return; }
+        if (s.eg === 'cat') {
+            if (vRes.hidden) renderResult(!!s.fh);
+            openCat(s.cat, false);
+            return;
+        }
+        if (s.eg === 'res' && catOpen) { closeCat(); return; }
         if (s.eg === 'q') {
             var n = visible().length;
             step = Math.max(0, Math.min(s.step || 0, n - 1));
@@ -1303,25 +1309,183 @@
         var b = el('span', 'eg-svc-badge is-' + k, c.t);
         return b;
     }
-    function renderSvcCount(rec) {
-        var box = $('egSvcCount');
-        if (!box) return;
-        box.textContent = '';
-        var seen = {}, n = { fin: 0, ins: 0, glb: 0, gov: 0 }, total = 0;
-        var all = [].concat(rec.top || [], rec.progs || [], rec.more || []);
-        all.forEach(function (r) {
+    // 분야별 보기(2026-12-09 작가님): 분야 버튼 → 그 분야 추천 목록(중요도 순), 항목은 그 자리에서 펼침
+    var catData = null, catOpen = '', catReturnY = 0;
+    function svcName(k) { var c = SVC_CATS.filter(function (x) { return x.k === k; })[0]; return c ? c.t : ''; }
+    function buildCatData(rec) {
+        var d = {}, seen = {};
+        SVC_CATS.forEach(function (c) { d[c.k] = { items: [], extra: [] }; });
+        function push(r, grp) {
             if (!r || seen[r.id] || !M.links[r.id]) return;
-            seen[r.id] = 1; n[svcCat(r.id)]++; total++;
+            seen[r.id] = 1;
+            var badge = (r.featured || r.id === 'debt-collect') ? '지금 필수' : (r.pri === 1 ? '우선 검토' : '');
+            d[svcCat(r.id)].items.push({ id: r.id, why: r.why || '', grp: grp, badge: badge });
+        }
+        var tiers = rec.progTiers || { core: rec.progs || [], sub: [], ref: [] };
+        (rec.top || []).forEach(function (r) { push(r, '먼저 볼 곳'); });
+        (tiers.core || []).forEach(function (r) { push(r, '핵심 추천'); });
+        (tiers.sub || []).forEach(function (r) { push(r, '추가 검토'); });
+        (tiers.ref || []).forEach(function (r) { push(r, '참고'); });
+        (rec.more || []).forEach(function (r) { push(r, '함께 보면 좋은 곳'); });
+        (rec.extra || []).forEach(function (g) {
+            g.ids.forEach(function (id) {
+                if (seen[id] || !M.links[id]) return;
+                seen[id] = 1;
+                d[svcCat(id)].extra.push({ id: id, grp: g.t });
+            });
         });
-        box.hidden = !total;
-        if (!total) return;
-        box.appendChild(el('span', 'eg-svc-count-t', '분야별 추천'));
-        SVC_CATS.forEach(function (c) {
-            var it = el('span', 'eg-svc-count-i' + (n[c.k] ? '' : ' is-zero'));
-            it.appendChild(el('span', 'eg-svc-badge is-' + c.k, c.t));
-            it.appendChild(el('strong', 'eg-svc-count-n', n[c.k] + '건'));
-            box.appendChild(it);
+        return d;
+    }
+    function catBtn(k, n, cls) {
+        var b = el('button', cls + (n ? '' : ' is-zero'));
+        b.type = 'button';
+        b.dataset.egCat = k;
+        b.disabled = !n;
+        b.appendChild(el('span', 'eg-svc-badge is-' + k, svcName(k)));
+        b.appendChild(el('strong', 'eg-svc-count-n', n + '건'));
+        if (n) {
+            var ic = el('i', 'fa-solid fa-chevron-right eg-svc-go');
+            ic.setAttribute('aria-hidden', 'true');
+            b.appendChild(ic);
+        }
+        b.setAttribute('aria-label', svcName(k) + ' 추천 ' + n + '건 보기');
+        return b;
+    }
+    function renderSvcCount(rec) {
+        var box = $('egSvcCount'), hub = $('egCatHub'), hubBtns = $('egCatHubBtns');
+        catData = buildCatData(rec);
+        var total = 0;
+        SVC_CATS.forEach(function (c) { total += catData[c.k].items.length; });
+        if (box) {
+            box.textContent = '';
+            box.hidden = !total;
+            if (total) {
+                box.appendChild(el('span', 'eg-svc-count-t', '분야별 추천'));
+                box.appendChild(el('span', 'eg-svc-count-hint', '누르면 그 분야 추천만 모아 봅니다'));
+                SVC_CATS.forEach(function (c) { box.appendChild(catBtn(c.k, catData[c.k].items.length, 'eg-svc-count-i')); });
+            }
+        }
+        if (hub && hubBtns) {
+            hubBtns.textContent = '';
+            hub.hidden = !total;
+            SVC_CATS.forEach(function (c) {
+                hubBtns.appendChild(catBtn(c.k, catData[c.k].items.length, 'eg-svc-count-i'));
+            });
+        }
+        vRes.classList.toggle('has-cat', !!total);
+    }
+    function renderCatView(k) {
+        var v = $('egCatView');
+        if (!v || !catData || !catData[k]) return;
+        var d = catData[k];
+        v.textContent = '';
+        var back1 = el('button', 'eg-cat-back');
+        back1.type = 'button';
+        back1.dataset.egCatBack = '1';
+        var bi = el('i', 'fa-solid fa-arrow-left'); bi.setAttribute('aria-hidden', 'true');
+        back1.appendChild(bi);
+        back1.appendChild(document.createTextNode(' 결과로 돌아가기'));
+        v.appendChild(back1);
+        var h = el('h3', 'eg-cat-h');
+        h.tabIndex = -1;
+        h.appendChild(el('span', 'eg-svc-badge is-' + k, svcName(k)));
+        h.appendChild(document.createTextNode(' 추천 ' + d.items.length + '건'));
+        v.appendChild(h);
+        v.appendChild(el('p', 'eg-note eg-cat-note', '먼저 볼 곳 → 핵심 → 추가 검토 → 참고 순(중요도 순)입니다. 항목을 누르면 추천 사유와 설명이 펼쳐집니다. 신청 자격·한도·일정은 각 기관 공고를 꼭 확인하세요.'));
+        var ol = el('ol', 'eg-cat-list');
+        d.items.forEach(function (it, i) {
+            var li = el('li', 'eg-cat-li');
+            var det = el('details', 'eg-cat-item');
+            var sm = el('summary');
+            sm.appendChild(el('span', 'eg-cat-n', String(i + 1)));
+            var st = el('span', 'eg-cat-st');
+            var top = el('span', 'eg-cat-tags');
+            if (it.badge) top.appendChild(el('span', 'eg-pri-badge' + (it.badge === '지금 필수' ? ' is-featured' : ''), it.badge));
+            top.appendChild(el('span', 'eg-cat-grp', it.grp));
+            st.appendChild(top);
+            st.appendChild(el('span', 'eg-cat-t', linkTitle(it.id)));
+            sm.appendChild(st);
+            var ch = el('i', 'fa-solid fa-chevron-down eg-cat-chev'); ch.setAttribute('aria-hidden', 'true');
+            sm.appendChild(ch);
+            det.appendChild(sm);
+            var body = el('div', 'eg-cat-body');
+            if (it.why) body.appendChild(el('p', 'eg-card-why', '추천 사유: ' + it.why));
+            var ds = linkDesc(it.id);
+            if (ds) body.appendChild(el('p', 'eg-card-d', ds));
+            var cb = calBadgeEl(it.id);
+            if (cb) body.appendChild(cb);
+            var go = linkEl(it.id, 'eg-card-go', '바로 가기');
+            var gi = el('i', isExtLink(it.id) ? 'fa-solid fa-arrow-up-right-from-square' : 'fa-solid fa-arrow-right');
+            gi.setAttribute('aria-hidden', 'true');
+            go.appendChild(document.createTextNode(' '));
+            go.appendChild(gi);
+            body.appendChild(go);
+            det.appendChild(body);
+            li.appendChild(det);
+            ol.appendChild(li);
         });
+        v.appendChild(ol);
+        if (d.extra.length) {
+            var fx = el('details', 'eg-fold eg-cat-extra');
+            var fs = el('summary');
+            fs.appendChild(el('strong', 'eg-fold-title', '이 분야 관련 기관·포털 ' + d.extra.length + '곳 더 보기'));
+            fx.appendChild(fs);
+            var ul = el('ul', 'eg-more-list');
+            d.extra.forEach(function (it) {
+                var x = el('li');
+                var aEl = linkEl(it.id, 'eg-more-link');
+                if (isExtLink(it.id)) {
+                    var ic = el('i', 'fa-solid fa-arrow-up-right-from-square pf-ext');
+                    ic.setAttribute('aria-hidden', 'true');
+                    aEl.appendChild(document.createTextNode(' '));
+                    aEl.appendChild(ic);
+                }
+                x.appendChild(aEl);
+                var dt = linkDesc(it.id);
+                if (dt) x.appendChild(el('span', 'eg-prog-d', dt));
+                ul.appendChild(x);
+            });
+            var fb = el('div', 'eg-fold-body');
+            fb.appendChild(ul);
+            fx.appendChild(fb);
+            v.appendChild(fx);
+        }
+        var foot = el('div', 'eg-cat-foot');
+        var cs = el('a', 'btn btn-primary eg-cat-consult', '이 분야 상담받기');
+        cs.href = 'index.html#contact';
+        cs.dataset.egCatConsult = k;
+        foot.appendChild(cs);
+        var back2 = el('button', 'btn btn-outline eg-cat-back2', '결과로 돌아가기');
+        back2.type = 'button';
+        back2.dataset.egCatBack = '1';
+        foot.appendChild(back2);
+        v.appendChild(foot);
+    }
+    function openCat(k, push) {
+        if (!catData || !catData[k] || vRes.hidden) return;
+        if (!catOpen) catReturnY = window.pageYOffset;
+        renderCatView(k);
+        catOpen = k;
+        $('egCatView').hidden = false;
+        vRes.classList.add('is-cat');
+        if (push) hPush('cat', { cat: k });
+        scrollToApp(true);
+        var h = $('egCatView').querySelector('.eg-cat-h');
+        if (h) try { h.focus({ preventScroll: true }); } catch (e) {}
+        ga('guide_link_click', { target: 'cat:' + k });
+    }
+    function closeCat(noScroll) {
+        if (!catOpen) return;
+        catOpen = '';
+        var v = $('egCatView');
+        if (v) { v.hidden = true; v.textContent = ''; }
+        vRes.classList.remove('is-cat');
+        if (!noScroll) window.scrollTo(0, catReturnY);
+    }
+    function catBack() {
+        var s = hs();
+        if (s && s.eg === 'cat' && s.rid === rid) { history.back(); return; }
+        closeCat();
     }
     function linkEl(id, cls, text) {
         var x = el('a', cls, text || linkTitle(id));
@@ -2759,6 +2923,7 @@
     }
 
     function renderResult(fromHistory, restoring) {
+        closeCat(true);
         show(vRes);
         nowSet({ a: a, saved: saved, fromHistory: !!fromHistory });
         var rec = recommend();
@@ -3156,7 +3321,7 @@
             sessionStorage.setItem(HAND_KEY, lastSummary);
             if (lastReport) sessionStorage.setItem(REPORT_KEY, JSON.stringify(lastReport));
         } catch (err) {}
-        if (link.id !== 'egToForm') ga('guide_to_contact', { method: 'form', link_area: link.closest('nav') ? 'menu' : 'page_cta' });
+        if (link.id !== 'egToForm' && !link.dataset.egCatConsult) ga('guide_to_contact', { method: 'form', link_area: link.closest('nav') ? 'menu' : 'page_cta' });
     }, true);
     $('egToKakao').addEventListener('click', function () {
         copyText(lastSummary, function (ok) {
@@ -3236,6 +3401,15 @@
         scrollToApp();
     });
     root.addEventListener('click', function (e) {
+        var cbtn = e.target.closest && e.target.closest('button[data-eg-cat]');
+        if (cbtn) { openCat(cbtn.dataset.egCat, true); return; }
+        if (e.target.closest && e.target.closest('[data-eg-cat-back]')) { catBack(); return; }
+        var cc = e.target.closest && e.target.closest('a[data-eg-cat-consult]');
+        if (cc) {
+            // 문서 캡처 단계에서 넣은 결과 요약 끝에 관심 분야를 덧붙인다
+            try { if (lastSummary) sessionStorage.setItem(HAND_KEY, lastSummary + '\n관심 분야: ' + svcName(cc.dataset.egCatConsult) + '(분야별 보기에서 상담 신청)'); } catch (err) {}
+            ga('guide_to_contact', { method: 'form', link_area: 'category_' + cc.dataset.egCatConsult });
+        }
         var x = e.target.closest && e.target.closest('[data-eg-link]');
         if (x) ga('guide_link_click', { target: x.dataset.egLink });
     });
