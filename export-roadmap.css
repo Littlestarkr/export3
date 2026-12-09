@@ -311,3 +311,18 @@
     .rm-must-h span { background: #fff; color: #000; border: 1px solid #000; }
     .rm-must li::before { content: "☐"; color: #000; }
 }
+
+/* 전문기관 연결표 (2026-12-09) */
+.rm-ask {
+    margin-top: 36px;
+    padding: 22px 22px 14px;
+    background: #fff;
+    border: 1px solid #e6e1d4;
+    border-radius: 14px;
+}
+.rm-ask h4 { margin: 0 0 4px; font-size: 1.15rem; color: var(--primary-color); }
+.rm-ask h4 i { color: var(--secondary-color); margin-right: 6px; }
+.rm-ask .pf-table td, .rm-ask .pf-table th { word-break: keep-all; }
+@media (min-width: 769px) { #ask-expert { scroll-margin-top: 90px; } }
+@media (max-width: 768px) { .rm-ask { padding: 18px 14px 10px; } }
+@media print { .rm-ask { break-inside: avoid; page-break-inside: avoid; } }
