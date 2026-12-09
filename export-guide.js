@@ -1036,8 +1036,8 @@
         var rmPin = ctx.regionMatch;
         if (has2('smallbiz') || has2('small')) {
             var wSmb = has2('smallbiz')
-                ? '소상공인을 위한 핵심 첫수출 6단계 실전 전략이라서(필수 추천)'
-                : '소기업의 첫 수출 준비에 꼭 맞는 6단계 실전 전략이라서(필수 추천)';
+                ? '소상공인을 위한 첫수출 전략과 기관별 지원사업(6가지)을 먼저 보도록(필수 추천)'
+                : '소기업의 첫 수출에 맞는 전략과 기관별 지원사업(6가지)을 먼저 보도록(필수 추천)';
             add('smb-strategy', 12, wSmb);
             priMap['smb-strategy'] = 1;
             featuredMap['smb-strategy'] = true;
@@ -1085,8 +1085,9 @@
         if (M.links['roadmap-must'] && M.roadmap) {
             var rmStage = M.roadmap.stage[a.q1] || 1;
             if (a.q1 === 's0' && M.roadmap.s0Deal[a.q1b]) rmStage = M.roadmap.s0Deal[a.q1b];
-            add('roadmap-must', 12, '수출 전 과정을 5단계로 보고 단계마다 꼭 챙길 것부터 확인하도록(우선 추천 · 지금은 ' +
-                rmStage + '단계 ' + M.roadmap.names[rmStage] + '부터)');
+            add('roadmap-must', 12, '준비부터 대금 회수까지 업무 순서를 5단계로 보고 단계마다 꼭 챙길 것을 점검하도록(우선 추천 · 지금은 ' +
+                rmStage + '단계 ' + M.roadmap.names[rmStage] + '부터' +
+                (featuredMap['smb-strategy'] ? ' · 첫수출 전략은 전략·지원사업, 이 로드맵은 업무 순서 점검용' : '') + ')');
             priMap['roadmap-must'] = 1;
             var rmAt = 0;
             pinned.forEach(function (id, i) { if (featuredMap[id]) rmAt = i + 1; });
