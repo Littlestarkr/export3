@@ -1887,6 +1887,24 @@
         scA.dataset.egLink = 'roadmap-selfcheck';
         sc.appendChild(scA);
         box.appendChild(sc);
+        // 90일 수출 실행계획(export-plan.html, 2026-12-10 작가님): 이 답으로 계획을 만든다.
+        // 수출실적 10만 달러 이상(s4~s6)은 원할 때만 만들도록 작게 보여 준다(작가님: '선택').
+        var pl = el('span', 'eg-roadmap-plan' + (/^s[456]$/.test(a.q1) ? ' is-optional' : ''));
+        pl.appendChild(document.createTextNode(/^s[456]$/.test(a.q1)
+            ? '필요하시면 이 답으로 90일 할 일 목록을 만들 수 있습니다(선택). '
+            : '이 답으로 1~30일·31~60일·61~90일 할 일을 정리해 체크하고, 오주현 경영지도사와 함께 관리할 수 있습니다. '));
+        var plA = el('a', /^s[456]$/.test(a.q1) ? 'eg-more-link' : 'btn btn-primary eg-plan-btn', '90일 수출 실행계획 만들기');
+        plA.href = 'export-plan.html';
+        plA.dataset.egLink = 'export-plan';
+        plA.addEventListener('click', function () {
+            try {
+                var keep = {};
+                ['q1', 'q1b', 'q1c', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'sc'].forEach(function (k) { if (a[k] != null) keep[k] = a[k]; });
+                sessionStorage.setItem('xpFromGuide', JSON.stringify({ a: keep, sum: (lastSummary || '').split('\n')[0].slice(0, 300) }));
+            } catch (e) {}
+        });
+        pl.appendChild(plA);
+        box.appendChild(pl);
         return { text: rmText, url: absUrl(R.url + '#step' + main) };
     }
 

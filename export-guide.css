@@ -496,6 +496,10 @@
 .eg-roadmap > i { color: #8a6a1f; }
 .eg-roadmap-main { font-weight: 700; color: var(--primary-color, #0d1e38); text-decoration: underline; text-decoration-color: var(--secondary-color, #c5a059); text-underline-offset: 3px; }
 .eg-roadmap-rel { color: #555; }
+.eg-roadmap-plan { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #e8d49c; color: #3d3320; }
+.eg-roadmap-plan.is-optional { display: block; }
+.eg-roadmap-plan .eg-plan-btn { padding: 6px 14px; font-size: 0.9rem; }
+@media print { .eg-roadmap-plan { display: none; } }
 .eg-roadmap-sc { display: block; margin-top: 6px; padding-top: 6px; border-top: 1px dashed #e8d49c; color: #3d3320; }
 .eg-start-roadmap { margin: 4px 0 14px; }
 .eg-start-roadmap i { color: #8a6a1f; }

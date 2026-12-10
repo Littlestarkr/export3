@@ -35,6 +35,15 @@
  *   열: 저장시각 / 아직_개수 / 아직_항목 / 응답(1~10번, 예/아직) / 상태(1분에 30건 넘게 몰리면 검토대기)
  *   보유 기간 3년(수출 가이드 응답과 같음).
  *
+ * [90일 수출 실행계획] (2026-12-10 추가, 같은 웹 앱 주소·같은 시트의 'Plans' 탭, 자동 생성)
+ *   export-plan.js 가 방문자가 '컨설턴트와 함께 관리(시트 저장)'에 동의(선택, 기본 꺼짐)하고 비밀번호를 정했을 때만
+ *   action=plan_save 로 계획을 저장하고, action=plan_load 로 계획번호+비밀번호로 다시 연다. 기업명·이름·연락처 칸은 없다.
+ *   열: 계획번호 / 만든시각 / 마지막수정 / 계획별칭 / 가이드요약 / 진행률 / 완료·전체 / 다음목표일 / 미완료과제 / 고객메모 /
+ *       컨설턴트메모(작가님이 시트에 직접 적는 칸, 고객 화면에 읽기 전용으로 보인다. 스크립트는 이 칸을 덮어쓰지 않는다) /
+ *       데이터(계획 전체 JSON) / 비밀번호해시 / 동의 / 상태
+ *   비밀번호는 해시만 저장한다(소금값은 스크립트 속성 XP_SALT, 처음 저장할 때 자동 생성). 비밀번호를 연속으로 틀리면 10분 동안 막는다.
+ *   보유 기간 3년(마지막 수정 기준). 계획번호로 삭제를 요청하면 행을 지운다.
+ *
  * [홈 상담 신청] (2026-11-30 추가, 옛 상담 전용 스크립트·시트를 대신한다. 같은 시트의 'Consultations' 탭, 자동 생성)
  *   홈 상담 양식(script.js)이 action=consult 로 보낸다. 수출 가이드의 '상담 신청하기'도 같은 홈 양식을 거친다.
  *   열: 접수시각 / 기업명 / 성함 / 연락처 / 이메일 / 상담요청내용 / 동의 / 메일발송
@@ -893,6 +902,8 @@ function doPost(e) {
     if (len > 400) return json_({ result: 'error', message: 'too long' });
     return saveSearch_(p);
   }
+  if (p.action === 'plan_save') return savePlan_(p);       // 90일 수출 실행계획 저장 (2026-12-10)
+  if (p.action === 'plan_load') return loadPlan_(p);       // 90일 수출 실행계획 불러오기 (2026-12-10)
   if (p.action === 'selfcheck') {                           // 로드맵 1단계 수출 역량 진단 체크 (2026-12-10)
     if (String(p.sc || '').length > 20) return json_({ result: 'error', message: 'too long' });
     return saveSelfCheck_(p);
@@ -958,4 +969,131 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+
+/* ---------- 90일 수출 실행계획 (export-plan.html, 2026-12-10) ---------- */
+var PLAN_SHEET = 'Plans';
+var PLAN_HEAD = ['계획번호', '만든시각', '마지막수정', '계획별칭', '가이드요약', '진행률', '완료·전체', '다음목표일', '미완료과제', '고객메모', '컨설턴트메모', '데이터', '비밀번호해시', '동의', '상태'];
+var PC = { no: 1, created: 2, updated: 3, alias: 4, sum: 5, prog: 6, done: 7, due: 8, open: 9, memo: 10, cmemo: 11, data: 12, pw: 13, agree: 14, status: 15 };
+var PLAN_MAX_DATA = 30000;
+var PLAN_BURST = 30;
+
+function planSheet_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(PLAN_SHEET);
+  if (!sh) {
+    sh = ss.insertSheet(PLAN_SHEET);
+    sh.appendRow(PLAN_HEAD);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function planSalt_() {
+  var props = PropertiesService.getScriptProperties();
+  var s = props.getProperty('XP_SALT');
+  if (!s) {
+    s = Utilities.getUuid() + Utilities.getUuid();
+    props.setProperty('XP_SALT', s);
+  }
+  return s;
+}
+
+function planHex_(str) {
+  var bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, str, Utilities.Charset.UTF_8);
+  return bytes.map(function (b) { return ('0' + ((b + 256) % 256).toString(16)).slice(-2); }).join('');
+}
+function planPwHash_(no, pw) { return planHex_(planSalt_() + '|pw|' + no + '|' + pw); }
+function planToken_(no, pwHash) { return planHex_(planSalt_() + '|tok|' + no + '|' + pwHash); }
+
+function planNewNo_(sh) {
+  var tz = Session.getScriptTimeZone() || 'Asia/Seoul';
+  var ymd = Utilities.formatDate(new Date(), tz, 'yyMMdd');
+  var abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  for (var i = 0; i < 20; i++) {
+    var r = '';
+    for (var j = 0; j < 4; j++) r += abc.charAt(Math.floor(Math.random() * abc.length));
+    var no = 'XP-' + ymd + '-' + r;
+    if (!findRow_(sh, no)) return no;
+  }
+  return '';
+}
+
+// 한 줄 칸(글자 수 제한, 수식 방지)
+function planText_(v, max) {
+  var t = String(v || '').replace(/[\r\t\u0000-\u001f]/g, ' ').replace(/[ ]+/g, ' ').trim().slice(0, max);
+  if (/^[=+\-@]/.test(t)) t = "'" + t;
+  return t;
+}
+
+// 비밀번호를 연속으로 틀리면 10분 동안 그 계획번호를 막는다
+function planFailKey_(no) { return 'xpfail_' + no; }
+function planBlocked_(no) { return Number(CacheService.getScriptCache().get(planFailKey_(no)) || 0) >= 5; }
+function planFail_(no) {
+  var c = CacheService.getScriptCache();
+  c.put(planFailKey_(no), String(Number(c.get(planFailKey_(no)) || 0) + 1), 600);
+}
+
+function savePlan_(p) {
+  var data = String(p.data || '');
+  if (!data || data.length > PLAN_MAX_DATA) return json_({ result: 'error', message: 'bad data' });
+  try { var o = JSON.parse(data); if (!o || o.v !== 1 || !Array.isArray(o.tasks)) throw new Error('x'); }
+  catch (err) { return json_({ result: 'error', message: 'bad data' }); }
+  if (p.agree !== 'Y') return json_({ result: 'error', message: 'no consent' });
+  var no = String(p.no || '');
+  var pw = String(p.pw || '');
+  var tok = String(p.tok || '');
+  if (no && !/^XP-\d{6}-[A-Z0-9]{4}$/.test(no)) return json_({ result: 'error', message: 'bad no' });
+  if (!no && (pw.length < 4 || pw.length > 30)) return json_({ result: 'error', message: 'bad pw' });
+
+  var lock = LockService.getScriptLock();
+  try { lock.waitLock(10000); } catch (err) { return json_({ result: 'error', message: 'busy' }); }
+  try {
+    var sh = planSheet_();
+    var tz = Session.getScriptTimeZone() || 'Asia/Seoul';
+    var now = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd HH:mm:ss');
+    var vals = [
+      planText_(p.alias, 40), planText_(p.sum, 300), planText_(p.prog, 10), planText_(p.done, 20),
+      planText_(p.due, 10), planText_(p.open, 1500), String(p.memo || '').slice(0, 3000).replace(/^([=+\-@])/, "'$1")
+    ];
+    if (!no) {
+      var cache = CacheService.getScriptCache();
+      var n = Number(cache.get('xp_burst') || 0) + 1;
+      cache.put('xp_burst', String(n), 60);
+      no = planNewNo_(sh);
+      if (!no) return json_({ result: 'error', message: 'busy' });
+      var h = planPwHash_(no, pw);
+      sh.appendRow([no, now, now, vals[0], vals[1], vals[2], vals[3], vals[4], vals[5], vals[6], '', data, h, 'Y', n > PLAN_BURST ? '검토대기' : '정상']);
+      return json_({ result: 'success', no: no, tok: planToken_(no, h), cm: '' });
+    }
+    if (planBlocked_(no)) return json_({ result: 'error', message: 'blocked' });
+    var row = findRow_(sh, no);
+    if (!row) return json_({ result: 'error', message: 'not found' });
+    var cur = sh.getRange(row, 1, 1, PLAN_HEAD.length).getValues()[0];
+    var hash = String(cur[PC.pw - 1] || '');
+    if (!tok || tok !== planToken_(no, hash)) { planFail_(no); return json_({ result: 'error', message: 'denied' }); }
+    sh.getRange(row, PC.updated, 1, 1).setValue(now);
+    sh.getRange(row, PC.alias, 1, 7).setValues([vals]);
+    sh.getRange(row, PC.data, 1, 1).setValue(data);
+    return json_({ result: 'success', no: no, tok: tok, cm: String(cur[PC.cmemo - 1] || '') });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function loadPlan_(p) {
+  var no = String(p.no || '').trim().toUpperCase();
+  var pw = String(p.pw || '');
+  var tok = String(p.tok || '');
+  if (!/^XP-\d{6}-[A-Z0-9]{4}$/.test(no)) return json_({ result: 'error', message: 'bad no' });
+  if (planBlocked_(no)) return json_({ result: 'error', message: 'blocked' });
+  var sh = planSheet_();
+  var row = findRow_(sh, no);
+  if (!row) { planFail_(no); return json_({ result: 'error', message: 'denied' }); }
+  var cur = sh.getRange(row, 1, 1, PLAN_HEAD.length).getValues()[0];
+  var hash = String(cur[PC.pw - 1] || '');
+  var ok = (pw && planPwHash_(no, pw) === hash) || (tok && tok === planToken_(no, hash));
+  if (!ok) { planFail_(no); return json_({ result: 'error', message: 'denied' }); }
+  return json_({ result: 'success', no: no, tok: planToken_(no, hash), data: String(cur[PC.data - 1] || ''), cm: String(cur[PC.cmemo - 1] || '') });
 }

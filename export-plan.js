@@ -1,0 +1,593 @@
+// 90일 수출 실행계획 (export-plan.html, 2026-12-10 작가님)
+// - 수출 가이드 결과의 '90일 수출 실행계획 만들기'가 sessionStorage 'xpFromGuide'(답·요약)를 넘기면, export-plan-map.js 규칙으로 과제를 만든다.
+// - 계획은 이 기기 localStorage 'xpPlan'에 늘 저장한다. 방문자가 동의(선택, 기본 꺼짐)하고 비밀번호를 정하면
+//   수출 가이드와 같은 웹 앱(action=plan_save / plan_load)으로 시트 'Plans' 탭에도 저장한다(계획번호 XP-YYMMDD-XXXX).
+// - 오주현 경영지도사 메모는 시트 '컨설턴트메모' 칸(계획당 한 칸)을 작가님이 직접 적고, 이 화면에는 읽기 전용으로 보인다.
+// - 화면은 textContent 로만 그리고, 링크는 사이트 안 주소와 https 주소만 쓴다.
+// GA: plan_create(st·tasks), plan_check(state), plan_sheet_save(kind), plan_to_contact, plan_export(type). 과제 내용·메모는 보내지 않는다.
+(function () {
+    'use strict';
+    var X = window.XP_MAP, M = window.EG_MAP;
+    if (!X) return;
+    var SAVE_URL = 'https://script.google.com/macros/s/AKfycbw4X0zifJC896j7imvZxbblBC1wA-M0m3ZjB_G2I7MRQQ3yRS-TQdRFTzfnXnhKCtuxAA/exec';
+    var KEY = 'xpPlan', FROM = 'xpFromGuide';
+    var MAX_CUSTOM = 5;
+    var plan = null;
+    var saveTimer = null;
+
+    function $(id) { return document.getElementById(id); }
+    function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+    }
+    function arr(v) { return Array.isArray(v) ? v : (v ? [v] : []); }
+    function ga(name, params) { if (typeof gtag === 'function') gtag('event', name, params || {}); }
+    function pad(n) { return ('0' + n).slice(-2); }
+    function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+    function today() { return ymd(new Date()); }
+    function parseDay(s) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+        return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+    }
+    function dayNo() {
+        var s = parseDay(plan.start);
+        if (!s) return 1;
+        var t = parseDay(today());
+        return Math.floor((t - s) / 86400000) + 1;
+    }
+    function safeHref(u) {
+        u = String(u || '');
+        if (/^https:\/\//.test(u)) return u;
+        if (/^[a-z0-9-]+\.html([?#].*)?$/i.test(u)) return u;
+        return '';
+    }
+
+    /* ---------- 과제 만들기 ---------- */
+    function frameKey(a) {
+        if (a.q1 === 's0' && (a.q1b === 'nego' || a.q1b === 'order')) return 's0d';
+        return X.frame[a.q1] ? a.q1 : 's0';
+    }
+    function build(a) {
+        var key = frameKey(a), frame = X.frame[key];
+        var forms = arr(a.q4), pays = arr(a.q7), sizes = arr(a.q2), items = arr(a.q3), iss = arr(a.q6);
+        var stageWin = {};
+        frame.forEach(function (ss, w) { ss.forEach(function (s) { if (stageWin[s] == null) stageWin[s] = w; }); });
+        var list = {};   // id → { w, f: [사유] , top }
+        function add(id, w, why, top) {
+            if (!X.tasks[id]) return;
+            var cur = list[id];
+            if (!cur) cur = list[id] = { w: w, f: [], top: !!top };
+            else { cur.w = Math.min(cur.w, w); if (top) cur.top = true; }
+            if (why && cur.f.indexOf(why) < 0) cur.f.push(why);
+        }
+        function winOf(id) {
+            var s = X.tasks[id].s;
+            if (stageWin[s] != null) return stageWin[s];
+            var best = 0;
+            frame.forEach(function (ss, w) { ss.forEach(function (x) { if (x < s) best = Math.max(best, w); }); });
+            return best;
+        }
+        // 1) 실적 구간별 뼈대
+        Object.keys(X.tasks).forEach(function (id) {
+            if (X.condOnly.indexOf(id) >= 0) return;
+            var s = X.tasks[id].s, w = stageWin[s];
+            if (w == null) return;
+            if (key === 's0d' && s === 3 && X.s0dStage3.indexOf(id) < 0) return;
+            if (id === 'insure') return;   // 아래 결제 조건으로 따로 정한다
+            add(id, w);
+        });
+        // 2) 거래 형태
+        var hasB2c = forms.indexOf('b2c') >= 0;
+        var hasB2b = forms.indexOf('b2b') >= 0 || forms.indexOf('relay') >= 0 || forms.indexOf('other') >= 0;
+        var exportForms = forms.filter(function (f) { return f !== 'local' && f !== 'import'; });
+        if (hasB2c) {
+            var bw = stageWin[4] != null ? stageWin[4] : winOf('platform');
+            add('platform', bw, '거래 형태: B2C 온라인 판매');
+            add('mall', bw, '거래 형태: B2C 온라인 판매');
+            add('perf', bw, '거래 형태: B2C 온라인 판매');
+            if (!hasB2b) ['target', 'b2b', 'sample', 'exhibit', 'mail', 'verify'].forEach(function (id) { delete list[id]; });
+        }
+        if (forms.indexOf('local') >= 0) add('local', 1, '거래 형태: 로컬 수출');
+        if (forms.indexOf('import') >= 0) add('importins', 0, '거래 형태: 수입');
+        if (forms.length && !exportForms.length) {
+            // 로컬 수출·수입만 고른 경우: 해외 바이어 발굴 과제는 뺀다
+            ['target', 'b2b', 'sample', 'exhibit', 'mail', 'verify'].forEach(function (id) { delete list[id]; });
+        }
+        // 3) 결제 방식: 선수금·신용장 외 결제(외상·추심·기타·아직 모름)가 있거나, 실적 없음 + 계약·협상 중이면 무역보험 확인(작가님 2026-12-10)
+        var unpaid = exportForms.length > 0 && pays.some(function (p) { return p === 'collection' || p === 'deferred' || p === 'other' || p === 'unknown'; });
+        if (key === 's0d') add('insure', 0, '수출계약을 준비 중이라 선적 전에 확인');
+        else if (unpaid) add('insure', stageWin[5] != null ? stageWin[5] : (stageWin[6] != null ? stageWin[6] : 2), '결제 방식: 선수금·신용장 외 결제');
+        else if (stageWin[6] != null && exportForms.length) add('insure', stageWin[6]);
+        // 4) 회사 규모
+        if (sizes.indexOf('smallbiz') >= 0 || sizes.indexOf('small') >= 0) add('smb', 0, '소상공인·소기업', true);
+        // 5) 1단계 역량 진단
+        if (!Array.isArray(a.sc)) add('sc', 0, '역량 진단을 아직 하지 않음', true);
+        else a.sc.forEach(function (n) { var id = X.scTask[n]; if (id) add(id, 0, '역량 진단 ‘아직’'); });
+        // 6) 어려운 점(Q6)
+        iss.forEach(function (k) {
+            var id = X.issueTask[k];
+            if (!id) return;
+            if (k === 'indirect' && forms.indexOf('local') < 0) { add('local', 1, '고른 어려움'); return; }
+            add(id, k === 'overdue' ? 0 : (list[id] ? list[id].w : winOf(id)), '고른 어려움', k === 'overdue');
+        });
+        // 7) 과제 수 줄이기(작가님: 15개 정도). 사유가 없는 p2 과제부터 뒤 구간에서 뺀다
+        var order = Object.keys(X.tasks);
+        // 과제가 가장 많은 구간에서, 그 구간의 뒤쪽 p2 과제부터 뺀다
+        while (Object.keys(list).length > X.target) {
+            var perW = [0, 0, 0];
+            Object.keys(list).forEach(function (id) { perW[list[id].w]++; });
+            var cand = Object.keys(list).filter(function (id) { return X.tasks[id].p === 2 && !list[id].f.length && !list[id].top; });
+            if (!cand.length) break;
+            cand.sort(function (x, y) { return (perW[list[y].w] - perW[list[x].w]) || (order.indexOf(y) - order.indexOf(x)); });
+            delete list[cand[0]];
+        }
+        // 정렬: 구간 → 맨 앞 고정 → 단계 → 목록 순서
+        return Object.keys(list).map(function (id) { return { id: id, w: list[id].w, f: list[id].f, top: list[id].top }; })
+            .sort(function (x, y) {
+                return (x.w - y.w) || ((y.top ? 1 : 0) - (x.top ? 1 : 0)) || (X.tasks[x.id].s - X.tasks[y.id].s) || (order.indexOf(x.id) - order.indexOf(y.id));
+            });
+    }
+    function taskLinks(id) {
+        var t = X.tasks[id], links = (t.l || []).slice();
+        var a = plan.a || {};
+        if (id === 'cert') arr(a.q3).forEach(function (it) { (X.itemCert[it] || []).forEach(function (l) { links.push(l); }); });
+        if (id === 'market' && M && M.links) {
+            var mk = arr(a.q5).filter(function (m) { return m !== 'undecided'; });
+            if (mk.length) ['tribig-mkt', 'dream-nation'].forEach(function (k) { if (M.links[k]) links.push([M.links[k].t, M.links[k].u]); });
+        }
+        var seen = {};
+        return links.filter(function (l) { if (seen[l[1]]) return false; seen[l[1]] = 1; return true; });
+    }
+
+    /* ---------- 저장 ---------- */
+    function store() { try { localStorage.setItem(KEY, JSON.stringify(plan)); } catch (e) {} }
+    function load() {
+        try {
+            var o = JSON.parse(localStorage.getItem(KEY) || 'null');
+            return valid(o) ? o : null;
+        } catch (e) { return null; }
+    }
+    function valid(o) {
+        return !!(o && o.v === 1 && Array.isArray(o.tasks) && o.tasks.every(function (t) {
+            return t && typeof t.id === 'string' && (X.tasks[t.id] || /^c\d$/.test(t.id)) && t.w >= 0 && t.w <= 2;
+        }));
+    }
+    function clean(o) {
+        // 불러온 계획(JSON·시트)의 값을 길이·형식에 맞게 다듬는다
+        var st = {};
+        Object.keys(o.st || {}).forEach(function (id) {
+            var s = o.st[id] || {};
+            st[String(id).slice(0, 12)] = {
+                s: s.s === 'done' || s.s === 'na' ? s.s : '',
+                d: parseDay(s.d) ? s.d : '',
+                due: parseDay(s.due) ? s.due : '',
+                m: String(s.m || '').slice(0, 100)
+            };
+        });
+        return {
+            v: 1,
+            created: String(o.created || today()).slice(0, 10),
+            start: parseDay(o.start) ? o.start : today(),
+            alias: String(o.alias || '').slice(0, 40),
+            a: o.a && typeof o.a === 'object' ? o.a : {},
+            sum: String(o.sum || '').slice(0, 300),
+            tasks: o.tasks.map(function (t) { return { id: t.id, w: t.w, f: arr(t.f).map(String).slice(0, 4), top: !!t.top }; }),
+            custom: arr(o.custom).slice(0, MAX_CUSTOM).map(function (c) { return { id: String(c.id).slice(0, 3), t: String(c.t || '').slice(0, 60), w: c.w >= 0 && c.w <= 2 ? c.w : 0 }; }),
+            st: st,
+            sheet: o.sheet && /^XP-\d{6}-[A-Z0-9]{4}$/.test(o.sheet.no || '') ? { no: o.sheet.no, tok: String(o.sheet.tok || '').slice(0, 80) } : null,
+            cm: String(o.cm || '').slice(0, 2000)
+        };
+    }
+
+    /* ---------- 수출 가이드에서 넘어옴 ---------- */
+    function fromGuide() {
+        var h = null;
+        try { h = JSON.parse(sessionStorage.getItem(FROM) || 'null'); sessionStorage.removeItem(FROM); } catch (e) {}
+        if (!h || !h.a || typeof h.a !== 'object') return false;
+        var tasks = build(h.a);
+        if (plan) {
+            // 답이 바뀌어 다시 만들 때 체크·메모·목표일·직접 추가 과제·시트 연결은 남긴다(PRD)
+            plan.a = h.a;
+            plan.sum = String(h.sum || '').slice(0, 300);
+            plan.tasks = tasks;
+            $('xpRebuilt').textContent = '수출 가이드 답으로 과제를 다시 만들었습니다. 이미 체크한 과제와 메모는 그대로 두었습니다.';
+            $('xpRebuilt').hidden = false;
+        } else {
+            plan = { v: 1, created: today(), start: today(), alias: '', a: h.a, sum: String(h.sum || '').slice(0, 300), tasks: tasks, custom: [], st: {}, sheet: null, cm: '' };
+        }
+        ga('plan_create', { st: h.a.q1 || '', tasks: tasks.length });
+        store();
+        return true;
+    }
+
+    /* ---------- 그리기 ---------- */
+    function allTasks() {
+        var out = plan.tasks.map(function (t) { return { id: t.id, w: t.w, f: t.f, t: X.tasks[t.id].t, s: X.tasks[t.id].s }; });
+        plan.custom.forEach(function (c) { out.push({ id: c.id, w: c.w, f: [], t: c.t, s: 0, custom: true }); });
+        return out;
+    }
+    function stOf(id) { return plan.st[id] || (plan.st[id] = { s: '', d: '', due: '', m: '' }); }
+    function counts(list) {
+        var n = 0, done = 0;
+        list.forEach(function (t) { var s = (plan.st[t.id] || {}).s; if (s === 'na') return; n++; if (s === 'done') done++; });
+        return { n: n, done: done, pct: n ? Math.round(done * 100 / n) : 0 };
+    }
+    function basisText() {
+        var a = plan.a || {}, parts = [];
+        if (M) {
+            var st = (M.stages || []).filter(function (x) { return x.v === a.q1; })[0];
+            if (st) parts.push(a.q1 === 's0' ? '수출실적 없음' : '수출실적 ' + st.short);
+            if (a.q1 === 's0' && M.short && M.short.q1b[a.q1b]) parts.push(M.short.q1b[a.q1b]);
+            var q = function (id) { return (M.questions || []).filter(function (x) { return x.id === id; })[0]; };
+            ['q3', 'q4', 'q5', 'q7'].forEach(function (id) {
+                var Q = q(id); if (!Q) return;
+                var labs = arr(a[id]).map(function (v) { var o = (Q.options || []).filter(function (x) { return x.v === v; })[0]; return o ? o.label : ''; }).filter(Boolean);
+                if (labs.length) parts.push(labs.join('·'));
+            });
+        }
+        var key = frameKey(a), w0 = X.frame[key][0][0];
+        return '이 계획의 근거: ' + (parts.length ? parts.join(' / ') : (plan.sum || '수출 가이드 답')) + ' → 1~30일은 로드맵 ' + w0 + '단계 ' + X.stageNames[w0] + '부터';
+    }
+    function render() {
+        $('xpEmpty').hidden = true;
+        $('xpMain').hidden = false;
+        $('xpLoad').open = false;
+        $('xpAlias').value = plan.alias || '';
+        $('xpStart').value = plan.start;
+        var d = dayNo();
+        $('xpDay').textContent = d < 1 ? '시작 전' : d > X.days ? X.days + '일 지남(' + d + '일째)' : '오늘 ' + d + '일째';
+        $('xpNo').textContent = plan.sheet ? '계획번호 ' + plan.sheet.no + ' · ' : '';
+        $('xpBasis').textContent = basisText();
+        var cm = String(plan.cm || '').trim();
+        $('xpCm').hidden = !cm;
+        $('xpCmText').textContent = cm;
+        var box = $('xpWindows');
+        box.textContent = '';
+        var list = allTasks();
+        var curW = d <= 30 ? 0 : d <= 60 ? 1 : 2;
+        X.windows.forEach(function (W, w) {
+            var mine = list.filter(function (t) { return t.w === w; });
+            var c = counts(mine);
+            var det = el('details', 'xp-win');
+            if (w === curW || window.matchMedia('(min-width: 769px)').matches) det.open = true;
+            var sum = el('summary', 'xp-win-sum');
+            sum.appendChild(el('strong', '', W.from + '~' + W.to + '일'));
+            var stages = [];
+            mine.forEach(function (t) { if (t.s && stages.indexOf(t.s) < 0) stages.push(t.s); });
+            stages.sort();
+            sum.appendChild(el('span', 'xp-win-st', stages.map(function (s) { return s + ' ' + X.stageNames[s]; }).join(' · ')));
+            sum.appendChild(el('span', 'xp-win-cnt', c.done + '/' + c.n));
+            det.appendChild(sum);
+            var ul = el('ul', 'xp-list');
+            mine.forEach(function (t) { ul.appendChild(taskRow(t)); });
+            if (!mine.length) ul.appendChild(el('li', 'xp-none', '이 구간에 넣은 과제가 없습니다.'));
+            det.appendChild(ul);
+            box.appendChild(det);
+        });
+        var all = counts(list);
+        $('xpPct').textContent = all.pct + '%';
+        $('xpCount').textContent = '전체 ' + all.n + '개 중 ' + all.done + '개 완료';
+        $('xpBar').style.width = all.pct + '%';
+        $('xpShareOff').hidden = !!plan.sheet;
+        $('xpShareOn').hidden = !plan.sheet;
+        if (plan.sheet) $('xpShareNo').textContent = plan.sheet.no;
+    }
+    function taskRow(t) {
+        var s = stOf(t.id);
+        var li = el('li', 'xp-task' + (s.s === 'done' ? ' is-done' : '') + (s.s === 'na' ? ' is-na' : ''));
+        var top = el('div', 'xp-task-top');
+        var lab = el('label', 'xp-check');
+        var cb = el('input');
+        cb.type = 'checkbox';
+        cb.checked = s.s === 'done';
+        cb.disabled = s.s === 'na';
+        cb.addEventListener('change', function () {
+            s.s = cb.checked ? 'done' : '';
+            s.d = cb.checked ? today() : '';
+            ga('plan_check', { state: s.s || 'open' });
+            changed();
+        });
+        lab.appendChild(cb);
+        var txt = el('span', 'xp-task-t', t.t);
+        lab.appendChild(txt);
+        top.appendChild(lab);
+        var badges = el('span', 'xp-badges');
+        if (t.s) badges.appendChild(el('span', 'xp-badge', t.s + '단계'));
+        if (t.custom) badges.appendChild(el('span', 'xp-badge is-custom', '직접 추가'));
+        (t.f || []).forEach(function (f) { badges.appendChild(el('span', 'xp-badge is-why', f)); });
+        if (s.s === 'done' && s.d) badges.appendChild(el('span', 'xp-badge is-done', s.d.slice(5).replace('-', '.') + ' 완료'));
+        top.appendChild(badges);
+        li.appendChild(top);
+        if (!t.custom) {
+            var links = el('p', 'xp-links');
+            taskLinks(t.id).forEach(function (l, i) {
+                var href = safeHref(l[1]);
+                if (!href) return;
+                if (links.childNodes.length) links.appendChild(document.createTextNode(' · '));
+                var x = el('a', '', l[0]);
+                x.href = href;
+                if (/^https:/.test(href)) { x.target = '_blank'; x.rel = 'noopener noreferrer'; }
+                x.dataset.xp = 'task-' + t.id;
+                links.appendChild(x);
+            });
+            if (links.childNodes.length) li.appendChild(links);
+        }
+        var row = el('div', 'xp-task-sub');
+        var due = el('input');
+        due.type = 'date';
+        due.value = s.due || '';
+        due.setAttribute('aria-label', '목표일: ' + t.t);
+        due.addEventListener('change', function () { s.due = parseDay(due.value) ? due.value : ''; changed(true); });
+        var dl = el('label', 'xp-due', '목표일 ');
+        dl.appendChild(due);
+        row.appendChild(dl);
+        var memo = el('input', 'xp-memo');
+        memo.type = 'text';
+        memo.maxLength = 100;
+        memo.placeholder = '한 줄 메모(바이어 연락처·금액은 적지 마세요)';
+        memo.value = s.m || '';
+        memo.setAttribute('aria-label', '메모: ' + t.t);
+        memo.addEventListener('change', function () { s.m = memo.value.slice(0, 100); changed(true); });
+        row.appendChild(memo);
+        var na = el('button', 'xp-na', s.s === 'na' ? '해당 없음 취소' : '해당 없음');
+        na.type = 'button';
+        na.addEventListener('click', function () { s.s = s.s === 'na' ? '' : 'na'; s.d = ''; changed(); });
+        row.appendChild(na);
+        if (t.custom) {
+            var del = el('button', 'xp-na', '삭제');
+            del.type = 'button';
+            del.addEventListener('click', function () {
+                plan.custom = plan.custom.filter(function (c) { return c.id !== t.id; });
+                delete plan.st[t.id];
+                changed();
+            });
+            row.appendChild(del);
+        }
+        li.appendChild(row);
+        return li;
+    }
+    function changed(quiet) {
+        store();
+        if (!quiet) render();
+        else {
+            var all = counts(allTasks());
+            $('xpPct').textContent = all.pct + '%';
+        }
+        queueSheet();
+    }
+
+    /* ---------- 요약 글(복사·상담 신청) ---------- */
+    function nextDue() {
+        var open = allTasks().filter(function (t) { var s = plan.st[t.id] || {}; return s.s !== 'done' && s.s !== 'na' && s.due; })
+            .map(function (t) { return plan.st[t.id].due; }).sort();
+        return open[0] || '';
+    }
+    function openTitles() {
+        return allTasks().filter(function (t) { var s = (plan.st[t.id] || {}).s; return s !== 'done' && s !== 'na'; }).map(function (t) { return t.t; });
+    }
+    function summaryText(compact) {
+        var list = allTasks(), all = counts(list), L = [];
+        L.push('[90일 수출 실행계획]' + (plan.alias ? ' ' + plan.alias : '') + (plan.sheet ? ' · 계획번호 ' + plan.sheet.no : ''));
+        L.push('시작일 ' + plan.start + ' · ' + $('xpDay').textContent + ' · 진행률 ' + all.pct + '% (' + all.done + '/' + all.n + ')');
+        L.push(basisText());
+        X.windows.forEach(function (W, w) {
+            var mine = list.filter(function (t) { return t.w === w; });
+            var c = counts(mine);
+            L.push('');
+            L.push('■ ' + W.from + '~' + W.to + '일 (' + c.done + '/' + c.n + ')');
+            mine.forEach(function (t) {
+                var s = plan.st[t.id] || {};
+                var tt = compact && t.t.length > 28 ? t.t.slice(0, 27) + '…' : t.t;
+                L.push((s.s === 'done' ? '[완료] ' : s.s === 'na' ? '[해당 없음] ' : '[ ] ') + tt + (s.due && s.s !== 'done' ? ' (목표 ' + s.due + ')' : '') + (s.m && !compact ? ' — ' + s.m : ''));
+            });
+        });
+        return L.join('\n');
+    }
+    function memoText() {
+        return allTasks().filter(function (t) { return (plan.st[t.id] || {}).m; }).map(function (t) { return t.t.slice(0, 30) + ': ' + plan.st[t.id].m; }).join('\n');
+    }
+
+    /* ---------- 시트 저장 ---------- */
+    function sheetBody() {
+        var all = counts(allTasks());
+        var body = new URLSearchParams();
+        body.set('action', 'plan_save');
+        body.set('agree', 'Y');
+        body.set('website', $('xpHp').value || '');
+        body.set('alias', plan.alias || '');
+        body.set('sum', basisText().replace(/^이 계획의 근거: /, ''));
+        body.set('prog', all.pct + '%');
+        body.set('done', all.done + '/' + all.n);
+        body.set('due', nextDue());
+        body.set('open', openTitles().join(' / ').slice(0, 1500));
+        body.set('memo', memoText().slice(0, 3000));
+        var data = JSON.parse(JSON.stringify(plan));
+        delete data.sheet; delete data.cm;
+        body.set('data', JSON.stringify(data));
+        return body;
+    }
+    function post(body) {
+        return fetch(SAVE_URL, { method: 'POST', body: body }).then(function (r) { return r.json(); });
+    }
+    function queueSheet() {
+        if (!plan.sheet) return;
+        clearTimeout(saveTimer);
+        $('xpSaveState').textContent = '저장 대기 중…';
+        saveTimer = setTimeout(saveSheet, 3000);
+    }
+    function saveSheet() {
+        if (!plan.sheet || $('xpHp').value) return;
+        clearTimeout(saveTimer);
+        var body = sheetBody();
+        body.set('no', plan.sheet.no);
+        body.set('tok', plan.sheet.tok);
+        $('xpSaveState').textContent = '저장하는 중…';
+        post(body).then(function (o) {
+            if (!o || o.result !== 'success') throw new Error(o && o.message || 'fail');
+            plan.cm = String(o.cm || '').slice(0, 2000);
+            store();
+            $('xpSaveState').textContent = '시트에 저장됨 (' + new Date().toTimeString().slice(0, 5) + ')';
+            $('xpCm').hidden = !plan.cm.trim();
+            $('xpCmText').textContent = plan.cm;
+            ga('plan_sheet_save', { kind: 'update' });
+        }).catch(function (e) {
+            $('xpSaveState').textContent = String(e.message) === 'denied'
+                ? '시트 저장 권한이 확인되지 않습니다. 아래 ‘계획번호로 열기’로 다시 열어 주세요.'
+                : '시트에 저장하지 못했습니다. 이 기기에는 저장되어 있습니다.';
+        });
+    }
+    function startSheet() {
+        var msg = $('xpShareMsg');
+        if (!$('xpAgree').checked) { msg.textContent = '시트 저장에 동의해 주세요.'; $('xpAgree').focus(); return; }
+        var pw = $('xpPw').value;
+        if (pw.length < 4) { msg.textContent = '비밀번호를 4자 이상 정해 주세요.'; $('xpPw').focus(); return; }
+        if ($('xpHp').value) return;
+        var body = sheetBody();
+        body.set('pw', pw);
+        msg.textContent = '저장하는 중입니다…';
+        $('xpShareBtn').disabled = true;
+        post(body).then(function (o) {
+            if (!o || o.result !== 'success' || !o.no) throw new Error('fail');
+            plan.sheet = { no: o.no, tok: String(o.tok || '') };
+            plan.cm = String(o.cm || '');
+            store();
+            $('xpPw').value = '';
+            render();
+            $('xpSaveState').textContent = '시트에 저장됨';
+            msg.textContent = '저장했습니다. 계획번호 ' + o.no + '와 비밀번호를 적어 두세요.';
+            ga('plan_sheet_save', { kind: 'create' });
+        }).catch(function () {
+            msg.textContent = '저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요. 계획은 이 기기에 그대로 있습니다.';
+        }).then(function () { $('xpShareBtn').disabled = false; });
+    }
+    function loadSheet() {
+        var msg = $('xpLoadMsg');
+        var no = $('xpLoadNo').value.trim().toUpperCase(), pw = $('xpLoadPw').value;
+        if (!/^XP-\d{6}-[A-Z0-9]{4}$/.test(no)) { msg.textContent = '계획번호를 XP-000000-XXXX 모양으로 넣어 주세요.'; return; }
+        if (!pw) { msg.textContent = '비밀번호를 넣어 주세요.'; return; }
+        if (plan && !(plan.sheet && plan.sheet.no === no) && !window.confirm('이 기기에 있는 계획을 불러온 계획으로 바꿉니다. 지금 계획은 백업을 내려받아 두셨나요?')) return;
+        var body = new URLSearchParams();
+        body.set('action', 'plan_load');
+        body.set('no', no);
+        body.set('pw', pw);
+        msg.textContent = '불러오는 중입니다…';
+        post(body).then(function (o) {
+            if (!o || o.result !== 'success') throw new Error(o && o.message || 'fail');
+            var d = JSON.parse(o.data || 'null');
+            if (!valid(d)) throw new Error('bad');
+            plan = clean(d);
+            plan.sheet = { no: o.no, tok: String(o.tok || '') };
+            plan.cm = String(o.cm || '').slice(0, 2000);
+            store();
+            $('xpLoadPw').value = '';
+            msg.textContent = '';
+            render();
+            $('xpMain').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }).catch(function (e) {
+            var m = String(e.message);
+            msg.textContent = m === 'blocked' ? '비밀번호를 여러 번 틀려 잠시 막혔습니다. 10분 뒤 다시 시도해 주세요.'
+                : m === 'denied' || m === 'bad no' ? '계획번호 또는 비밀번호가 맞지 않습니다.'
+                : '불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.';
+        });
+    }
+
+    /* ---------- 내보내기·상담 ---------- */
+    function toolMsg(t) { $('xpToolMsg').textContent = t; }
+    function copy(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+        return new Promise(function (res, rej) {
+            var ta = el('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy') ? res() : rej(); } catch (e) { rej(e); }
+            document.body.removeChild(ta);
+        });
+    }
+    function bind() {
+        $('xpAlias').addEventListener('change', function () { plan.alias = this.value.slice(0, 40); changed(true); });
+        $('xpStart').addEventListener('change', function () { if (parseDay(this.value)) { plan.start = this.value; changed(); } });
+        $('xpAddBtn').addEventListener('click', function () {
+            var t = $('xpAddText').value.trim();
+            if (!t) return;
+            if (plan.custom.length >= MAX_CUSTOM) { toolMsg('직접 추가한 과제는 5개까지입니다.'); return; }
+            var n = 1;
+            while (plan.custom.some(function (c) { return c.id === 'c' + n; })) n++;
+            plan.custom.push({ id: 'c' + n, t: t.slice(0, 60), w: Number($('xpAddWin').value) || 0 });
+            $('xpAddText').value = '';
+            changed();
+        });
+        $('xpShareBtn').addEventListener('click', startSheet);
+        $('xpSaveNow').addEventListener('click', saveSheet);
+        $('xpLoadBtn').addEventListener('click', loadSheet);
+        $('xpCopy').addEventListener('click', function () {
+            copy(summaryText()).then(function () { toolMsg('계획을 복사했습니다.'); ga('plan_export', { type: 'copy' }); }, function () { toolMsg('복사하지 못했습니다.'); });
+        });
+        $('xpExport').addEventListener('click', function () {
+            var data = JSON.parse(JSON.stringify(plan));
+            if (data.sheet) data.sheet = { no: data.sheet.no };   // 시트 열쇠(tok)는 파일에 넣지 않는다
+            var blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
+            var a = el('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = '90일-수출-실행계획-' + today() + '.json';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+            ga('plan_export', { type: 'json' });
+        });
+        $('xpImport').addEventListener('change', function () {
+            var f = this.files && this.files[0];
+            this.value = '';
+            if (!f || f.size > 100000) { toolMsg('불러올 수 없는 파일입니다.'); return; }
+            f.text().then(function (s) {
+                var o = JSON.parse(s);
+                if (!valid(o)) throw new Error('bad');
+                var keepSheet = plan && plan.sheet && o.sheet && o.sheet.no === plan.sheet.no ? plan.sheet : null;
+                plan = clean(o);
+                plan.sheet = keepSheet;
+                store();
+                render();
+                queueSheet();
+                toolMsg('백업을 불러왔습니다.');
+            }).catch(function () { toolMsg('90일 수출 실행계획 백업 파일이 아닙니다.'); });
+        });
+        $('xpPrint').addEventListener('click', function () {
+            document.querySelectorAll('.xp-win').forEach(function (d) { d.open = true; });
+            ga('plan_export', { type: 'print' });
+            window.print();
+        });
+        $('xpToContact').addEventListener('click', function () {
+            try {
+                sessionStorage.setItem('egHandoff', summaryText(true));
+                sessionStorage.setItem('egHandoffSrc', 'export_plan');
+            } catch (e) {}
+            if (plan.sheet) saveSheet();
+            ga('plan_to_contact');
+        });
+        document.addEventListener('click', function (e) {
+            var a = e.target.closest ? e.target.closest('a[data-xp]') : null;
+            if (a) ga('plan_link_click', { target: a.getAttribute('data-xp') });
+        });
+    }
+
+    /* ---------- 시작 ---------- */
+    plan = load();
+    if (plan) plan = clean(plan);
+    fromGuide();
+    bind();
+    if (plan) {
+        render();
+        if (plan.sheet) {
+            // 작가님이 시트에 새로 적은 메모를 받아 온다(계획 내용은 이 기기 것을 그대로 쓴다)
+            var body = new URLSearchParams();
+            body.set('action', 'plan_load'); body.set('no', plan.sheet.no); body.set('tok', plan.sheet.tok);
+            post(body).then(function (o) {
+                if (!o || o.result !== 'success') return;
+                plan.cm = String(o.cm || '').slice(0, 2000);
+                store();
+                $('xpCm').hidden = !plan.cm.trim();
+                $('xpCmText').textContent = plan.cm;
+            }).catch(function () {});
+        }
+    } else {
+        $('xpEmpty').hidden = false;
+    }
+})();
