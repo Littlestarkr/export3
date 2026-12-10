@@ -289,9 +289,36 @@ function togglePrivacy() {
         var a = e.target.closest && e.target.closest('a[href="#contact"]');
         if (a) setOpen(true, false);
     });
-    if (location.hash === '#contact') setOpen(true, false);
+    // 주소의 #contact 로 들어와 펼친 뒤에는, 다 불러온 다음 주소에서 #contact 만 지운다(2026-12-10 작가님).
+    // 그대로 두면 새로고침·다른 쪽 갔다 뒤로 오기·휴대폰 탭 다시 열기 때마다 양식이 펼쳐져
+    // 그냥 홈을 내려온 사람도 펼친 양식을 보게 된다. 처음 들어올 때의 펼침·이동은 그대로다.
+    function dropHash() {
+        if (location.hash === '#contact' && window.history && history.replaceState) {
+            history.replaceState(history.state, '', location.pathname + location.search);
+        }
+    }
+    if (location.hash === '#contact') {
+        setOpen(true, false);
+        if (document.readyState === 'complete') setTimeout(dropHash, 300);
+        else window.addEventListener('load', function () { setTimeout(dropHash, 300); });
+    }
     window.addEventListener('hashchange', function () {
-        if (location.hash === '#contact') setOpen(true, false);
+        if (location.hash === '#contact') { setOpen(true, false); setTimeout(dropHash, 300); }
+    });
+    // 적던 내용(브라우저가 되살린 값 포함)이 있으면 펼친 채 두고, 없으면 뒤로 와서 되살아난 화면(bfcache)에서도 접는다.
+    function hasInput() {
+        var form = document.getElementById('consultingForm');
+        if (!form) return false;
+        var els = form.querySelectorAll('input[type="text"], input[type="tel"], input[type="email"], textarea');
+        for (var i = 0; i < els.length; i++) {
+            if (els[i].id !== 'website' && els[i].value.trim()) return true;
+        }
+        return false;
+    }
+    window.addEventListener('pageshow', function (e) {
+        if (location.hash === '#contact') return;
+        if (hasInput()) setOpen(true, false);
+        else if (e.persisted) setOpen(false, false);
     });
 })();
 
