@@ -70,6 +70,10 @@
 .xp-consent input { margin-top: 4px; flex: 0 0 auto; }
 .xp-msg { margin: 8px 0 0; font-size: 0.88rem; color: #6b4e12; min-height: 1em; }
 
+/* 본문(흰 바탕)의 테두리 단추: styles.css의 .btn-outline은 히어로(남색 바탕)용 흰 글자라 본문에서 안 보였다(2026-12-10) */
+#xpPlan .btn-outline { background-color: #fff; border: 2px solid #0d1e38; color: #0d1e38; }
+#xpPlan .btn-outline:hover, #xpPlan .btn-outline:focus-visible { background-color: #0d1e38; color: #fff; }
+#xpPlan .btn-outline:disabled { opacity: .5; cursor: not-allowed; }
 .xp-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 .xp-import { position: relative; overflow: hidden; cursor: pointer; }
 .xp-import input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
@@ -93,3 +97,4 @@
     .xp-task { break-inside: avoid; }
     .xp-print-foot { display: block; position: fixed; bottom: 0; left: 0; right: 0; font-size: 9pt; color: #555; text-align: center; }
 }
+.xp-add-cnt { font-weight: 400; color: #5a6475; font-size: .9em; }

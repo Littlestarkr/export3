@@ -13,6 +13,7 @@
     var KEY = 'xpPlan', FROM = 'xpFromGuide';
     var MAX_CUSTOM = 5;
     var plan = null;
+    var winOpen = {}; // 구간별 펼침 상태(다시 그려도 유지)
     var saveTimer = null;
 
     function $(id) { return document.getElementById(id); }
@@ -231,6 +232,9 @@
         return '이 계획의 근거: ' + (parts.length ? parts.join(' / ') : (plan.sum || '수출 가이드 답')) + ' → 1~30일은 로드맵 ' + w0 + '단계 ' + X.stageNames[w0] + '부터';
     }
     function render() {
+        var nc = plan.custom.length;
+        $('xpAddCnt').textContent = '(' + nc + '/' + MAX_CUSTOM + ')';
+        $('xpAddBtn').disabled = nc >= MAX_CUSTOM;
         $('xpEmpty').hidden = true;
         $('xpMain').hidden = false;
         $('xpLoad').open = false;
@@ -251,7 +255,8 @@
             var mine = list.filter(function (t) { return t.w === w; });
             var c = counts(mine);
             var det = el('details', 'xp-win');
-            if (w === curW || window.matchMedia('(min-width: 769px)').matches) det.open = true;
+            det.open = w in winOpen ? winOpen[w] : (w === curW || window.matchMedia('(min-width: 769px)').matches);
+            det.addEventListener('toggle', function () { winOpen[w] = det.open; });
             var sum = el('summary', 'xp-win-sum');
             sum.appendChild(el('strong', '', W.from + '~' + W.to + '일'));
             var stages = [];
@@ -495,6 +500,7 @@
 
     /* ---------- 내보내기·상담 ---------- */
     function toolMsg(t) { $('xpToolMsg').textContent = t; }
+    function addMsg(t) { $('xpAddMsg').textContent = t; }
     function copy(text) {
         if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
         return new Promise(function (res, rej) {
@@ -506,16 +512,22 @@
     function bind() {
         $('xpAlias').addEventListener('change', function () { plan.alias = this.value.slice(0, 40); changed(true); });
         $('xpStart').addEventListener('change', function () { if (parseDay(this.value)) { plan.start = this.value; changed(); } });
-        $('xpAddBtn').addEventListener('click', function () {
+        function addCustom() {
             var t = $('xpAddText').value.trim();
-            if (!t) return;
-            if (plan.custom.length >= MAX_CUSTOM) { toolMsg('직접 추가한 과제는 5개까지입니다.'); return; }
+            if (!t) { addMsg('추가할 과제를 적어 주세요.'); $('xpAddText').focus(); return; }
+            if (plan.custom.length >= MAX_CUSTOM) { addMsg('직접 추가한 과제는 5개까지입니다. 필요 없는 과제를 ‘삭제’하면 다시 추가할 수 있습니다.'); return; }
             var n = 1;
             while (plan.custom.some(function (c) { return c.id === 'c' + n; })) n++;
-            plan.custom.push({ id: 'c' + n, t: t.slice(0, 60), w: Number($('xpAddWin').value) || 0 });
+            var w = Number($('xpAddWin').value) || 0;
+            plan.custom.push({ id: 'c' + n, t: t.slice(0, 60), w: w });
             $('xpAddText').value = '';
+            winOpen[w] = true;
             changed();
-        });
+            var W = X.windows[w];
+            addMsg('‘' + t.slice(0, 60) + '’을(를) ' + W.from + '~' + W.to + '일 구간 맨 아래에 추가했습니다.');
+        }
+        $('xpAddBtn').addEventListener('click', addCustom);
+        $('xpAddText').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); addCustom(); } });
         $('xpShareBtn').addEventListener('click', startSheet);
         $('xpSaveNow').addEventListener('click', saveSheet);
         $('xpLoadBtn').addEventListener('click', loadSheet);
