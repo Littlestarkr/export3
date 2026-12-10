@@ -11,6 +11,9 @@
     if (!X) return;
     var SAVE_URL = 'https://script.google.com/macros/s/AKfycbw4X0zifJC896j7imvZxbblBC1wA-M0m3ZjB_G2I7MRQQ3yRS-TQdRFTzfnXnhKCtuxAA/exec';
     var KEY = 'xpPlan', FROM = 'xpFromGuide';
+    // 이전 계획 목록(2026-12-10 작가님: 홈 도구함 '90일 수출 실행계획'에서 이전 계획 열기·새로 만들기·계획별 삭제).
+    // 지금 보는 계획은 'xpPlan', 나머지는 이 기기 localStorage 'xpPlans'(최신순, 최대 LIST_MAX건). 삭제는 이 기기에서만 지운다.
+    var LIST_KEY = 'xpPlans', LIST_MAX = 10;
     var MAX_CUSTOM = 5;
     var plan = null;
     var winOpen = {}; // 구간별 펼침 상태(다시 그려도 유지)
@@ -184,8 +187,135 @@
             custom: arr(o.custom).slice(0, MAX_CUSTOM).map(function (c) { return { id: String(c.id).slice(0, 3), t: String(c.t || '').slice(0, 60), w: c.w >= 0 && c.w <= 3 ? c.w : 0 }; }),
             st: st,
             sheet: o.sheet && /^XP-\d{6}-[A-Z0-9]{4}$/.test(o.sheet.no || '') ? { no: o.sheet.no, tok: String(o.sheet.tok || '').slice(0, 80) } : null,
-            cm: String(o.cm || '').slice(0, 2000)
+            cm: String(o.cm || '').slice(0, 2000),
+            pid: /^p[a-z0-9]{1,16}$/.test(o.pid || '') ? o.pid : newPid()
         };
+    }
+
+    function newPid() { return 'p' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); }
+
+    /* ---------- 이전 계획 목록 ---------- */
+    function listGet() {
+        try {
+            var l = JSON.parse(localStorage.getItem(LIST_KEY) || 'null');
+            return Array.isArray(l) ? l.filter(valid).map(clean) : [];
+        } catch (e) { return []; }
+    }
+    function listSet(l) { try { localStorage.setItem(LIST_KEY, JSON.stringify(l.slice(0, LIST_MAX))); } catch (e) {} }
+    // 지금 계획을 목록으로 옮긴다. 목록이 가득 차면 옮기지 않고 false
+    function archive() {
+        if (!plan) return true;
+        flush();
+        var l = listGet().filter(function (p) { return p.pid !== plan.pid; });
+        if (l.length >= LIST_MAX) return false;
+        l.unshift(plan);
+        listSet(l);
+        plan = null;
+        try { localStorage.removeItem(KEY); } catch (e) {}
+        return true;
+    }
+    function fullMsg() { return '이 기기에 계획이 ' + (LIST_MAX + 1) + '개라 더 보관할 수 없습니다. 위 ‘내 계획 목록’에서 필요 없는 계획을 삭제한 뒤 다시 해 주세요.'; }
+    function pctOf(p) {
+        var n = 0, done = 0;
+        p.tasks.forEach(function (t) { var s = (p.st[t.id] || {}).s; if (s === 'na') return; n++; if (s === 'done') done++; });
+        p.custom.forEach(function (c) { var s = (p.st[c.id] || {}).s; if (s === 'na') return; n++; if (s === 'done') done++; });
+        return n ? Math.round(done * 100 / n) : 0;
+    }
+    function listMsg(t) { $('xpListMsg').textContent = t; }
+    function renderList() {
+        var box = $('xpList'), ul = $('xpListUl');
+        var l = listGet(), rows = (plan ? [plan] : []).concat(l);
+        box.hidden = !rows.length;
+        ul.textContent = '';
+        rows.forEach(function (p) {
+            var cur = plan && p.pid === plan.pid;
+            var li = el('li', cur ? 'is-current' : '');
+            var info = el('span', 'xp-list-t');
+            info.appendChild(el('strong', '', p.alias || '이름 없는 계획'));
+            info.appendChild(document.createTextNode(' · 만든 날 ' + p.created + ' · 진행 ' + pctOf(p) + '%' + (p.sheet ? ' · ' + p.sheet.no : '')));
+            if (cur) info.appendChild(el('span', 'xp-list-cur', '지금 보는 계획'));
+            var btns = el('span', 'xp-list-btns');
+            if (!cur) {
+                var open = el('button', 'xp-list-btn', '열기');
+                open.type = 'button';
+                open.addEventListener('click', function () { openPlan(p.pid); });
+                btns.appendChild(open);
+            }
+            var del = el('button', 'xp-list-btn is-del', '삭제');
+            del.type = 'button';
+            var armed = null;
+            del.addEventListener('click', function () {
+                if (!armed) {   // 한 번 더 눌러야 지운다(앱 안 브라우저에서도 동작하도록 확인 창 대신)
+                    del.textContent = '삭제 확인';
+                    del.classList.add('is-armed');
+                    armed = setTimeout(function () { armed = null; del.textContent = '삭제'; del.classList.remove('is-armed'); }, 4000);
+                    return;
+                }
+                clearTimeout(armed);
+                deletePlan(p.pid);
+            });
+            btns.appendChild(del);
+            li.appendChild(info);
+            li.appendChild(btns);
+            ul.appendChild(li);
+        });
+    }
+    function showEmpty() {
+        $('xpMain').hidden = true;
+        $('xpEmpty').hidden = false;
+        var has = listGet().length > 0;
+        $('xpEmptyH').textContent = has ? '열려 있는 계획이 없습니다' : '아직 만든 계획이 없습니다';
+        $('xpEmptyHas').hidden = !has;
+    }
+    function openPlan(pid) {
+        var target = listGet().filter(function (p) { return p.pid === pid; })[0];
+        if (!target) return;
+        flush();
+        var l = listGet().filter(function (p) { return p.pid !== pid; });
+        if (plan) l.unshift(plan);
+        listSet(l);
+        plan = target;
+        store();
+        $('xpRebuilt').hidden = true;
+        render();
+        refreshCm();
+        listMsg('');
+        ga('plan_list', { act: 'open' });
+        $('xpMain').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function deletePlan(pid) {
+        var had = null;
+        if (plan && plan.pid === pid) {
+            had = plan;
+            clearTimeout(saveTimer); saveTimer = null;
+            plan = null;
+            try { localStorage.removeItem(KEY); } catch (e) {}
+            showEmpty();
+        } else {
+            var l = listGet();
+            had = l.filter(function (p) { return p.pid === pid; })[0];
+            listSet(l.filter(function (p) { return p.pid !== pid; }));
+        }
+        renderList();
+        if (plan == null) showEmpty();
+        listMsg(had && had.sheet
+            ? '이 기기에서 계획을 삭제했습니다. 시트에 저장된 계획(' + had.sheet.no + ')은 남아 있어 계획번호와 비밀번호로 다시 열 수 있습니다. 시트에서도 지우려면 계획번호를 알려 주세요.'
+            : '이 기기에서 계획을 삭제했습니다.');
+        ga('plan_list', { act: 'delete' });
+    }
+    function refreshCm() {
+        if (!plan || !plan.sheet) return;
+        // 작가님이 시트에 새로 적은 메모를 받아 온다(계획 내용은 이 기기 것을 그대로 쓴다)
+        var me = plan;
+        var body = new URLSearchParams();
+        body.set('action', 'plan_load'); body.set('no', plan.sheet.no); body.set('tok', plan.sheet.tok);
+        post(body).then(function (o) {
+            if (!o || o.result !== 'success' || plan !== me) return;
+            plan.cm = String(o.cm || '').slice(0, 2000);
+            store();
+            $('xpCm').hidden = !plan.cm.trim();
+            $('xpCmText').textContent = plan.cm;
+        }).catch(function () {});
     }
 
     /* ---------- 수출 가이드에서 넘어옴 ---------- */
@@ -202,7 +332,7 @@
             $('xpRebuilt').textContent = '수출 가이드 답으로 과제를 다시 만들었습니다. 이미 체크한 과제와 메모는 그대로 두었습니다.';
             $('xpRebuilt').hidden = false;
         } else {
-            plan = { v: 1, created: today(), start: today(), alias: '', a: h.a, sum: String(h.sum || '').slice(0, 300), tasks: tasks, custom: [], st: {}, sheet: null, cm: '' };
+            plan = { v: 1, created: today(), start: today(), alias: '', a: h.a, sum: String(h.sum || '').slice(0, 300), tasks: tasks, custom: [], st: {}, sheet: null, cm: '', pid: newPid() };
         }
         ga('plan_create', { st: h.a.q1 || '', tasks: tasks.length });
         store();
@@ -286,6 +416,7 @@
         $('xpShareOff').hidden = !!plan.sheet;
         $('xpShareOn').hidden = !plan.sheet;
         if (plan.sheet) $('xpShareNo').textContent = plan.sheet.no;
+        renderList();
     }
     function taskRow(t) {
         var s = stOf(t.id);
@@ -436,17 +567,28 @@
         if (!plan.sheet) return;
         clearTimeout(saveTimer);
         $('xpSaveState').textContent = '저장 대기 중…';
-        saveTimer = setTimeout(saveSheet, 3000);
+        saveTimer = setTimeout(function () { saveTimer = null; saveSheet(); }, 3000);
+    }
+    // 다른 계획으로 바꾸기 전에, 기다리던 시트 저장을 바로 보낸다
+    function flush() {
+        if (!saveTimer || !plan || !plan.sheet || $('xpHp').value) return;
+        clearTimeout(saveTimer); saveTimer = null;
+        var body = sheetBody();
+        body.set('no', plan.sheet.no);
+        body.set('tok', plan.sheet.tok);
+        post(body).catch(function () {});
     }
     function saveSheet() {
         if (!plan.sheet || $('xpHp').value) return;
-        clearTimeout(saveTimer);
+        clearTimeout(saveTimer); saveTimer = null;
+        var me = plan;
         var body = sheetBody();
         body.set('no', plan.sheet.no);
         body.set('tok', plan.sheet.tok);
         $('xpSaveState').textContent = '저장하는 중…';
         post(body).then(function (o) {
             if (!o || o.result !== 'success') throw new Error(o && o.message || 'fail');
+            if (plan !== me) return;
             plan.cm = String(o.cm || '').slice(0, 2000);
             store();
             $('xpSaveState').textContent = '시트에 저장됨 (' + new Date().toTimeString().slice(0, 5) + ')';
@@ -488,7 +630,6 @@
         var no = $('xpLoadNo').value.trim().toUpperCase(), pw = $('xpLoadPw').value;
         if (!/^XP-\d{6}-[A-Z0-9]{4}$/.test(no)) { msg.textContent = '계획번호를 XP-000000-XXXX 모양으로 넣어 주세요.'; return; }
         if (!pw) { msg.textContent = '비밀번호를 넣어 주세요.'; return; }
-        if (plan && !(plan.sheet && plan.sheet.no === no) && !window.confirm('이 기기에 있는 계획을 불러온 계획으로 바꿉니다. 지금 계획은 백업을 내려받아 두셨나요?')) return;
         var body = new URLSearchParams();
         body.set('action', 'plan_load');
         body.set('no', no);
@@ -498,13 +639,24 @@
             if (!o || o.result !== 'success') throw new Error(o && o.message || 'fail');
             var d = JSON.parse(o.data || 'null');
             if (!valid(d)) throw new Error('bad');
+            // 같은 계획번호의 계획이 이 기기에 있으면 그 자리를 바꾸고, 지금 계획은 '내 계획 목록'으로 옮긴다
+            var l = listGet().filter(function (p) { return !(p.sheet && p.sheet.no === o.no); });
+            if (plan && !(plan.sheet && plan.sheet.no === o.no)) {
+                if (l.length >= LIST_MAX) { msg.textContent = fullMsg(); return; }
+                flush();
+                l.unshift(plan);
+            }
+            listSet(l);
+            var oldPid = plan && plan.sheet && plan.sheet.no === o.no ? plan.pid : '';
             plan = clean(d);
+            if (oldPid) plan.pid = oldPid;
             plan.sheet = { no: o.no, tok: String(o.tok || '') };
             plan.cm = String(o.cm || '').slice(0, 2000);
             store();
             $('xpLoadPw').value = '';
             msg.textContent = '';
             render();
+            listMsg('');
             $('xpMain').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }).catch(function (e) {
             var m = String(e.message);
@@ -546,6 +698,11 @@
         $('xpShareBtn').addEventListener('click', startSheet);
         $('xpSaveNow').addEventListener('click', saveSheet);
         $('xpLoadBtn').addEventListener('click', loadSheet);
+        $('xpNewBtn').addEventListener('click', function (e) {
+            // 지금 계획은 목록에 남기고, 수출 가이드에서 새 답으로 새 계획을 만든다
+            if (!archive()) { e.preventDefault(); listMsg(fullMsg()); return; }
+            ga('plan_list', { act: 'new' });
+        });
         $('xpCopy').addEventListener('click', function () {
             copy(summaryText()).then(function () { toolMsg('계획을 복사했습니다.'); ga('plan_export', { type: 'copy' }); }, function () { toolMsg('복사하지 못했습니다.'); });
         });
@@ -568,7 +725,14 @@
                 var o = JSON.parse(s);
                 if (!valid(o)) throw new Error('bad');
                 var keepSheet = plan && plan.sheet && o.sheet && o.sheet.no === plan.sheet.no ? plan.sheet : null;
-                plan = clean(o);
+                var n = clean(o);
+                if (plan && n.pid !== plan.pid && !keepSheet) {
+                    // 다른 계획이면 지금 계획은 '내 계획 목록'으로 옮기고, 불러온 계획을 새 계획으로 연다
+                    n.pid = newPid();
+                    if (!archive()) { toolMsg(fullMsg()); return; }
+                } else if (plan) n.pid = plan.pid;
+                else if (listGet().some(function (p) { return p.pid === n.pid; })) n.pid = newPid();
+                plan = n;
                 plan.sheet = keepSheet;
                 store();
                 render();
@@ -597,24 +761,14 @@
 
     /* ---------- 시작 ---------- */
     plan = load();
-    if (plan) plan = clean(plan);
+    if (plan) { plan = clean(plan); store(); }   // 예전 계획에는 목록용 번호(pid)를 붙여 둔다
     fromGuide();
     bind();
     if (plan) {
         render();
-        if (plan.sheet) {
-            // 작가님이 시트에 새로 적은 메모를 받아 온다(계획 내용은 이 기기 것을 그대로 쓴다)
-            var body = new URLSearchParams();
-            body.set('action', 'plan_load'); body.set('no', plan.sheet.no); body.set('tok', plan.sheet.tok);
-            post(body).then(function (o) {
-                if (!o || o.result !== 'success') return;
-                plan.cm = String(o.cm || '').slice(0, 2000);
-                store();
-                $('xpCm').hidden = !plan.cm.trim();
-                $('xpCmText').textContent = plan.cm;
-            }).catch(function () {});
-        }
+        refreshCm();
     } else {
-        $('xpEmpty').hidden = false;
+        renderList();
+        showEmpty();
     }
 })();

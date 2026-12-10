@@ -7,6 +7,9 @@
     var SAVE_URL = 'https://script.google.com/macros/s/AKfycbw4X0zifJC896j7imvZxbblBC1wA-M0m3ZjB_G2I7MRQQ3yRS-TQdRFTzfnXnhKCtuxAA/exec';
     var SC_KEY = 'rmSelfCheck';
     var SC_LAST = 'rmSelfCheckLast';
+    // 이전 결과 목록(2026-12-10 작가님: 홈 도구함 '수출역량 셀프측정'에서 이전 결과 보기·새로 체크·결과별 삭제).
+    // 이 기기 localStorage 'rmSelfCheckHist'(최신순, 최대 10건). 'rmSelfCheck'는 늘 가장 최근 결과(수출 가이드가 읽는다).
+    var SC_HIST = 'rmSelfCheckHist', HIST_MAX = 10;
     // 작가님 원문 '다음 행동' 3묶음: a 가격·단가·서류, b 인증·규제·통계, c 자금·무역보험·우대조건
     var NAMES = ['', '제품·스펙 준비', '가격·단가 기준', 'HS코드·품목 분류', '해외인증·규제 확인', '전략물자·법규 리스크',
         '외환·수출 인프라', '목표 시장·채널 방향', '제작·운영 자금 여력', '대금 회수·환리스크 대비', '우대·지원제도 파악'];
@@ -17,6 +20,10 @@
     function today() {
         var d = new Date();
         return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    }
+    function nowText() {
+        var d = new Date();
+        return today() + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
     }
 
     var btn = $('rmPrint');
@@ -107,8 +114,12 @@
             return;
         }
         msg.textContent = '';
-        last = { v: 1, t: today(), ans: r.ans, no: r.no };
+        last = { v: 1, id: Date.now().toString(36), t: today(), at: nowText(), ans: r.ans, no: r.no };
         try { localStorage.setItem(SC_KEY, JSON.stringify(last)); } catch (err) {}
+        var h = histGet();
+        h.unshift(last);
+        histSet(h);
+        renderHist();
         var groups = show(last);
         ga('roadmap_selfcheck', { not_yet: last.no.length, groups: groups || 'none' });
         save(last);
@@ -118,9 +129,10 @@
     form.addEventListener('change', function (e) {
         if (e.target && e.target.type === 'radio' && !res.hidden) { res.hidden = true; msg.textContent = '답을 바꾸셨습니다. ‘다음 할 일 보기’를 다시 눌러 주세요.'; }
     });
+    // '다시 체크'·'새로 체크하기'는 화면의 답만 지운다(이전 결과는 목록의 '삭제'로 지운다)
     form.addEventListener('reset', function () {
         res.hidden = true; msg.textContent = ''; last = null;
-        try { localStorage.removeItem(SC_KEY); } catch (e) {}
+        markViewing();
     });
     // 상담 신청: 체크 결과를 '상담 요청 내용'에 채운다(수출 가이드와 같은 egHandoff 방식, script.js가 읽자마자 지운다)
     $('rmScConsult').addEventListener('click', function () {
@@ -131,16 +143,117 @@
         } catch (e) {}
     });
 
-    // 이 기기에 남은 지난 체크 결과를 되살린다
+    /* ---------- 이전 결과 목록 ---------- */
+    function okEntry(o) { return !!(o && o.ans && typeof o.ans === 'object' && Array.isArray(o.no)); }
+    function histGet() {
+        try {
+            var h = JSON.parse(localStorage.getItem(SC_HIST) || 'null');
+            return Array.isArray(h) ? h.filter(okEntry) : [];
+        } catch (e) { return []; }
+    }
+    function histSet(h) { try { localStorage.setItem(SC_HIST, JSON.stringify(h.slice(0, HIST_MAX))); } catch (e) {} }
+    function fill(o) {
+        form.reset();
+        for (var i = 1; i <= 10; i++) {
+            var inp = o.ans[i] && form.querySelector('input[name="sc' + i + '"][value="' + (o.ans[i] === 'y' ? 'y' : 'n') + '"]');
+            if (inp) inp.checked = true;
+        }
+        last = o;
+        show(o);
+        markViewing();
+    }
+    function markViewing() {
+        var ul = $('rmScHistList');
+        if (!ul) return;
+        Array.prototype.forEach.call(ul.children, function (li) {
+            var on = !!(last && li.getAttribute('data-id') === last.id);
+            li.classList.toggle('is-viewing', on);
+        });
+    }
+    function renderHist() {
+        var box = $('rmScHist'), ul = $('rmScHistList');
+        if (!box || !ul) return;
+        var h = histGet();
+        ul.textContent = '';
+        box.hidden = !h.length;
+        $('rmScHistCnt').textContent = h.length ? '(' + h.length + '건)' : '';
+        h.forEach(function (o, idx) {
+            var li = document.createElement('li');
+            li.setAttribute('data-id', o.id);
+            var txt = document.createElement('span');
+            txt.className = 'rm-sc-hist-t';
+            var when = document.createElement('strong');
+            when.textContent = String(o.at || o.t || '').slice(0, 16);
+            txt.appendChild(when);
+            txt.appendChild(document.createTextNode(' · ' + (o.no.length ? '‘아직’ ' + o.no.length + '개' : '모두 ‘예’') + (idx === 0 ? ' · 최근(수출 가이드에 반영)' : '')));
+            var view = document.createElement('button');
+            view.type = 'button'; view.className = 'rm-sc-hist-btn'; view.textContent = '보기';
+            view.addEventListener('click', function () {
+                fill(o);
+                ga('roadmap_selfcheck_hist', { act: 'view' });
+                res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+            var del = document.createElement('button');
+            del.type = 'button'; del.className = 'rm-sc-hist-btn is-del'; del.textContent = '삭제';
+            var armed = null;
+            del.addEventListener('click', function () {
+                if (!armed) {   // 한 번 더 눌러야 지운다(앱 안 브라우저에서도 동작하도록 확인 창 대신)
+                    del.textContent = '삭제 확인';
+                    del.classList.add('is-armed');
+                    armed = setTimeout(function () { armed = null; del.textContent = '삭제'; del.classList.remove('is-armed'); }, 4000);
+                    return;
+                }
+                clearTimeout(armed);
+                var rest = histGet().filter(function (x) { return x.id !== o.id; });
+                histSet(rest);
+                // 가장 최근 결과(수출 가이드 반영분)를 지웠으면 다음 결과로 바꾸고, 없으면 지운다
+                var cur = null;
+                try { cur = JSON.parse(localStorage.getItem(SC_KEY) || 'null'); } catch (e) {}
+                if (!cur || !cur.id || cur.id === o.id) {
+                    try {
+                        if (rest.length) localStorage.setItem(SC_KEY, JSON.stringify(rest[0]));
+                        else localStorage.removeItem(SC_KEY);
+                    } catch (e) {}
+                }
+                if (last && last.id === o.id) form.reset();
+                msg.textContent = '이전 결과 1건을 이 기기에서 삭제했습니다.';
+                ga('roadmap_selfcheck_hist', { act: 'delete' });
+                renderHist();
+                markViewing();
+            });
+            li.appendChild(txt);
+            var btns = document.createElement('span');
+            btns.className = 'rm-sc-hist-btns';
+            btns.appendChild(view); btns.appendChild(del);
+            li.appendChild(btns);
+            ul.appendChild(li);
+        });
+        markViewing();
+    }
+    var newBtn = $('rmScNew');
+    if (newBtn) newBtn.addEventListener('click', function () {
+        form.reset();
+        ga('roadmap_selfcheck_hist', { act: 'new' });
+        var first = form.querySelector('input[name="sc1"]');
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (first) try { first.focus({ preventScroll: true }); } catch (e) {}
+    });
+
+    // 이 기기에 남은 지난 체크 결과를 되살린다(목록이 없던 예전 결과는 목록 첫 건으로 옮긴다)
     try {
         var old = JSON.parse(localStorage.getItem(SC_KEY) || 'null');
-        if (old && old.ans) {
-            for (var i = 1; i <= 10; i++) {
-                var inp = old.ans[i] && form.querySelector('input[name="sc' + i + '"][value="' + old.ans[i] + '"]');
-                if (inp) inp.checked = true;
-            }
-            last = old;
-            show(old);
+        var hist = histGet();
+        if (okEntry(old) && !old.id) {
+            old.id = 'm' + Date.now().toString(36);
+            old.at = old.at || old.t;
+            localStorage.setItem(SC_KEY, JSON.stringify(old));
+            hist.unshift(old);
+            histSet(hist);
+        } else if (okEntry(old) && !hist.some(function (x) { return x.id === old.id; })) {
+            hist.unshift(old);
+            histSet(hist);
         }
+        renderHist();
+        if (okEntry(old)) fill(old);
     } catch (e) {}
 })();

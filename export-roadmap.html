@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="styles.css?v=61">
     <link rel="stylesheet" href="policy-finance.css?v=24">
     <link rel="stylesheet" href="cert-guide.css?v=1">
-    <link rel="stylesheet" href="export-roadmap.css?v=7">
+    <link rel="stylesheet" href="export-roadmap.css?v=8">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -249,6 +249,12 @@
     <section class="rm-sc" id="self-check" aria-labelledby="scTitle" tabindex="-1">
         <h5 id="scTitle"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> 수출 역량 진단 체크리스트 (10문항)</h5>
         <p class="rm-sc-lead">1~2분이면 됩니다. 항목마다 ‘예’ 또는 ‘아직’을 고르세요. 점수는 없고, ‘아직’인 항목에 맞춰 다음 할 일을 안내합니다.</p>
+        <div class="rm-sc-hist" id="rmScHist" hidden>
+            <p class="rm-sc-hist-h"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> 이 기기에 저장된 이전 결과 <span id="rmScHistCnt"></span></p>
+            <ul class="rm-sc-hist-list" id="rmScHistList"></ul>
+            <p class="rm-sc-hist-foot"><button type="button" class="btn btn-primary rm-sc-new" id="rmScNew"><i class="fa-solid fa-plus" aria-hidden="true"></i> 새로 체크하기</button></p>
+            <p class="rm-sc-hist-note">‘보기’를 누르면 그때 고른 답과 다음 할 일이 아래에 다시 나옵니다. ‘삭제’는 두 번 눌러야 지워지며, 이 기기 브라우저에 남은 결과만 지웁니다(최근 10건까지 보관). 통계용으로 익명 저장된 답은 이름·번호가 없어 누구의 것인지 알 수 없으므로 따로 지우지 않습니다.</p>
+        </div>
         <form id="rmScForm" novalidate>
             <ol class="rm-sc-list">
                 <li data-sc="1"><p><strong>제품·스펙 준비</strong> 수출용 제품 사양서(스펙·성분·규격 등) 또는 영문 소개자료가 정리되어 있는가?</p><span class="rm-sc-opt"><label><input type="radio" name="sc1" value="y"> 예</label><label><input type="radio" name="sc1" value="n"> 아직</label></span></li>
@@ -533,7 +539,7 @@
         </div>
     </footer>
 
-    <script src="export-roadmap.js?v=4"></script>
+    <script src="export-roadmap.js?v=5"></script>
     <script src="back-nav.js?v=6"></script>
 </body>
 

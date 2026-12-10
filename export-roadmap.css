@@ -376,3 +376,23 @@
 .rm-sc .btn-outline { color: var(--primary-color); border-color: var(--primary-color); background: #fff; }
 .rm-sc .btn-outline:hover { background: var(--primary-color); color: #fff; }
 .rm-sc-group a { color: var(--primary-color); text-decoration: underline; text-decoration-color: var(--secondary-color); text-underline-offset: 3px; }
+
+/* 셀프측정 이전 결과 목록 (2026-12-10, 홈 도구함 '수출역량 셀프측정') */
+.rm-sc-hist { margin: 0 0 14px; padding: 12px 14px; background: #fff; border: 1px solid #e6d7ad; border-radius: 10px; }
+.rm-sc-hist[hidden] { display: none; }
+.rm-sc-hist-h { margin: 0 0 6px; font-weight: 700; font-size: .92rem; color: var(--primary-color); }
+.rm-sc-hist-h i { color: var(--secondary-color); margin-right: 4px; }
+.rm-sc-hist-list { margin: 0; padding: 0; list-style: none; }
+.rm-sc-hist-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; padding: 7px 8px; border-top: 1px solid #f0e8d2; font-size: .88rem; color: #444; border-radius: 6px; }
+.rm-sc-hist-list li:first-child { border-top: 0; }
+.rm-sc-hist-list li.is-viewing { background: #fbf3dc; }
+.rm-sc-hist-t { flex: 1 1 200px; min-width: 0; word-break: keep-all; }
+.rm-sc-hist-t strong { color: var(--primary-color); }
+.rm-sc-hist-btns { display: inline-flex; gap: 6px; flex: 0 0 auto; }
+.rm-sc-hist-btn { font: inherit; font-size: .84rem; padding: 4px 12px; border: 1px solid var(--primary-color); border-radius: 999px; background: #fff; color: var(--primary-color); cursor: pointer; }
+.rm-sc-hist-btn:hover { background: var(--primary-color); color: #fff; }
+.rm-sc-hist-btn.is-del { border-color: #b4532a; color: #b4532a; }
+.rm-sc-hist-btn.is-del:hover, .rm-sc-hist-btn.is-armed { background: #b4532a; color: #fff; }
+.rm-sc-hist-foot { margin: 10px 0 0; }
+.rm-sc-hist-note { margin: 8px 0 0; font-size: .78rem; color: #777; line-height: 1.55; }
+@media print { .rm-sc-hist { display: none; } }

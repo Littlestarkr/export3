@@ -98,3 +98,24 @@
     .xp-print-foot { display: block; position: fixed; bottom: 0; left: 0; right: 0; font-size: 9pt; color: #555; text-align: center; }
 }
 .xp-add-cnt { font-weight: 400; color: #5a6475; font-size: .9em; }
+
+/* 내 계획 목록(이 기기, 2026-12-10 홈 도구함 연결) */
+.xp-list { background: #fff; border: 1px solid #e3e7ee; border-radius: 12px; padding: 16px 18px; margin-bottom: 20px; }
+.xp-list[hidden] { display: none; }
+.xp-list h3 { margin: 0 0 8px; font-size: 1.05rem; color: #0d1e38; }
+.xp-list h3 i { color: #c9a24a; margin-right: 4px; }
+.xp-list-sub { font-size: .82rem; font-weight: 400; color: #777; }
+.xp-list-ul { margin: 0; padding: 0; list-style: none; }
+.xp-list-ul li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; padding: 8px; border-top: 1px solid #eef0f4; font-size: .9rem; color: #444; border-radius: 6px; }
+.xp-list-ul li:first-child { border-top: 0; }
+.xp-list-ul li.is-current { background: #f6f8fb; }
+.xp-list-t { flex: 1 1 220px; min-width: 0; word-break: keep-all; line-height: 1.6; }
+.xp-list-t strong { color: #0d1e38; }
+.xp-list-cur { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: #0d1e38; color: #fff; font-size: .74rem; vertical-align: 1px; }
+.xp-list-btns { display: inline-flex; gap: 6px; flex: 0 0 auto; }
+.xp-list-btn { font: inherit; font-size: .84rem; padding: 4px 12px; border: 1px solid #0d1e38; border-radius: 999px; background: #fff; color: #0d1e38; cursor: pointer; }
+.xp-list-btn:hover { background: #0d1e38; color: #fff; }
+.xp-list-btn.is-del { border-color: #b4532a; color: #b4532a; }
+.xp-list-btn.is-del:hover, .xp-list-btn.is-armed { background: #b4532a; color: #fff; }
+.xp-list-foot { margin: 12px 0 0; }
+@media print { .xp-list { display: none !important; } }
