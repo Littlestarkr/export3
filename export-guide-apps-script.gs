@@ -17,7 +17,8 @@
  * [열] 접수번호 / 저장시각 / 수출실적(Q1) / 진행 거래(2번 질문, 2026-11-24부터 모두에게) / 창업 연차·규모(Q2, 복수) / 품목(Q3, 복수) / 수출형태(Q4) /
  *      시장(Q5) / 어려운 점(Q6) / 결제방식(Q7) / 필요(Q8) / 추천(먼저 볼 곳 id) / 매핑버전 / 상담이동 / 상태 / 어려운점_기타(Q6 '기타'에 적은 글, 100자) /
  *      매출실적(Q1, 17열 Q) / 이번건_계약금액(진행 거래가 협상·주문일 때 그 한 건의 금액, 18열 R) /
- *      소재지(17개 시·도, 19열 S) / 수출준비도(구버전 호환, 20열 T) / 우대조건_기타(Q2 '기타 우대조건'에 적은 글, 21열 U)
+ *      소재지(17개 시·도, 19열 S) / 수출준비도(구버전 호환, 20열 T) / 우대조건_기타(Q2 '기타 우대조건'에 적은 글, 21열 U) /
+ *      역량진단_아직(로드맵 1단계 체크리스트에서 '아직'인 항목, 이 기기에 체크 결과가 있을 때만, 22열 V, 2026-12-10)
  *   상담이동: 결과 화면에서 '상담 신청서로' 누르면 form, '카카오톡' 누르면 kakao 가 적힌다.
  *   상태: 정상 / 검토대기(1분에 30건 넘게 몰릴 때 자동) — 통계 낼 때 검토대기 행은 걸러 본다.
  * [삭제 요청] 방문자가 접수번호로 삭제를 요청하면 해당 행을 지운다(처리방침 안내).
@@ -28,6 +29,11 @@
  *   열: 저장시각 / 검색어(60자, 전화번호·이메일 모양은 [가림]) / 결과수 / 누른결과(결과 제목) / 상태
  *   쓰임: 자주 찾는데 결과가 0건이거나 엉뚱한 표현을 data/site-search.json 키워드에 보강한다.
  *   보유 기간 1년. 저장시각이 1년 지난 행은 작가님이 정리한다.
+ *
+ * [로드맵 1단계 수출 역량 진단 체크리스트] (2026-12-10 추가, 같은 웹 앱 주소·같은 시트의 'SelfCheck' 탭, 자동 생성)
+ *   export-roadmap.js 가 방문자가 저장에 동의(선택, 기본 꺼짐)했을 때만 action=selfcheck 로 10문항 예/아직을 보낸다. 이름·연락처는 받지 않는다.
+ *   열: 저장시각 / 아직_개수 / 아직_항목 / 응답(1~10번, 예/아직) / 상태(1분에 30건 넘게 몰리면 검토대기)
+ *   보유 기간 3년(수출 가이드 응답과 같음).
  *
  * [홈 상담 신청] (2026-11-30 추가, 옛 상담 전용 스크립트·시트를 대신한다. 같은 시트의 'Consultations' 탭, 자동 생성)
  *   홈 상담 양식(script.js)이 action=consult 로 보낸다. 수출 가이드의 '상담 신청하기'도 같은 홈 양식을 거친다.
@@ -40,7 +46,7 @@
  */
 
 var SHEET_NAME = 'Responses';
-var HEAD = ['접수번호', '저장시각', '수출실적', '진행거래', '연차·규모', '품목', '수출형태', '시장', '어려운점', '결제방식', '필요', '추천', '매핑버전', '상담이동', '상태', '어려운점_기타', '매출실적', '이번건_계약금액', '소재지', '수출준비도', '우대조건_기타'];
+var HEAD = ['접수번호', '저장시각', '수출실적', '진행거래', '연차·규모', '품목', '수출형태', '시장', '어려운점', '결제방식', '필요', '추천', '매핑버전', '상담이동', '상태', '어려운점_기타', '매출실적', '이번건_계약금액', '소재지', '수출준비도', '우대조건_기타', '역량진단_아직'];
 var COL_CONTACT = 14;
 var COL_ETC = 16;   // 2026-11-22 맨 끝에 추가: 기존 열(상담이동 14·상태 15) 위치는 그대로
 var COL_REV = 17;   // 2026-11-23 맨 끝에 추가: 전년도 매출실적 5단계(기존 열 위치 유지)
@@ -48,12 +54,20 @@ var COL_DEAL = 18;  // 2026-11-24 맨 끝(R열)에 추가: 진행 거래 계약�
 var COL_REG = 19;   // 2026-12-05 맨 끝(S열)에 추가: 사업장 소재지(17개 시·도, 선택). 그 전 행은 빈칸
 var COL_READY = 20; // 2026-12-06 맨 끝(T열)에 추가: 수출 준비도(구버전 호환). 그 전 행은 빈칸
 var COL_Q2ETC = 21; // 2026-12-07 맨 끝(U열)에 추가: Q2 기타 우대조건 직접 입력(100자). 그 전 행은 빈칸
+var COL_SC = 22;    // 2026-12-10 맨 끝(V열)에 추가: 로드맵 1단계 수출 역량 진단 체크에서 '아직'인 항목(체크하지 않았으면 빈칸)
 var MAX_TOTAL = 2000;
 var BURST = 30;   // 1분 동안 이보다 많이 들어오면 '검토대기'
 
 var SEARCH_SHEET = 'Searches';
 var SEARCH_HEAD = ['저장시각', '검색어', '결과수', '누른결과', '상태'];
 var SEARCH_BURST = 60;   // 1분 동안 검색어가 이보다 많이 들어오면 '검토대기'
+
+// 로드맵 1단계 수출 역량 진단 체크리스트(export-roadmap.html#self-check, 2026-12-10) 익명 저장. 같은 시트의 'SelfCheck' 탭(자동 생성)
+var SC_SHEET = 'SelfCheck';
+var SC_HEAD = ['저장시각', '아직_개수', '아직_항목', '응답(1~10번, 예/아직)', '상태'];
+var SC_NAMES = ['', '제품·스펙 준비', '가격·단가 기준', 'HS코드·품목 분류', '해외인증·규제 확인', '전략물자·법규 리스크',
+  '외환·수출 인프라', '목표 시장·채널 방향', '제작·운영 자금 여력', '대금 회수·환리스크 대비', '우대·지원제도 파악'];
+var SC_BURST = 30;
 
 var CONSULT_SHEET = 'Consultations';
 var CONSULT_HEAD = ['접수시각', '기업명', '성함', '연락처', '이메일', '상담요청내용', '동의', '메일발송'];
@@ -76,6 +90,49 @@ var L = {
   q8: { info: '자료·도구', market: '시장·바이어', fund: '자금·보험·지원사업', consult: '상담', tool: '자료·도구' }
 };
 
+// '아직' 번호 목록(예: '2,4,9' 또는 'none') → 항목 이름. 잘못된 값은 버린다
+function scList_(v) {
+  v = String(v || '');
+  if (v === 'none') return '없음(모두 예)';
+  var out = [];
+  v.split(',').slice(0, 10).forEach(function (n) {
+    n = Number(n);
+    if (n >= 1 && n <= 10 && out.indexOf(SC_NAMES[n]) < 0) out.push(SC_NAMES[n]);
+  });
+  return out.join(', ');
+}
+
+// 체크리스트 한 건 저장: sc = 10글자(y 예 / n 아직 / - 빈칸)
+function saveSelfCheck_(p) {
+  var sc = String(p.sc || '');
+  if (!/^[yn-]{10}$/.test(sc)) return json_({ result: 'error', message: 'bad sc' });
+  var lock = LockService.getScriptLock();
+  try { lock.waitLock(10000); } catch (err) { return json_({ result: 'error', message: 'busy' }); }
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sh = ss.getSheetByName(SC_SHEET);
+    if (!sh) {
+      sh = ss.insertSheet(SC_SHEET);
+      sh.appendRow(SC_HEAD);
+      sh.setFrozenRows(1);
+    }
+    var cache = CacheService.getScriptCache();
+    var n = Number(cache.get('sc_burst') || 0) + 1;
+    cache.put('sc_burst', String(n), 60);
+    var no = [], ans = [];
+    for (var i = 0; i < 10; i++) {
+      var c = sc.charAt(i);
+      if (c === 'n') no.push(SC_NAMES[i + 1]);
+      ans.push((i + 1) + (c === 'y' ? ' 예' : c === 'n' ? ' 아직' : ' -'));
+    }
+    var tz = Session.getScriptTimeZone() || 'Asia/Seoul';
+    sh.appendRow([Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd HH:mm:ss'), no.length, no.join(', ') || '없음(모두 예)', ans.join(' / '), n > SC_BURST ? '검토대기' : '정상']);
+    return json_({ result: 'success' });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function json_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
@@ -96,6 +153,7 @@ function sheet_() {
   if (!sh.getRange(1, COL_REG).getValue()) sh.getRange(1, COL_REG).setValue(HEAD[COL_REG - 1]);
   if (!sh.getRange(1, COL_READY).getValue()) sh.getRange(1, COL_READY).setValue(HEAD[COL_READY - 1]);
   if (!sh.getRange(1, COL_Q2ETC).getValue()) sh.getRange(1, COL_Q2ETC).setValue(HEAD[COL_Q2ETC - 1]);
+  if (!sh.getRange(1, COL_SC).getValue()) sh.getRange(1, COL_SC).setValue(HEAD[COL_SC - 1]);
   return sh;
 }
 
@@ -835,6 +893,10 @@ function doPost(e) {
     if (len > 400) return json_({ result: 'error', message: 'too long' });
     return saveSearch_(p);
   }
+  if (p.action === 'selfcheck') {                           // 로드맵 1단계 수출 역량 진단 체크 (2026-12-10)
+    if (String(p.sc || '').length > 20) return json_({ result: 'error', message: 'too long' });
+    return saveSelfCheck_(p);
+  }
   var id = String(p.id || '');
   if (!/^EG-\d{6}-[A-Z0-9]{4}$/.test(id)) return json_({ result: 'error', message: 'bad id' });
 
@@ -889,7 +951,8 @@ function doPost(e) {
       (p.q1b === 'nego' || p.q1b === 'order') ? one_('q1c', p.q1c) : '',
       one_('q2reg', p.q2reg),
       many_('q2ready', p.q2ready),
-      String(p.q2 || '').split(',').indexOf('pref_etc') >= 0 ? text_(p.q2etc) : ''
+      String(p.q2 || '').split(',').indexOf('pref_etc') >= 0 ? text_(p.q2etc) : '',
+      scList_(p.sc)
     ]);
     return json_({ result: 'success' });
   } finally {

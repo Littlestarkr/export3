@@ -317,9 +317,12 @@ function togglePrivacy() {
 (function () {
     var text = '';
     var reportJson = '';
+    var src = '';   // 'roadmap_check' = 로드맵 1단계 수출 역량 진단 체크리스트에서 넘어옴(2026-12-10)
     try {
         text = sessionStorage.getItem('egHandoff') || '';
         sessionStorage.removeItem('egHandoff');
+        src = sessionStorage.getItem('egHandoffSrc') || '';
+        sessionStorage.removeItem('egHandoffSrc');
         reportJson = sessionStorage.getItem('egReport') || '';
         sessionStorage.removeItem('egReport');
     } catch (e) { return; }
@@ -327,7 +330,7 @@ function togglePrivacy() {
     var msg = document.getElementById('message');
     var wrap = document.getElementById('contactFormWrap');
     if (!msg || !wrap) return;
-    window.egLeadSource = 'export_guide';
+    window.egLeadSource = src === 'roadmap_check' ? 'roadmap_check' : 'export_guide';
     if (reportJson) window.egReportJson = reportJson;
     // 요약 끝에 '(상담 요청 추가 내용): '을 붙여 이어서 적게 하고, 처음 칸을 누르면 커서를 맨 끝(그 문구 뒤)에 둔다(2026-11-22 작가님)
     var TAIL = '\n(상담 요청 추가 내용): ';
@@ -347,7 +350,9 @@ function togglePrivacy() {
     var note = document.createElement('p');
     note.className = 'eg-handoff';
     note.setAttribute('role', 'status');
-    note.textContent = reportJson
+    note.textContent = src === 'roadmap_check'
+        ? '1단계 수출 역량 진단 체크 결과를 \'상담 요청 내용\'에 넣어 두었습니다. 맨 끝 \'(상담 요청 추가 내용):\' 뒤에 이어서 적어 주세요. 기업명·성함·연락처·이메일은 직접 입력해 주세요.'
+        : reportJson
         ? '수출 가이드 결과 요약을 \'상담 요청 내용\'에 넣어 두었습니다(화면에 나온 전체 추천 결과도 상담 참고용으로 함께 전달됩니다). 맨 끝 \'(상담 요청 추가 내용):\' 뒤에 이어서 적어 주세요. 기업명·성함·연락처·이메일은 직접 입력해 주세요.'
         : '수출 가이드 결과 요약을 \'상담 요청 내용\'에 넣어 두었습니다. 맨 끝 \'(상담 요청 추가 내용):\' 뒤에 이어서 적어 주세요. 기업명·성함·연락처·이메일은 직접 입력해 주세요.';
     var form = document.getElementById('consultingForm');

@@ -37,6 +37,25 @@
     var viewMode = 'summary'; // 'summary' (핵심 요약) | 'full' (전체 상세)
     var curCtx = null;   // 최근 추천 계산 컨텍스트(지역신보 맞춤 매칭용)
 
+    // 로드맵 1단계 수출 역량 진단 체크리스트(2026-12-10) 결과: 이 기기 localStorage 'rmSelfCheck'. a.sc = '아직' 번호 배열, a.scT = 체크한 날
+    function scStored() {
+        var SC = M.selfCheck;
+        if (!SC) return null;
+        try {
+            var o = JSON.parse(localStorage.getItem(SC.key) || 'null');
+            if (!o || !o.ans) return null;
+            var no = arr(o.no).map(Number).filter(function (n) { return n >= 1 && n <= 10; });
+            return { no: no, t: String(o.t || '').slice(0, 10) };
+        } catch (e) { return null; }
+    }
+    function scNo() { return Array.isArray(a.sc) ? a.sc : []; }
+    function scLine() {
+        if (!Array.isArray(a.sc)) return '';
+        var N = M.selfCheck.names;
+        return '1단계 수출 역량 진단 체크' + (a.scT ? '(' + a.scT + ')' : '') + ' 아직: ' +
+            (a.sc.length ? a.sc.map(function (n) { return N[n]; }).join(', ') : '없음(모두 예)');
+    }
+
     function absUrl(u) {
         u = String(u || '').trim();
         if (!u) return '';
@@ -186,6 +205,11 @@
         show(vStart);
         var consentBox = $('egConsentBox');
         consentBox.hidden = !GUIDE_URL;
+        var scNote = $('egScNote'), scs = scStored();
+        if (scNote) {
+            scNote.hidden = !scs;
+            if (scs) $('egScNoteText').textContent = '로드맵 1단계 수출 역량 진단 체크 결과(' + (scs.no.length ? '‘아직’ ' + scs.no.length + '개' : '모두 ‘예’') + ')를 추천에 함께 반영합니다.';
+        }
         var hist = arr(lsGet(HIST_KEY));
         var box = $('egHistory');
         var list = $('egHistoryList');
@@ -225,12 +249,18 @@
         });
     }
 
+    if ($('egScClear')) $('egScClear').addEventListener('click', function () {
+        try { localStorage.removeItem(M.selfCheck.key); } catch (e) {}
+        $('egScNote').hidden = true;
+    });
     $('egClearHist').addEventListener('click', function () {
         try { localStorage.removeItem(HIST_KEY); } catch (e) {}
         renderStart();
     });
     $('egBegin').addEventListener('click', function () {
         a = {}; step = 0; moreViewed = false; saved = null; viewMode = 'summary'; nowClear();
+        var scs = scStored();
+        if (scs) { a.sc = scs.no; a.scT = scs.t; }
         if ($('egClientName')) $('egClientName').value = '';
         if ($('egClientMemo')) $('egClientMemo').value = '';
         if (!started) { started = true; ga('guide_start'); }
@@ -809,6 +839,14 @@
             });
             if (!hit) { etcNoMatch = true; consultTop = true; }
         } else if (issues.indexOf('etc') >= 0) consultTop = true;
+
+        // 로드맵 1단계 수출 역량 진단 체크리스트에서 '아직'으로 고른 항목(2026-12-10 작가님)
+        scNo().forEach(function (n) {
+            var recs = (M.selfCheck.recs || {})[n] || [];
+            recs.forEach(function (x) {
+                add(x[0] === '$ins' ? ins : x[0], x[1], "1단계 역량 진단에서 '" + M.selfCheck.names[n] + "' 항목을 ‘아직’으로 체크해서");
+            });
+        });
 
         // 3) 수출 형태(Q4)
         forms.forEach(function (f) {
@@ -1598,6 +1636,7 @@
         if (arr(a.q6).indexOf('etc') >= 0 && etcValue()) L.push('기타(찾는 서비스): ' + etcValue());
         var nd = needList(a).map(function (c) { return label('q8', c); }).filter(Boolean).join(', ');   // 옛 결과만(9번 질문은 2026-11-24 삭제)
         L.push('결제 방식: ' + (listLabels('q7', a.q7) || '-') + (nd ? ' / 필요: ' + nd : ''));
+        if (scLine()) L.push(scLine());
         return L.join('\n');
     }
 
@@ -3276,6 +3315,7 @@
         body.set('q7', arr(a.q7).join(','));
         body.set('q8', needList(a).join(','));
         body.set('rec', rec.top.map(function (r) { return r.id; }).join(','));
+        if (Array.isArray(a.sc)) body.set('sc', a.sc.length ? a.sc.join(',') : 'none');   // 1단계 역량 진단 '아직' 번호(시트 22열 V)
         body.set('v', String(M.version));
         msg.textContent = '저장하는 중입니다…';
         fetch(GUIDE_URL, { method: 'POST', body: body })

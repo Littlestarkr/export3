@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="styles.css?v=61">
     <link rel="stylesheet" href="policy-finance.css?v=24">
     <link rel="stylesheet" href="cert-guide.css?v=1">
-    <link rel="stylesheet" href="export-roadmap.css?v=5">
+    <link rel="stylesheet" href="export-roadmap.css?v=6">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -119,6 +119,7 @@
             <p>수출 역량 진단부터 대금 회수까지 단계마다 할 일, 활용할 기관, 실무에서 자주 놓치는 점을 정리했습니다. <br class="pf-br">자세한 제도 안내는 각 단계의 ‘자세히’ 링크로 이어집니다.</p>
             <div class="pf-hero-btns">
                 <a href="#overview" class="btn btn-primary">6단계 한눈에 보기</a>
+                <a href="#self-check" class="btn btn-outline" data-rm="sc">1단계 역량 진단 체크(10문항)</a>
                 <a href="export-guide.html" class="btn btn-outline" data-rm="guide">우리 회사 단계 찾기(수출 가이드)</a>
                 <button type="button" class="btn btn-outline rm-print" id="rmPrint"><i class="fa-solid fa-print" aria-hidden="true"></i> 인쇄·PDF 저장</button>
             </div>
@@ -244,6 +245,64 @@
             </ul>
         </div>
     </div>
+    <!-- 1단계 수출 역량 진단 체크리스트 (2026-12-10 작가님 10문항 원문 그대로. 점수 없음, '예/아직'만) -->
+    <section class="rm-sc" id="self-check" aria-labelledby="scTitle" tabindex="-1">
+        <h5 id="scTitle"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> 수출 역량 진단 체크리스트 (10문항)</h5>
+        <p class="rm-sc-lead">1~2분이면 됩니다. 항목마다 ‘예’ 또는 ‘아직’을 고르세요. 점수는 없고, ‘아직’인 항목에 맞춰 다음 할 일을 안내합니다.</p>
+        <form id="rmScForm" novalidate>
+            <ol class="rm-sc-list">
+                <li data-sc="1"><p><strong>제품·스펙 준비</strong> 수출용 제품 사양서(스펙·성분·규격 등) 또는 영문 소개자료가 정리되어 있는가?</p><span class="rm-sc-opt"><label><input type="radio" name="sc1" value="y"> 예</label><label><input type="radio" name="sc1" value="n"> 아직</label></span></li>
+                <li data-sc="2"><p><strong>가격·단가 기준</strong> 원가·포장·국내비용을 반영한 수출 견적 기준(EXW·FOB·CIF 등)을 잡아 보았는가?</p><span class="rm-sc-opt"><label><input type="radio" name="sc2" value="y"> 예</label><label><input type="radio" name="sc2" value="n"> 아직</label></span></li>
+                <li data-sc="3"><p><strong>HS코드·품목 분류</strong> 우리 제품의 HS코드(품목번호)를 확인했거나 조회할 준비가 되어 있는가?</p><span class="rm-sc-opt"><label><input type="radio" name="sc3" value="y"> 예</label><label><input type="radio" name="sc3" value="n"> 아직</label></span></li>
+                <li data-sc="4"><p><strong>해외인증·규제 확인</strong> 목표 시장·품목의 필수 인증·라벨·위생·통관 규제 여부를 점검했는가?</p><span class="rm-sc-opt"><label><input type="radio" name="sc4" value="y"> 예</label><label><input type="radio" name="sc4" value="n"> 아직</label></span></li>
+                <li data-sc="5"><p><strong>전략물자·법규 리스크</strong> 전략물자 해당 여부, 상표·지재권 보호, 무역사기(이메일·계좌 변경 등) 등 기본 리스크를 의식하고 있는가?</p><span class="rm-sc-opt"><label><input type="radio" name="sc5" value="y"> 예</label><label><input type="radio" name="sc5" value="n"> 아직</label></span></li>
+                <li data-sc="6"><p><strong>외환·수출 인프라</strong> 외화 수령 계좌, 전담/겸직 담당자 역할, 기본 영문 커뮤니케이션 창구가 있는가?</p><span class="rm-sc-opt"><label><input type="radio" name="sc6" value="y"> 예</label><label><input type="radio" name="sc6" value="n"> 아직</label></span></li>
+                <li data-sc="7"><p><strong>목표 시장·채널 방향</strong> 진출 희망 국가와 판매 방식(B2B 바이어 영업 vs B2C 역직구 vs 간접수출)의 방향이 잡혀 있는가?</p><span class="rm-sc-opt"><label><input type="radio" name="sc7" value="y"> 예</label><label><input type="radio" name="sc7" value="n"> 아직</label></span></li>
+                <li data-sc="8"><p><strong>제작·운영 자금 여력</strong> 초도 물량 제작·마케팅·물류에 필요한 자금(자체자금·정책자금·보증 등) 계획을 세웠는가?</p><span class="rm-sc-opt"><label><input type="radio" name="sc8" value="y"> 예</label><label><input type="radio" name="sc8" value="n"> 아직</label></span></li>
+                <li data-sc="9"><p><strong>대금 회수·환리스크 대비</strong> 외상거래나 환율 변동에 대비해 무역보험·신용조사·환변동보험 활용을 검토했는가?</p><span class="rm-sc-opt"><label><input type="radio" name="sc9" value="y"> 예</label><label><input type="radio" name="sc9" value="n"> 아직</label></span></li>
+                <li data-sc="10"><p><strong>우대·지원제도 파악</strong> 업종(예: 수산물·화장품·제조 등), 수출실적, 기업 속성(창업·청년·벤처·장애인·비수도권·각종 인증 등)에 따른 우대 제도를 확인했는가?</p><span class="rm-sc-opt"><label><input type="radio" name="sc10" value="y"> 예</label><label><input type="radio" name="sc10" value="n"> 아직</label></span></li>
+            </ol>
+            <label class="rm-sc-consent" id="rmScConsentBox"><input type="checkbox" id="rmScConsent"> <span>체크 결과(예/아직)를 이름·연락처 없이 통계용으로 저장하는 데 동의합니다(선택). <a href="privacy.html">개인정보 처리방침</a></span></label>
+            <input type="text" id="rmScHp" class="hp-field" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="rm-sc-actions"><button type="submit" class="btn btn-primary" id="rmScGo">다음 할 일 보기 <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button> <button type="reset" class="btn btn-outline rm-sc-reset" id="rmScReset">다시 체크</button></p>
+            <p class="rm-sc-msg" id="rmScMsg" role="status" aria-live="polite"></p>
+        </form>
+        <div class="rm-sc-result" id="rmScResult" hidden tabindex="-1">
+            <p class="rm-sc-sum" id="rmScSum"></p>
+            <div class="rm-sc-groups">
+                <div class="rm-sc-group" data-group="a" hidden>
+                    <p class="rm-sc-gh">가격·단가·서류 쪽이 약하면</p>
+                    <p class="rm-sc-gi" data-items></p>
+                    <ul>
+                        <li><a href="export-tools.html#calc" data-rm="sc">수출 단가 계산기</a></li>
+                        <li><a href="export-tools.html#mail" data-rm="sc">영문 바이어 메일</a></li>
+                        <li><a href="doc-builder.html" data-rm="sc">수출서류 작성기</a></li>
+                    </ul>
+                </div>
+                <div class="rm-sc-group" data-group="b" hidden>
+                    <p class="rm-sc-gh">인증·규제·통계 쪽이 약하면</p>
+                    <p class="rm-sc-gi" data-items></p>
+                    <ul>
+                        <li><a href="cert-guide.html" data-rm="sc">해외인증 가이드</a></li>
+                        <li><a href="https://www.littlestar.co.kr/lawsearch/" target="_blank" rel="noopener noreferrer" data-rm="sc">법령 길잡이 <i class="fa-solid fa-arrow-up-right-from-square pf-ext" aria-hidden="true"></i></a></li>
+                        <li><a href="https://www.littlestar.co.kr/lawsearch/trade/" target="_blank" rel="noopener noreferrer" data-rm="sc">무역통계·HS코드 길잡이 <i class="fa-solid fa-arrow-up-right-from-square pf-ext" aria-hidden="true"></i></a></li>
+                    </ul>
+                </div>
+                <div class="rm-sc-group" data-group="c" hidden>
+                    <p class="rm-sc-gh">자금·무역보험·우대조건 매칭이 필요하면</p>
+                    <p class="rm-sc-gi" data-items></p>
+                    <ul>
+                        <li><a href="export-guide.html" data-rm="sc">수출 가이드</a></li>
+                        <li><a href="government-support.html" data-rm="sc">정부사업 안내</a></li>
+                        <li><a href="trade-insurance.html" data-rm="sc">무역보험 안내</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="rm-sc-all" id="rmScAll" hidden>모두 ‘예’입니다. 다음 단계인 <a href="#step2">2단계 해외시장 조사</a>로 넘어가세요.</p>
+            <p class="rm-sc-next"><a href="export-guide.html" class="btn btn-primary" id="rmScGuide" data-rm="sc">이 결과로 수출 가이드 이어 하기 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a> <a href="index.html#contact" class="btn btn-outline" id="rmScConsult" data-rm="sc">이 결과로 1:1 상담 신청</a></p>
+            <p class="rm-sc-note">체크 결과는 이 기기 브라우저에만 남아 수출 가이드 추천과 상담 신청 내용에 함께 반영됩니다.</p>
+        </div>
+    </section>
     <p class="rm-step-foot"><a class="rm-next" href="#step2">다음: 2단계 해외시장 조사 <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a><a class="pf-uplink" href="#overview"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> 한눈에 보기로</a></p>
 </article>
 
@@ -474,7 +533,7 @@
         </div>
     </footer>
 
-    <script src="export-roadmap.js?v=2"></script>
+    <script src="export-roadmap.js?v=3"></script>
     <script src="back-nav.js?v=6"></script>
 </body>
 
