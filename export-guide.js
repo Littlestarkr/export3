@@ -1212,7 +1212,7 @@
             if (id === 'ksure-plus') return (wantsIns && (ctx.st >= 4 || ctx.rev >= 3 || !ctx.sme)) ? 90 : (wantsIns ? 85 : 71);
             var fixed = {
                 'semas-innov': 91, 'semas-maker': 89, 'kosmes-dom': 89, 'kosmes-glb': 89,
-                'women-accel': 88, 'at-ins': 88, 'ksure-service': 90,
+                'women-accel': 88, 'at-ins': 88, 'at-pkg': 87, 'kfta-ins': 86, 'fx-option': 85, 'ksure-service': 90,
                 'semas-retry': 87, 'kosmes-restart': 87, 'kodit-retry': 87, 'kibo-retry': 87, 'voucher': 87,
                 'ksure-direct': 86, 'gm-kosmes': 86, 'op-semas': 86, 'c-amazon': 86,
                 'semas-youth': 85, 'kodit-youth': 85, 'kibo-youth': 85, 'kibo-pre': 85, 'kibo-social': 85,
