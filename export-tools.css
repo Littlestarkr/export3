@@ -936,3 +936,11 @@
         font-size: 1.55rem;
     }
 }
+
+/* FCA·CPT·CIP 계산 기준 안내 (2026-12-10) */
+.et-table-note {
+    margin-top: 8px;
+    font-size: 0.78rem;
+    line-height: 1.55;
+    color: #64748b;
+}
