@@ -1870,7 +1870,22 @@
                 box.appendChild(stepLink(n, 'eg-more-link', n + '단계 ' + R.names[n]));
             });
         }
-        return { text: box.textContent.replace(/\s+/g, ' ').trim(), url: absUrl(R.url + '#step' + main) };
+        var rmText = box.textContent.replace(/\s+/g, ' ').trim();
+        // 1단계 역량 진단 체크 결과(2026-12-10): 했으면 '아직' 항목, 안 했으면 권하는 한 줄
+        var sc = el('span', 'eg-roadmap-sc');
+        if (Array.isArray(a.sc)) {
+            var N = M.selfCheck.names;
+            sc.appendChild(document.createTextNode('1단계 역량 진단 ‘아직’: ' +
+                (a.sc.length ? a.sc.map(function (n) { return N[n]; }).join(', ') : '없음(모두 예)') + ' '));
+        } else {
+            sc.appendChild(document.createTextNode('1단계 역량 진단 체크(10문항)를 하면 추천에 함께 반영됩니다. '));
+        }
+        var scA = el('a', 'eg-more-link', Array.isArray(a.sc) ? '다시 체크' : '체크하기');
+        scA.href = R.url + '#self-check';
+        scA.dataset.egLink = 'roadmap-selfcheck';
+        sc.appendChild(scA);
+        box.appendChild(sc);
+        return { text: rmText, url: absUrl(R.url + '#step' + main) };
     }
 
     /* ---------- 한눈에 보는 추천 우선순위 + 상단 1줄 이동 바 + 각 단계 끝 이동 줄 (2026-11-30) ---------- */
