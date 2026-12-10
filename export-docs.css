@@ -363,3 +363,19 @@ a.ed-law-a:hover { color: #8a6a1f; text-decoration: underline; text-underline-of
 .ed-builder-link p { margin: 0 0 10px; }
 .ed-builder-link .pf-btn { font-weight: 700; }
 .ed-builder-link .pf-btn i { margin: 0 0 0 4px; color: inherit; }
+
+/* 관련 법령: 초보가 놓치는 것·확인처·도구 연결 (2026-12-10) */
+.ed-law-pit {
+    margin: 24px 0 12px;
+    padding: 18px 20px;
+    border: 1px solid #fcd34d;
+    border-radius: 12px;
+    background: #fffbeb;
+}
+.ed-law-pit h4 { margin: 0 0 10px; font-size: 1.02rem; color: #0d1e38; }
+.ed-law-pit h4 i { color: #b45309; margin-right: 4px; }
+.ed-law-pit ul { margin: 0; padding-left: 1.1em; }
+.ed-law-pit li { margin: 0 0 8px; line-height: 1.6; font-size: 0.92rem; color: #334155; }
+.ed-law-pit li strong { display: block; color: #0d1e38; }
+.ed-law-pit a { color: #0d1e38; font-weight: 700; text-decoration: underline; }
+.ed-law-pit-who, .ed-law-pit-tools { margin: 10px 0 0; font-size: 0.9rem; line-height: 1.6; color: #334155; }
