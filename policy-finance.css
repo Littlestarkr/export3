@@ -2655,3 +2655,35 @@ button.pf-hero-rate { font-family: inherit; line-height: inherit; cursor: pointe
 /* 금융 우대조건 '제조업' 탭: 제조업 카드 → 제조 창업 카드 → 소부장·스마트공장 카드 순 (2026-12-09) */
 .pf-pref-list[data-active="mfg"] #pref-mfg { order: -2; }
 .pf-pref-list[data-active="mfg"] #pref-mfg-start { order: -1; }
+
+/* 소상공인 첫수출 전략: 전략 바로가기 (2026-12-10) */
+.sl-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 16px;
+}
+.sl-jump a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 1px solid #d6c7a1;
+    border-radius: 999px;
+    background: #fff;
+    color: #0d1e38;
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+.sl-jump a span {
+    display: inline-grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #0d1e38;
+    color: #f6e3a8;
+    font-size: 0.72rem;
+}
+.sl-jump a:hover { background: #fdf6e3; }
