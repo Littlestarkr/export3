@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 89;
+    var MAP_VERSION = 90;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -815,8 +815,8 @@
         'c-logi':      { t: '수출 물류·배송·통관·결제 가이드', u: 'global-expansion.html#c-logi', d: '우체국 EMS·DHL/FedEx 특송·아마존 FBA·풀필먼트 선택과 간이수출신고(관세청 유니패스)·관세·부가세·정산 실무를 정리했습니다.' },
         'rate-fx':     { t: '금리·환율 조회 (정책금융 기준금리 · 하나은행 현재환율 PC/모바일)', u: 'policy-finance.html#pfRates', d: '소진공·중진공 정책자금 기준금리, 한국·미국 기준금리, 시중은행 금리 비교와 하나은행 현재환율(PC·모바일 분리)을 한곳에서 바로 조회할 수 있습니다.' },
         'fxinfo':      { t: '환율 정보 (무보 환변동보험)', u: 'trade-insurance.html#fxinfo', d: '무보 환변동보험 홈페이지의 환율 정보로 연결합니다.' },
-        'roadmap':     { t: '수출 5단계 로드맵', u: 'export-roadmap.html', d: '' },
-        'roadmap-must':{ t: '수출 5단계 로드맵 · 단계별 꼭 챙길 것', u: 'export-roadmap.html#must', d: '수출 준비 → 바이어 발굴 → 거래조건 → 금융·보험 → 선적·회수의 5단계마다 놓치면 안 되는 핵심을 업무 순서대로 짧게 모은 점검표입니다. 단계 제목을 누르면 자세한 방법과 기관·도구로 이어집니다.' },
+        'roadmap':     { t: '수출 6단계 로드맵', u: 'export-roadmap.html', d: '' },
+        'roadmap-must':{ t: '수출 6단계 로드맵 · 단계별 꼭 챙길 것', u: 'export-roadmap.html#must', d: '수출 역량 진단 → 해외시장 조사 → 수출 실무 준비 → 바이어 발굴 → 거래 진행 → 대금 회수 및 사후관리의 6단계마다 놓치면 안 되는 핵심을 업무 순서대로 짧게 모은 점검표입니다. 단계 제목을 누르면 자세한 방법과 기관·도구로 이어집니다.' },
         'notices':     { t: '핫이슈(최신 공고·수출 소식)', u: 'notices.html', d: '' },
         'ins-cases':   { t: '무역보험 활용사례', u: 'trade-insurance.html#cases', d: '' },
         'k-cases':     { t: 'KOTRA 활용사례', u: 'global-expansion.html#k-cases', d: '' }
@@ -1676,16 +1676,17 @@
     // 결과 맨 아래 고정 줄
     var FOOT_LINKS = ['roadmap', 'notices', 'ins-cases', 'k-cases'];
 
-    // 수출 5단계 로드맵(export-roadmap.html) 연결 (2026-11-22, PRD '5단계 수출 실행 로드맵 페이지 PRD' 6장)
+    // 수출 6단계 로드맵(export-roadmap.html) 연결 (2026-11-22 5단계로 시작, 2026-12-10 작가님 지시로 6단계로 재정리)
     // 실적 구간은 '규모', 로드맵 단계는 '거래 순서'라 1:1이 아니다. 먼저 볼 단계만 추천하고, 고른 어려움의 단계를 함께 보여 준다.
     var ROADMAP = {
         url: 'export-roadmap.html',
-        names: ['', '수출 준비도 점검', '바이어 발굴', '거래조건 검토', '금융·보험 설계', '선적·대금 회수·사후관리'],
-        // 실적 구간 → 먼저 볼 단계. s0 은 진행 거래(q1b)가 협상·첫 주문이면 3단계
-        stage: { s0: 1, s1: 2, s2: 2, s3: 3, s4: 4, s5: 4, s6: 4 },
-        s0Deal: { nego: 3, order: 3 },
+        names: ['', '수출 역량 진단', '해외시장 조사', '수출 실무 준비', '바이어 발굴', '거래 진행', '대금 회수 및 사후관리'],
+        // 실적 구간 → 먼저 볼 단계. s0 은 진행 거래(q1b)가 협상·첫 주문이면 5단계(거래 진행)
+        // 6단계 전환(2026-12-10): 옛 2단계 바이어→4, 옛 3단계 거래조건→5, 옛 4단계 금융·보험→6(무역보험·환리스크)
+        stage: { s0: 1, s1: 4, s2: 4, s3: 5, s4: 6, s5: 6, s6: 6 },
+        s0Deal: { nego: 5, order: 5 },
         // 어려운 점(Q6) → 관련 단계
-        issue: { market: 1, cert: 1, hs: 1, support: 1, ip: 1, promo: 1, esg: 1, buyer: 2, mall: 2, docs: 3, importer: 3, fraud: 3, tclaim: 3, fund: 4, collect: 4, factoring: 4, fx: 4, logistics: 5, overdue: 5, indirect: 5 }
+        issue: { promo: 1, market: 2, cert: 3, hs: 3, support: 3, ip: 3, esg: 3, logistics: 3, buyer: 4, mall: 4, importer: 4, docs: 5, fraud: 5, fund: 5, tclaim: 6, collect: 6, factoring: 6, fx: 6, overdue: 6, indirect: 6 }
     };
 
     // 결과 맨 앞 '먼저 찾아볼 정보 사이트'(2026-11-24 작가님). 조건은 '또는', 이 순서대로 보인다.

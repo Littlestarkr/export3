@@ -1080,12 +1080,12 @@
             pinned.push('c-perf');
         }
 
-        // 2026-12-09 작가님: 수출 5단계 로드맵(단계별 꼭 챙길 것)을 모든 응답자에게 '먼저 볼 곳' 우선 추천(글로벌 진출 분야).
+        // 2026-12-09 작가님: 수출 6단계 로드맵(단계별 꼭 챙길 것)을 모든 응답자에게 '먼저 볼 곳' 우선 추천(글로벌 진출 분야).
         // '지금 필수' 고정 카드(연체·ESG·소상공인 첫수출 전략) 바로 뒤, 다른 고정 추천 앞에 둔다.
         if (M.links['roadmap-must'] && M.roadmap) {
             var rmStage = M.roadmap.stage[a.q1] || 1;
             if (a.q1 === 's0' && M.roadmap.s0Deal[a.q1b]) rmStage = M.roadmap.s0Deal[a.q1b];
-            add('roadmap-must', 12, '준비부터 대금 회수까지 업무 순서를 5단계로 보고 단계마다 꼭 챙길 것을 점검하도록(우선 추천 · 지금은 ' +
+            add('roadmap-must', 12, '역량 진단부터 대금 회수까지 업무 순서를 6단계로 보고 단계마다 꼭 챙길 것을 점검하도록(우선 추천 · 지금은 ' +
                 rmStage + '단계 ' + M.roadmap.names[rmStage] + '부터' +
                 (featuredMap['smb-strategy'] ? ' · 첫수출 전략은 전략·지원사업, 이 로드맵은 업무 순서 점검용' : '') + ')');
             priMap['roadmap-must'] = 1;
@@ -1795,7 +1795,7 @@
         };
     }
 
-    /* ---------- 수출 5단계 로드맵 한 줄 ---------- */
+    /* ---------- 수출 6단계 로드맵 한 줄 ---------- */
     function renderRoadmap() {
         var box = $('egRoadmap'), R = M.roadmap;
         if (!box || !R) return null;
@@ -1812,7 +1812,7 @@
         ic.setAttribute('aria-hidden', 'true');
         box.appendChild(ic);
         box.appendChild(document.createTextNode(' '));
-        var top = el('a', 'eg-more-link', '수출 5단계 로드맵');
+        var top = el('a', 'eg-more-link', '수출 6단계 로드맵');
         top.href = R.url;
         top.dataset.egLink = 'roadmap-top';
         box.appendChild(top);
@@ -2398,7 +2398,7 @@
         L.push(rep.summary || '');
         if (rep.roadmap && rep.roadmap.text) {
             L.push('');
-            L.push('[수출 5단계 로드맵 안내]');
+            L.push('[수출 6단계 로드맵 안내]');
             L.push(rep.roadmap.text);
             if (rep.roadmap.url) L.push('바로가기: ' + rep.roadmap.url);
         }
