@@ -144,19 +144,27 @@
         var cifKrw = denom > 0.05 ? (cfrKrw / denom) : cfrKrw;
         var insKrw = Math.max(0, cifKrw - cfrKrw);
 
+        // 개당 USD 단가를 센트 단위로 먼저 확정하고, 총액 = 단가 × 수량 (PI 단가 × 수량 = 총액 일치)
+        function toUsd(krw) {
+            return Math.round(krw / fx / qty * 100) / 100 * qty;
+        }
         var rows = [
-            { code: 'EXW', label: 'EXW (공장인도)', krw: exwKrw, usd: exwKrw / fx },
-            { code: 'FCA', label: 'FCA (운송인인도)', krw: fobKrw, usd: fobKrw / fx },
-            { code: 'FOB', label: 'FOB (본선인도)', krw: fobKrw, usd: fobKrw / fx },
-            { code: 'CPT', label: 'CPT (운송비지급)', krw: cfrKrw, usd: cfrKrw / fx },
-            { code: 'CFR', label: 'CFR (운임포함)', krw: cfrKrw, usd: cfrKrw / fx },
-            { code: 'CIP', label: 'CIP (운송비\u2060·\u2060보험료지급)', krw: cifKrw, usd: cifKrw / fx },
-            { code: 'CIF', label: 'CIF (운임·보험료포함)', krw: cifKrw, usd: cifKrw / fx }
+            { code: 'EXW', label: 'EXW (공장인도)', krw: exwKrw, usd: toUsd(exwKrw) },
+            { code: 'FCA', label: 'FCA (운송인인도)', krw: fobKrw, usd: toUsd(fobKrw) },
+            { code: 'FOB', label: 'FOB (본선인도)', krw: fobKrw, usd: toUsd(fobKrw) },
+            { code: 'CPT', label: 'CPT (운송비지급)', krw: cfrKrw, usd: toUsd(cfrKrw) },
+            { code: 'CFR', label: 'CFR (운임포함)', krw: cfrKrw, usd: toUsd(cfrKrw) },
+            { code: 'CIP', label: 'CIP (운송비\u2060·\u2060보험료지급)', krw: cifKrw, usd: toUsd(cifKrw) },
+            { code: 'CIF', label: 'CIF (운임·보험료포함)', krw: cifKrw, usd: toUsd(cifKrw) }
         ];
         // FCA·CPT·CIP는 이 계산기에서 같은 비용 구성(FOB·CFR·CIF)과 같은 금액으로 본다.
         // 실제로는 인도 장소·운송 방식에 따라 국내 비용이 다르고, CIP는 ICC(A) 조건이라 보험료율이 더 높을 수 있다.
 
         var focused = rows.filter(function (r) { return r.code === focus; })[0] || rows[2];
+
+        var intlOff = focus === 'EXW' || focus === 'FCA' || focus === 'FOB';
+        if ($('calcIntlNote')) $('calcIntlNote').hidden = !intlOff;
+        if ($('calcIntlRow')) $('calcIntlRow').classList.toggle('is-muted', intlOff);
 
         if ($('calcFocusBadge')) $('calcFocusBadge').textContent = '주력 제시 조건 · ' + focused.label;
         if ($('calcFocusUnit')) $('calcFocusUnit').textContent = fmtUsd(focused.usd / qty) + ' / ' + unit;
