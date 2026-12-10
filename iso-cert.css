@@ -477,3 +477,9 @@
         width: 100%;
     }
 }
+
+#iso-certification .iso-tip-list a {
+    color: var(--gold-text, #8a6a1f);
+    font-weight: 700;
+    text-decoration: underline;
+}
