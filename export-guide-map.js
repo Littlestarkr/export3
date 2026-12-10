@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 87;
+    var MAP_VERSION = 88;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -706,7 +706,7 @@
         'lawsearch':   { t: '법령 길잡이', u: 'https://www.littlestar.co.kr/lawsearch/', ext: true, d: '대외무역법·관세법 등 수출 관련 법령을 쉽게 찾아봅니다.' },
         'export-calc': { t: '수출 단가 계산기 (FOB·CIF 견적)', u: 'export-tools.html#calc', d: '원가·마진·국내물류비·통관비·국제운임·적하보험료를 넣어 EXW·FCA·FOB·CFR·CPT·CIF·CIP 견적 단가를 자동 계산합니다.' },
         'export-mail': { t: '영문 바이어 메일 템플릿 5종', u: 'export-tools.html#mail', d: '첫 문의 답장·샘플 발송·PI 송부·선적 통지·대금 확인 요청 영문 메일과 국문 해석을 바로 복사해 쓰세요.' },
-        'export-glossary': { t: '초보용 수출 용어사전 (32개 핵심 용어)', u: 'export-tools.html#glossary', d: 'L/C·D/A·D/P·FOB·CIF·적재이행·구매확인서·간이수출신고 등 초보 수출기업 필수 용어를 쉽게 풀었습니다.' },
+        'export-glossary': { t: '초보용 수출 용어사전 (33개 핵심 용어)', u: 'export-tools.html#glossary', d: 'L/C·D/A·D/P·FOB·CIF·적재이행·구매확인서·간이수출신고 등 초보 수출기업 필수 용어를 쉽게 풀었습니다.' },
         'customs':     { t: '통관·FTA·원산지증명(C/O)·전략물자 안내', u: 'global-expansion.html#customs', d: '관세청 유니패스(수출입 통관·HS코드 품목분류), FTA강국 KOREA(협정별 관세율·원산지증명 C/O 활용), Trade NAVI(품목별 관세·규제), uTradeHub·전략물자(YesTrade)를 안내합니다.' },
         'fta-portal':  { t: 'FTA강국 KOREA (협정별 관세혜택·원산지증명 C/O 안내)', u: 'https://www.fta.go.kr', ext: true, d: '정부 FTA 종합 포털입니다. 수출국별 체결 FTA 현황, HS코드별 협정관세율, 원산지 결정기준 및 원산지증명서(C/O) 발급·활용 절차를 확인할 수 있습니다.' },
         'trade-navi':  { t: 'Trade NAVI (국가·HS코드별 관세율·FTA·규제 조회)', u: 'https://kita.net/tradeNavi/tariffRegulation/main.do', ext: true, d: '한국무역협회 Trade NAVI에서 수출 대상국의 품목(HS코드)별 기본·FTA 협정 관세율, 원산지 기준과 통관·비관세 규제를 조회합니다.' },

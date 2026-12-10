@@ -1,7 +1,7 @@
 /* 수출 실무 도구함 (export-tools.html)
    1. 수출 단가 계산기 (EXW · FCA · FOB · CFR · CPT · CIF · CIP)
    2. 영문 바이어 메일 템플릿 5종
-   3. 초보용 수출 용어사전 (32개 핵심 용어)
+   3. 초보용 수출 용어사전 (33개 핵심 용어)
    모든 계산과 문구 생성은 브라우저 안에서만 동작하며 서버로 전송되지 않습니다. */
 (function () {
     'use strict';
@@ -556,7 +556,7 @@
     }
 
     /* ============================================================
-       3. 초보용 수출 용어사전 (32개 핵심 용어)
+       3. 초보용 수출 용어사전 (33개 핵심 용어)
        ============================================================ */
     var GLOSSARY = [
         // 결제·금융
@@ -569,6 +569,8 @@
             term: 'L/C (신용장)', en: 'Letter of Credit', cat: '결제·금융',
             def: '바이어 거래 은행이 "수출자가 조건에 맞는 선적서류를 제시하면 은행이 대금을 대신 지급하겠다"고 보증해 주는 지급확약서입니다.',
             tip: '서류에 작은 오타(하자·Discrepancy)만 있어도 은행이 지급을 거절할 수 있으므로, L/C 개설 즉시 독소조항과 선적기일을 점검하세요.',
+            diff: 'T/T는 바이어가 직접 송금하는 방식, D/P·D/A는 은행이 서류를 넘겨주며 대금을 받아 주지만 지급을 약속하지는 않는 방식, L/C는 은행이 조건부로 지급을 약속하는 방식입니다. 은행이 끼는 만큼 절차와 수수료도 늘어납니다.',
+            kw: '네고 매입 negotiation',
             link: { label: '수출서류 점검 보기', url: 'export-docs.html' }
         },
         {
@@ -591,7 +593,9 @@
         {
             term: '구매확인서 (로컬수출)', en: 'Purchase Confirmation', cat: '결제·금융',
             def: '국내 수출기업(또는 무역상사)에 원자재·완제품을 납품할 때 발급받는 서류로, 부가가치세 영세율(0%) 적용과 간접수출실적 인정 혜택을 받습니다.',
-            tip: '직접 해외로 선적하지 않아도 구매확인서를 발급받으면 수출실적으로 인정되어 정책자금·수출지원사업 자격이 열립니다.'
+            tip: '직접 해외로 선적하지 않아도 구매확인서를 발급받으면 수출실적으로 인정되어 정책자금·수출지원사업 자격이 열립니다.',
+            diff: '직접 수출은 수출신고필증으로, 국내 수출업체에 물품을 공급하는 간접 수출은 구매확인서나 내국신용장으로 수출실적과 부가세 영세율을 인정받습니다. 지원사업마다 인정하는 실적 범위가 다르니 공고를 확인하세요.',
+            kw: '간접수출 로컬 local'
         },
         {
             term: '내국신용장 (Local L/C)', en: 'Local Letter of Credit', cat: '결제·금융',
@@ -613,7 +617,8 @@
         {
             term: 'FCA (운송인인도)', en: 'Free Carrier', cat: '인코텀즈·물류',
             def: '수출자가 수출 통관을 마친 뒤 바이어가 지정한 운송인(포워더 창고·공항 등)에게 물건을 넘겨주는 조건입니다. 해상·항공·컨테이너 모두 사용 가능합니다.',
-            tip: '항공 운송이나 소량 혼적(LCL) 화물은 FOB보다 FCA가 인코텀즈 2020 규정에 정확히 맞습니다.'
+            tip: '항공 운송이나 소량 혼적(LCL) 화물은 FOB보다 FCA가 인코텀즈 2020 규정에 정확히 맞습니다.',
+            diff: 'FOB는 배에 실었을 때, FCA는 지정 장소에서 운송인에게 넘겼을 때 위험이 바이어에게 넘어갑니다. FOB·CFR·CIF는 해상 전용이고, 컨테이너·항공 화물에는 FCA·CPT·CIP가 실제 흐름에 맞습니다.'
         },
         {
             term: 'FOB (본선인도)', en: 'Free On Board', cat: '인코텀즈·물류',
@@ -628,7 +633,15 @@
         {
             term: 'CIF (운임·보험료포함인도)', en: 'Cost, Insurance and Freight', cat: '인코텀즈·물류',
             def: 'CFR 조건에 목적항까지의 해상 적하보험료까지 수출자가 부담해 가입해 주는 조건입니다.',
-            tip: '관행적으로 CIF 금액의 110%를 부보합니다. 위 수출 단가 계산기에서 자동으로 계산해 볼 수 있습니다.'
+            tip: '관행적으로 CIF 금액의 110%를 부보합니다. 위 수출 단가 계산기에서 자동으로 계산해 볼 수 있습니다.',
+            diff: 'CIF는 해상 전용이고 수출자가 드는 보험이 최소 ICC(C) 수준이면 되지만, CIP는 모든 운송 방식에 쓰이고 ICC(A) 수준이 기본입니다(인코텀즈 2020).'
+        },
+        {
+            term: 'CPT · CIP (운송비지급인도 · 운송비보험료지급인도)', en: 'Carriage Paid To / Carriage and Insurance Paid To', cat: '인코텀즈·물류',
+            def: 'CPT는 수출자가 목적지까지 운송비를 내지만 위험은 첫 운송인에게 넘긴 때 바이어에게 넘어가는 조건이고, CIP는 여기에 적하보험까지 수출자가 드는 조건입니다. 해상·항공·컨테이너 등 모든 운송 방식에 쓸 수 있습니다.',
+            tip: '컨테이너·항공 화물로 운임까지 포함한 견적을 낼 때 CFR·CIF 대신 씁니다. 위 수출 단가 계산기에서 CFR·CIF와 나란히 비교해 볼 수 있습니다.',
+            diff: 'CFR·CIF는 배에 실은 때, CPT·CIP는 첫 운송인에게 넘긴 때 위험이 넘어갑니다. CIP 보험은 ICC(A) 수준이 기본이라 CIF보다 보험료가 높을 수 있습니다.',
+            kw: 'cpt cip carriage'
         },
         {
             term: 'DDP (관세지급인도)', en: 'Delivered Duty Paid', cat: '인코텀즈·물류',
@@ -684,7 +697,9 @@
         {
             term: 'B/L (선하증권) / AWB', en: 'Bill of Lading / Air Waybill', cat: '서류·통관',
             def: '선사(B/L)나 항공사(AWB)가 화물을 선적했음을 증명하는 운송서류입니다. 특히 해상 원본 B/L은 물건을 찾을 수 있는 권리증권입니다.',
-            tip: '항공 AWB는 권리증권이 아니어서 바이어가 서류 없이도 물건을 찾을 수 있으니 항공 수출은 선금 조건을 권장합니다.'
+            tip: '항공 AWB는 권리증권이 아니어서 바이어가 서류 없이도 물건을 찾을 수 있으니 항공 수출은 선금 조건을 권장합니다.',
+            diff: '해상 원본 B/L은 물건을 찾을 권리를 담은 서류라 원본을 쥐고 있으면 대금 회수를 지킬 수 있지만, AWB는 그런 성격이 없어 서류만으로 화물을 묶어 둘 수 없습니다.',
+            kw: 'BL 선하증권 항공화물운송장 서렌더 surrender telex release'
         },
         {
             term: 'C/O (원산지증명서)', en: 'Certificate of Origin', cat: '서류·통관',
@@ -713,6 +728,7 @@
             term: '단기수출보험 (다이렉트-중소Plus+ 등)', en: 'Short-term Export Insurance', cat: '무역보험·지원',
             def: '외상(O/A·D/A)이나 추심·신용장 수출 후 바이어 부도·지급거절·수입국 비상위험 등으로 대금을 못 받게 되었을 때 한국무역보험공사가 손실을 보상하는 보험입니다.',
             tip: '지자체·유관기관 단체보험에 가입하면 보험료 부담을 크게 낮추거나 무료 지원받을 수 있습니다.',
+            diff: '단기수출보험은 선적한 뒤 대금을 못 받는 위험을 보상하는 보험이고, 수출신용보증은 은행에서 수출 자금을 빌리거나 수출채권을 매입받을 때 보증을 서 주는 제도입니다. 하나는 대금 회수, 하나는 자금 조달입니다.',
             link: { label: '무역보험 한눈에', url: 'trade-insurance.html' }
         },
         {
@@ -752,7 +768,8 @@
             var btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'et-cat-chip' + (c === activeCat ? ' is-active' : '');
-            btn.textContent = c;
+            var n = c === '전체' ? GLOSSARY.length : GLOSSARY.filter(function (g) { return g.cat === c; }).length;
+            btn.textContent = c + ' (' + n + ')';
             btn.addEventListener('click', function () {
                 activeCat = c;
                 renderGlossCats();
@@ -762,13 +779,19 @@
         });
     }
 
+    function normGloss(str) {
+        return String(str).toLowerCase().replace(/[\s\/·・\-.,()]/g, '');
+    }
+
     function renderGlossary() {
         var q = ($('glossSearch') ? $('glossSearch').value : '').trim().toLowerCase();
+        // 띄어쓰기·빗금·가운뎃점·하이픈을 무시하고, 띄어 쓴 낱말은 모두 들어 있어야 찾는다 (B/L = BL, 수출 보험 = 수출…보험)
+        var words = q.split(/\s+/).map(normGloss).filter(Boolean);
         var filtered = GLOSSARY.filter(function (item) {
             if (activeCat !== '전체' && item.cat !== activeCat) return false;
-            if (!q) return true;
-            var hay = (item.term + ' ' + item.en + ' ' + item.def + ' ' + item.tip + ' ' + item.cat).toLowerCase();
-            return hay.indexOf(q) !== -1;
+            if (!words.length) return true;
+            var hay = normGloss([item.term, item.en, item.def, item.tip, item.diff || '', item.kw || '', item.cat].join(' '));
+            return words.every(function (w) { return hay.indexOf(w) !== -1; });
         });
 
         if ($('glossCount')) {
@@ -815,6 +838,16 @@
             tip.className = 'et-gloss-tip';
             tip.textContent = '실무 팁: ' + item.tip;
             card.appendChild(tip);
+
+            if (item.diff) {
+                var diff = document.createElement('p');
+                diff.className = 'et-gloss-diff';
+                var b = document.createElement('strong');
+                b.textContent = '헷갈리기 쉬운 차이: ';
+                diff.appendChild(b);
+                diff.appendChild(document.createTextNode(item.diff));
+                card.appendChild(diff);
+            }
 
             if (item.link) {
                 var a = document.createElement('a');
