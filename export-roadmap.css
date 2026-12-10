@@ -1,5 +1,5 @@
 /* =========================================
-   수출 5단계 로드맵 (export-roadmap.html)
+   수출 6단계 로드맵(2026-12-10 5단계→6단계) (export-roadmap.html)
    기본 변수·헤더·푸터는 styles.css, 히어로·섹션은 policy-finance.css,
    상단 경고(.cg-warn)·면책(.cg-disclaimer)은 cert-guide.css 를 공유한다.
    ========================================= */
@@ -13,15 +13,15 @@
     margin: 32px 0 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 0;
     position: relative;
 }
 .rm-overview ol::before {
     content: "";
     position: absolute;
-    left: 10%;
-    right: 10%;
+    left: 8.33%;
+    right: 8.33%;
     top: 22px;
     height: 3px;
     background: var(--secondary-color);
@@ -281,7 +281,7 @@
 .rm-must h4 { margin: 0 0 4px; font-size: 1.15rem; color: var(--primary-color); }
 .rm-must h4 i { color: var(--secondary-color); margin-right: 6px; }
 .rm-must-lead { margin: 0 0 14px; font-size: .88rem; color: #666; }
-.rm-must-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.rm-must-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 18px; }
 .rm-must-h { margin: 0 0 8px; font-weight: 700; font-size: .95rem; }
 .rm-must-h a { color: var(--primary-color); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
 .rm-must-h a:hover { color: #8a6a1f; }
