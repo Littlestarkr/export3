@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 86;
+    var MAP_VERSION = 87;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -704,7 +704,7 @@
         'exim-growth': { t: '수출입은행 수출성장자금', u: 'policy-finance.html?org=exim#exim-growth', d: '과거 수출실적(또는 원부자재 공급실적) 범위 내 수출 운전자금 일괄 지원(중소 350억~500억, 중견 500억~800억 원 이내).' },
         'exim-perform':{ t: '수출입은행 수출이행자금', u: 'policy-finance.html?org=exim#exim-perform', d: '수출계약별 제작이행~대금회수 자금((계약금액-기수령액)×90% 이내). 대·중견·중소기업 모두 이용 가능.' },
         'lawsearch':   { t: '법령 길잡이', u: 'https://www.littlestar.co.kr/lawsearch/', ext: true, d: '대외무역법·관세법 등 수출 관련 법령을 쉽게 찾아봅니다.' },
-        'export-calc': { t: '수출 단가 계산기 (FOB·CIF 견적)', u: 'export-tools.html#calc', d: '원가·마진·국내물류비·통관비·국제운임·적하보험료를 넣어 EXW·FOB·CFR·CIF 견적 단가를 자동 계산합니다.' },
+        'export-calc': { t: '수출 단가 계산기 (FOB·CIF 견적)', u: 'export-tools.html#calc', d: '원가·마진·국내물류비·통관비·국제운임·적하보험료를 넣어 EXW·FCA·FOB·CFR·CPT·CIF·CIP 견적 단가를 자동 계산합니다.' },
         'export-mail': { t: '영문 바이어 메일 템플릿 5종', u: 'export-tools.html#mail', d: '첫 문의 답장·샘플 발송·PI 송부·선적 통지·대금 확인 요청 영문 메일과 국문 해석을 바로 복사해 쓰세요.' },
         'export-glossary': { t: '초보용 수출 용어사전 (32개 핵심 용어)', u: 'export-tools.html#glossary', d: 'L/C·D/A·D/P·FOB·CIF·적재이행·구매확인서·간이수출신고 등 초보 수출기업 필수 용어를 쉽게 풀었습니다.' },
         'customs':     { t: '통관·FTA·원산지증명(C/O)·전략물자 안내', u: 'global-expansion.html#customs', d: '관세청 유니패스(수출입 통관·HS코드 품목분류), FTA강국 KOREA(협정별 관세율·원산지증명 C/O 활용), Trade NAVI(품목별 관세·규제), uTradeHub·전략물자(YesTrade)를 안내합니다.' },
