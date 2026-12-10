@@ -51,7 +51,7 @@
 .xp-links a { color: #1f4fa3; }
 .xp-task-sub { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 0 30px; }
 .xp-due { font-size: 0.82rem; color: #556; }
-.xp-due input, .xp-memo { font: inherit; font-size: 0.85rem; padding: 4px 8px; border: 1px solid #ccd3de; border-radius: 5px; }
+.xp-due input, .xp-due select, .xp-memo { font: inherit; font-size: 0.85rem; padding: 4px 8px; border: 1px solid #ccd3de; border-radius: 5px; }
 .xp-memo { flex: 1 1 220px; min-width: 0; }
 .xp-na { font-size: 0.8rem; padding: 4px 10px; border: 1px solid #ccd3de; background: #fff; border-radius: 5px; cursor: pointer; color: #556; }
 .xp-none { padding: 10px 0; color: #889; font-size: 0.9rem; }

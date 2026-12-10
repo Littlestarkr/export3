@@ -27,7 +27,7 @@
     <link rel="stylesheet" href="styles.css?v=61">
     <link rel="stylesheet" href="policy-finance.css?v=24">
     <link rel="stylesheet" href="cert-guide.css?v=1">
-    <link rel="stylesheet" href="export-plan.css?v=2">
+    <link rel="stylesheet" href="export-plan.css?v=3">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -172,11 +172,11 @@
                     <summary><i class="fa-solid fa-plus" aria-hidden="true"></i> 직접 과제 추가 <span id="xpAddCnt" class="xp-add-cnt"></span></summary>
                     <div class="xp-add-row">
                         <input type="text" id="xpAddText" maxlength="60" placeholder="예: 바이어 화상상담 준비" aria-label="추가할 과제">
-                        <select id="xpAddWin" aria-label="넣을 구간"><option value="0">1~30일</option><option value="1">31~60일</option><option value="2">61~90일</option></select>
+                        <select id="xpAddWin" aria-label="기한"><option value="0">30일 이내</option><option value="1">31~60일</option><option value="2">61~90일</option><option value="3">91일 이상</option></select>
                         <button type="button" class="btn btn-outline" id="xpAddBtn">추가</button>
                     </div>
                     <p class="xp-msg" id="xpAddMsg" role="status" aria-live="polite"></p>
-                    <p class="xp-small">직접 추가한 과제는 5개까지이고, 고른 구간 맨 아래에 붙습니다. 과제 옆 ‘해당 없음’을 누르면 진행률 계산에서 빠지고, 직접 추가한 과제는 ‘삭제’할 수 있습니다.</p>
+                    <p class="xp-small">직접 추가한 과제는 5개까지이고, 고른 기한 구간 맨 아래에 붙습니다. 과제마다 ‘기한’을 바꾸면 그 구간으로 옮겨집니다. 과제 옆 ‘해당 없음’을 누르면 진행률 계산에서 빠지고, 직접 추가한 과제는 ‘삭제’할 수 있습니다.</p>
                 </details>
 
                 <!-- 함께 관리(시트 저장) -->
@@ -184,7 +184,7 @@
                     <h4><i class="fa-solid fa-people-arrows" aria-hidden="true"></i> 오주현 경영지도사와 함께 관리</h4>
                     <div id="xpShareOff">
                         <p>동의하시면 이 계획을 리틀스타의 구글 시트에 저장하고 <strong>계획번호</strong>를 드립니다. 계획번호와 비밀번호로 다른 기기에서도 열 수 있고, 오주현 경영지도사가 진행 상황을 보고 메모를 남깁니다. 동의하지 않아도 이 기기에서는 그대로 쓸 수 있습니다.</p>
-                        <label class="xp-consent"><input type="checkbox" id="xpAgree"> <span>(선택) 계획 이름·수출 가이드 요약·과제 진행·목표일·메모를 진행 관리 목적으로 시트에 저장하는 데 동의합니다. 마지막 수정 후 3년 보관하며, 계획번호로 삭제를 요청할 수 있습니다. <a href="privacy.html#plan">개인정보 처리방침</a></span></label>
+                        <label class="xp-consent"><input type="checkbox" id="xpAgree"> <span>(선택) 계획 이름·수출 가이드 요약·과제 진행·기한·메모를 진행 관리 목적으로 시트에 저장하는 데 동의합니다. 마지막 수정 후 3년 보관하며, 계획번호로 삭제를 요청할 수 있습니다. <a href="privacy.html#plan">개인정보 처리방침</a></span></label>
                         <div class="xp-pw-row">
                             <label for="xpPw">비밀번호(4~30자)</label>
                             <input type="password" id="xpPw" maxlength="30" autocomplete="new-password">
@@ -263,7 +263,7 @@
 
     <script src="export-guide-map.js?v=108"></script>
     <script src="export-plan-map.js?v=1"></script>
-    <script src="export-plan.js?v=2"></script>
+    <script src="export-plan.js?v=3"></script>
     <script src="back-nav.js?v=6"></script>
 </body>
 

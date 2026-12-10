@@ -32,6 +32,9 @@
         var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
         return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
     }
+    // 기한 4구간(2026-12-10 작가님: 날짜 대신 고르기). 과제가 놓이는 구간 = 기한
+    var DUE = ['30일 이내', '31~60일', '61~90일', '91일 이상'];
+    function dueOf(day) { return day <= 30 ? 0 : day <= 60 ? 1 : day <= 90 ? 2 : 3; }
     function dayNo() {
         var s = parseDay(plan.start);
         if (!s) return 1;
@@ -160,12 +163,15 @@
         var st = {};
         Object.keys(o.st || {}).forEach(function (id) {
             var s = o.st[id] || {};
+            var w = s.w >= 0 && s.w <= 3 ? Math.floor(s.w) : -1;
+            // 예전 계획의 목표일(날짜)은 시작일 기준 기한 구간으로 바꾼다
+            if (w < 0 && parseDay(s.due) && parseDay(o.start)) w = dueOf(Math.floor((parseDay(s.due) - parseDay(o.start)) / 86400000) + 1);
             st[String(id).slice(0, 12)] = {
                 s: s.s === 'done' || s.s === 'na' ? s.s : '',
                 d: parseDay(s.d) ? s.d : '',
-                due: parseDay(s.due) ? s.due : '',
                 m: String(s.m || '').slice(0, 100)
             };
+            if (w >= 0) st[String(id).slice(0, 12)].w = w;
         });
         return {
             v: 1,
@@ -175,7 +181,7 @@
             a: o.a && typeof o.a === 'object' ? o.a : {},
             sum: String(o.sum || '').slice(0, 300),
             tasks: o.tasks.map(function (t) { return { id: t.id, w: t.w, f: arr(t.f).map(String).slice(0, 4), top: !!t.top }; }),
-            custom: arr(o.custom).slice(0, MAX_CUSTOM).map(function (c) { return { id: String(c.id).slice(0, 3), t: String(c.t || '').slice(0, 60), w: c.w >= 0 && c.w <= 2 ? c.w : 0 }; }),
+            custom: arr(o.custom).slice(0, MAX_CUSTOM).map(function (c) { return { id: String(c.id).slice(0, 3), t: String(c.t || '').slice(0, 60), w: c.w >= 0 && c.w <= 3 ? c.w : 0 }; }),
             st: st,
             sheet: o.sheet && /^XP-\d{6}-[A-Z0-9]{4}$/.test(o.sheet.no || '') ? { no: o.sheet.no, tok: String(o.sheet.tok || '').slice(0, 80) } : null,
             cm: String(o.cm || '').slice(0, 2000)
@@ -189,7 +195,7 @@
         if (!h || !h.a || typeof h.a !== 'object') return false;
         var tasks = build(h.a);
         if (plan) {
-            // 답이 바뀌어 다시 만들 때 체크·메모·목표일·직접 추가 과제·시트 연결은 남긴다(PRD)
+            // 답이 바뀌어 다시 만들 때 체크·메모·기한·직접 추가 과제·시트 연결은 남긴다(PRD)
             plan.a = h.a;
             plan.sum = String(h.sum || '').slice(0, 300);
             plan.tasks = tasks;
@@ -205,11 +211,12 @@
 
     /* ---------- 그리기 ---------- */
     function allTasks() {
-        var out = plan.tasks.map(function (t) { return { id: t.id, w: t.w, f: t.f, t: X.tasks[t.id].t, s: X.tasks[t.id].s }; });
-        plan.custom.forEach(function (c) { out.push({ id: c.id, w: c.w, f: [], t: c.t, s: 0, custom: true }); });
+        var mw = function (id, w) { var s = plan.st[id]; return s && s.w >= 0 && s.w <= 3 ? s.w : w; };
+        var out = plan.tasks.map(function (t) { return { id: t.id, w: mw(t.id, t.w), w0: t.w, f: t.f, t: X.tasks[t.id].t, s: X.tasks[t.id].s }; });
+        plan.custom.forEach(function (c) { out.push({ id: c.id, w: c.w, w0: c.w, f: [], t: c.t, s: 0, custom: true }); });
         return out;
     }
-    function stOf(id) { return plan.st[id] || (plan.st[id] = { s: '', d: '', due: '', m: '' }); }
+    function stOf(id) { return plan.st[id] || (plan.st[id] = { s: '', d: '', m: '' }); }
     function counts(list) {
         var n = 0, done = 0;
         list.forEach(function (t) { var s = (plan.st[t.id] || {}).s; if (s === 'na') return; n++; if (s === 'done') done++; });
@@ -250,15 +257,16 @@
         var box = $('xpWindows');
         box.textContent = '';
         var list = allTasks();
-        var curW = d <= 30 ? 0 : d <= 60 ? 1 : 2;
-        X.windows.forEach(function (W, w) {
+        var curW = dueOf(d);
+        DUE.forEach(function (lab, w) {
             var mine = list.filter(function (t) { return t.w === w; });
+            if (w === 3 && !mine.length) return;
             var c = counts(mine);
             var det = el('details', 'xp-win');
             det.open = w in winOpen ? winOpen[w] : (w === curW || window.matchMedia('(min-width: 769px)').matches);
             det.addEventListener('toggle', function () { winOpen[w] = det.open; });
             var sum = el('summary', 'xp-win-sum');
-            sum.appendChild(el('strong', '', W.from + '~' + W.to + '일'));
+            sum.appendChild(el('strong', '', lab));
             var stages = [];
             mine.forEach(function (t) { if (t.s && stages.indexOf(t.s) < 0) stages.push(t.s); });
             stages.sort();
@@ -320,12 +328,18 @@
             if (links.childNodes.length) li.appendChild(links);
         }
         var row = el('div', 'xp-task-sub');
-        var due = el('input');
-        due.type = 'date';
-        due.value = s.due || '';
-        due.setAttribute('aria-label', '목표일: ' + t.t);
-        due.addEventListener('change', function () { s.due = parseDay(due.value) ? due.value : ''; changed(true); });
-        var dl = el('label', 'xp-due', '목표일 ');
+        var due = el('select');
+        DUE.forEach(function (lab, i) { var o = el('option', '', lab); o.value = String(i); due.appendChild(o); });
+        due.value = String(t.w);
+        due.setAttribute('aria-label', '기한: ' + t.t);
+        due.addEventListener('change', function () {
+            var v = Number(due.value);
+            if (t.custom) plan.custom.forEach(function (c) { if (c.id === t.id) c.w = v; });
+            else if (v === t.w0) delete s.w; else s.w = v;
+            winOpen[v] = true;
+            changed();
+        });
+        var dl = el('label', 'xp-due', '기한 ');
         dl.appendChild(due);
         row.appendChild(dl);
         var memo = el('input', 'xp-memo');
@@ -365,9 +379,10 @@
 
     /* ---------- 요약 글(복사·상담 신청) ---------- */
     function nextDue() {
-        var open = allTasks().filter(function (t) { var s = plan.st[t.id] || {}; return s.s !== 'done' && s.s !== 'na' && s.due; })
-            .map(function (t) { return plan.st[t.id].due; }).sort();
-        return open[0] || '';
+        // 시트 '다음목표일' 칸: 남은 과제가 있는 가장 이른 기한 구간
+        var ws = allTasks().filter(function (t) { var s = plan.st[t.id] || {}; return s.s !== 'done' && s.s !== 'na'; })
+            .map(function (t) { return t.w; }).sort();
+        return ws.length ? DUE[ws[0]] : '';
     }
     function openTitles() {
         return allTasks().filter(function (t) { var s = (plan.st[t.id] || {}).s; return s !== 'done' && s !== 'na'; }).map(function (t) { return t.t; });
@@ -377,15 +392,16 @@
         L.push('[90일 수출 실행계획]' + (plan.alias ? ' ' + plan.alias : '') + (plan.sheet ? ' · 계획번호 ' + plan.sheet.no : ''));
         L.push('시작일 ' + plan.start + ' · ' + $('xpDay').textContent + ' · 진행률 ' + all.pct + '% (' + all.done + '/' + all.n + ')');
         L.push(basisText());
-        X.windows.forEach(function (W, w) {
+        DUE.forEach(function (lab, w) {
             var mine = list.filter(function (t) { return t.w === w; });
+            if (w === 3 && !mine.length) return;
             var c = counts(mine);
             L.push('');
-            L.push('■ ' + W.from + '~' + W.to + '일 (' + c.done + '/' + c.n + ')');
+            L.push('■ ' + lab + ' (' + c.done + '/' + c.n + ')');
             mine.forEach(function (t) {
                 var s = plan.st[t.id] || {};
                 var tt = compact && t.t.length > 28 ? t.t.slice(0, 27) + '…' : t.t;
-                L.push((s.s === 'done' ? '[완료] ' : s.s === 'na' ? '[해당 없음] ' : '[ ] ') + tt + (s.due && s.s !== 'done' ? ' (목표 ' + s.due + ')' : '') + (s.m && !compact ? ' — ' + s.m : ''));
+                L.push((s.s === 'done' ? '[완료] ' : s.s === 'na' ? '[해당 없음] ' : '[ ] ') + tt + (s.m && !compact ? ' — ' + s.m : ''));
             });
         });
         return L.join('\n');
@@ -523,8 +539,7 @@
             $('xpAddText').value = '';
             winOpen[w] = true;
             changed();
-            var W = X.windows[w];
-            addMsg('‘' + t.slice(0, 60) + '’을(를) ' + W.from + '~' + W.to + '일 구간 맨 아래에 추가했습니다.');
+            addMsg('‘' + t.slice(0, 60) + '’을(를) 기한 ' + DUE[w] + ' 구간 맨 아래에 추가했습니다.');
         }
         $('xpAddBtn').addEventListener('click', addCustom);
         $('xpAddText').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); addCustom(); } });
