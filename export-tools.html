@@ -30,7 +30,7 @@
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="stylesheet" href="styles.css?v=61">
     <link rel="stylesheet" href="policy-finance.css?v=24">
-    <link rel="stylesheet" href="export-tools.css?v=3">
+    <link rel="stylesheet" href="export-tools.css?v=4">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -378,7 +378,8 @@
                             </div>
                             <div class="et-field">
                                 <label for="mPrice">제시 단가 · 조건</label>
-                                <input type="text" id="mPrice" value="USD 1.85 / EA (FOB Busan)" placeholder="예: USD 3.20 / EA (FOB Busan)">
+                                <input type="text" id="mPrice" value="USD 1.85 / EA (FOB Busan)" placeholder="예: USD 3.20 / BOX, CFR Manila">
+                                <span class="et-hint">통화·단가·단위·인코텀즈와 장소를 함께 적으세요. 하나라도 빠지면 바이어가 견적 기준을 오해할 수 있습니다.</span>
                             </div>
                         </div>
 
@@ -386,21 +387,31 @@
                             <div class="et-field">
                                 <label for="mPay">결제 조건</label>
                                 <input type="text" id="mPay" value="30% T/T in advance, 70% before shipment" placeholder="예: 100% T/T in advance">
+                                <span class="et-hint">T/T·L/C·외상(O/A·D/A·D/P) 중 무엇을 적느냐에 따라 PI·선적 메일의 결제 문장이 맞게 바뀝니다.</span>
                             </div>
                             <div class="et-field">
-                                <label for="mLead">납기 · 선적 예정일</label>
-                                <input type="text" id="mLead" value="within 14 days after deposit" placeholder="예: 2 weeks after PO">
+                                <label for="mLead">납기(생산·출고 기간) 또는 선적 예정일(ETD)</label>
+                                <input type="text" id="mLead" value="within 14 days after deposit" placeholder="예: 3 weeks after PO / ETD Jan. 20">
+                                <span class="et-hint">생산·출고에 걸리는 기간(Lead Time)과 배·비행기가 떠나는 날(ETD)은 다른 개념입니다. 아는 쪽을 적으세요.</span>
                             </div>
                         </div>
 
                         <div class="et-field-row">
                             <div class="et-field">
-                                <label for="mTrack">특송사·운송장 / B/L 번호 <small>(샘플·선적용)</small></label>
+                                <label for="mTrack">샘플 특송사 · 운송장 번호 <small>(샘플 메일용)</small></label>
                                 <input type="text" id="mTrack" value="DHL #1234-5678-90" placeholder="예: FedEx #7890-1234">
                             </div>
                             <div class="et-field">
-                                <label for="mDue">입금 기한 · PI 번호 <small>(PI·대금용)</small></label>
+                                <label for="mBL">B/L(또는 AWB) 번호 · 출항일(ETD) <small>(선적 메일용)</small></label>
+                                <input type="text" id="mBL" value="B/L No. ABCD1234567 / ETD 2026-12-28" placeholder="예: AWB 180-1234 5678 / ETD Jan. 20">
+                            </div>
+                        </div>
+
+                        <div class="et-field-row">
+                            <div class="et-field">
+                                <label for="mDue">PI·인보이스 번호 · 기한 <small>(PI·선적·대금용)</small></label>
                                 <input type="text" id="mDue" value="PI-2026-001 (Due: 2026-12-20)" placeholder="예: PI-2026-001">
+                                <span class="et-hint">기한은 결제 조건에 맞게: 선금 T/T는 입금 기한, 외상은 결제 만기일, L/C는 개설 기한.</span>
                             </div>
                         </div>
 
@@ -429,6 +440,7 @@
                                 <span class="et-mail-tag">Subject</span>
                                 <code id="mailSubject"></code>
                             </div>
+                            <p class="et-ph-warn" id="mailPhWarn" role="status" hidden></p>
                             <textarea class="et-mail-body" id="mailBody" rows="15" aria-label="생성된 영문 메일 본문 (직접 수정 가능)"></textarea>
 
                             <details class="et-mail-ko" open>
@@ -502,7 +514,7 @@
         </div>
     </footer>
 
-    <script src="export-tools.js?v=4"></script>
+    <script src="export-tools.js?v=5"></script>
     <script src="back-nav.js?v=6"></script>
 </body>
 

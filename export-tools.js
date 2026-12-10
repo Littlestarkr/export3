@@ -310,8 +310,9 @@
                 '- Indicative Price: {price}\n' +
                 '- MOQ: {qty}\n' +
                 '- Payment Terms: {pay}\n' +
-                '- Lead Time: {lead}\n\n' +
-                'I have attached our English product catalog for your review. If you would like to evaluate product quality first, we would be happy to arrange samples upon your request.\n\n' +
+                '- Lead Time / ETD: {lead}\n\n' +
+                'I have attached our English product catalog for your review. You can also find more about our company and products on our website: [Website URL]. Product specification sheets and certificates are available upon request.\n\n' +
+                'If you would like to evaluate product quality first, we would be happy to arrange samples upon your request.\n\n' +
                 'Could you kindly share your target destination port and estimated order quantity so we can prepare an official quotation (Proforma Invoice)?\n\n' +
                 'Looking forward to hearing from you.\n\n' +
                 'Best regards,\n' +
@@ -320,7 +321,7 @@
             ko:
                 '안녕하세요 {buyer}님,\n' +
                 '저희 {product}에 관심 가져 주셔서 감사합니다. 저희는 한국 제조·수출기업 {company}입니다.\n' +
-                '기본 견적 조건(품목·예시 단가·최소주문수량·결제조건·납기)을 안내드리며, 영문 카탈로그를 첨부합니다.\n' +
+                '기본 견적 조건(품목·예시 단가·최소주문수량·결제조건·납기)을 안내드리며, 영문 카탈로그를 첨부합니다. 회사·제품 소개는 홈페이지([Website URL])에서 보실 수 있고, 제품 사양서와 인증서는 요청하시면 보내드립니다.\n' +
                 '품질 확인을 원하시면 샘플 발송도 가능합니다. 도착항과 예상 수량을 알려 주시면 정식 견적서(PI)를 보내드리겠습니다.',
             tip: '실무 팁: 첫 답장은 24시간 안에 보내는 것이 가장 중요합니다. 처음부터 최저가를 내기보다 "Indicative Price(참고 단가)"로 제시하고, 수량·도착항을 물어본 뒤 정식 PI를 발급하세요.'
         },
@@ -360,8 +361,8 @@
                 '- Quantity: {qty}\n' +
                 '- Unit Price & Terms: {price}\n' +
                 '- Payment Terms: {pay}\n' +
-                '- Estimated Lead Time: {lead}\n\n' +
-                'Please kindly check all details in the attached PI. Upon receiving your signed PI (or PO) and remittance receipt according to the payment terms above, we will immediately start production and confirm the shipping schedule.\n\n' +
+                '- Estimated Lead Time / ETD: {lead}\n\n' +
+                'Please kindly check all details in the attached PI. {piAction}\n\n' +
                 'If you have any questions regarding packaging, labeling, or shipping documents, please feel free to contact us.\n\n' +
                 'Best regards,\n' +
                 '{sender}\n' +
@@ -369,34 +370,35 @@
             ko:
                 '안녕하세요 {buyer}님,\n' +
                 '확정해 주신 주문 내역을 반영한 정식 견적송장(PI · {due})을 첨부해 드립니다.\n' +
-                '품목·수량·단가 및 인코텀즈·결제조건·납기를 확인해 주시고, 서명된 PI(또는 PO)와 송금 영수증을 회신해 주시면 즉시 생산에 착수해 선적 일정을 확정하겠습니다.',
+                '품목·수량·단가 및 인코텀즈·결제조건·납기를 확인해 주시고, {piActionKo}',
             tip: '실무 팁: 외상(O/A·D/A)이나 잔금 조건이 포함된 첫 거래라면 PI 확정 직후·선적 전에 한국무역보험공사 단기수출보험(다이렉트-중소Plus+ 또는 지자체 단체보험) 가입 가능 여부를 꼭 먼저 확인하세요.'
         },
         {
             id: 'shipping',
             label: '4. 선적 완료·서류 송부',
             title: '선적 완료 통지 (Shipping Advice) 및 선적서류 사본 전달',
-            subject: 'Shipping Advice & Copy Documents — {product} ({track})',
+            subject: 'Shipping Advice & Copy Documents — {product} ({bl})',
             body:
                 'Dear {buyer},\n\n' +
                 'We are glad to notify you that your order ({due}) has been shipped as scheduled.\n\n' +
                 'Shipment Summary:\n' +
                 '- Product & Quantity: {product} / {qty}\n' +
-                '- B/L (or AWB) / Vessel Info: {track}\n' +
+                '- B/L (or AWB) No. / ETD: {bl}\n' +
+                '- ETA: [ETA at destination]\n' +
                 '- Terms: {price}\n\n' +
                 'Attached please find the copies of the shipping documents for your import customs clearance:\n' +
                 '1. Commercial Invoice (C/I)\n' +
                 '2. Packing List (P/L)\n' +
                 '3. Copy of B/L (or AWB)\n' +
                 '4. Certificate of Origin (C/O), if applicable\n\n' +
-                'In accordance with our agreed payment terms ({pay}), please kindly arrange the balance payment and send us the bank transfer slip so we can release the original B/L (or telex release) promptly.\n\n' +
+                '{shipPay}\n\n' +
                 'Best regards,\n' +
                 '{sender}\n' +
                 '{company}',
             ko:
                 '안녕하세요 {buyer}님,\n' +
-                '주문 건({due})이 예정대로 선적 완료되었습니다. 수입 통관에 필요한 상업송장(CI), 포장명세서(P/L), B/L(또는 AWB) 사본, 원산지증명서(해당 시)를 첨부합니다.\n' +
-                '약정된 결제조건({pay})에 따라 잔금 송금 후 송금증 사본을 보내 주시면 즉시 원본 B/L 발송 또는 서렌더(Telex Release) 처리해 드리겠습니다.',
+                '주문 건({due})이 예정대로 선적 완료되었습니다. B/L(또는 AWB) 번호·출항일(ETD)은 {bl}이며, 도착 예정일(ETA)은 [ETA at destination]입니다. 수입 통관에 필요한 상업송장(CI), 포장명세서(P/L), B/L(또는 AWB) 사본, 원산지증명서(해당 시)를 첨부합니다.\n' +
+                '{shipPayKo}',
             tip: '실무 팁: 잔금을 받기 전에는 절대 원본 B/L을 보내거나 Surrender(Telex Release) 처리하지 마세요. 잔금 입금이 계좌에 실제 확인된 뒤 해제해야 대금 미회수 사고를 막을 수 있습니다.'
         },
         {
@@ -407,7 +409,10 @@
             body:
                 'Dear {buyer},\n\n' +
                 'I hope this email finds you well.\n\n' +
-                'I am writing to gently follow up on the payment for {product} ({qty}), referenced under {due}, in accordance with our agreed payment terms ({pay}).\n\n' +
+                'I am writing to gently follow up on the payment for {product} ({qty}), in accordance with our agreed payment terms ({pay}).\n\n' +
+                'Payment Details:\n' +
+                '- PI / Invoice No. & Due Date: {due}\n' +
+                '- Amount Due: [Currency & Amount]\n\n' +
                 'If the bank transfer has already been processed, could you please kindly share a copy of the remittance slip (MT103 / T/T receipt) so our finance team can verify and update the account promptly?\n\n' +
                 'If there is any issue or delay on your side, please let us know the expected payment date so we can coordinate our production / document schedule accordingly.\n\n' +
                 'Thank you very much for your cooperation and continued partnership.\n\n' +
@@ -416,7 +421,7 @@
                 '{company}',
             ko:
                 '안녕하세요 {buyer}님,\n' +
-                '약정된 결제조건({pay})에 따른 {product}({due}) 대금 입금 현황을 정중히 확인드립니다.\n' +
+                '약정된 결제조건({pay})에 따른 {product}({due}) 대금 입금 현황을 정중히 확인드립니다. 청구 금액은 [Currency & Amount]입니다.\n' +
                 '이미 송금하셨다면 회계팀 확인을 위해 송금증 사본(MT103 / T/T 영수증)을 공유 부탁드리며, 일정 변동이 있다면 예정 입금일을 알려 주시면 감사하겠습니다.',
             tip: '실무 팁: 만기 후에도 입금이 지연된다면 모든 이메일·송금 약속 기록을 보관하고, 무역보험 가입 건이라면 정해진 기한(수출대금 미결제 통지 기한) 안에 한국무역보험공사에 지체 없이 통지해야 보험금 청구가 가능합니다.'
         }
@@ -430,7 +435,38 @@
         return v || ph;
     }
 
+    // 결제 조건 글자로 거래 유형을 가늠한다: L/C · 외상(O/A·D/A·D/P) · 그 밖(T/T 등)
+    function payKind() {
+        var v = ($('mPay') ? $('mPay').value : '').toUpperCase();
+        if (/L\s*\/\s*C|LETTER OF CREDIT/.test(v)) return 'lc';
+        if (/O\s*\/\s*A|D\s*\/\s*A|D\s*\/\s*P|OPEN ACCOUNT|DAYS AFTER|DAYS FROM/.test(v)) return 'credit';
+        return 'tt';
+    }
+
+    var PAY_TEXT = {
+        tt: {
+            piAction: 'Upon receiving your signed PI (or PO) and the payment due under the terms above, we will start production and confirm the shipping schedule.',
+            piActionKo: '서명된 PI(또는 PO)와 위 결제조건에 따른 입금이 확인되면 생산에 착수해 선적 일정을 확정하겠습니다.',
+            shipPay: 'In accordance with our agreed payment terms ({pay}), please kindly arrange the balance payment and send us the bank transfer slip so we can release the original B/L (or telex release) promptly.',
+            shipPayKo: '약정된 결제조건({pay})에 따라 잔금 송금 후 송금증 사본을 보내 주시면 즉시 원본 B/L 발송 또는 서렌더(Telex Release) 처리해 드리겠습니다.'
+        },
+        lc: {
+            piAction: 'Upon receiving your signed PI (or PO) and the L/C issued in line with the terms above, we will start production and confirm the shipping schedule. Please make sure the L/C details (amount, latest shipment date, expiry date and required documents) match this PI.',
+            piActionKo: '서명된 PI(또는 PO)와 위 조건에 맞게 개설된 L/C를 받으면 생산에 착수해 선적 일정을 확정하겠습니다. L/C의 금액·최종 선적일·유효기일·요구 서류가 이 PI와 일치하는지 확인 부탁드립니다.',
+            shipPay: 'In accordance with our agreed payment terms ({pay}), we will present the shipping documents to the bank as required under the L/C.',
+            shipPayKo: '약정된 결제조건({pay})에 따라 L/C에서 요구하는 선적서류를 은행에 제시하겠습니다.'
+        },
+        credit: {
+            piAction: 'Upon receiving your signed PI (or PO), we will start production and confirm the shipping schedule. Payment will be due as stated in the payment terms above.',
+            piActionKo: '서명된 PI(또는 PO)를 받으면 생산에 착수해 선적 일정을 확정하겠습니다. 대금은 위 결제조건에 적힌 만기에 결제해 주시면 됩니다.',
+            shipPay: 'In accordance with our agreed payment terms ({pay}), please kindly arrange payment by the due date (ref. {due}).',
+            shipPayKo: '약정된 결제조건({pay})에 따라 만기일({due})까지 대금을 결제해 주시기 바랍니다.'
+        }
+    };
+
     function fillTpl(str) {
+        var pt = PAY_TEXT[payKind()];
+        str = str.replace(/\{(piAction|piActionKo|shipPay|shipPayKo)\}/g, function (_, k) { return pt[k]; });
         var map = {
             buyer: valOrPh('mBuyer', '[Buyer Name]'),
             company: valOrPh('mCompany', '[Your Company Name]'),
@@ -440,8 +476,9 @@
             price: valOrPh('mPrice', '[Unit Price & Incoterms]'),
             pay: valOrPh('mPay', '[Payment Terms]'),
             lead: valOrPh('mLead', '[Lead Time]'),
-            track: valOrPh('mTrack', '[Courier / B/L No.]'),
-            due: valOrPh('mDue', '[PI No. / Due Date]')
+            track: valOrPh('mTrack', '[Courier & Tracking No.]'),
+            bl: valOrPh('mBL', '[B/L or AWB No. / ETD]'),
+            due: valOrPh('mDue', '[PI / Invoice No. & Due Date]')
         };
         return str.replace(/\{(\w+)\}/g, function (_, k) {
             return map[k] !== undefined ? map[k] : _;
@@ -473,16 +510,30 @@
         if ($('mailBody')) $('mailBody').value = fillTpl(tpl.body);
         if ($('mailKo')) $('mailKo').textContent = fillTpl(tpl.ko);
         if ($('mailTip')) $('mailTip').textContent = tpl.tip;
+        checkBrackets();
     }
 
-    ['mBuyer', 'mCompany', 'mSender', 'mProduct', 'mQty', 'mPrice', 'mPay', 'mLead', 'mTrack', 'mDue'].forEach(function (id) {
+    // 본문·제목에 [대괄호] 자리표시가 남아 있으면 발송 전 경고
+    function checkBrackets() {
+        var warn = $('mailPhWarn');
+        if (!warn) return;
+        var text = ($('mailSubject') ? $('mailSubject').textContent : '') + '\n' + ($('mailBody') ? $('mailBody').value : '');
+        var left = text.match(/\[[^\]\n]{1,60}\]/g) || [];
+        warn.hidden = left.length === 0;
+        if (left.length) {
+            warn.textContent = '아직 채우지 않은 [대괄호] 항목이 ' + left.length + '곳 있습니다: ' + left.slice(0, 4).join(', ') + (left.length > 4 ? ' 등' : '') + '. 보내기 전에 실제 내용으로 바꾸거나 지워 주세요.';
+        }
+    }
+    if ($('mailBody')) $('mailBody').addEventListener('input', checkBrackets);
+
+    ['mBuyer', 'mCompany', 'mSender', 'mProduct', 'mQty', 'mPrice', 'mPay', 'mLead', 'mTrack', 'mBL', 'mDue'].forEach(function (id) {
         var el = $(id);
         if (el) el.addEventListener('input', renderMail);
     });
 
     if ($('mailClearBtn')) {
         $('mailClearBtn').addEventListener('click', function () {
-            ['mBuyer', 'mCompany', 'mSender', 'mProduct', 'mQty', 'mPrice', 'mPay', 'mLead', 'mTrack', 'mDue'].forEach(function (id) {
+            ['mBuyer', 'mCompany', 'mSender', 'mProduct', 'mQty', 'mPrice', 'mPay', 'mLead', 'mTrack', 'mBL', 'mDue'].forEach(function (id) {
                 if ($(id)) $(id).value = '';
             });
             renderMail();

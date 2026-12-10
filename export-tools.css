@@ -964,3 +964,16 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+/* 영문 메일: [대괄호] 남음 경고 (2026-12-10) */
+.et-ph-warn {
+    margin: 8px 0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #fff7ed;
+    border: 1px solid #fdba74;
+    color: #9a3412;
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+.et-ph-warn[hidden] { display: none; }
