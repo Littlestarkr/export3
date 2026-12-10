@@ -944,3 +944,23 @@
     line-height: 1.55;
     color: #64748b;
 }
+
+/* 주력 조건에 국제운임·보험이 없을 때 (2026-12-10) */
+.et-intl-note {
+    display: block;
+    margin: 0 0 8px;
+    color: #92400e;
+}
+.et-intl-note[hidden] { display: none; }
+.et-field-row.is-muted { opacity: 0.6; }
+.et-field-row.is-muted:focus-within { opacity: 1; }
+/* 휴대폰: 긴 선택 목록(주력 조건) 때문에 화면이 옆으로 넘치지 않게 (2026-12-10) */
+.et-field select,
+.et-field input { max-width: 100%; min-width: 0; }
+@media (max-width: 768px) {
+    .et-calc-grid,
+    .et-mail-grid,
+    .et-gloss-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
