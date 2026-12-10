@@ -101,6 +101,11 @@
             if (first) first.focus();
             return;
         }
+        if (!$('rmScConsent').checked) {   // 2026-12-10 작가님: 동의해야 다음으로 넘어가고, 넘어가면 자동 저장
+            msg.textContent = '저장 동의에 체크해 주세요.';
+            $('rmScConsent').focus();
+            return;
+        }
         msg.textContent = '';
         last = { v: 1, t: today(), ans: r.ans, no: r.no };
         try { localStorage.setItem(SC_KEY, JSON.stringify(last)); } catch (err) {}

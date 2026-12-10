@@ -496,6 +496,7 @@
 .eg-roadmap > i { color: #8a6a1f; }
 .eg-roadmap-main { font-weight: 700; color: var(--primary-color, #0d1e38); text-decoration: underline; text-decoration-color: var(--secondary-color, #c5a059); text-underline-offset: 3px; }
 .eg-roadmap-rel { color: #555; }
+.eg-roadmap-sc { display: block; margin-top: 6px; padding-top: 6px; border-top: 1px dashed #e8d49c; color: #3d3320; }
 .eg-start-roadmap { margin: 4px 0 14px; }
 .eg-start-roadmap i { color: #8a6a1f; }
 .eg-start-sc { margin: -6px 0 14px; }
