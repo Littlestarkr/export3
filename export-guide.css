@@ -503,6 +503,7 @@
 .eg-start-sc i { color: #8a6a1f; }
 .eg-start-domestic { margin: 14px 0 0; }
 .eg-start-domestic i { color: #8a6a1f; }
+.eg-start-roadmap a, .eg-start-sc a, .eg-start-domestic a { text-decoration: underline; text-underline-offset: 2px; }  /* 2026-12-10 작가님: 시작 화면 링크도 처리방침처럼 밑줄 */
 
 /* 최우선 추천 배지 및 건수 표시 (2026-11-23) */
 .eg-pri-badge {
