@@ -228,6 +228,7 @@
                             <select id="cbPkg" name="pkg"><option value="CTNS" selected>박스(CTNS)</option><option value="PLTS">팔레트(PLTS)</option><option value="CASES">나무상자(CASES)</option><option value="BAGS">포대(BAGS)</option><option value="DRUMS">드럼(DRUMS)</option></select>
                         </div>
                         <p class="cb-hint"><i class="fa-solid fa-calculator" aria-hidden="true"></i> 주문 수량·단가로 금액을, <strong>포장 단위당 수량·중량·용적</strong>으로 포장 수·총중량·CBM을 계산합니다. 선적 수량을 비우면 주문 수량을 그대로 씁니다(분할선적이면 실제 실은 수량을 넣으세요).</p>
+                        <p class="cb-hint"><i class="fa-solid fa-barcode" aria-hidden="true"></i> HS코드는 수입국 관세율·원산지 판정·인증 요건이 모두 걸리는 값입니다. 여기 적은 코드는 그대로 서류에 옮겨질 뿐이니, 최종 분류는 관세사나 관세청 유니패스(품목분류)로 확인하세요.</p>
                         <div class="cb-items db-items" id="cbItems" aria-label="품목 목록"></div>
                         <button type="button" class="pf-btn cb-add" id="cbAddItem"><i class="fa-solid fa-plus" aria-hidden="true"></i> 품목 추가</button>
                         <div class="cb-total db-totals" aria-live="polite">
@@ -299,7 +300,7 @@
                             <select id="cbCover" name="cover"><option value="C">협회적하약관 ICC(C)</option><option value="B">ICC(B)</option><option value="A">ICC(A)</option></select>
                             <p class="cb-hint">Incoterms® 2020 기본값은 CIF가 ICC(C), CIP가 ICC(A)입니다. 인코텀즈를 바꾸면 기본값으로 다시 맞춥니다.</p>
                         </div>
-                        <label class="cb-check"><input type="checkbox" name="needCO"> <span><strong>원산지증명서(C/O) 필요</strong><small>바이어가 FTA 특혜관세를 받으려면 대개 필요합니다. PI·PO·선적통지의 서류 목록에 들어갑니다.</small></span></label>
+                        <label class="cb-check"><input type="checkbox" name="needCO"> <span><strong>원산지증명서(C/O) 필요</strong><small>바이어가 FTA 특혜관세를 받으려면 대개 필요합니다. PI·PO·선적통지의 서류 목록에 들어갑니다. 특혜관세는 원산지 판정과 증빙을 갖춰 발급받은 원산지증명서로 인정되며, 이 작성기의 원산지 문구만으로는 인정되지 않습니다.</small></span></label>
                     </fieldset>
 
                     <!-- 4단계 -->
@@ -442,8 +443,10 @@
                             </div>
                             <div class="cb-field"><label class="cb-label" for="dbCourier">원본 서류 특송 <small>선택 · 특송사·운송장 번호</small></label><input type="text" id="dbCourier" name="courier" placeholder="예: DHL 0000000000"></div>
                         </div>
+                        <p class="cb-hint"><i class="fa-solid fa-ship" aria-hidden="true"></i> B/L·AWB는 선사·항공사·포워더가, 원산지증명서·검사증명서는 발급 기관이 만듭니다. 이 작성기는 그 서류를 만들지 않으니, 받은 초안(Draft)의 송하인·수하인·통지처·품명·포장 수·중량·용적이 여기서 만든 CI·P/L과 같은지 대조하세요. B/L 수하인을 바이어 이름으로 할지 ‘To order’로 할지는 결제 방식에 따라 다르니 포워더와 미리 맞추세요.</p>
 
-                        <div class="cb-field"><label class="cb-label" for="dbRemarks">비고(영문) <small>선택 · 이 서류에만 들어감</small></label><input type="text" id="dbRemarks" name="remarks" placeholder="예: Minimum order quantity: 500 PCS"></div>
+                        <div class="cb-field"><label class="cb-label" for="dbRemarks">비고(영문) <small>선택 · 이 서류에만 들어감</small></label><input type="text" id="dbRemarks" name="remarks" placeholder="예: Minimum order quantity: 500 PCS">
+                            <p class="cb-hint">무상 샘플·대체품을 보낼 때도 CI에는 세관 신고용 가액을 적고, 비고에 무상임을 밝히는 것이 일반적입니다(예: No commercial value, value for customs purposes only). 정확한 표기는 포워더·관세사에게 확인하세요.</p></div>
                     </fieldset>
 
                     <div class="cb-nav">
