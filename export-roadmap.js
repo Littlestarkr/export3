@@ -53,8 +53,11 @@
         }
         return { ans: ans, no: no, missing: missing };
     }
+    // 셀프측정 결과 취합(2026-12-10 작가님): '예'로 답한 수 / 전체 문항 수. 등급·가중치 없음
+    function yesCount(r) { var n = 0; for (var i = 1; i <= 10; i++) if (r.ans[i] === 'y') n++; return n; }
+    function tally(r) { return '‘예’ ' + yesCount(r) + ' / 전체 10문항'; }
     function summary(r) {
-        var L = ['[1단계 수출 역량 진단 체크 결과] ' + r.t];
+        var L = ['[1단계 수출 역량 진단 체크 결과] ' + r.t, '셀프측정 결과: ' + tally(r) + " (산식: '예'로 답한 문항 수 ÷ 전체 문항 수)"];
         L.push('아직: ' + (r.no.length ? r.no.map(function (n) { return n + '. ' + NAMES[n]; }).join(', ') : '없음(모두 예)'));
         var yes = [];
         for (var i = 1; i <= 10; i++) if (r.ans[i] === 'y') yes.push(i + '. ' + NAMES[i]);
@@ -62,6 +65,7 @@
         return L.join('\n');
     }
     function show(r) {
+        $('rmScTally').textContent = tally(r);
         $('rmScSum').textContent = r.no.length
             ? '‘아직’ ' + r.no.length + '개: ' + r.no.map(function (n) { return NAMES[n]; }).join(', ') + '. 아래에서 먼저 볼 곳을 골라 보세요.'
             : '10개 모두 ‘예’입니다.';
@@ -185,7 +189,7 @@
             var when = document.createElement('strong');
             when.textContent = String(o.at || o.t || '').slice(0, 16);
             txt.appendChild(when);
-            txt.appendChild(document.createTextNode(' · ' + (o.no.length ? '‘아직’ ' + o.no.length + '개' : '모두 ‘예’') + (idx === 0 ? ' · 최근(수출 가이드에 반영)' : '')));
+            txt.appendChild(document.createTextNode(' · ' + tally(o) + (o.no.length ? ' (‘아직’ ' + o.no.length + '개)' : '') + (idx === 0 ? ' · 최근(수출 가이드에 반영)' : '')));
             var view = document.createElement('button');
             view.type = 'button'; view.className = 'rm-sc-hist-btn'; view.textContent = '보기';
             view.addEventListener('click', function () {
