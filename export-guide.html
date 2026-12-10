@@ -509,6 +509,30 @@
         padding: 18px 20px;
         box-shadow: 0 2px 8px rgba(15, 37, 64, 0.04);
       }
+      /* 질문을 누르면 답이 펼쳐진다(2026-12-11 작가님: 처음엔 모두 접힘) */
+      .eg-faq-item { padding: 0; }
+      .eg-faq-item summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 18px 20px;
+      }
+      .eg-faq-item summary::-webkit-details-marker { display: none; }
+      .eg-faq-item summary::after {
+        content: "+";
+        flex-shrink: 0;
+        font-size: 1.3rem;
+        font-weight: 700;
+        line-height: 1.1;
+        color: #c59b27;
+      }
+      .eg-faq-item[open] summary::after { content: "\2212"; }
+      .eg-faq-item summary:focus-visible { outline: 2px solid #c59b27; outline-offset: 2px; border-radius: 12px; }
+      .eg-faq-item summary .eg-faq-q { margin: 0; }
+      .eg-faq-item .eg-faq-a { padding: 0 20px 18px; }
       .eg-faq-q {
         font-size: 1rem;
         font-weight: 700;
@@ -574,30 +598,30 @@
       </div>
 
       <div class="eg-faq-list">
-        <article class="eg-faq-item">
-          <h3 class="eg-faq-q">수출 실적이 전혀 없는 초보수출기업(내수기업·소상공인)도 정부 수출지원사업을 신청할 수 있나요?</h3>
+        <details class="eg-faq-item">
+          <summary><h3 class="eg-faq-q">수출 실적이 전혀 없는 초보수출기업(내수기업·소상공인)도 정부 수출지원사업을 신청할 수 있나요?</h3></summary>
           <p class="eg-faq-a">네, 가능합니다. 수출 실적이 없는 초보수출기업도 KOTRA <strong>내수기업 수출기업화 사업</strong>으로 수출전문위원의 1:1 멘토링을 받을 수 있으며, 중기부 <strong>수출바우처(내수기업 트랙)</strong>, <strong>해외규격인증획득 지원사업</strong>, aT <strong>농식품글로벌성장패키지(공모형 도전단계)</strong> 등 수출 무실적 기업도 신청 가능한 제도가 마련되어 있습니다.</p>
-        </article>
+        </details>
 
-        <article class="eg-faq-item">
-          <h3 class="eg-faq-q">농식품(K-푸드) 기업은 KOTRA 수출바우처와 aT 농식품글로벌성장패키지를 중복 신청할 수 있나요?</h3>
+        <details class="eg-faq-item">
+          <summary><h3 class="eg-faq-q">농식품(K-푸드) 기업은 KOTRA 수출바우처와 aT 농식품글로벌성장패키지를 중복 신청할 수 있나요?</h3></summary>
           <p class="eg-faq-a">중복 지원은 불가합니다. aT <strong>농식품글로벌성장패키지</strong>는 중소기업 90% 국고 지원과 옵션형 환변동보험료 90% 지원 등 농식품 특화 혜택이 크므로, KOTRA·중진공 수출바우처와 지원 비율 및 활용 메뉴를 비교해 더 유리한 쪽을 선택하는 것이 좋습니다.</p>
-        </article>
+        </details>
 
-        <article class="eg-faq-item">
-          <h3 class="eg-faq-q">국내 무역상사나 수출기업에 납품하는 간접수출도 수출 실적으로 인정받나요?</h3>
+        <details class="eg-faq-item">
+          <summary><h3 class="eg-faq-q">국내 무역상사나 수출기업에 납품하는 간접수출도 수출 실적으로 인정받나요?</h3></summary>
           <p class="eg-faq-a">네, 인정받을 수 있습니다. <strong>KTNET uTradeHub</strong>를 통해 <strong>구매확인서</strong> 또는 <strong>내국신용장(Local L/C)</strong>을 발급받아 거래하면 부가가치세 영세율 적용과 간접수출실적 증명이 가능합니다. 다만 일부 지원사업은 직접 통관 실적만 요구할 수 있어 공고문을 함께 확인해야 합니다.</p>
-        </article>
+        </details>
 
-        <article class="eg-faq-item">
-          <h3 class="eg-faq-q">외상수출 대금 미회수가 걱정되는데, 중소기업 무역보험료를 지원받을 수 있나요?</h3>
+        <details class="eg-faq-item">
+          <summary><h3 class="eg-faq-q">외상수출 대금 미회수가 걱정되는데, 중소기업 무역보험료를 지원받을 수 있나요?</h3></summary>
           <p class="eg-faq-a"><strong>한국무역보험공사(K-SURE)</strong>의 단기수출보험과 지자체·유관기관 연계 단체보험을 활용하면 보험료 부담을 대폭 줄일 수 있습니다. 특히 지자체 보험료 지원 예산은 매년 1~3월 연초에 집중 배정되어 조기 소진되는 경우가 많으므로 연초에 우선 확인하시는 것이 유리합니다.</p>
-        </article>
+        </details>
 
-        <article class="eg-faq-item">
-          <h3 class="eg-faq-q">화장품(CPNP·FDA)이나 전자·의료기기(CE·UL) 해외인증 비용도 지원되나요?</h3>
+        <details class="eg-faq-item">
+          <summary><h3 class="eg-faq-q">화장품(CPNP·FDA)이나 전자·의료기기(CE·UL) 해외인증 비용도 지원되나요?</h3></summary>
           <p class="eg-faq-a">전년도 수출액 5천만 불 미만 중소기업이라면 중기부 <strong>해외규격인증획득 지원사업</strong>을 통해 시험·인증·컨설팅 비용의 50~70%(최대 1억 원)를 지원받을 수 있습니다. CPNP·할랄 등 8개 인증은 신속처리 패스트트랙이 운영되며, 통상 매년 2·5·8·10월에 모집이 진행됩니다.</p>
-        </article>
+        </details>
       </div>
 
       <div class="eg-faq-banner">
