@@ -1,0 +1,95 @@
+/* 90일 수출 실행계획 (export-plan.html, 2026-12-10). policy-finance.css · cert-guide.css(.cg-warn·.cg-disclaimer)와 함께 쓴다. */
+.xp-section { padding-top: 24px; }
+.xp-empty { text-align: center; background: #fff; border: 1px solid #e3e7ee; border-radius: 12px; padding: 32px 20px; margin-bottom: 24px; }
+.xp-empty h3 { margin: 0 0 10px; color: #0d1e38; }
+.xp-empty p { margin: 0 0 18px; line-height: 1.7; }
+
+.xp-plan { margin-bottom: 24px; }
+.xp-head { display: flex; gap: 20px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; background: #0d1e38; color: #fff; border-radius: 12px; padding: 18px 20px; }
+.xp-head-l { flex: 1 1 320px; min-width: 0; }
+.xp-alias-label { display: block; font-size: 0.82rem; color: #d4a853; margin-bottom: 4px; }
+#xpAlias { width: 100%; max-width: 420px; font-size: 1.1rem; font-weight: 700; padding: 6px 10px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 6px; background: rgba(255, 255, 255, 0.08); color: #fff; }
+#xpAlias::placeholder { color: rgba(255, 255, 255, 0.6); font-weight: 400; }
+.xp-meta { margin: 8px 0 0; font-size: 0.9rem; color: #e8ecf3; }
+.xp-meta input[type="date"] { padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.35); background: #fff; color: #0d1e38; font: inherit; }
+.xp-prog { flex: 0 1 260px; min-width: 200px; }
+.xp-prog-num { display: flex; align-items: baseline; gap: 10px; }
+.xp-prog-num strong { font-size: 2rem; color: #d4a853; line-height: 1; }
+.xp-prog-num span { font-size: 0.85rem; color: #e8ecf3; }
+.xp-bar { height: 8px; background: rgba(255, 255, 255, 0.2); border-radius: 4px; margin-top: 8px; overflow: hidden; }
+.xp-bar span { display: block; height: 100%; width: 0; background: #d4a853; transition: width 0.3s; }
+
+.xp-basis { margin: 12px 0 0; font-size: 0.9rem; color: #445; line-height: 1.6; }
+.xp-note-line { margin: 8px 0 0; padding: 8px 12px; background: #eef6ee; border-radius: 6px; font-size: 0.9rem; }
+.xp-cm { margin: 14px 0 0; padding: 12px 16px; background: #fff8e6; border: 1px solid #d4a853; border-radius: 8px; }
+.xp-cm-title { margin: 0 0 6px; font-weight: 700; color: #6b4e12; }
+.xp-cm-text { margin: 0; white-space: pre-wrap; line-height: 1.7; }
+
+.xp-win { margin-top: 16px; background: #fff; border: 1px solid #e3e7ee; border-radius: 10px; }
+.xp-win-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 12px 16px; cursor: pointer; list-style: none; }
+.xp-win-sum::-webkit-details-marker { display: none; }
+.xp-win-sum::before { content: '\25B8'; color: #d4a853; transition: transform 0.2s; }
+.xp-win[open] > .xp-win-sum::before { transform: rotate(90deg); }
+.xp-win-sum strong { color: #0d1e38; font-size: 1.05rem; }
+.xp-win-st { color: #667; font-size: 0.85rem; flex: 1 1 auto; min-width: 0; }
+.xp-win-cnt { margin-left: auto; background: #0d1e38; color: #fff; border-radius: 12px; padding: 2px 10px; font-size: 0.82rem; }
+
+.xp-list { list-style: none; margin: 0; padding: 0 16px 8px; }
+.xp-task { border-top: 1px solid #eef0f4; padding: 12px 0; }
+.xp-task-top { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: flex-start; }
+.xp-check { display: flex; gap: 10px; align-items: flex-start; flex: 1 1 320px; min-width: 0; cursor: pointer; }
+.xp-check input { width: 20px; height: 20px; margin-top: 2px; flex: 0 0 auto; accent-color: #0d1e38; }
+.xp-task-t { line-height: 1.55; font-weight: 500; }
+.xp-task.is-done .xp-task-t { color: #889; text-decoration: line-through; }
+.xp-task.is-na { opacity: 0.55; }
+.xp-badges { display: flex; flex-wrap: wrap; gap: 4px; }
+.xp-badge { font-size: 0.75rem; padding: 2px 8px; border-radius: 10px; background: #eef1f6; color: #334; white-space: nowrap; }
+.xp-badge.is-why { background: #fff3d6; color: #6b4e12; }
+.xp-badge.is-done { background: #e6f4ea; color: #1e6b34; }
+.xp-badge.is-custom { background: #e8eefc; color: #233f8a; }
+.xp-links { margin: 6px 0 0 30px; font-size: 0.88rem; line-height: 1.7; }
+.xp-links a { color: #1f4fa3; }
+.xp-task-sub { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 0 30px; }
+.xp-due { font-size: 0.82rem; color: #556; }
+.xp-due input, .xp-memo { font: inherit; font-size: 0.85rem; padding: 4px 8px; border: 1px solid #ccd3de; border-radius: 5px; }
+.xp-memo { flex: 1 1 220px; min-width: 0; }
+.xp-na { font-size: 0.8rem; padding: 4px 10px; border: 1px solid #ccd3de; background: #fff; border-radius: 5px; cursor: pointer; color: #556; }
+.xp-none { padding: 10px 0; color: #889; font-size: 0.9rem; }
+
+.xp-add { margin-top: 16px; }
+.xp-add summary, .xp-load summary { cursor: pointer; color: #0d1e38; font-weight: 600; }
+.xp-add-row, .xp-pw-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.xp-add-row input, .xp-pw-row input, .xp-add-row select { font: inherit; padding: 8px 10px; border: 1px solid #ccd3de; border-radius: 6px; }
+.xp-add-row input { flex: 1 1 240px; min-width: 0; }
+.xp-small { font-size: 0.82rem; color: #667; margin: 8px 0 0; line-height: 1.6; }
+
+.xp-share { margin-top: 24px; padding: 18px 20px; background: #f6f8fb; border: 1px solid #dfe4ec; border-radius: 10px; }
+.xp-share h4 { margin: 0 0 10px; color: #0d1e38; }
+.xp-share p { margin: 0 0 10px; line-height: 1.7; }
+.xp-consent { display: flex; gap: 8px; align-items: flex-start; font-size: 0.88rem; line-height: 1.6; margin-bottom: 8px; }
+.xp-consent input { margin-top: 4px; flex: 0 0 auto; }
+.xp-msg { margin: 8px 0 0; font-size: 0.88rem; color: #6b4e12; min-height: 1em; }
+
+.xp-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.xp-import { position: relative; overflow: hidden; cursor: pointer; }
+.xp-import input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.xp-load { margin: 8px 0 24px; padding: 14px 16px; border: 1px dashed #ccd3de; border-radius: 10px; }
+.xp-print-foot { display: none; }
+
+@media (max-width: 768px) {
+    .xp-head { padding: 14px; }
+    .xp-prog { flex-basis: 100%; }
+    .xp-links, .xp-task-sub { margin-left: 0; }
+    .xp-list { padding: 0 12px 6px; }
+    .xp-tools .btn, .xp-tools label { flex: 1 1 calc(50% - 8px); justify-content: center; text-align: center; }
+}
+
+@media print {
+    header, nav, .pf-hero-btns, .xp-add, .xp-share, .xp-tools, .xp-load, .xp-na, .pf-cta, footer, .skip-link, .pf-floatnav, .pf-floatnav-r, #xpToolMsg { display: none !important; }
+    .xp-head { background: #fff; color: #000; border: 1px solid #999; }
+    .xp-alias-label, .xp-meta, .xp-prog-num span, .xp-prog-num strong { color: #000; }
+    #xpAlias { color: #000; border: 0; background: none; }
+    .xp-win { break-inside: avoid; page-break-inside: avoid; }
+    .xp-task { break-inside: avoid; }
+    .xp-print-foot { display: block; position: fixed; bottom: 0; left: 0; right: 0; font-size: 9pt; color: #555; text-align: center; }
+}
