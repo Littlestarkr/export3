@@ -48,6 +48,22 @@
         }
     });
 
+    // 전략 바로가기(.sl-jump): 해당 전략을 펼치고 그 위치로 이동
+    var jump = section.querySelector('.sl-jump');
+    if (jump) {
+        jump.addEventListener('click', function (e) {
+            var a = e.target.closest && e.target.closest('a[data-sl-jump]');
+            if (!a) return;
+            var target = document.getElementById(a.getAttribute('data-sl-jump'));
+            if (!target) return;
+            e.preventDefault();
+            e.stopPropagation();
+            target.open = true;
+            updateToggleAll();
+            target.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
+        });
+    }
+
     // 직접 해시(#sl-step-N)로 진입했을 때 해당 단계 자동 펼침
     function openHashStep() {
         var h = location.hash;
