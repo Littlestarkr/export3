@@ -1,5 +1,5 @@
 /* 수출 실무 도구함 (export-tools.html)
-   1. 수출 단가 계산기 (EXW · FOB · CFR · CIF)
+   1. 수출 단가 계산기 (EXW · FCA · FOB · CFR · CPT · CIF · CIP)
    2. 영문 바이어 메일 템플릿 5종
    3. 초보용 수출 용어사전 (32개 핵심 용어)
    모든 계산과 문구 생성은 브라우저 안에서만 동작하며 서버로 전송되지 않습니다. */
@@ -78,7 +78,7 @@
     }
 
     /* ============================================================
-       1. 수출 단가 계산기 (EXW · FOB · CFR · CIF)
+       1. 수출 단가 계산기 (EXW · FCA · FOB · CFR · CPT · CIF · CIP)
        ============================================================ */
     var DEFAULTS = {
         cProduct: 'K-Food Gim Snack (50g)',
@@ -146,12 +146,17 @@
 
         var rows = [
             { code: 'EXW', label: 'EXW (공장인도)', krw: exwKrw, usd: exwKrw / fx },
+            { code: 'FCA', label: 'FCA (운송인인도)', krw: fobKrw, usd: fobKrw / fx },
             { code: 'FOB', label: 'FOB (본선인도)', krw: fobKrw, usd: fobKrw / fx },
+            { code: 'CPT', label: 'CPT (운송비지급)', krw: cfrKrw, usd: cfrKrw / fx },
             { code: 'CFR', label: 'CFR (운임포함)', krw: cfrKrw, usd: cfrKrw / fx },
+            { code: 'CIP', label: 'CIP (운송비\u2060·\u2060보험료지급)', krw: cifKrw, usd: cifKrw / fx },
             { code: 'CIF', label: 'CIF (운임·보험료포함)', krw: cifKrw, usd: cifKrw / fx }
         ];
+        // FCA·CPT·CIP는 이 계산기에서 같은 비용 구성(FOB·CFR·CIF)과 같은 금액으로 본다.
+        // 실제로는 인도 장소·운송 방식에 따라 국내 비용이 다르고, CIP는 ICC(A) 조건이라 보험료율이 더 높을 수 있다.
 
-        var focused = rows.filter(function (r) { return r.code === focus; })[0] || rows[1];
+        var focused = rows.filter(function (r) { return r.code === focus; })[0] || rows[2];
 
         if ($('calcFocusBadge')) $('calcFocusBadge').textContent = '주력 제시 조건 · ' + focused.label;
         if ($('calcFocusUnit')) $('calcFocusUnit').textContent = fmtUsd(focused.usd / qty) + ' / ' + unit;
@@ -253,7 +258,7 @@
                 var mark = r.code === lastCalc.focus.code ? ' ★주력' : '';
                 lines.push('- ' + r.label + ': 개당 ' + fmtUsd(r.usd / lastCalc.qty) + ' / 총액 ' + fmtUsd(r.usd) + ' (' + fmtKrw(r.krw) + ')' + mark);
             });
-            copyText(lines.join('\n'), $('calcToast'), '견적 요약을 클립보드에 복사했습니다.');
+            copyText(lines.join('\n').replace(/\u2060/g, ''), $('calcToast'), '견적 요약을 클립보드에 복사했습니다.');
         });
     }
 
@@ -263,7 +268,12 @@
             if ($('mProduct')) $('mProduct').value = lastCalc.product;
             if ($('mQty')) $('mQty').value = lastCalc.qty.toLocaleString('ko-KR') + ' ' + lastCalc.unit;
             if ($('mPrice')) {
-                var portSuffix = lastCalc.focus.code === 'EXW' ? 'EXW Korea' : (lastCalc.focus.code === 'FOB' ? 'FOB Busan' : lastCalc.focus.code + ' Destination Port');
+                var fc = lastCalc.focus.code;
+                var portSuffix = fc === 'EXW' ? 'EXW Korea'
+                    : fc === 'FOB' ? 'FOB Busan'
+                    : fc === 'FCA' ? 'FCA [Named Place], Korea'
+                    : (fc === 'CPT' || fc === 'CIP') ? fc + ' [Named Place of Destination]'
+                    : fc + ' Destination Port';
                 $('mPrice').value = 'USD ' + (lastCalc.focus.usd / lastCalc.qty).toFixed(2) + ' / ' + lastCalc.unit + ' (' + portSuffix + ')';
             }
             activeMailId = 'pi';
