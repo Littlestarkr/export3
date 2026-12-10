@@ -396,3 +396,8 @@
 .rm-sc-hist-foot { margin: 10px 0 0; }
 .rm-sc-hist-note { margin: 8px 0 0; font-size: .78rem; color: #777; line-height: 1.55; }
 @media print { .rm-sc-hist { display: none; } }
+/* 셀프측정 결과 취합 줄 (2026-12-10) */
+.rm-sc-tally { margin: 0 0 4px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.rm-sc-tally-k { font-size: .86rem; font-weight: 700; color: #8a6a1f; }
+.rm-sc-tally strong { font-size: 1.2rem; color: var(--primary-color); }
+.rm-sc-formula { margin: 0 0 10px; font-size: .8rem; color: #666; line-height: 1.55; }
