@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 90;
+    var MAP_VERSION = 91;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -1835,6 +1835,28 @@
           insure: { text: '외상 거래라면 무역보험도 검토하세요.', t: '단기수출보험 안내', u: 'trade-insurance.html#short' } }
     ];
 
+    // 로드맵 1단계 '수출 역량 진단' 체크리스트(export-roadmap.html#self-check, 2026-12-10 작가님 10문항) 결과 반영.
+    // 이 기기 localStorage 'rmSelfCheck'에 체크 결과가 있으면 '아직' 항목마다 아래 링크에 작은 점수(pts)를 더한다.
+    // 링크는 작가님 원문 '다음 행동' 3묶음(가격·단가·서류 / 인증·규제·통계 / 자금·무역보험·우대)에 맞춘 사이트 안 기존 링크만 쓴다.
+    var SELF_CHECK = {
+        key: 'rmSelfCheck',
+        url: 'export-roadmap.html#self-check',
+        names: ['', '제품·스펙 준비', '가격·단가 기준', 'HS코드·품목 분류', '해외인증·규제 확인', '전략물자·법규 리스크',
+            '외환·수출 인프라', '목표 시장·채널 방향', '제작·운영 자금 여력', '대금 회수·환리스크 대비', '우대·지원제도 파악'],
+        recs: {
+            1: [['export-mail', 2], ['doc-builder', 2]],
+            2: [['export-calc', 3]],
+            3: [['trade-stats', 2], ['customs', 2]],
+            4: [['cert', 3]],
+            5: [['lawsearch', 2], ['fraud', 2]],
+            6: [['export-mail', 2]],
+            7: [['trade-stats', 2]],
+            8: [['pref-cond', 2]],
+            9: [['credit', 2], ['fx', 2], ['$ins', 2]],
+            10: [['pref-cond', 3], ['voucher', 2]]
+        }
+    };
+
     window.EG_MAP = {
         version: MAP_VERSION,
         stages: STAGES,
@@ -1865,6 +1887,7 @@
         itemGuides: ITEM_GUIDES,
         partnerPicks: PARTNER_PICKS,
         practiceTips: PRACTICE_TIPS,
+        selfCheck: SELF_CHECK,
         itemAlias: ITEM_ALIAS,
         short: SHORT
     };
