@@ -373,3 +373,6 @@
     .rm-sc { break-inside: avoid; border: 1px solid #999; background: #fff; }
     .rm-sc-consent, .rm-sc-actions, .rm-sc-msg, .rm-sc-next, .rm-sc-note, .rm-sc-lead { display: none; }
 }
+.rm-sc .btn-outline { color: var(--primary-color); border-color: var(--primary-color); background: #fff; }
+.rm-sc .btn-outline:hover { background: var(--primary-color); color: #fff; }
+.rm-sc-group a { color: var(--primary-color); text-decoration: underline; text-decoration-color: var(--secondary-color); text-underline-offset: 3px; }
