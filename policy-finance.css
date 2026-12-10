@@ -1766,6 +1766,20 @@ html {
     color: #1e3a5f;
     line-height: 1.6;
 }
+.sl-must {
+    margin-top: 18px;
+    padding: 14px 16px;
+    background: #fffaf0;
+    border: 1px solid #ecd9ae;
+    border-radius: 10px;
+}
+.sl-must-title {
+    margin: 0 0 8px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #1e3a5f;
+}
+.sl-must-title i { color: var(--sl-gold); margin-right: 4px; }
 .sl-alert-warn {
     margin-top: 12px;
     display: flex;
