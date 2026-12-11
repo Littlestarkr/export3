@@ -63,7 +63,7 @@
 .cg-badge span {
     display: inline-block;
     background: var(--primary-color);
-    color: #f6e3a8;
+    color: #f7d78c;
     border-radius: 4px;
     padding: 2px 8px;
     margin-right: 8px;
@@ -180,7 +180,7 @@
     padding: 28px 30px;
     line-height: 1.75;
 }
-.cg-verify-title { font-size: 1.25rem; font-weight: 700; color: #f6e3a8; margin-bottom: 8px; }
+.cg-verify-title { font-size: 1.25rem; font-weight: 700; color: #f7d78c; margin-bottom: 8px; }
 .cg-verify > p { opacity: .95; }
 .cg-verify-list { list-style: none; counter-reset: cgv; padding: 0; margin: 18px 0 0; display: grid; gap: 12px; }
 .cg-verify-list li {
@@ -205,8 +205,8 @@
     align-items: center;
     justify-content: center;
 }
-.cg-verify-list strong { display: block; color: #f6e3a8; }
-.cg-verify-list a { color: #f6e3a8; }
+.cg-verify-list strong { display: block; color: #f7d78c; }
+.cg-verify-list a { color: #f7d78c; }
 .cg-next { max-width: 900px; margin: 22px auto 0; font-size: .92rem; color: #555; }
 .cg-next i { color: var(--secondary-color); margin-right: 6px; }
 .cg-disclaimer {

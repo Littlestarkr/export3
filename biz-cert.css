@@ -25,7 +25,7 @@
 .bc-target-card {
     background: #fff;
     border: 1px solid #e6e1d4;
-    border-top: 3px solid var(--primary-color, #0d1e38);
+    border-top: 3px solid var(--primary-color, #102d3e);
     border-radius: 10px;
     padding: 20px 18px 18px;
     display: flex;
@@ -35,8 +35,8 @@
 }
 
 .bc-target-card:hover {
-    border-top-color: var(--secondary-color, #c5a059);
-    box-shadow: 0 8px 22px rgba(13, 30, 56, 0.08);
+    border-top-color: var(--secondary-color, #d8b45c);
+    box-shadow: 0 8px 22px rgba(16, 45, 62, 0.08);
     transform: translateY(-2px);
 }
 
@@ -54,7 +54,7 @@
 
 .bc-target-card h4 {
     font-size: 1.05rem;
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
     margin: 2px 0 0;
     line-height: 1.4;
 }
@@ -75,7 +75,7 @@
     font-family: inherit;
     font-size: 0.88rem;
     font-weight: 700;
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
     background: none;
     border: none;
     cursor: pointer;
@@ -89,7 +89,7 @@
 }
 
 .bc-target-btn i {
-    color: var(--secondary-color, #c5a059);
+    color: var(--secondary-color, #d8b45c);
     font-size: 0.82rem;
 }
 
@@ -109,7 +109,7 @@
     border: 1px solid #e3ded1;
     border-radius: 10px;
     background: #fff;
-    box-shadow: 0 4px 16px rgba(13, 30, 56, 0.05);
+    box-shadow: 0 4px 16px rgba(16, 45, 62, 0.05);
 }
 
 .bc-cmp-table {
@@ -142,11 +142,11 @@
 }
 
 .bc-cmp-table thead th {
-    background: var(--primary-color, #0d1e38);
+    background: var(--primary-color, #102d3e);
     color: #fff;
     font-weight: 700;
     font-size: 0.96rem;
-    border-bottom: 2px solid var(--secondary-color, #c5a059);
+    border-bottom: 2px solid var(--secondary-color, #d8b45c);
     border-right-color: rgba(255, 255, 255, 0.14);
 }
 
@@ -160,7 +160,7 @@
 
 .bc-cmp-table tbody th {
     background: #faf8f2;
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
     font-weight: 700;
     width: 120px;
     white-space: nowrap;
@@ -171,7 +171,7 @@
 }
 
 .bc-cmp-table td strong {
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
 }
 
 .bc-cmp-sub {
@@ -196,7 +196,7 @@
     border-radius: 10px;
     border: 1.5px solid #cfd6e0;
     background: #fff;
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
     font-size: 1rem;
     font-weight: 700;
     cursor: pointer;
@@ -216,14 +216,14 @@
 }
 
 .bc-tab:hover {
-    border-color: var(--secondary-color, #c5a059);
+    border-color: var(--secondary-color, #d8b45c);
     background: #fffcf5;
 }
 
 .bc-tab.is-active {
-    background: var(--secondary-color, #c5a059);
-    border-color: var(--secondary-color, #c5a059);
-    color: var(--primary-color, #0d1e38);
+    background: var(--secondary-color, #d8b45c);
+    border-color: var(--secondary-color, #d8b45c);
+    color: var(--primary-color, #102d3e);
     box-shadow: 0 6px 18px rgba(197, 160, 89, 0.32);
 }
 
@@ -236,10 +236,10 @@
 .bc-panel {
     background: #fff;
     border: 1px solid #e6e1d4;
-    border-top: 4px solid var(--primary-color, #0d1e38);
+    border-top: 4px solid var(--primary-color, #102d3e);
     border-radius: 12px;
     padding: 32px 30px;
-    box-shadow: 0 8px 26px rgba(13, 30, 56, 0.05);
+    box-shadow: 0 8px 26px rgba(16, 45, 62, 0.05);
 }
 
 .bc-panel[hidden] {
@@ -259,7 +259,7 @@
 
 .bc-panel-head h4 {
     font-size: 1.45rem;
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
     margin: 0;
 }
 
@@ -267,15 +267,15 @@
     display: inline-block;
     padding: 4px 12px;
     border-radius: 999px;
-    background: var(--primary-color, #0d1e38);
-    color: #f6e3a8;
+    background: var(--primary-color, #102d3e);
+    color: #f7d78c;
     font-size: 0.82rem;
     font-weight: 700;
 }
 
 .bc-overview {
     background: #faf8f2;
-    border-left: 4px solid var(--secondary-color, #c5a059);
+    border-left: 4px solid var(--secondary-color, #d8b45c);
     border-radius: 6px;
     padding: 15px 18px;
     font-size: 0.96rem;
@@ -291,12 +291,12 @@
     gap: 8px;
     font-size: 1.12rem;
     font-weight: 700;
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
     margin: 28px 0 14px;
 }
 
 .bc-subhead i {
-    color: var(--secondary-color, #c5a059);
+    color: var(--secondary-color, #d8b45c);
 }
 
 /* ── 벤처 4가지 유형 카드 ── */
@@ -309,8 +309,8 @@
 
 .bc-type-card {
     background: #fafbfc;
-    border: 1px solid #e2e8f0;
-    border-left: 4px solid var(--primary-color, #0d1e38);
+    border: 1px solid #dce7e3;
+    border-left: 4px solid var(--primary-color, #102d3e);
     border-radius: 8px;
     padding: 18px 18px 16px;
 }
@@ -320,7 +320,7 @@
     font-size: 0.75rem;
     font-weight: 700;
     color: #fff;
-    background: var(--primary-color, #0d1e38);
+    background: var(--primary-color, #102d3e);
     border-radius: 4px;
     padding: 2px 8px;
     margin-bottom: 8px;
@@ -328,7 +328,7 @@
 
 .bc-type-card h5 {
     font-size: 1.05rem;
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
     margin: 0 0 6px;
 }
 
@@ -365,12 +365,12 @@
     position: absolute;
     left: 16px;
     top: 16px;
-    color: var(--secondary-color, #c5a059);
+    color: var(--secondary-color, #d8b45c);
     font-size: 1rem;
 }
 
 .bc-checklist li strong {
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
 }
 
 /* ── 제외 대상 안내 상자 ── */
@@ -407,7 +407,7 @@
 .bc-benefit-card {
     background: #fff;
     border: 1px solid #e6e1d4;
-    border-top: 3px solid var(--secondary-color, #c5a059);
+    border-top: 3px solid var(--secondary-color, #d8b45c);
     border-radius: 8px;
     padding: 18px 18px 16px;
 }
@@ -423,8 +423,8 @@
     width: 34px;
     height: 34px;
     border-radius: 8px;
-    background: #0d1e38;
-    color: #f6e3a8;
+    background: #102d3e;
+    color: #f7d78c;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -435,7 +435,7 @@
 .bc-benefit-head h5 {
     margin: 0;
     font-size: 1rem;
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
 }
 
 .bc-benefit-card ul {
@@ -452,7 +452,7 @@
 }
 
 .bc-benefit-card strong {
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
 }
 
 /* ── 공식 사이트 연결 바 ── */
@@ -464,7 +464,7 @@
     flex-wrap: wrap;
     background: #faf8f2;
     border: 1px solid #e6dec8;
-    border-left: 4px solid var(--secondary-color, #c5a059);
+    border-left: 4px solid var(--secondary-color, #d8b45c);
     border-radius: 8px;
     padding: 18px 20px;
 }
@@ -472,7 +472,7 @@
 .bc-official-info strong {
     display: block;
     font-size: 1rem;
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
     margin-bottom: 3px;
 }
 
@@ -500,17 +500,17 @@
     flex-wrap: wrap;
     padding: 16px 20px;
     background: #f0f4fa;
-    border: 1px solid #d5dfee;
+    border: 1px solid #dce7e3;
     border-radius: 8px;
     font-size: 0.92rem;
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
 }
 
 .bc-crosslink a {
     font-weight: 700;
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
     text-decoration: underline;
-    text-decoration-color: var(--secondary-color, #c5a059);
+    text-decoration-color: var(--secondary-color, #d8b45c);
     text-underline-offset: 3px;
     white-space: nowrap;
 }
@@ -521,12 +521,12 @@
 
 /* ── Section 4: 기업부설연구소 강조 카드 ── */
 .bc-lab-card {
-    background: linear-gradient(135deg, #0d1e38 0%, #17305a 100%);
+    background: linear-gradient(135deg, #102d3e 0%, #155b60 100%);
     color: #fff;
-    border: 2px solid var(--secondary-color, #c5a059);
+    border: 2px solid var(--secondary-color, #d8b45c);
     border-radius: 14px;
     padding: 34px 30px;
-    box-shadow: 0 12px 30px rgba(13, 30, 56, 0.16);
+    box-shadow: 0 12px 30px rgba(16, 45, 62, 0.16);
 }
 
 .bc-lab-head {
@@ -539,7 +539,7 @@
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--secondary-color, #c5a059);
+    color: var(--secondary-color, #d8b45c);
     margin-bottom: 6px;
 }
 
@@ -553,7 +553,7 @@
 .bc-lab-head p {
     margin: 0;
     font-size: 0.96rem;
-    color: #e2e8f0;
+    color: #dce7e3;
     line-height: 1.7;
     word-break: keep-all;
 }
@@ -586,7 +586,7 @@
     display: block;
     font-size: 1.4rem;
     font-weight: 700;
-    color: #f6e3a8;
+    color: #f7d78c;
 }
 
 .bc-lab-note {
@@ -598,13 +598,13 @@
     border-radius: 8px;
     padding: 12px 16px;
     font-size: 0.92rem;
-    color: #f8fafc;
+    color: #f5f8f7;
     margin: 0 0 22px;
     word-break: keep-all;
 }
 
 .bc-lab-note i {
-    color: #f6e3a8;
+    color: #f7d78c;
     flex: none;
 }
 
@@ -653,7 +653,7 @@
         position: sticky;
         left: 0;
         z-index: 2;
-        box-shadow: 2px 0 6px rgba(13, 30, 56, 0.08);
+        box-shadow: 2px 0 6px rgba(16, 45, 62, 0.08);
     }
 
     .bc-cmp-table thead th:first-child {

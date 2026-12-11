@@ -78,7 +78,7 @@
     align-self: flex-start;
     padding: 3px 10px;
     border-radius: 999px;
-    background: #eef3fa;
+    background: #e4f0eb;
     color: var(--primary-color);
     font-size: 0.78rem;
     font-weight: 700;
@@ -124,7 +124,7 @@
     padding: 2px 9px;
     border-radius: 4px;
     background: var(--primary-color);
-    color: #f6e3a8;
+    color: #f7d78c;
     font-size: 0.78rem;
     font-weight: 700;
     flex-shrink: 0;

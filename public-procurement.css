@@ -12,7 +12,7 @@
 
 /* ── 섹션 헤더 ── */
 #public-procurement .pp-header {
-    border-left: 5px solid var(--secondary-color, #c5a059);
+    border-left: 5px solid var(--secondary-color, #d8b45c);
     padding: 4px 0 4px 22px;
     margin-bottom: 28px;
 }
@@ -30,7 +30,7 @@
 #public-procurement .pp-title {
     font-size: 1.95rem;
     font-weight: 700;
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
     line-height: 1.3;
     margin: 0 0 8px;
     word-break: keep-all;
@@ -64,8 +64,8 @@
     display: inline-block;
     padding: 3px 11px;
     border-radius: 999px;
-    background: var(--primary-color, #0d1e38);
-    color: #f6e3a8;
+    background: var(--primary-color, #102d3e);
+    color: #f7d78c;
     font-size: 0.78rem;
     font-weight: 700;
 }
@@ -104,13 +104,13 @@
     gap: 10px;
     font-size: 1.28rem;
     font-weight: 700;
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
     margin: 0;
     word-break: keep-all;
 }
 
 #public-procurement .pp-block-title i {
-    color: var(--secondary-color, #c5a059);
+    color: var(--secondary-color, #d8b45c);
     font-size: 1.08rem;
 }
 
@@ -119,8 +119,8 @@
     padding: 4px 12px;
     border-radius: 999px;
     background: #f0f4fa;
-    border: 1px solid #d5dfee;
-    color: var(--primary-color, #0d1e38);
+    border: 1px solid #dce7e3;
+    color: var(--primary-color, #102d3e);
     font-size: 0.8rem;
     font-weight: 700;
 }
@@ -141,7 +141,7 @@
     border: 1px solid #e3ded1;
     border-radius: 10px;
     background: #fff;
-    box-shadow: 0 4px 16px rgba(13, 30, 56, 0.05);
+    box-shadow: 0 4px 16px rgba(16, 45, 62, 0.05);
 }
 
 #public-procurement .pp-table {
@@ -174,11 +174,11 @@
 }
 
 #public-procurement .pp-table thead th {
-    background: var(--primary-color, #0d1e38);
+    background: var(--primary-color, #102d3e);
     color: #fff;
     font-weight: 700;
     font-size: 0.92rem;
-    border-bottom: 2px solid var(--secondary-color, #c5a059);
+    border-bottom: 2px solid var(--secondary-color, #d8b45c);
     border-right-color: rgba(255, 255, 255, 0.14);
     white-space: nowrap;
 }
@@ -189,7 +189,7 @@
 
 #public-procurement .pp-table tbody th {
     background: #faf8f2;
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
     font-weight: 700;
     white-space: nowrap;
 }
@@ -205,7 +205,7 @@
 
 #public-procurement .pp-cat-pill.is-care {
     background: #eef3fb;
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
 }
 
 #public-procurement .pp-cat-pill.is-tech {
@@ -214,7 +214,7 @@
 }
 
 #public-procurement .pp-hi {
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
     font-weight: 700;
 }
 
@@ -246,23 +246,23 @@
 #public-procurement .pp-card {
     background: #fff;
     border: 1px solid #e6e1d4;
-    border-top: 4px solid var(--primary-color, #0d1e38);
+    border-top: 4px solid var(--primary-color, #102d3e);
     border-radius: 10px;
     padding: 22px 20px 20px;
     display: flex;
     flex-direction: column;
     gap: 10px;
-    box-shadow: 0 4px 14px rgba(13, 30, 56, 0.04);
+    box-shadow: 0 4px 14px rgba(16, 45, 62, 0.04);
 }
 
 #public-procurement .pp-card.is-tech {
-    border-top-color: var(--secondary-color, #c5a059);
+    border-top-color: var(--secondary-color, #d8b45c);
 }
 
 #public-procurement .pp-card.is-protect {
     background: #fafbfc;
-    border-left: 4px solid var(--primary-color, #0d1e38);
-    border-top: 1px solid #e2e8f0;
+    border-left: 4px solid var(--primary-color, #102d3e);
+    border-top: 1px solid #dce7e3;
 }
 
 #public-procurement .pp-card-head {
@@ -275,8 +275,8 @@
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background: var(--primary-color, #0d1e38);
-    color: #f6e3a8;
+    background: var(--primary-color, #102d3e);
+    color: #f7d78c;
     font-size: 0.82rem;
     font-weight: 700;
     display: inline-flex;
@@ -286,14 +286,14 @@
 }
 
 #public-procurement .pp-card.is-tech .pp-card-num {
-    background: var(--secondary-color, #c5a059);
-    color: var(--primary-color, #0d1e38);
+    background: var(--secondary-color, #d8b45c);
+    color: var(--primary-color, #102d3e);
 }
 
 #public-procurement .pp-card h5 {
     margin: 0;
     font-size: 1.08rem;
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
     line-height: 1.35;
     word-break: keep-all;
 }
@@ -323,7 +323,7 @@
 }
 
 #public-procurement .pp-card-list strong {
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
 }
 
 #public-procurement .pp-card-text {
@@ -335,14 +335,14 @@
 }
 
 #public-procurement .pp-card-text strong {
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
 }
 
 /* ── 결론 및 실무 전략 콜아웃 ── */
 #public-procurement .pp-strategy {
     background: #fffaf0;
     border: 1.5px solid #e3cf9b;
-    border-left: 5px solid var(--secondary-color, #c5a059);
+    border-left: 5px solid var(--secondary-color, #d8b45c);
     border-radius: 10px;
     padding: 24px 26px;
     margin-bottom: 36px;
@@ -354,7 +354,7 @@
     gap: 8px;
     font-size: 1.12rem;
     font-weight: 700;
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
     margin: 0 0 12px;
 }
 
@@ -375,7 +375,7 @@
 }
 
 #public-procurement .pp-strategy strong {
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
 }
 
 #public-procurement .pp-strategy-btns {
@@ -414,14 +414,14 @@
 
 #public-procurement .pp-site-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(13, 30, 56, 0.08);
-    border-color: var(--secondary-color, #c5a059);
+    box-shadow: 0 8px 20px rgba(16, 45, 62, 0.08);
+    border-color: var(--secondary-color, #d8b45c);
 }
 
 #public-procurement .pp-site-card h5 {
     margin: 0;
     font-size: 1.05rem;
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
 }
 
 #public-procurement .pp-site-url {
@@ -444,7 +444,7 @@
     padding-top: 6px;
     font-size: 0.89rem;
     font-weight: 700;
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
     display: inline-flex;
     align-items: center;
     gap: 6px;
