@@ -79,6 +79,57 @@
         logistics: 'forwarder', buyer: 'target', mall: 'mall', importer: 'verify', docs: 'match', fraud: 'fraud',
         fund: 'fund', tclaim: 'claim', collect: 'insure', fx: 'fx', overdue: 'overdue', indirect: 'local', factoring: 'due'
     };
+    // 수출 가이드 Q6 '기타'(직접 적기 100자)에 적은 글 → 과제(2026-12-11 작가님).
+    // 낱말은 가이드 ETC_KEYWORDS 와 같은 말을 쓰고, 과제는 위 TASKS 의 기존 과제(기존 페이지 링크)만 고른다.
+    // 영문 3글자 이하(hs·ip·fta 등)는 낱말 경계로만 맞춘다(ship 의 ip 같은 오인 방지). 한 계획에 최대 ETC_MAX 개.
+    // 적은 글 자체는 계획(이 기기·시트)에 저장하지 않고, 맞춘 과제 id 만 a.etcT 로 남긴다.
+    var ETC_TASK = [
+        { k: ['연체', '미수금', '미수채권', '회수대행', '회수지원', '추심', '회수불능', '대손', '떼인', '떼일'], t: ['overdue'] },
+        { k: ['보험', '미수', '대금', '못 받', '못받'], t: ['insure'] },
+        { k: ['클레임', '분쟁', '중재', '조정'], t: ['claim'] },
+        { k: ['사기', '해킹', '계좌변경', '계좌 변경'], t: ['fraud'] },
+        { k: ['계약'], t: ['contract'] },
+        { k: ['인보이스', 'invoice', '패킹', '선적통지', '선적서류'], t: ['shipdocs'] },
+        { k: ['서류', '오퍼'], t: ['match'] },
+        { k: ['인증', '규격', '할랄', 'fda', 'ce마크', 'ce 마크', '라벨', '화장품', '의료기기', '식약처'], t: ['cert'] },
+        { k: ['hs', '관세', '통관'], t: ['hs'] },
+        { k: ['fta', '원산지', 'c/o', '원산지증명'], t: ['co'] },
+        { k: ['전략물자', 'yestrade', '수출통제', '제재'], t: ['control'] },
+        { k: ['가격', '단가', '원가', '견적', '인코텀즈'], t: ['price'] },
+        { k: ['전시', '박람회', '엑스포', '상담회', 'expo', 'fair'], t: ['exhibit'] },
+        { k: ['바이어', '거래처', '수입상', '판로', 'buyer'], t: ['target'] },
+        { k: ['신용조사', '신용 조사', '신용도'], t: ['verify'] },
+        { k: ['샘플'], t: ['sample'] },
+        { k: ['협상'], t: ['nego'] },
+        { k: ['시장조사', '시장 조사', '유망시장', '유망 시장'], t: ['market'] },
+        { k: ['보증', '대출', '융자', '자금', '운전자금', '시설자금', '무역금융', '수출입은행'], t: ['fund'] },
+        { k: ['바우처', '지원사업', '공고', '창업', 'r&d', '연구개발'], t: ['support'] },
+        { k: ['환율', '환변동', '환리스크', '환 리스크'], t: ['fx'] },
+        { k: ['채권', '팩토링', '현금화', '유동화', '네고', '만기'], t: ['due'] },
+        { k: ['온라인', '쇼핑몰', '아마존', '쇼피', '이베이', '큐텐', '파워셀러', '역직구', '이커머스', 'b2c'], t: ['mall'] },
+        { k: ['b2b', '플랫폼'], t: ['b2b'] },
+        { k: ['물류', '배송', '운송', '포워딩', '포워더', '풀필먼트', 'ems'], t: ['forwarder'] },
+        { k: ['홍보', '카탈로그', '브로슈어', '홈페이지', '영문', '동영상', '영상', '상세페이지', '마케팅', '소개서'], t: ['intro'] },
+        { k: ['수입보험', '선급금', '원자재 수입'], t: ['importins'] },
+        { k: ['상표', '특허', '지재권', '지식재산', '디자인권', '위조품', 'ip'], t: ['ip'] },
+        { k: ['esg', 'csddd', 'cbam', '탄소국경', '공급망 실사', '에코바디스', 'ecovadis'], t: ['esg'] },
+        { k: ['내국신용장', '구매확인서', '로컬', 'local', '간접수출', '영세율', '부가세', '실적증명'], t: ['local'] },
+        { k: ['내수기업', '첫 수출', '첫수출', '처음 수출', '소상공인'], t: ['smb'] }
+    ];
+    var ETC_MAX = 4;
+    function etcTasks(text) {
+        var low = String(text || '').toLowerCase(), out = [];
+        if (!low.trim()) return out;
+        ETC_TASK.forEach(function (g) {
+            var hit = g.k.some(function (w) {
+                if (/^[a-z&\/]{1,3}$/.test(w)) return new RegExp('(^|[^a-z])' + w.replace(/[&\/]/g, '\\$&') + '($|[^a-z])').test(low);
+                return low.indexOf(w) >= 0;
+            });
+            if (hit) g.t.forEach(function (id) { if (TASKS[id] && out.indexOf(id) < 0 && out.length < ETC_MAX) out.push(id); });
+        });
+        return out;
+    }
+
     // 품목별 인증 과제 링크(수출 가이드 ITEM_GUIDES 와 같은 곳)
     var ITEM_CERT = {
         cosmetic: [['화장품 수출 안내', 'global-expansion.html#cosmetic']],
@@ -100,6 +151,8 @@
         condOnly: COND_ONLY,
         scTask: SC_TASK,
         issueTask: ISSUE_TASK,
-        itemCert: ITEM_CERT
+        itemCert: ITEM_CERT,
+        etcTask: ETC_TASK,
+        etcTasks: etcTasks
     };
 })();

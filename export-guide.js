@@ -1912,6 +1912,8 @@
             try {
                 var keep = {};
                 ['q1', 'q1b', 'q1c', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'sc'].forEach(function (k) { if (a[k] != null) keep[k] = a[k]; });
+                // '기타'에 적은 글은 90일 계획 쪽에서 과제로만 바꾸고 바로 지운다(계획·시트에 글은 남기지 않음, 2026-12-11)
+                if (arr(a.q6).indexOf('etc') >= 0 && etcValue()) keep.q6etc = etcValue();
                 sessionStorage.setItem('xpFromGuide', JSON.stringify({ a: keep, sum: (lastSummary || '').split('\n')[0].slice(0, 300) }));
             } catch (e) {}
         });
