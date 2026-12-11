@@ -54,6 +54,11 @@
 .xp-due input, .xp-due select, .xp-memo { font: inherit; font-size: 0.85rem; padding: 4px 8px; border: 1px solid #ccd3de; border-radius: 5px; }
 .xp-memo { flex: 1 1 220px; min-width: 0; }
 .xp-na { font-size: 0.8rem; padding: 4px 10px; border: 1px solid #ccd3de; background: #fff; border-radius: 5px; cursor: pointer; color: #556; }
+.xp-ok { font-size: 0.8rem; padding: 4px 12px; border: 1px solid #0d1e38; background: #fff; border-radius: 5px; cursor: pointer; color: #0d1e38; font-weight: 600; }
+.xp-ok.is-on { border-color: #ccd3de; color: #556; font-weight: 500; }
+.xp-task.is-ok { border-left: 3px solid #2e8b57; padding-left: 10px; background: #f6fbf8; }
+.xp-task.is-ok .xp-due select, .xp-task.is-ok .xp-memo { background: #f1f4f2; color: #334; border-color: #d6e3da; }
+.xp-badge.is-ok { background: #e6f4ea; color: #1e6b34; font-weight: 600; }
 .xp-none { padding: 10px 0; color: #889; font-size: 0.9rem; }
 
 .xp-add { margin-top: 16px; }
@@ -89,7 +94,7 @@
 }
 
 @media print {
-    header, nav, .pf-hero-btns, .xp-add, .xp-share, .xp-tools, .xp-load, .xp-na, .pf-cta, footer, .skip-link, .pf-floatnav, .pf-floatnav-r, #xpToolMsg { display: none !important; }
+    header, nav, .pf-hero-btns, .xp-add, .xp-share, .xp-tools, .xp-load, .xp-na, .xp-ok, .pf-cta, footer, .skip-link, .pf-floatnav, .pf-floatnav-r, #xpToolMsg { display: none !important; }
     .xp-head { background: #fff; color: #000; border: 1px solid #999; }
     .xp-alias-label, .xp-meta, .xp-prog-num span, .xp-prog-num strong { color: #000; }
     #xpAlias { color: #000; border: 0; background: none; }
