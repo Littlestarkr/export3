@@ -711,7 +711,7 @@
         'export-glossary': { t: '초보용 수출 용어사전 (33개 핵심 용어)', u: 'export-tools.html#glossary', d: 'L/C·D/A·D/P·FOB·CIF·적재이행·구매확인서·간이수출신고 등 초보 수출기업 필수 용어를 쉽게 풀었습니다.' },
         'customs':     { t: '통관·FTA·원산지증명(C/O)·전략물자 안내', u: 'global-expansion.html#customs', d: '관세청 유니패스(수출입 통관·HS코드 품목분류), FTA강국 KOREA(협정별 관세율·원산지증명 C/O 활용), Trade NAVI(품목별 관세·규제), uTradeHub·전략물자(YesTrade)를 안내합니다.' },
         'fta-portal':  { t: 'FTA강국 KOREA (협정별 관세혜택·원산지증명 C/O 안내)', u: 'https://www.fta.go.kr', ext: true, d: '정부 FTA 종합 포털입니다. 수출국별 체결 FTA 현황, HS코드별 협정관세율, 원산지 결정기준 및 원산지증명서(C/O) 발급·활용 절차를 확인할 수 있습니다.' },
-        'trade-navi':  { t: 'Trade NAVI (국가·HS코드별 관세율·FTA·규제 조회)', u: 'https://kita.net/tradeNavi/tariffRegulation/main.do', ext: true, d: '한국무역협회 Trade NAVI에서 수출 대상국의 품목(HS코드)별 기본·FTA 협정 관세율, 원산지 기준과 통관·비관세 규제를 조회합니다.' },
+        'trade-navi':  { t: 'Trade NAVI (국가·HS코드별 관세율·FTA·규제 조회)', u: 'https://www.kita.net/tradeNavi/tariffRegulation/main.do', ext: true, d: '한국무역협회 Trade NAVI에서 수출 대상국의 품목(HS코드)별 기본·FTA 협정 관세율, 원산지 기준과 통관·비관세 규제를 조회합니다.' },
         'rnd-pre':     { t: '창진원 예비창업패키지', u: 'government-support.html#rnd-pre', d: '혁신적인 기술창업 아이디어를 가진 예비창업자의 시제품(MVP)·마케팅·지재권 출원 등 사업화 자금(최대 8,000만 원, 평균 5,000만 원)과 창업 프로그램을 지원합니다(2026년 공고 기준, 차년도 일정 공고 확인).' },
         'rnd-early':   { t: '창진원 초기창업패키지', u: 'government-support.html#rnd-early', d: '창업 3년 이내 초기창업기업의 시제품 제작·마케팅·지재권 출원 등 사업화 자금(일반형·투자연계형 최대 1억 원, 딥테크 최대 1.5억 원)과 시장진입·초기 투자유치·실증검증 프로그램을 지원합니다(2026년도 기준, 최신 공고 확인).' },
         'rnd-leap':    { t: '창진원 창업도약패키지', u: 'government-support.html#rnd-leap', d: '창업 3년 초과~7년 이내 도약기 기업의 사업모델·제품 고도화 사업화 자금(최대 3억 원)과 후속투자 연계·글로벌 시장 확대 맞춤형 프로그램을 지원합니다(2026년도 기준, 최신 공고 확인).' },
@@ -1782,7 +1782,7 @@
                 { name: 'KOTRA 글로벌 파트너링 (GP)', url: 'https://www.kotra.or.kr', ext: true, desc: '글로벌 제조 대기업 조달 수요 맞춤 1:1 수출상담 및 공급망 진입 지원' },
                 { name: '전략물자관리시스템 (YesTrade)', url: 'https://www.yestrade.go.kr', ext: true, desc: '기계·소재·부품의 전략물자 해당 여부 사전 판정 및 수출통제 대응' },
                 { name: 'KTNET uTradeHub', url: 'https://www.utradehub.or.kr', ext: true, desc: '간접수출 시 구매확인서·내국신용장 발급 및 간접수출실적증명 처리' },
-                { name: 'Trade NAVI', url: 'https://www.tradenavi.or.kr/', ext: true, desc: '국가·품목별 관세율, FTA 원산지 결정기준 및 비관세장벽 통합 조회' }
+                { name: 'Trade NAVI', url: 'https://www.kita.net/tradeNavi/tariffRegulation/main.do', ext: true, desc: '국가·품목별 관세율, FTA 원산지 결정기준 및 비관세장벽 통합 조회' }
             ],
             crossRule: { issues: ['fund', 'collect', 'factoring'], tip: '기계·장비 등 고액·장기 제작 건은 선적전 수출신용보증과 단계별 대금결제 조건을 함께 설계하세요.' }
         },
