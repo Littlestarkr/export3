@@ -29,7 +29,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="stylesheet" href="styles.css?v=61">
-    <link rel="stylesheet" href="policy-finance.css?v=25">
+    <link rel="stylesheet" href="policy-finance.css?v=26">
     <link rel="stylesheet" href="export-tools.css?v=6">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -157,6 +157,15 @@
                 <div class="et-panel-head">
                     <h3><i class="fa-solid fa-calculator" aria-hidden="true"></i> 수출 단가 계산기 (Incoterms 2020 기준)</h3>
                     <p>원가·마진·국내물류비·통관비·국제운임·적하보험료를 넣으면 <strong>EXW → FCA·FOB → CPT·CFR → CIP·CIF</strong> 단계별 총액과 개당 견적 단가를 자동 계산합니다. 해상 벌크·재래선은 FOB·CFR·CIF, 항공·컨테이너 운송은 FCA·CPT·CIP가 맞는 조건입니다.</p>
+                </div>
+
+                <div class="lh-box" id="calcHist">
+                    <p class="lh-h"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> 이 기기에 저장한 단가 계산 <span id="calcHistCnt"></span></p>
+                    <p class="lh-empty" id="calcHistEmpty">아직 저장한 계산이 없습니다. 값을 넣어 계산한 뒤 결과 아래 ‘이 기기에 저장’을 누르면 여기에 남습니다.</p>
+                    <ul class="lh-list" id="calcHistList"></ul>
+                    <p class="lh-foot"><button type="button" class="et-btn-outline et-btn-sm" id="calcNewBtn"><i class="fa-solid fa-plus" aria-hidden="true"></i> 새로 계산</button></p>
+                    <p class="lh-msg" id="calcHistMsg" role="status" aria-live="polite"></p>
+                    <p class="lh-note">저장한 계산을 ‘보기’로 불러와 항목을 고친 뒤 저장하면, <strong>원본은 그대로 두고 ‘수정본’이 새로 생깁니다</strong>(수정본을 다시 고쳐 저장하면 다음 수정본). 영문 메일·수출서류 작성기에서 원본이나 수정본을 골라 단가를 가져올 수 있습니다. 이 기기 브라우저에만 최근 20건까지 남고 서버로 보내지 않으며, ‘삭제’는 두 번 눌러야 지워집니다.</p>
                 </div>
 
                 <div class="et-calc-grid">
@@ -288,11 +297,12 @@
                             </div>
                             <div class="et-res-actions">
                                 <button type="button" class="et-btn-primary" id="calcCopyBtn"><i class="fa-regular fa-copy" aria-hidden="true"></i> 견적 요약 복사</button>
+                                <button type="button" class="et-btn-outline" id="calcSaveBtn"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> 이 기기에 저장</button>
                                 <button type="button" class="et-btn-gold" id="calcToMailBtn"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> 영문 견적 메일에 넣기</button>
                                 <a href="doc-builder.html" class="et-btn-outline"><i class="fa-solid fa-file-invoice" aria-hidden="true"></i> PI 초안 작성기</a>
                             </div>
                             <p class="et-toast" id="calcToast" role="status" aria-live="polite"></p>
-                            <p class="et-res-carry" id="calcCarry"><i class="fa-solid fa-link" aria-hidden="true"></i> 값을 바꿔 계산하면 그 단가가 <strong>영문 메일</strong>과 <strong>수출서류 작성기</strong>의 단가 칸에 흐린 글자로 미리 나옵니다. 그대로 쓰거나 직접 고쳐 적으면 됩니다(이 기기 브라우저에만 남고, ‘초기화’를 누르면 지워집니다).</p>
+                            <p class="et-res-carry" id="calcCarry"><i class="fa-solid fa-link" aria-hidden="true"></i> 값을 바꿔 계산하면 그 단가가 <strong>영문 메일</strong>과 <strong>수출서류 작성기</strong>의 단가 칸에 흐린 글자로 미리 나옵니다. 그대로 쓰거나 직접 고쳐 적으면 됩니다. ‘이 기기에 저장’한 계산(원본·수정본)은 두 도구에서 골라 쓸 수 있습니다(이 기기 브라우저에만 남고, 마지막 계산값은 ‘예시값 복원’을 누르면 지워집니다).</p>
                         </div>
 
                         <div class="et-card">
@@ -389,6 +399,7 @@
                             <div class="et-field">
                                 <label for="mPrice">제시 단가 · 조건</label>
                                 <input type="text" id="mPrice" value="USD 1.85 / EA (FOB Busan)" placeholder="예: USD 3.20 / BOX, CFR Manila">
+                                <span class="lh-pick" id="mCalcPickWrap" hidden><label for="mCalcPick">단가 계산 기록에서 가져오기</label><select id="mCalcPick"></select></span>
                                 <span class="et-hint lh-calc" id="mPriceCalc" hidden></span>
                                 <span class="et-hint">통화·단가·단위·인코텀즈와 장소를 함께 적으세요. 하나라도 빠지면 바이어가 견적 기준을 오해할 수 있습니다.</span>
                             </div>
@@ -527,7 +538,8 @@
         </div>
     </footer>
 
-    <script src="export-tools.js?v=7"></script>
+    <script src="calc-records.js?v=1"></script>
+    <script src="export-tools.js?v=8"></script>
     <script src="back-nav.js?v=6"></script>
 </body>
 

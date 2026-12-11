@@ -2711,4 +2711,15 @@ button.pf-hero-rate { font-family: inherit; line-height: inherit; cursor: pointe
 .lh-note { margin: 8px 0 0; font-size: .78rem; color: #777; line-height: 1.55; }
 .lh-calc { color: #8a6a1f; }
 .lh-calc[hidden] { display: none; }
-@media print { .lh-box { display: none; } }
+#calcHist { scroll-margin-top: 150px; }
+.lh-tag { display: inline-block; margin-right: 4px; padding: 1px 8px; border-radius: 999px; font-size: .76rem; font-weight: 700; background: #1e3a5f; color: #fff; vertical-align: 1px; }
+.lh-tag.is-rev { background: #fff; color: #8a6a1f; border: 1px solid #c9a24a; }
+.lh-list li.lh-rev { margin-left: 18px; border-top-style: dashed; }
+.lh-list li.lh-rev .lh-t::before { content: "└ "; color: #b9a46a; }
+.lh-sub { display: block; font-size: .8rem; color: #777; }
+.lh-pick { display: block; margin: 6px 0 4px; }
+.lh-pick[hidden] { display: none; }
+.lh-pick label { display: block; margin: 0 0 3px; font-size: .82rem; font-weight: 700; color: #8a6a1f; }
+.lh-pick select { width: 100%; max-width: 100%; min-width: 0; font: inherit; font-size: .86rem; padding: 6px 8px; border: 1px solid #d8c48d; border-radius: 6px; background: #fffdf6; color: #333; text-overflow: ellipsis; }
+@media (max-width: 480px) { .lh-list li.lh-rev { margin-left: 10px; } }
+@media print { .lh-box, .lh-pick { display: none; } }
