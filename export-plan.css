@@ -119,3 +119,10 @@
 .xp-list-btn.is-del:hover, .xp-list-btn.is-armed { background: #b4532a; color: #fff; }
 .xp-list-foot { margin: 12px 0 0; }
 @media print { .xp-list { display: none !important; } }
+
+/* 수정본 (2026-12-11) */
+.xp-note-line.is-frozen { background: #fff8e6; border: 1px solid #ecd9a6; }
+.xp-list-ul li.is-rev { padding-left: 28px; }
+.xp-list-kind { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 999px; background: #eef0f4; color: #0d1e38; font-size: .74rem; vertical-align: 1px; white-space: nowrap; }
+.xp-list-kind.is-rev { background: #fdf3dc; color: #7a5a12; }
+@media (max-width: 480px) { .xp-list-ul li.is-rev { padding-left: 18px; } }

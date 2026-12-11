@@ -188,7 +188,12 @@
             st: st,
             sheet: o.sheet && /^XP-\d{6}-[A-Z0-9]{4}$/.test(o.sheet.no || '') ? { no: o.sheet.no, tok: String(o.sheet.tok || '').slice(0, 80) } : null,
             cm: String(o.cm || '').slice(0, 2000),
-            pid: /^p[a-z0-9]{1,16}$/.test(o.pid || '') ? o.pid : newPid()
+            pid: /^p[a-z0-9]{1,16}$/.test(o.pid || '') ? o.pid : newPid(),
+            // 수정본(2026-12-11): root = 원본 pid, rev = 수정본 번호, from = 고친 계획 pid, fz = 목록에서 연 뒤 아직 안 고친 계획
+            root: /^p[a-z0-9]{1,16}$/.test(o.root || '') ? o.root : '',
+            rev: o.root && o.rev >= 1 && o.rev <= 999 ? Math.floor(o.rev) : 0,
+            from: /^p[a-z0-9]{1,16}$/.test(o.from || '') ? o.from : '',
+            fz: !!o.fz
         };
     }
 
@@ -214,6 +219,49 @@
         try { localStorage.removeItem(KEY); } catch (e) {}
         return true;
     }
+    /* ---------- 수정본(2026-12-11) ----------
+       목록에서 ‘열기’로 연 계획은 원본 그대로 둔다(fz). 처음 고치는 순간 열 때 모습(snap)을 목록에 그대로 남기고,
+       지금 화면의 계획은 새 번호(pid)의 ‘수정본 N’이 된다. 그 뒤 고치는 내용은 이 수정본에 계속 저장된다.
+       고친 결과가 열 때와 같으면 수정본을 만들지 않는다. 시트에 연결된 계획이면 수정본도 같은 계획번호 행을 최신 내용으로 갱신한다. */
+    var snap = null;
+    function body_(p) {
+        var st = {};
+        Object.keys(p.st || {}).forEach(function (id) {
+            var x = p.st[id] || {};
+            if (x.s || x.d || x.m || x.w >= 0) st[id] = { s: x.s || '', d: x.d || '', m: x.m || '', w: x.w >= 0 ? x.w : -1 };
+        });
+        return JSON.stringify([p.start, p.alias, p.a, p.sum, p.tasks, p.custom, st]);
+    }
+    function kindOf(p) { return p.rev ? '수정본 ' + p.rev : '원본'; }
+    function freeze(p) { p.fz = true; snap = JSON.stringify(p); }
+    // 고치기 전에 부른다(고친 뒤 changed()에서 불러도 snap으로 원본을 되살린다). 수정본을 못 만들면 false
+    function fork() {
+        if (!plan || !plan.fz || !snap) return true;
+        var orig = clean(JSON.parse(snap));
+        if (body_(orig) === body_(plan)) return true;
+        orig.fz = false;
+        var l = listGet().filter(function (p) { return p.pid !== orig.pid; });
+        if (l.length >= LIST_MAX) {
+            plan = orig; freeze(plan); store(); render();
+            listMsg('이 기기에 계획이 ' + (LIST_MAX + 1) + '개라 수정본을 더 만들 수 없어 고친 내용을 되돌렸습니다. 위 ‘내 계획 목록’에서 필요 없는 계획을 삭제한 뒤 다시 고쳐 주세요.');
+            return false;
+        }
+        var root = orig.root || orig.pid, rev = 0;
+        l.concat([orig]).forEach(function (p) { if ((p.root || p.pid) === root) rev = Math.max(rev, p.rev || 0); });
+        l.unshift(orig);
+        listSet(l);
+        plan.pid = newPid();
+        plan.root = root;
+        plan.rev = rev + 1;
+        plan.from = orig.pid;
+        plan.created = today();
+        plan.fz = false;
+        snap = null;
+        $('xpFrozen').hidden = true;
+        listMsg('열었던 계획(' + kindOf(orig) + ')은 그대로 두고 ‘수정본 ' + plan.rev + '’을 새로 만들었습니다. 지금부터 고치는 내용은 이 수정본에 저장됩니다.');
+        ga('plan_list', { act: 'revise' });
+        return true;
+    }
     function fullMsg() { return '이 기기에 계획이 ' + (LIST_MAX + 1) + '개라 더 보관할 수 없습니다. 위 ‘내 계획 목록’에서 필요 없는 계획을 삭제한 뒤 다시 해 주세요.'; }
     function pctOf(p) {
         var n = 0, done = 0;
@@ -224,15 +272,26 @@
     function listMsg(t) { $('xpListMsg').textContent = t; }
     function renderList() {
         var box = $('xpList'), ul = $('xpListUl');
-        var l = listGet(), rows = (plan ? [plan] : []).concat(l);
-        box.hidden = !rows.length;
+        var l = listGet(), all = (plan ? [plan] : []).concat(l);
+        box.hidden = !all.length;
         ul.textContent = '';
+        // 원본 묶음별(지금 계획·최근 묶음 먼저), 묶음 안은 원본 → 수정본 1 → 2 … 순서
+        var groups = {}, order = [], pids = {};
+        all.forEach(function (p) { pids[p.pid] = 1; var k = p.root || p.pid; if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push(p); });
+        var rows = [];
+        order.forEach(function (k) {
+            groups[k].sort(function (a, b) { return (a.rev || 0) - (b.rev || 0); });
+            rows = rows.concat(groups[k]);
+        });
         rows.forEach(function (p) {
             var cur = plan && p.pid === plan.pid;
-            var li = el('li', cur ? 'is-current' : '');
+            var sub = !!(p.root && pids[p.root]);   // 원본이 목록에 있으면 그 아래 들여 쓴다
+            var li = el('li', (cur ? 'is-current' : '') + (sub ? ' is-rev' : ''));
             var info = el('span', 'xp-list-t');
+            var many = (groups[p.root || p.pid] || []).length > 1;
+            if (p.rev || many) info.appendChild(el('span', 'xp-list-kind' + (p.rev ? ' is-rev' : ''), (sub ? '└ ' : '') + kindOf(p)));
             info.appendChild(el('strong', '', p.alias || '이름 없는 계획'));
-            info.appendChild(document.createTextNode(' · 만든 날 ' + p.created + ' · 진행 ' + pctOf(p) + '%' + (p.sheet ? ' · ' + p.sheet.no : '')));
+            info.appendChild(document.createTextNode(' · ' + (p.rev ? '수정한 날 ' : '만든 날 ') + p.created + ' · 진행 ' + pctOf(p) + '%' + (p.sheet ? ' · ' + p.sheet.no : '')));
             if (cur) info.appendChild(el('span', 'xp-list-cur', '지금 보는 계획'));
             var btns = el('span', 'xp-list-btns');
             if (!cur) {
@@ -275,6 +334,7 @@
         if (plan) l.unshift(plan);
         listSet(l);
         plan = target;
+        freeze(plan);
         store();
         $('xpRebuilt').hidden = true;
         render();
@@ -288,7 +348,7 @@
         if (plan && plan.pid === pid) {
             had = plan;
             clearTimeout(saveTimer); saveTimer = null;
-            plan = null;
+            plan = null; snap = null;
             try { localStorage.removeItem(KEY); } catch (e) {}
             showEmpty();
         } else {
@@ -331,8 +391,9 @@
             plan.tasks = tasks;
             $('xpRebuilt').textContent = '수출 가이드 답으로 과제를 다시 만들었습니다. 이미 체크한 과제와 메모는 그대로 두었습니다.';
             $('xpRebuilt').hidden = false;
+            if (!fork()) return false;
         } else {
-            plan = { v: 1, created: today(), start: today(), alias: '', a: h.a, sum: String(h.sum || '').slice(0, 300), tasks: tasks, custom: [], st: {}, sheet: null, cm: '', pid: newPid() };
+            plan = { v: 1, created: today(), start: today(), alias: '', a: h.a, sum: String(h.sum || '').slice(0, 300), tasks: tasks, custom: [], st: {}, sheet: null, cm: '', pid: newPid(), root: '', rev: 0, from: '', fz: false };
         }
         ga('plan_create', { st: h.a.q1 || '', tasks: tasks.length });
         store();
@@ -379,7 +440,9 @@
         $('xpStart').value = plan.start;
         var d = dayNo();
         $('xpDay').textContent = d < 1 ? '시작 전' : d > X.days ? X.days + '일 지남(' + d + '일째)' : '오늘 ' + d + '일째';
-        $('xpNo').textContent = plan.sheet ? '계획번호 ' + plan.sheet.no + ' · ' : '';
+        var hasRev = plan.rev || listGet().some(function (p) { return p.root === plan.pid; });
+        $('xpNo').textContent = (hasRev ? kindOf(plan) + ' · ' : '') + (plan.sheet ? '계획번호 ' + plan.sheet.no + ' · ' : '');
+        $('xpFrozen').hidden = !plan.fz;
         $('xpBasis').textContent = basisText();
         var cm = String(plan.cm || '').trim();
         $('xpCm').hidden = !cm;
@@ -499,6 +562,9 @@
         return li;
     }
     function changed(quiet) {
+        var wasFz = plan.fz;
+        if (!fork()) return;
+        if (wasFz && !plan.fz) quiet = false;   // 방금 수정본이 됐으면 머리말·목록을 다시 그린다
         store();
         if (!quiet) render();
         else {
@@ -520,7 +586,7 @@
     }
     function summaryText(compact) {
         var list = allTasks(), all = counts(list), L = [];
-        L.push('[90일 수출 실행계획]' + (plan.alias ? ' ' + plan.alias : '') + (plan.sheet ? ' · 계획번호 ' + plan.sheet.no : ''));
+        L.push('[90일 수출 실행계획]' + (plan.alias ? ' ' + plan.alias : '') + (plan.rev ? ' (수정본 ' + plan.rev + ')' : '') + (plan.sheet ? ' · 계획번호 ' + plan.sheet.no : ''));
         L.push('시작일 ' + plan.start + ' · ' + $('xpDay').textContent + ' · 진행률 ' + all.pct + '% (' + all.done + '/' + all.n + ')');
         L.push(basisText());
         DUE.forEach(function (lab, w) {
@@ -548,7 +614,8 @@
         body.set('action', 'plan_save');
         body.set('agree', 'Y');
         body.set('website', $('xpHp').value || '');
-        body.set('alias', plan.alias || '');
+        // 수정본은 시트 '계획이름' 칸 끝에 [수정본 N]을 붙인다(같은 계획번호 행을 최신 내용으로 갱신)
+        body.set('alias', plan.rev ? (plan.alias || '').slice(0, 28) + ' [수정본 ' + plan.rev + ']' : plan.alias || '');
         body.set('sum', basisText().replace(/^이 계획의 근거: /, ''));
         body.set('prog', all.pct + '%');
         body.set('done', all.done + '/' + all.n);
@@ -556,7 +623,7 @@
         body.set('open', openTitles().join(' / ').slice(0, 1500));
         body.set('memo', memoText().slice(0, 3000));
         var data = JSON.parse(JSON.stringify(plan));
-        delete data.sheet; delete data.cm;
+        delete data.sheet; delete data.cm; delete data.fz;
         body.set('data', JSON.stringify(data));
         return body;
     }
@@ -649,6 +716,7 @@
             listSet(l);
             var oldPid = plan && plan.sheet && plan.sheet.no === o.no ? plan.pid : '';
             plan = clean(d);
+            plan.fz = false; snap = null;
             if (oldPid) plan.pid = oldPid;
             plan.sheet = { no: o.no, tok: String(o.tok || '') };
             plan.cm = String(o.cm || '').slice(0, 2000);
@@ -708,6 +776,7 @@
         });
         $('xpExport').addEventListener('click', function () {
             var data = JSON.parse(JSON.stringify(plan));
+            delete data.fz;
             if (data.sheet) data.sheet = { no: data.sheet.no };   // 시트 열쇠(tok)는 파일에 넣지 않는다
             var blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
             var a = el('a');
@@ -733,6 +802,7 @@
                 } else if (plan) n.pid = plan.pid;
                 else if (listGet().some(function (p) { return p.pid === n.pid; })) n.pid = newPid();
                 plan = n;
+                plan.fz = false; snap = null;
                 plan.sheet = keepSheet;
                 store();
                 render();
@@ -761,7 +831,7 @@
 
     /* ---------- 시작 ---------- */
     plan = load();
-    if (plan) { plan = clean(plan); store(); }   // 예전 계획에는 목록용 번호(pid)를 붙여 둔다
+    if (plan) { plan = clean(plan); if (plan.fz) freeze(plan); store(); }   // 예전 계획에는 목록용 번호(pid)를 붙여 둔다
     fromGuide();
     bind();
     if (plan) {
