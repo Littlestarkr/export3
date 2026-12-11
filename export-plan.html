@@ -27,7 +27,7 @@
     <link rel="stylesheet" href="styles.css?v=61">
     <link rel="stylesheet" href="policy-finance.css?v=24">
     <link rel="stylesheet" href="cert-guide.css?v=1">
-    <link rel="stylesheet" href="export-plan.css?v=4">
+    <link rel="stylesheet" href="export-plan.css?v=5">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -144,7 +144,7 @@
                 <ul class="xp-list-ul" id="xpListUl"></ul>
                 <p class="xp-list-foot"><a href="export-guide.html" class="btn btn-primary" id="xpNewBtn" data-xp="guide-new"><i class="fa-solid fa-plus" aria-hidden="true"></i> 새 계획 만들기</a></p>
                 <p class="xp-msg" id="xpListMsg" role="status" aria-live="polite"></p>
-                <p class="xp-small">‘새 계획 만들기’를 누르면 지금 계획은 이 목록에 남고, 수출 가이드에서 새로 답한 내용으로 새 계획이 만들어집니다. ‘삭제’는 두 번 눌러야 지워지며 이 기기에서만 지웁니다. 시트에 저장한 계획(계획번호가 있는 계획)은 시트에 남아 있으니, 시트에서도 지우려면 상담 신청이나 카카오톡으로 계획번호를 알려 주세요.</p>
+                <p class="xp-small">‘새 계획 만들기’를 누르면 지금 계획은 이 목록에 남고, 수출 가이드에서 새로 답한 내용으로 새 계획이 만들어집니다. 목록에서 ‘열기’로 연 계획을 고치면 원본은 그대로 두고 ‘수정본 1·2…’이 새로 생겨 원본 아래에 들여 쓰여 보입니다(아무것도 고치지 않으면 새로 생기지 않습니다). 시트에 저장한 계획의 수정본은 같은 계획번호에 최신 내용으로 저장됩니다. ‘삭제’는 두 번 눌러야 지워지며 이 기기에서만 지웁니다. 시트에 저장한 계획(계획번호가 있는 계획)은 시트에 남아 있으니, 시트에서도 지우려면 상담 신청이나 카카오톡으로 계획번호를 알려 주세요.</p>
             </div>
 
             <!-- 계획이 없을 때 -->
@@ -170,6 +170,7 @@
                 </div>
                 <p class="xp-basis" id="xpBasis"></p>
                 <p class="xp-note-line" id="xpRebuilt" role="status" hidden></p>
+                <p class="xp-note-line is-frozen" id="xpFrozen" hidden><i class="fa-solid fa-code-branch" aria-hidden="true"></i> 목록에서 연 계획입니다. 이 계획은 그대로 보관되고, 체크·메모·기한·과제를 고치면 <strong>수정본</strong>이 새로 생겨 그 수정본에 저장됩니다.</p>
 
                 <div class="xp-cm" id="xpCm" hidden>
                     <p class="xp-cm-title"><i class="fa-solid fa-user-tie" aria-hidden="true"></i> 오주현 경영지도사 메모</p>
@@ -273,7 +274,7 @@
 
     <script src="export-guide-map.js?v=108"></script>
     <script src="export-plan-map.js?v=1"></script>
-    <script src="export-plan.js?v=4"></script>
+    <script src="export-plan.js?v=5"></script>
     <script src="back-nav.js?v=6"></script>
 </body>
 
