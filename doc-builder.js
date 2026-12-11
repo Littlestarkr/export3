@@ -3,6 +3,8 @@
    - 모든 서류가 같은 거래 값을 쓰므로 앞 서류에 넣은 값이 뒤 서류로 이어진다. 금액·포장 수·중량·CBM 자동 계산, 서류 간 불일치 경고.
    - 규칙 기반 정적 구현: 서버·API 호출 없음. 입력값은 이 페이지 메모리에만 있다.
      예외: '계약서 작성기로 이어 쓰기'를 누르면 sessionStorage('cbHandoff')에 잠깐 담고, contract-builder.js가 읽자마자 지운다.
+     예외: '이 기기에 저장'을 누를 때만 localStorage('dbHist', 최신순 최대 10건)에 남긴다. 은행명·SWIFT·은행 주소·계좌번호는 저장하지 않는다.
+     단가 계산기(export-tools.js)가 남긴 localStorage('etCalcLast')를 읽어 첫 품목 단가 칸에 흐린 기본값으로 보여 준다(칸을 비워 두면 그 값을 쓴다).
    - 서류 문구는 doc-templates.js(window.DB_LIB)에 있다.
    - 구글 애널리틱스에는 '서류 종류·언어·내려받기 형식'만 보내고 입력 내용은 보내지 않는다. */
 (function () {
@@ -89,6 +91,41 @@
         schedule();
     });
 
+    /* ───────── 단가 계산기 값(흐린 기본값) ───────── */
+    // 도구함 단가 계산기가 이 기기에 남긴 값. 통화가 USD이고 인코텀즈가 계산기 7개 조건 중 하나일 때만 쓴다.
+    var calcCache;
+    function readCalc() {
+        try {
+            var o = JSON.parse(localStorage.getItem('etCalcLast') || 'null');
+            calcCache = o && o.v === 1 && o.prices ? o : null;
+        } catch (e) { calcCache = null; }
+        return calcCache;
+    }
+    function calcPrice(cur, inc) {
+        var c = calcCache === undefined ? readCalc() : calcCache;
+        if (!c || (cur || 'USD') !== 'USD') return null;
+        var p = Number(c.prices[inc]);
+        return isFinite(p) && p > 0 ? { price: p, c: c } : null;
+    }
+    function syncCalcPh(s) {
+        var c = calcCache, cp = calcPrice(s.cur, s.incoterm), hint = $('dbCalcHint');
+        Array.prototype.forEach.call(itemsBox.children, function (row, i) {
+            var el = row.querySelector('[data-f="price"]');
+            if (el) el.placeholder = i === 0 && cp ? String(cp.price.toFixed(2)) : '';
+        });
+        if (!hint) return;
+        if (!c) { hint.hidden = true; return; }
+        hint.hidden = false;
+        var base = Number(c.qty).toLocaleString('ko-KR') + ' ' + c.unit;
+        hint.textContent = cp
+            ? '첫 품목 단가 칸의 흐린 글자는 단가 계산기 값입니다(USD · ' + s.incoterm + ' 기준 · 수량 ' + base + '로 계산한 개당 단가). 비워 두면 이 값이 서류에 들어가고, 직접 적으면 적은 값이 쓰입니다. 수량이나 단위가 다르면 다시 계산해 주세요.'
+            : '단가 계산기 값은 통화가 USD이고 인코텀즈가 EXW·FCA·FOB·CPT·CFR·CIP·CIF일 때만 첫 품목 단가 칸에 흐린 글자로 나옵니다(지금: ' + (s.cur || 'USD') + ' · ' + s.incoterm + ').';
+    }
+    // 다른 탭에서 계산기를 바꾸고 돌아오면 다시 읽는다
+    window.addEventListener('storage', function (e) { if (e.key === 'etCalcLast') { readCalc(); schedule(); } });
+    window.addEventListener('pageshow', function () { readCalc(); if (lastCtx) schedule(); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { readCalc(); if (lastCtx) schedule(); } });
+
     /* ───────── 상태 읽기 ───────── */
     var IFIELDS = ['desc', 'hs', 'qty', 'unit', 'price', 'ship', 'per', 'nw', 'gw', 'cbm'];
     function readState() {
@@ -99,9 +136,12 @@
             else if (el.type === 'checkbox') s[el.name] = el.checked;
             else s[el.name] = (el.value || '').trim();
         });
-        s.items = Array.prototype.map.call(itemsBox.children, function (row) {
+        var cp = calcPrice(s.cur, s.incoterm);
+        s.items = Array.prototype.map.call(itemsBox.children, function (row, i) {
             var it = { row: row };
             IFIELDS.forEach(function (f) { var el = row.querySelector('[data-f="' + f + '"]'); it[f] = el ? el.value.trim() : ''; });
+            // 첫 품목 단가를 비워 두면 단가 계산기 값(흐린 글자)을 그대로 쓴다
+            if (i === 0 && it.price === '' && cp) { it.price = String(cp.price); it.fromCalc = true; }
             return it;
         });
         s.doc = s.doc || 'offer';
@@ -1010,6 +1050,7 @@
         else if (act === 'doc') saveDocx(name, [d], DOCS[d].en + ' DRAFT');
         else if (act === 'all') saveDocx('export-documents-DRAFT-' + fileStamp(), DOC_KEYS, 'Export documents DRAFT');
         else if (act === 'print') window.print();
+        else if (act === 'save') { saveHist(); return; }
         track('doc_draft_export', { format: act, doc_type: act === 'all' ? 'all' : d });
     });
 
@@ -1026,11 +1067,130 @@
         track('doc_to_contract', {});
     });
 
+    /* ───────── 이 기기에 저장한 서류(최신순 최대 10건) ───────── */
+    // 서버로 보내지 않는다. 계좌가 담긴 칸(은행명·SWIFT·은행 주소·계좌번호)은 남기지 않는다.
+    var HIST = 'dbHist', HIST_MAX = 10, NO_SAVE = ['bank', 'swift', 'bankAddr', 'account'];
+    var viewing = null;
+    function histGet() {
+        try { var h = JSON.parse(localStorage.getItem(HIST) || '[]'); return Array.isArray(h) ? h.filter(function (x) { return x && x.id && x.f; }) : []; } catch (e) { return []; }
+    }
+    function histSet(h) { try { localStorage.setItem(HIST, JSON.stringify(h.slice(0, HIST_MAX))); return true; } catch (e) { return false; } }
+    function stampOf(t) { var d = new Date(t), p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+    function histMsg(t) { $('dbHistMsg').textContent = t; }
+    function saveHist() {
+        if (!lastCtx) return;
+        var s = readState(), o = { v: 1, id: 'd' + Date.now().toString(36), t: Date.now(), doc: s.doc, f: {}, items: [] };
+        Array.prototype.forEach.call(form.elements, function (el) {
+            if (!el.name || NO_SAVE.indexOf(el.name) >= 0) return;
+            if (el.type === 'radio') { if (el.checked) o.f[el.name] = el.value; }
+            else if (el.type === 'checkbox') o.f[el.name] = el.checked;
+            else o.f[el.name] = el.value;
+        });
+        o.items = s.items.filter(function (it) { return IFIELDS.some(function (f) { return f !== 'unit' && it[f]; }); }).map(function (it) {
+            var v = {}; IFIELDS.forEach(function (f) { v[f] = it[f]; }); return v;   // 흐린 단가를 썼다면 그 값을 그대로 남긴다
+        });
+        o.total = lastCtx.k.total != null ? lastCtx.k.cur + ' ' + fmtMoney(lastCtx.k.total, lastCtx.k.cur) : '';
+        var h = histGet();
+        h.unshift(o);
+        if (!histSet(h)) { histMsg('이 브라우저에서는 저장할 수 없습니다(사생활 보호 모드 등). Word로 내려받아 보관해 주세요.'); return; }
+        viewing = o.id;
+        renderHist();
+        histMsg('이 기기에 저장했습니다' + (h.length > HIST_MAX ? '(10건이 넘어 가장 오래된 것은 지웠습니다)' : '') + '. 계좌 정보(은행명·SWIFT·은행 주소·계좌번호)는 저장하지 않았습니다.');
+        $('dbHist').scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
+        track('doc_draft_hist', { act: 'save', doc_type: s.doc });
+    }
+    function loadHist(o) {
+        Array.prototype.forEach.call(form.elements, function (el) {
+            if (!el.name || NO_SAVE.indexOf(el.name) >= 0) return;
+            if (!(el.name in o.f)) return;
+            var v = o.f[el.name];
+            if (el.type === 'radio') el.checked = el.value === v;
+            else if (el.type === 'checkbox') el.checked = !!v;
+            else el.value = v;
+        });
+        NO_SAVE.forEach(function (n) { if (form.elements[n]) form.elements[n].value = ''; });
+        while (itemsBox.firstChild) itemsBox.removeChild(itemsBox.firstChild);
+        (o.items && o.items.length ? o.items : [null]).forEach(function (v) { addItem(v); });
+        if (!itemsBox.children.length) addItem();
+        if (o.doc && DOCS[o.doc]) Array.prototype.forEach.call(form.elements.doc, function (x) { x.checked = x.value === o.doc; });
+        Array.prototype.forEach.call(form.elements, function (el) { el.removeAttribute('aria-invalid'); });
+        update();
+        goStep(1, false);
+    }
+    function renderHist() {
+        var ul = $('dbHistList');
+        if (!ul) return;
+        var h = histGet();
+        $('dbHistCnt').textContent = h.length ? '(' + h.length + '건)' : '';
+        $('dbHistEmpty').hidden = h.length > 0;
+        ul.textContent = '';
+        h.forEach(function (o) {
+            var li = document.createElement('li');
+            if (viewing === o.id) li.className = 'is-viewing';
+            var txt = document.createElement('span');
+            txt.className = 'lh-t';
+            var b = document.createElement('strong');
+            b.textContent = DOCS[o.doc] ? DOCS[o.doc].short : '서류';
+            txt.appendChild(b);
+            var first = (o.items && o.items[0] && o.items[0].desc) || '';
+            txt.appendChild(document.createTextNode(' · ' + (o.f.buyer || '바이어 미입력') + (first ? ' · ' + first : '') + (o.total ? ' · ' + o.total : '') + ' · ' + stampOf(o.t)));
+            var btns = document.createElement('span');
+            btns.className = 'lh-btns';
+            var view = document.createElement('button');
+            view.type = 'button'; view.className = 'lh-btn'; view.textContent = '보기';
+            view.addEventListener('click', function () {
+                loadHist(o);
+                viewing = o.id;
+                renderHist();
+                histMsg('저장한 거래 값을 불러왔습니다. 계좌 정보는 4단계에서 다시 넣고, ‘초안 만들기’로 서류를 고르세요. 고친 뒤 다시 저장하면 새 항목으로 남습니다.');
+                track('doc_draft_hist', { act: 'view' });
+            });
+            var del = document.createElement('button');
+            del.type = 'button'; del.className = 'lh-btn is-del'; del.textContent = '삭제';
+            var armed = null;
+            del.addEventListener('click', function () {
+                if (!armed) {   // 한 번 더 눌러야 지운다(앱 안 브라우저에서도 동작하도록 확인 창 대신)
+                    del.textContent = '삭제 확인';
+                    del.classList.add('is-armed');
+                    armed = setTimeout(function () { armed = null; del.textContent = '삭제'; del.classList.remove('is-armed'); }, 4000);
+                    return;
+                }
+                clearTimeout(armed);
+                histSet(histGet().filter(function (x) { return x.id !== o.id; }));
+                if (viewing === o.id) viewing = null;
+                renderHist();
+                histMsg('저장한 서류 1건을 이 기기에서 삭제했습니다.');
+                track('doc_draft_hist', { act: 'delete' });
+            });
+            btns.appendChild(view);
+            btns.appendChild(del);
+            li.appendChild(txt);
+            li.appendChild(btns);
+            ul.appendChild(li);
+        });
+    }
+    $('dbHistNew').addEventListener('click', function () {
+        form.reset();
+        while (itemsBox.firstChild) itemsBox.removeChild(itemsBox.firstChild);
+        addItem();
+        try { var t = new Date(), pz = function (n) { return (n < 10 ? '0' : '') + n; }; form.elements.offerDate.value = t.getFullYear() + '-' + pz(t.getMonth() + 1) + '-' + pz(t.getDate()); } catch (e) { /* 무시 */ }
+        Array.prototype.forEach.call(form.elements, function (el) { el.removeAttribute('aria-invalid'); });
+        viewing = null;
+        generated = false;
+        $('dbPick').hidden = true;
+        update();
+        goStep(1, false);
+        renderHist();
+        histMsg('새 서류를 씁니다. 1단계부터 입력하세요.');
+        track('doc_draft_hist', { act: 'new' });
+    });
+
     /* ───────── 갱신 ───────── */
     var timer = null;
     function schedule() { clearTimeout(timer); timer = setTimeout(update, 120); }
     function update() {
         var s = readState();
+        syncCalcPh(s);
         syncShows(s);
         var k = compute(s);
         var V = values(s, k);
@@ -1071,4 +1231,5 @@
     } catch (e) { /* 무시 */ }
     goStep(1, false);
     update();
+    renderHist();
 })();

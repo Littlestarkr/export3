@@ -229,18 +229,53 @@
             focus: focused,
             rows: rows
         };
+        saveCalc();
+    }
+
+    /* 단가 계산 결과 → 영문 메일·수출서류 작성기의 단가 칸에 흐린 기본값(placeholder)으로 보여 준다.
+       고객이 계산기 값을 직접 바꾼 뒤에만 이 기기 localStorage 'etCalcLast'에 남긴다(서버 전송 없음).
+       담는 값: 품목명·단위·수량·환율·주력 조건·인코텀즈별 개당 USD 단가. '초기화'를 누르면 지운다. */
+    var CALC_KEY = 'etCalcLast';
+    var calcTouched = false;
+    function saveCalc() {
+        if (!calcTouched || !lastCalc) return;
+        var o = { v: 1, t: Date.now(), product: lastCalc.product, unit: lastCalc.unit, qty: lastCalc.qty, fx: lastCalc.fx, focus: lastCalc.focus.code, cur: 'USD', prices: {} };
+        lastCalc.rows.forEach(function (r) { o.prices[r.code] = Math.round(r.usd / lastCalc.qty * 100) / 100; });
+        try { localStorage.setItem(CALC_KEY, JSON.stringify(o)); } catch (e) { /* 저장 못 하면 흐린 값만 안 나온다 */ }
+        if (mailReady) syncPricePh();
+    }
+    function readCalc() {
+        try {
+            var o = JSON.parse(localStorage.getItem(CALC_KEY) || 'null');
+            return o && o.v === 1 && o.prices && isFinite(o.prices[o.focus]) ? o : null;
+        } catch (e) { return null; }
+    }
+    // 'USD 1.85 / EA (FOB Busan)' 모양의 제시 단가 글자
+    function priceText(code, usdUnit, unit) {
+        var portSuffix = code === 'EXW' ? 'EXW Korea'
+            : code === 'FOB' ? 'FOB Busan'
+            : code === 'FCA' ? 'FCA [Named Place], Korea'
+            : (code === 'CPT' || code === 'CIP') ? code + ' [Named Place of Destination]'
+            : code + ' Destination Port';
+        return 'USD ' + Number(usdUnit).toFixed(2) + ' / ' + unit + ' (' + portSuffix + ')';
+    }
+    function calcPriceText() {
+        var c = readCalc();
+        return c ? priceText(c.focus, c.prices[c.focus], c.unit) : '';
     }
 
     ['cProduct', 'cUnit', 'cQty', 'cFx', 'cUnitCost', 'cMargin', 'cPack', 'cInland', 'cCustoms', 'cBuffer', 'cFreight', 'cFreightCur', 'cInsRate', 'cFocus'].forEach(function (id) {
         var el = $(id);
         if (!el) return;
-        el.addEventListener('input', recalc);
-        el.addEventListener('change', recalc);
+        var on = function () { calcTouched = true; recalc(); };
+        el.addEventListener('input', on);
+        el.addEventListener('change', on);
     });
 
     Array.prototype.slice.call(document.querySelectorAll('.et-preset')).forEach(function (btn) {
         btn.addEventListener('click', function () {
             if ($('cFx')) $('cFx').value = btn.getAttribute('data-fx');
+            calcTouched = true;
             recalc();
         });
     });
@@ -250,7 +285,10 @@
             Object.keys(DEFAULTS).forEach(function (k) {
                 if ($(k)) $(k).value = DEFAULTS[k];
             });
+            calcTouched = false;
+            try { localStorage.removeItem(CALC_KEY); } catch (e) { /* 무시 */ }
             recalc();
+            if (mailReady) syncPricePh();
         });
     }
 
@@ -275,15 +313,7 @@
             if (!lastCalc) recalc();
             if ($('mProduct')) $('mProduct').value = lastCalc.product;
             if ($('mQty')) $('mQty').value = lastCalc.qty.toLocaleString('ko-KR') + ' ' + lastCalc.unit;
-            if ($('mPrice')) {
-                var fc = lastCalc.focus.code;
-                var portSuffix = fc === 'EXW' ? 'EXW Korea'
-                    : fc === 'FOB' ? 'FOB Busan'
-                    : fc === 'FCA' ? 'FCA [Named Place], Korea'
-                    : (fc === 'CPT' || fc === 'CIP') ? fc + ' [Named Place of Destination]'
-                    : fc + ' Destination Port';
-                $('mPrice').value = 'USD ' + (lastCalc.focus.usd / lastCalc.qty).toFixed(2) + ' / ' + lastCalc.unit + ' (' + portSuffix + ')';
-            }
+            if ($('mPrice')) $('mPrice').value = priceText(lastCalc.focus.code, lastCalc.focus.usd / lastCalc.qty, lastCalc.unit);
             activeMailId = 'pi';
             renderMailPicker();
             renderMail();
@@ -473,7 +503,7 @@
             sender: valOrPh('mSender', '[Your Name / Title]'),
             product: valOrPh('mProduct', '[Product Name]'),
             qty: valOrPh('mQty', '[Quantity / MOQ]'),
-            price: valOrPh('mPrice', '[Unit Price & Incoterms]'),
+            price: valOrPh('mPrice', calcPriceText() || '[Unit Price & Incoterms]'),
             pay: valOrPh('mPay', '[Payment Terms]'),
             lead: valOrPh('mLead', '[Lead Time]'),
             track: valOrPh('mTrack', '[Courier & Tracking No.]'),
@@ -552,6 +582,127 @@
         $('mailCopyBody').addEventListener('click', function () {
             var body = $('mailBody') ? $('mailBody').value : '';
             copyText(body, $('mailToast'), '영문 본문을 복사했습니다.');
+        });
+    }
+
+    /* 단가 칸 흐린 기본값: 계산기 값이 있으면 placeholder로 보여 주고, 칸을 비워 두면 그 값이 메일에 들어간다.
+       직접 적으면 적은 값이 쓰인다. 처음 보여 주는 견본 단가는 계산기 값이 있을 때 비운다. */
+    var mailReady = false;
+    var SAMPLE_PRICE = 'USD 1.85 / EA (FOB Busan)';
+    var PRICE_PH = '예: USD 3.20 / BOX, CFR Manila';
+    function syncPricePh() {
+        var el = $('mPrice'), note = $('mPriceCalc');
+        if (!el) return;
+        var c = readCalc(), txt = calcPriceText();
+        if (txt) {
+            el.placeholder = txt;
+            if (el.value.trim() === SAMPLE_PRICE) el.value = '';
+        } else {
+            el.placeholder = PRICE_PH;
+        }
+        if (note) {
+            note.hidden = !txt;
+            note.textContent = txt ? '흐린 글자는 단가 계산기 값입니다(' + c.focus + ' 기준, 수량 ' + Number(c.qty).toLocaleString('ko-KR') + ' ' + c.unit + '). 칸을 비워 두면 이 값이 메일에 들어가고, 직접 적으면 적은 값이 쓰입니다.' : '';
+        }
+        renderMail();
+    }
+
+    /* 이전에 쓴 메일: '이 기기에 저장'을 누를 때만 localStorage 'etMailHist'(최신순 최대 10건)에 남긴다. 서버 전송 없음. */
+    var MAIL_HIST = 'etMailHist', HIST_MAX = 10;
+    var MAIL_FIELDS = ['mBuyer', 'mCompany', 'mSender', 'mProduct', 'mQty', 'mPrice', 'mPay', 'mLead', 'mTrack', 'mBL', 'mDue'];
+    var viewingMail = null;
+    function mailHistGet() {
+        try { var h = JSON.parse(localStorage.getItem(MAIL_HIST) || '[]'); return Array.isArray(h) ? h.filter(function (x) { return x && x.id && x.f; }) : []; } catch (e) { return []; }
+    }
+    function mailHistSet(h) {
+        try { localStorage.setItem(MAIL_HIST, JSON.stringify(h.slice(0, HIST_MAX))); return true; } catch (e) { return false; }
+    }
+    function stamp(t) {
+        var d = new Date(t), p = function (n) { return (n < 10 ? '0' : '') + n; };
+        return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    }
+    function mailMsg(t) { if ($('mailHistMsg')) $('mailHistMsg').textContent = t; }
+    function track(name, params) { try { if (typeof gtag === 'function') gtag('event', name, params); } catch (e) { /* 무시 */ } }
+    function renderMailHist() {
+        var ul = $('mailHistList');
+        if (!ul) return;
+        var h = mailHistGet();
+        $('mailHistCnt').textContent = h.length ? '(' + h.length + '건)' : '';
+        $('mailHistEmpty').hidden = h.length > 0;
+        ul.textContent = '';
+        h.forEach(function (o) {
+            var tpl = MAIL_TEMPLATES.filter(function (t) { return t.id === o.tpl; })[0];
+            var li = document.createElement('li');
+            if (viewingMail === o.id) li.className = 'is-viewing';
+            var txt = document.createElement('span');
+            txt.className = 'lh-t';
+            var b = document.createElement('strong');
+            b.textContent = tpl ? tpl.label.replace(/^\d+\.\s*/, '') : '메일';
+            txt.appendChild(b);
+            txt.appendChild(document.createTextNode(' · ' + (o.f.mBuyer || '바이어 미입력') + (o.f.mProduct ? ' · ' + o.f.mProduct : '') + ' · ' + stamp(o.t)));
+            var btns = document.createElement('span');
+            btns.className = 'lh-btns';
+            var view = document.createElement('button');
+            view.type = 'button'; view.className = 'lh-btn'; view.textContent = '보기';
+            view.addEventListener('click', function () {
+                MAIL_FIELDS.forEach(function (id) { if ($(id)) $(id).value = o.f[id] || ''; });
+                if (tpl) activeMailId = tpl.id;
+                renderMailPicker();
+                renderMail();
+                if (o.body && $('mailBody')) { $('mailBody').value = o.body; checkBrackets(); }
+                viewingMail = o.id;
+                renderMailHist();
+                mailMsg('저장한 메일을 불러왔습니다. 고친 뒤 다시 ‘이 기기에 저장’을 누르면 새 항목으로 남습니다.');
+                track('tools_mail_hist', { act: 'view' });
+            });
+            var del = document.createElement('button');
+            del.type = 'button'; del.className = 'lh-btn is-del'; del.textContent = '삭제';
+            var armed = null;
+            del.addEventListener('click', function () {
+                if (!armed) {   // 한 번 더 눌러야 지운다(앱 안 브라우저에서도 동작하도록 확인 창 대신)
+                    del.textContent = '삭제 확인';
+                    del.classList.add('is-armed');
+                    armed = setTimeout(function () { armed = null; del.textContent = '삭제'; del.classList.remove('is-armed'); }, 4000);
+                    return;
+                }
+                clearTimeout(armed);
+                mailHistSet(mailHistGet().filter(function (x) { return x.id !== o.id; }));
+                if (viewingMail === o.id) viewingMail = null;
+                renderMailHist();
+                mailMsg('저장한 메일 1건을 이 기기에서 삭제했습니다.');
+                track('tools_mail_hist', { act: 'delete' });
+            });
+            btns.appendChild(view);
+            btns.appendChild(del);
+            li.appendChild(txt);
+            li.appendChild(btns);
+            ul.appendChild(li);
+        });
+    }
+    if ($('mailSaveBtn')) {
+        $('mailSaveBtn').addEventListener('click', function () {
+            var o = { id: 'm' + Date.now().toString(36), t: Date.now(), tpl: activeMailId, f: {}, body: $('mailBody') ? $('mailBody').value : '' };
+            MAIL_FIELDS.forEach(function (id) { o.f[id] = $(id) ? $(id).value.trim() : ''; });
+            // 칸을 비워 둬 계산기 흐린 값이 쓰였다면 그 값을 그대로 남긴다(나중에 계산기를 바꿔도 이 메일은 그대로)
+            if (!o.f.mPrice) o.f.mPrice = calcPriceText();
+            var h = mailHistGet();
+            h.unshift(o);
+            if (!mailHistSet(h)) { mailMsg('이 브라우저에서는 저장할 수 없습니다(사생활 보호 모드 등). 복사해서 보관해 주세요.'); return; }
+            viewingMail = o.id;
+            renderMailHist();
+            mailMsg('이 기기에 저장했습니다' + (h.length > HIST_MAX ? '(10건이 넘어 가장 오래된 메일은 지웠습니다)' : '') + '. 위 ‘이 기기에 저장한 메일’에서 다시 볼 수 있습니다.');
+            track('tools_mail_hist', { act: 'save', tpl: activeMailId });
+        });
+    }
+    if ($('mailNewBtn')) {
+        $('mailNewBtn').addEventListener('click', function () {
+            MAIL_FIELDS.forEach(function (id) { if ($(id)) $(id).value = ''; });
+            viewingMail = null;
+            renderMail();
+            renderMailHist();
+            mailMsg('새 메일을 씁니다. 빈칸을 채우면 오른쪽 메일이 바로 바뀝니다.');
+            track('tools_mail_hist', { act: 'new' });
+            if ($('mBuyer')) $('mBuyer').focus();
         });
     }
 
@@ -877,6 +1028,9 @@
     recalc();
     renderMailPicker();
     renderMail();
+    mailReady = true;
+    syncPricePh();
+    renderMailHist();
     renderGlossCats();
     renderGlossary();
     initTabFromUrl();
