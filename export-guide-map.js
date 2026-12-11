@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 91;
+    var MAP_VERSION = 92;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -246,7 +246,7 @@
 
     // 주요 제도별 통상 공고 시기(수출캘린더 data/support-calendar.json 연동 표시용, 2026-12-05)
     var CALENDAR_HINTS = {
-        'voucher':            '통상 12~1월 공고',
+        'voucher':            '성장패키지 2026.12월 · 기반바우처 2027.3월 공고 예정',
         'k-domestic':         '통상 1월 공고',
         'k-branch':           '연중 상시(차수별)',
         'kosmes-dom':         '통상 12월 말~1월 초 공고',
@@ -634,7 +634,7 @@
         'cert-elec':   { t: '전기·전자·공산품 해외인증 안내(CE·FCC·UL 등)', u: 'cert-guide.html#item-industrial', d: 'CE·FCC·UL·PSE 등 전기·전자·IT기기·기계류 필수 규격인증 조회 경로와 트레이드내비 교차 검증 방법을 안내합니다.' },
         'ip-help':     { t: '해외지식재산센터(IP-DESK)·상표권·수출애로 상담', u: 'global-expansion.html#ip-help', d: '해외 상표·특허 출원, 위조품·지재권 분쟁 대응 상담(IP-DESK)과 무역 전문가 1:1 상담(TradePro)을 안내합니다.' },
         'ip-desk':     { t: '해외지식재산센터(IP-DESK) 공식 포털', u: 'https://www.ip-navi.or.kr', ext: true, d: '특허청·한국지식재산보호원이 운영하는 해외지식재산센터(IP-DESK)입니다. 해외 상표·디자인 출원 비용 지원과 현지 지재권 침해·위조품 대응 상담을 제공합니다.' },
-        'voucher':     { t: '수출바우처', u: 'government-support.html#voucher', d: '시장조사·특허/지재권·홍보물/디자인/동영상·해외인증·국제운송 등 14개 분야 수출 서비스를 골라 쓰는 지원사업입니다. 신청 자격은 해마다 공고를 확인하세요.' },
+        'voucher':     { t: '2027년 수출바우처', u: 'government-support.html#voucher', d: '2027년부터 두 갈래로 바뀝니다. 내수·수출 초보기업은 수출기반바우처(컨설팅·통번역·해외인증 등, 기업당 2천만 원·최대 4천만 원, 보조율 80%, 연 2회, 2027년 3월 공고 예정), 성장 단계 기업은 수출성장패키지(전시회·디자인개발 등 14개 분야, 단계별 0.5억~1.2억 원, 2026년 12월 공고 예정)를 봅니다. 세부 조건은 개별 공고를 확인하세요.' },
         'innovation-voucher': { t: '중소기업 혁신바우처', u: 'government-support.html#innovation-voucher', d: '「중소기업기본법」 제2조에 따른 제조업 중소기업에 컨설팅·기술지원·마케팅을 바우처로 최대 5,000만 원 지원하는 사업입니다. 일반바우처는 평균(3년) 매출 140억 원 이하 소기업, 중대재해예방·탄소중립 바우처는 140억 초과~1,800억 원 이하 중소기업까지 신청 가능합니다.' },
         'doc-builder': { t: '수출서류 작성기', u: 'doc-builder.html', d: '오퍼시트·PI·CI·P/L·선적통지 초안을 한 번의 입력으로 만듭니다.' },
         'contract':    { t: '계약서 작성기', u: 'contract-builder.html', d: '거래 조건에 맞는 매매계약서 초안과 추천 조항을 만듭니다.' },
@@ -1384,7 +1384,7 @@
             if (menus.length) return '고른 어려움에 맞춰 수출바우처(' + menus.join(', ') + ') 메뉴 활용 추천';
             if (c.hasAny(['support', 'buyer', 'market', 'cert', 'need:market', 'need:fund']))
                 return c.whyTags(['support', 'buyer', 'market', 'cert', 'need:market', 'need:fund']);
-            if (c.rev === 2) return '매출 1억~5억 원 미만 초보 수출바우처 대상이라서';
+            if (c.rev === 2) return '매출 1억~5억 원 미만 초보 기업이라 2027년 수출기반바우처 대상이 될 수 있어서';
             return '';
         }},
         { id: 'logi-support', pri: 2, match: function (c) {
