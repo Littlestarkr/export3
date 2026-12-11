@@ -1574,3 +1574,8 @@ body.eg-res-open .eg-faq-section { display: none; }
 .eg-cat-extra { margin-top: 14px; }
 .eg-cat-foot { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 @media (prefers-reduced-motion: reduce) { .eg-cat-chev { transition: none; } }
+
+/* 90일 실행계획에서 넘어온 경우(sessionStorage xpWant, 2026-12-11) */
+.eg-plan-want { background: #fff8e6; border: 1px solid #e3c77d; border-radius: 8px; padding: 8px 12px; }
+.eg-roadmap-plan.is-want { margin-top: 10px; padding: 10px 12px; border: 2px solid #d4a853; border-radius: 8px; background: #fff8e6; font-weight: 600; }
+.eg-roadmap-plan.is-want .eg-plan-btn { font-size: .95rem; }

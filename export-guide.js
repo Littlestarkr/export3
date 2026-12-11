@@ -211,6 +211,12 @@
             if ($('egScInvite')) $('egScInvite').hidden = !!scs;   // 체크한 기기는 '다시 체크' 안내가 대신 나온다
             if (scs) $('egScNoteText').textContent = '로드맵 1단계 수출 역량 진단 체크 결과(' + (scs.no.length ? '‘아직’ ' + scs.no.length + '개' : '모두 ‘예’') + ')를 추천에 함께 반영합니다.';
         }
+        var wantNote = $('egPlanWant');
+        if (wantNote) {
+            var w = false;
+            try { w = sessionStorage.getItem('xpWant') === '1'; } catch (e) {}
+            wantNote.hidden = !w;
+        }
         var hist = arr(lsGet(HIST_KEY));
         var box = $('egHistory');
         var list = $('egHistoryList');
@@ -1889,11 +1895,17 @@
         box.appendChild(sc);
         // 90일 수출 실행계획(export-plan.html, 2026-12-10 작가님): 이 답으로 계획을 만든다.
         // 수출실적 10만 달러 이상(s4~s6)은 원할 때만 만들도록 작게 보여 준다(작가님: '선택').
-        var pl = el('span', 'eg-roadmap-plan' + (/^s[456]$/.test(a.q1) ? ' is-optional' : ''));
-        pl.appendChild(document.createTextNode(/^s[456]$/.test(a.q1)
+        // 90일 실행계획 화면에서 '수출 가이드 하고 계획 만들기'로 왔으면(sessionStorage 'xpWant', 2026-12-11) 실적과 상관없이 단추로 강조한다
+        var want = false;
+        try { want = sessionStorage.getItem('xpWant') === '1'; } catch (e) {}
+        var opt = /^s[456]$/.test(a.q1) && !want;
+        var pl = el('span', 'eg-roadmap-plan' + (opt ? ' is-optional' : '') + (want ? ' is-want' : ''));
+        pl.appendChild(document.createTextNode(want
+            ? '90일 실행계획을 만들러 오셨습니다. 이 결과(셀프체크 포함)로 이어서 계획을 만드세요. '
+            : opt
             ? '필요하시면 이 답으로 90일 할 일 목록을 만들 수 있습니다(선택). '
             : '이 답으로 1~30일·31~60일·61~90일 할 일을 정리해 체크하고, 오주현 경영지도사와 함께 관리할 수 있습니다. '));
-        var plA = el('a', /^s[456]$/.test(a.q1) ? 'eg-more-link' : 'btn btn-primary eg-plan-btn', '90일 수출 실행계획 만들기');
+        var plA = el('a', opt ? 'eg-more-link' : 'btn btn-primary eg-plan-btn', want ? '이 결과로 90일 실행계획 만들기 →' : '90일 수출 실행계획 만들기');
         plA.href = 'export-plan.html';
         plA.dataset.egLink = 'export-plan';
         plA.addEventListener('click', function () {

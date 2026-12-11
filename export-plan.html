@@ -27,7 +27,7 @@
     <link rel="stylesheet" href="styles.css?v=61">
     <link rel="stylesheet" href="policy-finance.css?v=24">
     <link rel="stylesheet" href="cert-guide.css?v=1">
-    <link rel="stylesheet" href="export-plan.css?v=5">
+    <link rel="stylesheet" href="export-plan.css?v=6">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -120,7 +120,7 @@
             <p>수출 가이드에 알려 주신 회사 현황으로 90일 동안 할 일을 1~30일·31~60일·61~90일로 나눴습니다. <br class="pf-br">끝낸 일은 체크하고, 동의하시면 오주현 경영지도사와 진행 상황을 함께 봅니다.</p>
             <div class="pf-hero-btns">
                 <a href="#xpPlan" class="btn btn-primary">계획 보기</a>
-                <a href="export-guide.html" class="btn btn-outline" data-xp="guide">수출 가이드</a>
+                <a href="export-guide.html" class="btn btn-outline" data-xp="guide" data-xp-want="1">수출 가이드</a>
                 <a href="export-roadmap.html#must" class="btn btn-outline" data-xp="roadmap">수출 6단계 로드맵</a>
             </div>
             <p class="pf-asof"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> 페이지 최종 수정 <time datetime="2026-12-10">2026년 12월 10일</time> · 일반적인 진행 순서를 정리한 참고용 계획이며, 제도·금액·자격은 각 기관의 최신 공고가 우선합니다.</p>
@@ -138,21 +138,56 @@
         <div class="container">
             <noscript><p class="xp-empty">이 계획표는 자바스크립트가 켜져 있어야 보입니다. <a href="export-roadmap.html">수출 6단계 로드맵</a>을 함께 보세요.</p></noscript>
 
+            <!-- 셀프체크·수출 가이드 결과 요약 → 이 결과로 계획 만들기(2026-12-11 작가님) -->
+            <div class="xp-ready" id="xpReady" hidden tabindex="-1">
+                <h3><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> 이 결과로 90일 실행계획을 만듭니다</h3>
+                <p class="xp-ready-lead">수출 가이드에서 알려 주신 회사 현황입니다. 확인하신 뒤 아래 단추를 누르면 계획이 만들어집니다.</p>
+                <div class="xp-ready-grid">
+                    <div class="xp-ready-card">
+                        <h4><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> 수출역량 셀프체크</h4>
+                        <div id="xpReadySc"></div>
+                    </div>
+                    <div class="xp-ready-card">
+                        <h4><i class="fa-solid fa-compass" aria-hidden="true"></i> 수출 가이드 결과</h4>
+                        <dl class="xp-ready-dl" id="xpReadyGuide"></dl>
+                    </div>
+                </div>
+                <p class="xp-ready-preview" id="xpReadyPreview"></p>
+                <p class="xp-ready-keep" id="xpReadyKeep" hidden></p>
+                <div class="xp-ready-btns">
+                    <button type="button" class="btn btn-primary" id="xpReadyGo"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> 이 결과로 90일 계획 만들기</button>
+                    <button type="button" class="btn btn-outline" id="xpReadyMerge" hidden>지금 보는 계획에 반영(체크·메모 유지)</button>
+                    <button type="button" class="xp-link-btn" id="xpReadyCancel">만들지 않기</button>
+                </div>
+                <p class="xp-msg" id="xpReadyMsg" role="status" aria-live="polite"></p>
+                <p class="xp-small">답이 달라졌다면 <a href="export-guide.html" data-xp="guide" data-xp-want="1">수출 가이드를 다시</a> 하시면 됩니다. 마친 뒤 결과 화면의 ‘이 결과로 90일 실행계획 만들기’로 이 화면에 돌아옵니다.</p>
+            </div>
+
             <!-- 내 계획 목록(이 기기, 2026-12-10) -->
             <div class="xp-list" id="xpList" hidden>
                 <h3><i class="fa-solid fa-folder-open" aria-hidden="true"></i> 내 계획 목록 <span class="xp-list-sub">(이 기기)</span></h3>
                 <ul class="xp-list-ul" id="xpListUl"></ul>
-                <p class="xp-list-foot"><a href="export-guide.html" class="btn btn-primary" id="xpNewBtn" data-xp="guide-new"><i class="fa-solid fa-plus" aria-hidden="true"></i> 새 계획 만들기</a></p>
+                <p class="xp-list-foot"><button type="button" class="btn btn-outline xp-new-btn" id="xpNewBtn" aria-expanded="false" aria-controls="xpNewBox"><i class="fa-solid fa-plus" aria-hidden="true"></i> 새 계획 만들기</button></p>
+                <div class="xp-newbox" id="xpNewBox" hidden>
+                    <p>새 계획은 <strong>수출역량 셀프체크·수출 가이드 결과</strong>로 만듭니다. 어느 결과로 만들까요?</p>
+                    <div class="xp-ready-btns">
+                        <button type="button" class="btn btn-primary" id="xpNewSame" hidden>지금 계획과 같은 결과로 새로 만들기</button>
+                        <a href="export-guide.html" class="btn btn-outline" id="xpNewGuide" data-xp="guide-new" data-xp-want="1">수출 가이드 다시 하기(회사 현황이 바뀐 경우)</a>
+                        <button type="button" class="xp-link-btn" id="xpNewCancel">취소</button>
+                    </div>
+                    <p class="xp-small">어느 쪽이든 지금 계획은 그대로 두고, 새 계획을 만드는 순간 이 목록에 남깁니다. 수출 가이드를 마치면 결과 화면의 ‘이 결과로 90일 실행계획 만들기’로 이 화면에 돌아옵니다.</p>
+                </div>
                 <p class="xp-msg" id="xpListMsg" role="status" aria-live="polite"></p>
-                <p class="xp-small">‘새 계획 만들기’를 누르면 지금 계획은 이 목록에 남고, 수출 가이드에서 새로 답한 내용으로 새 계획이 만들어집니다. 목록에서 ‘열기’로 연 계획을 고치면 원본은 그대로 두고 ‘수정본 1·2…’이 새로 생겨 원본 아래에 들여 쓰여 보입니다(아무것도 고치지 않으면 새로 생기지 않습니다). 시트에 저장한 계획의 수정본은 같은 계획번호에 최신 내용으로 저장됩니다. ‘삭제’는 두 번 눌러야 지워지며 이 기기에서만 지웁니다. 시트에 저장한 계획(계획번호가 있는 계획)은 시트에 남아 있으니, 시트에서도 지우려면 상담 신청이나 카카오톡으로 계획번호를 알려 주세요.</p>
+                <p class="xp-small">목록에서 ‘열기’로 연 계획을 고치면 원본은 그대로 두고 ‘수정본 1·2…’이 새로 생겨 원본 아래에 들여 쓰여 보입니다(아무것도 고치지 않으면 새로 생기지 않습니다). 시트에 저장한 계획의 수정본은 같은 계획번호에 최신 내용으로 저장됩니다. ‘삭제’는 두 번 눌러야 지워지며 이 기기에서만 지웁니다. 시트에 저장한 계획(계획번호가 있는 계획)은 시트에 남아 있으니, 시트에서도 지우려면 상담 신청이나 카카오톡으로 계획번호를 알려 주세요.</p>
             </div>
 
             <!-- 계획이 없을 때 -->
             <div class="xp-empty" id="xpEmpty" hidden>
                 <h3 id="xpEmptyH">아직 만든 계획이 없습니다</h3>
                 <p id="xpEmptyHas" hidden>위 ‘내 계획 목록’에서 이전 계획을 열거나, 새 계획을 만드세요.</p>
-                <p><a href="export-guide.html" data-xp="guide">수출 가이드</a>에서 회사 현황 8가지를 알려 주시고, 결과 화면의 <strong>‘90일 수출 실행계획 만들기’</strong>를 누르면 이 화면에 계획이 만들어집니다.</p>
-                <a href="export-guide.html" class="btn btn-primary" data-xp="guide">수출 가이드 시작하기</a>
+                <p>90일 실행계획은 <strong>수출 가이드 결과</strong>(셀프체크를 했다면 그 결과도 함께)로 만듭니다. 먼저 수출 가이드에서 회사 현황 8가지를 알려 주세요. 마치면 결과 화면의 <strong>‘이 결과로 90일 실행계획 만들기’</strong>로 이 화면에 돌아와 이어서 계획을 만듭니다.</p>
+                <a href="export-guide.html" class="btn btn-primary" data-xp="guide" data-xp-want="1"><i class="fa-solid fa-compass" aria-hidden="true"></i> 수출 가이드 하고 계획 만들기</a>
+                <p class="xp-small">준비 상태부터 짚어 보려면 <a href="export-roadmap.html#self-check" data-xp="selfcheck">수출역량 셀프체크</a>를 먼저 하세요. 수출 가이드가 그 결과를 함께 반영합니다.</p>
             </div>
 
             <!-- 계획 -->
@@ -274,7 +309,7 @@
 
     <script src="export-guide-map.js?v=108"></script>
     <script src="export-plan-map.js?v=1"></script>
-    <script src="export-plan.js?v=5"></script>
+    <script src="export-plan.js?v=6"></script>
     <script src="back-nav.js?v=6"></script>
 </body>
 
