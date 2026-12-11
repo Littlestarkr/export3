@@ -18,8 +18,15 @@
     var plan = null;
     var winOpen = {}; // 구간별 펼침 상태(다시 그려도 유지)
     var saveTimer = null;
+    var savedFor = null; // 시트 저장이 끝난(그 뒤 고치지 않은) 계획 — '지금 저장' 단추를 회색으로 보인다(2026-12-11 작가님)
 
     function $(id) { return document.getElementById(id); }
+    function paintSaved() {
+        var b = $('xpSaveNow'); if (!b) return;
+        var on = !!plan && savedFor === plan;
+        b.classList.toggle('is-saved', on);
+        b.setAttribute('aria-label', on ? '지금 저장 (시트에 저장됨)' : '지금 저장');
+    }
     function el(tag, cls, text) {
         var e = document.createElement(tag);
         if (cls) e.className = cls;
@@ -582,6 +589,7 @@
         $('xpShareOff').hidden = !!plan.sheet;
         $('xpShareOn').hidden = !plan.sheet;
         if (plan.sheet) $('xpShareNo').textContent = plan.sheet.no;
+        paintSaved();
         renderList();
     }
     function taskRow(t) {
@@ -754,6 +762,7 @@
     function queueSheet() {
         if (!plan.sheet) return;
         clearTimeout(saveTimer);
+        savedFor = null; paintSaved();
         $('xpSaveState').textContent = '저장 대기 중…';
         saveTimer = setTimeout(function () { saveTimer = null; saveSheet(); }, 3000);
     }
@@ -779,11 +788,13 @@
             if (plan !== me) return;
             plan.cm = String(o.cm || '').slice(0, 2000);
             store();
+            savedFor = plan; paintSaved();
             $('xpSaveState').textContent = '시트에 저장됨 (' + new Date().toTimeString().slice(0, 5) + ')';
             $('xpCm').hidden = !plan.cm.trim();
             $('xpCmText').textContent = plan.cm;
             ga('plan_sheet_save', { kind: 'update' });
         }).catch(function (e) {
+            if (plan === me) { savedFor = null; paintSaved(); }
             $('xpSaveState').textContent = String(e.message) === 'denied'
                 ? '시트 저장 권한이 확인되지 않습니다. 아래 ‘계획번호로 열기’로 다시 열어 주세요.'
                 : '시트에 저장하지 못했습니다. 이 기기에는 저장되어 있습니다.';
@@ -804,6 +815,7 @@
             plan.sheet = { no: o.no, tok: String(o.tok || '') };
             plan.cm = String(o.cm || '');
             store();
+            savedFor = plan;
             $('xpPw').value = '';
             render();
             $('xpSaveState').textContent = '시트에 저장됨';
@@ -842,6 +854,7 @@
             plan.sheet = { no: o.no, tok: String(o.tok || '') };
             plan.cm = String(o.cm || '').slice(0, 2000);
             store();
+            savedFor = plan;
             $('xpLoadPw').value = '';
             msg.textContent = '';
             render();
