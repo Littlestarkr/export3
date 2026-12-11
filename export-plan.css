@@ -79,6 +79,8 @@
 #xpPlan .btn-outline { background-color: #fff; border: 2px solid #0d1e38; color: #0d1e38; }
 #xpPlan .btn-outline:hover, #xpPlan .btn-outline:focus-visible { background-color: #0d1e38; color: #fff; }
 #xpPlan .btn-outline:disabled { opacity: .5; cursor: not-allowed; }
+/* 시트 저장이 끝나면 '지금 저장'을 회색으로(고치면 다시 남색). 휴대폰은 누른 뒤 :hover가 남아 있어 hover·focus도 회색으로 덮는다(2026-12-11 작가님) */
+#xpPlan #xpSaveNow.is-saved, #xpPlan #xpSaveNow.is-saved:hover, #xpPlan #xpSaveNow.is-saved:focus-visible { background-color: #e5e7eb; border-color: #9ca3af; color: #374151; }
 .xp-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 .xp-import { position: relative; overflow: hidden; cursor: pointer; }
 .xp-import input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
