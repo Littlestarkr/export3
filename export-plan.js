@@ -321,6 +321,7 @@
     }
     function showEmpty() {
         $('xpMain').hidden = true;
+        if (pending && !$('xpReady').hidden) return;   // 요약 카드를 보는 중이면 빈 화면 안내는 띄우지 않는다
         $('xpEmpty').hidden = false;
         var has = listGet().length > 0;
         $('xpEmptyH').textContent = has ? '열려 있는 계획이 없습니다' : '아직 만든 계획이 없습니다';
@@ -335,6 +336,7 @@
         listSet(l);
         plan = target;
         freeze(plan);
+        $('xpReady').hidden = true;   // 넘어온 가이드 결과 카드는 닫는다(새로 고침하면 다시 보인다)
         store();
         $('xpRebuilt').hidden = true;
         render();
@@ -378,27 +380,127 @@
         }).catch(function () {});
     }
 
-    /* ---------- 수출 가이드에서 넘어옴 ---------- */
-    function fromGuide() {
+    /* ---------- 수출 가이드에서 넘어옴 ----------
+       2026-12-11 작가님: 넘어오자마자 계획을 만들지 않고, 먼저 '셀프체크·가이드 결과' 요약 카드(#xpReady)를 보여 준 뒤
+       '이 결과로 90일 계획 만들기'를 눌러야 만든다. 넘어온 답은 만들거나 '만들지 않기'를 누를 때까지 이 탭 sessionStorage에 둔다(새로 고침해도 카드 유지).
+       수출 가이드로 가는 단추(WANT 표시)를 누르고 가이드를 마치면, 가이드 결과 화면이 이 화면으로 돌아오는 단추를 눈에 띄게 보여 준다. */
+    var WANT = 'xpWant';
+    var pending = null;
+    function readPending() {
         var h = null;
-        try { h = JSON.parse(sessionStorage.getItem(FROM) || 'null'); sessionStorage.removeItem(FROM); } catch (e) {}
-        if (!h || !h.a || typeof h.a !== 'object') return false;
+        try { h = JSON.parse(sessionStorage.getItem(FROM) || 'null'); } catch (e) {}
+        return h && h.a && typeof h.a === 'object' && h.a.q1 ? h : null;
+    }
+    function dropPending() {
+        pending = null;
+        try { sessionStorage.removeItem(FROM); sessionStorage.removeItem(WANT); } catch (e) {}
+    }
+    function labelsOf(qid, vals) {
+        var Q = M && (M.questions || []).filter(function (x) { return x.id === qid; })[0];
+        if (!Q) return [];
+        return arr(vals).map(function (v) { var o = (Q.options || []).filter(function (x) { return x.v === v; })[0]; return o ? o.label : ''; }).filter(Boolean);
+    }
+    function guideRows(a) {
+        var rows = [];
+        if (M) {
+            var st = (M.stages || []).filter(function (x) { return x.v === a.q1; })[0];
+            var s1 = st ? (a.q1 === 's0' ? '없음' : st.short) : '';
+            if (a.q1 === 's0' && M.short && M.short.q1b && M.short.q1b[a.q1b]) s1 += ' · ' + M.short.q1b[a.q1b];
+            if (s1) rows.push(['수출실적', s1]);
+            [['q2', '회사'], ['q3', '품목'], ['q4', '거래 형태'], ['q5', '목표 시장'], ['q6', '어려운 점'], ['q7', '결제 방식']].forEach(function (q) {
+                var labs = labelsOf(q[0], a[q[0]]);
+                if (q[0] === 'q6' && labs.length > 4) labs = labs.slice(0, 4).concat(['외 ' + (labs.length - 4) + '개']);
+                if (labs.length) rows.push([q[1], labs.join(', ')]);
+            });
+        }
+        return rows;
+    }
+    function scInfo(a) {
+        // 수출 가이드가 반영한 셀프체크('아직' 번호). 10문항 모두 답해야 결과가 나오므로 '예' = 10 - '아직'
+        if (!Array.isArray(a.sc)) return null;
+        var N = (M && M.selfCheck && M.selfCheck.names) || {};
+        var no = a.sc.filter(function (n) { return n >= 1 && n <= 10; });
+        return { yes: 10 - no.length, t: String(a.scT || '').slice(0, 10), not: no.map(function (n) { return N[n] || (n + '번'); }) };
+    }
+    function showReady(h) {
+        pending = h;
+        var a = h.a;
+        $('xpMain').hidden = true;
+        $('xpEmpty').hidden = true;
+        $('xpNewBox').hidden = true;
+        var box = $('xpReady');
+        box.hidden = false;
+        // 셀프체크
+        var sc = scInfo(a), scBox = $('xpReadySc');
+        scBox.textContent = '';
+        if (sc) {
+            scBox.appendChild(el('p', 'xp-ready-big', '‘예’ ' + sc.yes + ' / 전체 10문항'));
+            scBox.appendChild(el('p', 'xp-ready-sub', (sc.t ? '체크한 날 ' + sc.t + ' · ' : '') + (sc.not.length ? '‘아직’: ' + sc.not.join(', ') : '모두 ‘예’')));
+            if (sc.not.length) scBox.appendChild(el('p', 'xp-ready-note', '‘아직’ 항목은 계획의 첫 구간(30일 이내) 과제로 넣습니다.'));
+        } else {
+            scBox.appendChild(el('p', 'xp-ready-sub', '이번 수출 가이드에는 셀프체크 결과가 반영되지 않았습니다.'));
+            var p = el('p', 'xp-ready-note', '계획 첫 구간에 ‘수출역량 셀프체크 하기’ 과제를 넣습니다. ');
+            var l = el('a', '', '셀프체크 먼저 하기');
+            l.href = 'export-roadmap.html#self-check';
+            l.setAttribute('data-xp', 'ready-selfcheck');
+            p.appendChild(l);
+            p.appendChild(document.createTextNode('(체크한 뒤 수출 가이드를 다시 하면 결과가 반영됩니다)'));
+            scBox.appendChild(p);
+        }
+        // 가이드 결과
+        var dl = $('xpReadyGuide');
+        dl.textContent = '';
+        guideRows(a).forEach(function (r) {
+            var row = el('div', 'xp-ready-row');
+            row.appendChild(el('dt', '', r[0]));
+            row.appendChild(el('dd', '', r[1]));
+            dl.appendChild(row);
+        });
+        // 만들어질 과제 미리 보기
+        var tasks = build(a), n = [0, 0, 0];
+        tasks.forEach(function (t) { n[t.w]++; });
+        var w0 = X.frame[frameKey(a)][0][0];
+        $('xpReadyPreview').textContent = '이 결과로 과제 ' + tasks.length + '개를 만듭니다(30일 이내 ' + n[0] + ' · 31~60일 ' + n[1] + ' · 61~90일 ' + n[2] + '). 1~30일은 로드맵 ' + w0 + '단계 ' + X.stageNames[w0] + '부터 시작합니다.';
+        $('xpReadyKeep').hidden = !plan;
+        $('xpReadyKeep').textContent = plan ? '지금 보는 계획(' + (plan.alias || '이름 없는 계획') + ')은 ‘내 계획 목록’에 그대로 남습니다.' : '';
+        $('xpReadyMerge').hidden = !plan;
+        $('xpReadyMsg').textContent = '';
+        renderList();
+    }
+    function hideReady() {
+        $('xpReady').hidden = true;
+        if (plan) render(); else { renderList(); showEmpty(); }
+    }
+    // mode 'new': 새 계획(지금 계획은 목록으로), 'merge': 지금 계획의 과제만 다시 만들기(체크·메모·기한·직접 추가·시트 연결 유지)
+    function createFromPending(mode) {
+        var h = pending;
+        if (!h) return;
         var tasks = build(h.a);
-        if (plan) {
-            // 답이 바뀌어 다시 만들 때 체크·메모·기한·직접 추가 과제·시트 연결은 남긴다(PRD)
+        if (mode === 'merge' && plan) {
             plan.a = h.a;
             plan.sum = String(h.sum || '').slice(0, 300);
             plan.tasks = tasks;
-            $('xpRebuilt').textContent = '수출 가이드 답으로 과제를 다시 만들었습니다. 이미 체크한 과제와 메모는 그대로 두었습니다.';
+            if (!fork()) return;
+            $('xpRebuilt').textContent = '수출 가이드 답으로 지금 계획의 과제를 다시 만들었습니다. 이미 체크한 과제와 메모는 그대로 두었습니다.';
             $('xpRebuilt').hidden = false;
-            if (!fork()) return false;
         } else {
+            if (plan && !archive()) { $('xpReadyMsg').textContent = fullMsg(); return; }
             plan = { v: 1, created: today(), start: today(), alias: '', a: h.a, sum: String(h.sum || '').slice(0, 300), tasks: tasks, custom: [], st: {}, sheet: null, cm: '', pid: newPid(), root: '', rev: 0, from: '', fz: false };
+            snap = null;
+            winOpen = {};
+            $('xpRebuilt').textContent = '셀프체크·수출 가이드 결과로 90일 계획을 만들었습니다. 위 ‘계획 이름’을 적어 두면 목록에서 찾기 쉽습니다.';
+            $('xpRebuilt').hidden = false;
         }
-        ga('plan_create', { st: h.a.q1 || '', tasks: tasks.length });
+        ga('plan_create', { st: h.a.q1 || '', tasks: tasks.length, mode: mode });
+        dropPending();
+        $('xpReady').hidden = true;
         store();
-        return true;
+        render();
+        refreshCm();
+        $('xpMain').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+    // 수출 가이드로 보낼 때: 가이드를 마치면 결과 화면이 이 화면으로 돌아오는 단추를 강조한다
+    function markWant() { try { sessionStorage.setItem(WANT, '1'); } catch (e) {} }
 
     /* ---------- 그리기 ---------- */
     function allTasks() {
@@ -766,10 +868,29 @@
         $('xpShareBtn').addEventListener('click', startSheet);
         $('xpSaveNow').addEventListener('click', saveSheet);
         $('xpLoadBtn').addEventListener('click', loadSheet);
-        $('xpNewBtn').addEventListener('click', function (e) {
-            // 지금 계획은 목록에 남기고, 수출 가이드에서 새 답으로 새 계획을 만든다
-            if (!archive()) { e.preventDefault(); listMsg(fullMsg()); return; }
-            ga('plan_list', { act: 'new' });
+        // '새 계획 만들기'(2026-12-11 작가님): 바로 수출 가이드로 보내지 않고 고르는 상자를 먼저 연다
+        $('xpNewBtn').addEventListener('click', function () {
+            var box = $('xpNewBox'), same = $('xpNewSame');
+            box.hidden = !box.hidden;
+            $('xpNewBtn').setAttribute('aria-expanded', String(!box.hidden));
+            same.hidden = !(plan && plan.a && plan.a.q1);
+            listMsg('');
+            if (!box.hidden) ga('plan_list', { act: 'new_open' });
+        });
+        $('xpNewSame').addEventListener('click', function () {
+            // 지금 계획을 만든 셀프체크·가이드 결과로 새 계획(과제는 처음 상태)
+            showReady({ a: JSON.parse(JSON.stringify(plan.a)), sum: plan.sum || '' });
+            ga('plan_list', { act: 'new_same' });
+            $('xpReady').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        $('xpNewCancel').addEventListener('click', function () { $('xpNewBox').hidden = true; $('xpNewBtn').setAttribute('aria-expanded', 'false'); });
+        $('xpReadyGo').addEventListener('click', function () { createFromPending('new'); });
+        $('xpReadyMerge').addEventListener('click', function () { createFromPending('merge'); });
+        $('xpReadyCancel').addEventListener('click', function () { dropPending(); hideReady(); ga('plan_list', { act: 'ready_cancel' }); });
+        // 수출 가이드로 가는 단추(data-xp-want): 가이드를 마치면 이 화면으로 돌아오게 표시. 지금 계획은 건드리지 않는다
+        document.addEventListener('click', function (e) {
+            var a = e.target.closest ? e.target.closest('a[data-xp-want]') : null;
+            if (a) { markWant(); if (a.id === 'xpNewGuide') ga('plan_list', { act: 'new' }); }
         });
         $('xpCopy').addEventListener('click', function () {
             copy(summaryText()).then(function () { toolMsg('계획을 복사했습니다.'); ga('plan_export', { type: 'copy' }); }, function () { toolMsg('복사하지 못했습니다.'); });
@@ -832,9 +953,13 @@
     /* ---------- 시작 ---------- */
     plan = load();
     if (plan) { plan = clean(plan); if (plan.fz) freeze(plan); store(); }   // 예전 계획에는 목록용 번호(pid)를 붙여 둔다
-    fromGuide();
     bind();
-    if (plan) {
+    var h0 = readPending();
+    if (h0) {
+        if (plan) render();
+        showReady(h0);
+        if (plan) refreshCm();
+    } else if (plan) {
         render();
         refreshCm();
     } else {
