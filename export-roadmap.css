@@ -401,3 +401,17 @@
 .rm-sc-tally-k { font-size: .86rem; font-weight: 700; color: #8a6a1f; }
 .rm-sc-tally strong { font-size: 1.2rem; color: var(--primary-color); }
 .rm-sc-formula { margin: 0 0 10px; font-size: .8rem; color: #666; line-height: 1.55; }
+
+/* 5단계 무역보험 사전 검토 강조 (2026-12-11) */
+.rm-must li.rm-must-key { font-weight: 700; color: var(--primary-color); }
+.rm-tasks > li.rm-task-key {
+    margin: 2px 0 14px;
+    padding: 12px 14px 12px 30px;
+    background: #eef3fb;
+    border-left: 4px solid var(--primary-color);
+    border-radius: 6px;
+}
+.rm-tasks > li.rm-task-key::before { left: 13px; top: 1.35em; background: var(--primary-color); }
+@media print {
+    .rm-tasks > li.rm-task-key { background: #fff; border: 1px solid #000; border-left-width: 4px; }
+}

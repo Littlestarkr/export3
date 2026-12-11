@@ -43,7 +43,7 @@
         fund:      { s: 5, p: 1, t: '생산 자금은 선적 전에 미리 신청', l: [['정책자금·수출금융', 'policy-finance.html'], ['금융 우대조건', 'policy-finance.html#preferential-conditions']] },
         shipdocs:  { s: 5, p: 1, t: '송장·포장명세서·B/L 내용 일치 확인', l: [['CI·P/L 작성', 'doc-builder.html?doc=ci']] },
         co:        { s: 5, p: 2, t: '원산지증명서가 필요한지 확인(FTA 관세 혜택)', l: [['통관·FTA', 'global-expansion.html#customs']] },
-        release:   { s: 5, p: 2, t: '잔금 전에는 화물 넘기지 않기', l: [['로드맵 5단계', 'export-roadmap.html#step5']] },
+        release:   { s: 5, p: 2, t: '선금·잔금 방식은 잔금 받은 뒤 화물 넘기기, 외상(선적 후 결제)이면 넘기기 전에 바이어 신용·서류·무역보험 확인', l: [['로드맵 5단계', 'export-roadmap.html#step5'], ['국외기업 신용조사', 'trade-insurance.html#credit']] },
         // 6단계 대금 회수 및 사후관리
         insure:    { s: 6, p: 1, t: '외상이면 계약 전에 무역보험 가능 여부 확인', l: [['단기수출보험', 'trade-insurance.html#short'], ['중소중견Plus+', 'trade-insurance.html#ksure-plus']] },
         fx:        { s: 6, p: 2, t: '환율 하락 위험 대비 검토', l: [['환변동보험', 'trade-insurance.html#fx']] },
