@@ -1388,6 +1388,7 @@ textarea:focus-visible,
 .hero .hero-bridge .hero-bridge-title { font-size: 0.98rem; font-weight: 700; color: var(--secondary-color); margin-bottom: 6px; letter-spacing: -0.01em; }
 .hero .hero-bridge .hero-bridge-desc { font-size: 0.95rem; line-height: 1.7; color: rgba(255, 255, 255, 0.88); }
 .hero .hero-bridge strong { color: #f3d27a; } /* 2026-12-03 작가님: 제목(--secondary-color)보다 조금 밝은 금색 */
+.hero .hero-bridge .hero-bridge-motto { margin-top: 8px; } /* 2026-12-11 작가님: '모두의 수출' 한 줄 */
 
 /* 소개(Expertise): 강점 카드 3개를 낮은 카드로 */
 .about-card { padding: 28px 20px; }
