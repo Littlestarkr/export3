@@ -29,11 +29,11 @@
 /* 탭 바 */
 .et-tabs-bar {
     background: #fff;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid #dce7e3;
     position: sticky;
     top: 66px;
     z-index: 30;
-    box-shadow: 0 2px 10px rgba(13, 30, 56, 0.05);
+    box-shadow: 0 2px 10px rgba(16, 45, 62, 0.05);
 }
 
 .et-tablist {
@@ -51,7 +51,7 @@
     padding: 12px 14px;
     border-radius: 10px;
     border: 1.5px solid #dbe2ec;
-    background: #f8fafc;
+    background: #f5f8f7;
     color: #334155;
     font-family: inherit;
     font-size: 0.95rem;
@@ -82,15 +82,15 @@
 }
 
 .et-tab:hover {
-    border-color: #c5a059;
+    border-color: #d8b45c;
     background: #fffdf7;
 }
 
 .et-tab.is-active {
-    background: #0d1e38;
-    border-color: #0d1e38;
+    background: #102d3e;
+    border-color: #102d3e;
     color: #fff;
-    box-shadow: 0 4px 12px rgba(13, 30, 56, 0.16);
+    box-shadow: 0 4px 12px rgba(16, 45, 62, 0.16);
 }
 
 .et-tab.is-active i {
@@ -113,7 +113,7 @@
 
 .et-panel-head h3 {
     font-size: 1.42rem;
-    color: #0d1e38;
+    color: #102d3e;
     margin-bottom: 6px;
     display: flex;
     align-items: center;
@@ -121,7 +121,7 @@
 }
 
 .et-panel-head h3 i {
-    color: #c5a059;
+    color: #d8b45c;
 }
 
 .et-panel-head p {
@@ -132,10 +132,10 @@
 /* 카드 공통 */
 .et-card {
     background: #fff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #dce7e3;
     border-radius: 14px;
     padding: 22px;
-    box-shadow: 0 2px 10px rgba(13, 30, 56, 0.04);
+    box-shadow: 0 2px 10px rgba(16, 45, 62, 0.04);
 }
 
 .et-card + .et-card {
@@ -153,7 +153,7 @@
 
 .et-card h4 {
     font-size: 1.05rem;
-    color: #0d1e38;
+    color: #102d3e;
     font-weight: 700;
 }
 
@@ -199,7 +199,7 @@
     border-radius: 8px;
     font-family: inherit;
     font-size: 0.94rem;
-    color: #0f172a;
+    color: #102d3e;
     background: #fff;
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -209,8 +209,8 @@
 .et-mail-body:focus,
 .et-search-wrap input:focus {
     outline: none;
-    border-color: #0d1e38;
-    box-shadow: 0 0 0 3px rgba(13, 30, 56, 0.1);
+    border-color: #102d3e;
+    box-shadow: 0 0 0 3px rgba(16, 45, 62, 0.1);
 }
 
 .et-input-unit {
@@ -263,7 +263,7 @@
     padding: 3px 8px;
     border-radius: 6px;
     border: 1px solid #cbd5e1;
-    background: #f8fafc;
+    background: #f5f8f7;
     color: #334155;
     font-family: inherit;
     font-size: 0.75rem;
@@ -271,7 +271,7 @@
 }
 
 .et-preset:hover {
-    border-color: #c5a059;
+    border-color: #d8b45c;
     background: #fffbeb;
 }
 
@@ -300,23 +300,23 @@
 }
 
 .et-btn-primary {
-    background: #0d1e38;
+    background: #102d3e;
     color: #fff;
 }
 
 .et-btn-primary:hover {
-    background: #17325c;
+    background: #155b60;
     color: #fff;
 }
 
 .et-btn-gold {
-    background: #c5a059;
-    color: #0d1e38;
+    background: #d8b45c;
+    color: #102d3e;
 }
 
 .et-btn-gold:hover {
     background: #d4b26a;
-    color: #0d1e38;
+    color: #102d3e;
 }
 
 .et-btn-outline {
@@ -326,28 +326,28 @@
 }
 
 .et-btn-outline:hover {
-    border-color: #0d1e38;
-    color: #0d1e38;
+    border-color: #102d3e;
+    color: #102d3e;
 }
 
 .et-btn-ghost {
     background: transparent;
     color: #475569;
-    border-color: #e2e8f0;
+    border-color: #dce7e3;
     padding: 5px 10px;
     font-size: 0.8rem;
 }
 
 .et-btn-ghost:hover {
     border-color: #94a3b8;
-    color: #0d1e38;
+    color: #102d3e;
 }
 
 /* 계산기 결과 히어로 */
 .et-res-hero {
-    background: linear-gradient(135deg, #0d1e38 0%, #17335e 100%);
+    background: linear-gradient(135deg, #102d3e 0%, #155b60 100%);
     color: #fff;
-    border-color: #0d1e38;
+    border-color: #102d3e;
 }
 
 .et-badge {
@@ -355,7 +355,7 @@
     padding: 4px 11px;
     border-radius: 999px;
     background: rgba(212, 168, 83, 0.22);
-    color: #f6e3a8;
+    color: #f7d78c;
     border: 1px solid rgba(212, 168, 83, 0.45);
     font-size: 0.78rem;
     font-weight: 700;
@@ -379,7 +379,7 @@
 .et-res-big {
     font-size: 1.85rem;
     font-weight: 700;
-    color: #f6e3a8;
+    color: #f7d78c;
     line-height: 1.2;
 }
 
@@ -405,7 +405,7 @@
 
 .et-res-hero .et-btn-primary {
     background: #fff;
-    color: #0d1e38;
+    color: #102d3e;
 }
 
 .et-res-hero .et-btn-primary:hover {
@@ -419,8 +419,8 @@
 }
 
 .et-res-hero .et-btn-outline:hover {
-    border-color: #f6e3a8;
-    color: #f6e3a8;
+    border-color: #f7d78c;
+    color: #f7d78c;
 }
 
 .et-toast {
@@ -452,7 +452,7 @@
 .et-table th,
 .et-table td {
     padding: 10px 8px;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid #dce7e3;
     text-align: right;
 }
 
@@ -462,7 +462,7 @@
 }
 
 .et-table th {
-    background: #f8fafc;
+    background: #f5f8f7;
     color: #475569;
     font-weight: 700;
     font-size: 0.8rem;
@@ -471,7 +471,7 @@
 .et-table tr.is-focus td {
     background: #fffbeb;
     font-weight: 700;
-    color: #0d1e38;
+    color: #102d3e;
 }
 
 .et-table tr.is-focus td:first-child::after {
@@ -480,8 +480,8 @@
     margin-left: 5px;
     padding: 1px 6px;
     border-radius: 999px;
-    background: #0d1e38;
-    color: #f6e3a8;
+    background: #102d3e;
+    color: #f7d78c;
     font-size: 0.7rem;
     font-weight: 700;
 }
@@ -503,7 +503,7 @@
     height: 14px;
     border-radius: 999px;
     overflow: hidden;
-    background: #e2e8f0;
+    background: #dce7e3;
 }
 
 .et-bar-seg {
@@ -511,8 +511,8 @@
     transition: width 0.25s ease;
 }
 
-.et-seg-base { background: #0d1e38; }
-.et-seg-dom { background: #c5a059; }
+.et-seg-base { background: #102d3e; }
+.et-seg-dom { background: #d8b45c; }
 .et-seg-frt { background: #3b82f6; }
 .et-seg-ins { background: #10b981; }
 
@@ -541,7 +541,7 @@
 /* 실무 포인트 카드 */
 .et-note-card {
     background: #fcfdff;
-    border-color: #dbe4f0;
+    border-color: #dce7e3;
 }
 
 .et-note-list {
@@ -562,12 +562,12 @@
     content: '·';
     position: absolute;
     left: 2px;
-    color: #c5a059;
+    color: #d8b45c;
     font-weight: 700;
 }
 
 .et-note-list a {
-    color: #0d1e38;
+    color: #102d3e;
     text-decoration: underline;
     font-weight: 600;
 }
@@ -601,12 +601,12 @@
 }
 
 .et-mail-pill:hover {
-    border-color: #c5a059;
+    border-color: #d8b45c;
 }
 
 .et-mail-pill.is-active {
-    background: #0d1e38;
-    border-color: #0d1e38;
+    background: #102d3e;
+    border-color: #102d3e;
     color: #fff;
 }
 
@@ -622,7 +622,7 @@
     gap: 8px;
     padding: 10px 12px;
     border-radius: 8px;
-    background: #f8fafc;
+    background: #f5f8f7;
     border: 1px solid #dbe2ec;
     margin-bottom: 10px;
 }
@@ -632,8 +632,8 @@
     font-weight: 700;
     padding: 2px 7px;
     border-radius: 5px;
-    background: #0d1e38;
-    color: #f6e3a8;
+    background: #102d3e;
+    color: #f7d78c;
     flex-shrink: 0;
 }
 
@@ -641,7 +641,7 @@
     font-family: inherit;
     font-size: 0.9rem;
     font-weight: 600;
-    color: #0f172a;
+    color: #102d3e;
     word-break: break-word;
 }
 
@@ -653,16 +653,16 @@
     font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 0.89rem;
     line-height: 1.65;
-    color: #0f172a;
+    color: #102d3e;
     resize: vertical;
     background: #fff;
 }
 
 .et-mail-ko {
     margin-top: 12px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #dce7e3;
     border-radius: 10px;
-    background: #f8fafc;
+    background: #f5f8f7;
     padding: 10px 14px;
 }
 
@@ -670,13 +670,13 @@
     cursor: pointer;
     font-size: 0.88rem;
     font-weight: 700;
-    color: #0d1e38;
+    color: #102d3e;
 }
 
 .et-mail-ko-inner {
     margin-top: 10px;
     padding-top: 10px;
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid #dce7e3;
     font-size: 0.86rem;
     color: #334155;
     line-height: 1.65;
@@ -689,7 +689,7 @@
 .et-mail-tip {
     margin-top: 10px;
     padding: 9px 11px;
-    border-left: 3px solid #c5a059;
+    border-left: 3px solid #d8b45c;
     background: #fffbeb;
     border-radius: 0 6px 6px 0;
     font-size: 0.83rem;
@@ -709,12 +709,12 @@
 }
 
 .et-mail-doclink i {
-    color: #0d1e38;
+    color: #102d3e;
     margin-top: 3px;
 }
 
 .et-mail-doclink a {
-    color: #0d1e38;
+    color: #102d3e;
     font-weight: 700;
     text-decoration: underline;
 }
@@ -771,8 +771,8 @@
 }
 
 .et-cat-chip.is-active {
-    background: #0d1e38;
-    border-color: #0d1e38;
+    background: #102d3e;
+    border-color: #102d3e;
     color: #fff;
 }
 
@@ -790,13 +790,13 @@
 
 .et-gloss-card {
     background: #fff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #dce7e3;
     border-radius: 12px;
     padding: 16px 18px;
     display: flex;
     flex-direction: column;
     gap: 7px;
-    box-shadow: 0 1px 6px rgba(13, 30, 56, 0.03);
+    box-shadow: 0 1px 6px rgba(16, 45, 62, 0.03);
 }
 
 .et-gloss-top {
@@ -809,7 +809,7 @@
 .et-gloss-term {
     font-size: 1.02rem;
     font-weight: 700;
-    color: #0d1e38;
+    color: #102d3e;
 }
 
 .et-gloss-en {
@@ -837,8 +837,8 @@
 .et-gloss-tip {
     font-size: 0.82rem;
     color: #475569;
-    background: #f8fafc;
-    border-left: 3px solid #c5a059;
+    background: #f5f8f7;
+    border-left: 3px solid #d8b45c;
     padding: 6px 10px;
     border-radius: 0 6px 6px 0;
 }
@@ -847,7 +847,7 @@
     margin-top: 2px;
     font-size: 0.82rem;
     font-weight: 700;
-    color: #0d1e38;
+    color: #102d3e;
     display: inline-flex;
     align-items: center;
     gap: 5px;
@@ -882,7 +882,7 @@
 
 .et-warn-title {
     font-weight: 700;
-    color: #0d1e38;
+    color: #102d3e;
     margin-bottom: 5px;
     display: flex;
     align-items: center;
@@ -890,7 +890,7 @@
 }
 
 .et-warn-title i {
-    color: #c5a059;
+    color: #d8b45c;
 }
 
 /* 반응형 */
@@ -984,7 +984,7 @@
     padding: 8px 10px;
     border-radius: 8px;
     background: #eff6ff;
-    color: #1e3a8a;
+    color: #17665e;
     font-size: 0.82rem;
     line-height: 1.55;
 }
@@ -994,9 +994,9 @@
     color: #475569;
     line-height: 1.6;
 }
-.et-gloss-next a { color: #0d1e38; font-weight: 700; text-decoration: underline; }
+.et-gloss-next a { color: #102d3e; font-weight: 700; text-decoration: underline; }
 
 /* 계산한 단가가 영문 메일·수출서류 작성기로 이어진다는 안내(2026-12-11) */
 .et-res-carry { margin: 10px 0 0; font-size: .8rem; line-height: 1.55; color: rgba(255, 255, 255, .82); }
-.et-res-carry i { color: #f6e3a8; margin-right: 4px; }
+.et-res-carry i { color: #f7d78c; margin-right: 4px; }
 .et-res-carry strong { color: #fff; }

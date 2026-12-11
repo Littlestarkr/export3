@@ -12,7 +12,7 @@
 
 /* ── 섹션 헤더 (좌측 골드 포인트 바) ── */
 #iso-certification .iso-header {
-    border-left: 5px solid var(--secondary-color, #c5a059);
+    border-left: 5px solid var(--secondary-color, #d8b45c);
     padding: 4px 0 4px 22px;
     margin-bottom: 32px;
 }
@@ -30,7 +30,7 @@
 #iso-certification .iso-title {
     font-size: 1.95rem;
     font-weight: 700;
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
     line-height: 1.3;
     margin: 0;
     word-break: keep-all;
@@ -42,7 +42,7 @@
     border-radius: 10px;
     padding: 24px 26px;
     margin-bottom: 44px;
-    box-shadow: 0 4px 16px rgba(13, 30, 56, 0.04);
+    box-shadow: 0 4px 16px rgba(16, 45, 62, 0.04);
 }
 
 #iso-certification .iso-intro p {
@@ -72,13 +72,13 @@
     gap: 10px;
     font-size: 1.28rem;
     font-weight: 700;
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
     margin: 0 0 6px;
     word-break: keep-all;
 }
 
 #iso-certification .iso-block-title i {
-    color: var(--secondary-color, #c5a059);
+    color: var(--secondary-color, #d8b45c);
     font-size: 1.1rem;
 }
 
@@ -100,7 +100,7 @@
 #iso-certification .iso-card {
     background: #fff;
     border: 1px solid #e6e1d4;
-    border-top: 4px solid var(--primary-color, #0d1e38);
+    border-top: 4px solid var(--primary-color, #102d3e);
     border-radius: 10px;
     padding: 22px 20px 20px;
     display: flex;
@@ -110,9 +110,9 @@
 }
 
 #iso-certification .iso-card:hover {
-    border-top-color: var(--secondary-color, #c5a059);
+    border-top-color: var(--secondary-color, #d8b45c);
     transform: translateY(-3px);
-    box-shadow: 0 10px 24px rgba(13, 30, 56, 0.08);
+    box-shadow: 0 10px 24px rgba(16, 45, 62, 0.08);
 }
 
 #iso-certification .iso-code {
@@ -120,8 +120,8 @@
     align-self: flex-start;
     padding: 3px 11px;
     border-radius: 999px;
-    background: var(--primary-color, #0d1e38);
-    color: #f6e3a8;
+    background: var(--primary-color, #102d3e);
+    color: #f7d78c;
     font-size: 0.8rem;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -130,7 +130,7 @@
 #iso-certification .iso-card-name {
     font-size: 1.08rem;
     font-weight: 700;
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
     margin: 2px 0 0;
     line-height: 1.35;
 }
@@ -157,7 +157,7 @@
     position: relative;
     background: #fff;
     border: 1px solid #e6e1d4;
-    border-top: 3px solid var(--secondary-color, #c5a059);
+    border-top: 3px solid var(--secondary-color, #d8b45c);
     border-radius: 10px;
     padding: 20px 16px 18px;
     display: flex;
@@ -172,8 +172,8 @@
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background: var(--primary-color, #0d1e38);
-    color: #f6e3a8;
+    background: var(--primary-color, #102d3e);
+    color: #f7d78c;
     font-size: 0.84rem;
     font-weight: 700;
     letter-spacing: 0.03em;
@@ -183,7 +183,7 @@
 #iso-certification .iso-step-title {
     font-size: 0.98rem;
     font-weight: 700;
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
     line-height: 1.4;
     word-break: keep-all;
 }
@@ -212,7 +212,7 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
-    box-shadow: 0 4px 14px rgba(13, 30, 56, 0.04);
+    box-shadow: 0 4px 14px rgba(16, 45, 62, 0.04);
 }
 
 #iso-certification .iso-support-tag {
@@ -230,7 +230,7 @@
 #iso-certification .iso-support-card h5 {
     margin: 0;
     font-size: 1.12rem;
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
     line-height: 1.35;
 }
 
@@ -256,7 +256,7 @@
     min-height: 44px;
     padding: 10px 14px;
     border-radius: 8px;
-    background: var(--primary-color, #0d1e38);
+    background: var(--primary-color, #102d3e);
     color: #fff;
     font-size: 0.9rem;
     font-weight: 700;
@@ -266,8 +266,8 @@
 }
 
 #iso-certification .iso-ext-btn:hover {
-    background: var(--secondary-color, #c5a059);
-    color: var(--primary-color, #0d1e38);
+    background: var(--secondary-color, #d8b45c);
+    color: var(--primary-color, #102d3e);
 }
 
 #iso-certification .iso-ext-btn i {
@@ -279,7 +279,7 @@
 #iso-certification .iso-tip {
     background: #fffaf0;
     border: 1.5px solid #e3cf9b;
-    border-left: 5px solid var(--secondary-color, #c5a059);
+    border-left: 5px solid var(--secondary-color, #d8b45c);
     border-radius: 10px;
     padding: 24px 26px;
 }
@@ -290,7 +290,7 @@
     gap: 8px;
     font-size: 1.08rem;
     font-weight: 700;
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
     margin: 0 0 12px;
 }
 
@@ -312,7 +312,7 @@
 }
 
 #iso-certification .iso-tip-list strong {
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
 }
 
 #iso-certification .iso-tip-closing {
@@ -321,15 +321,15 @@
     border-top: 1px dashed #e2cfa0;
     font-size: 0.93rem;
     font-weight: 600;
-    color: var(--primary-color, #0d1e38);
+    color: var(--primary-color, #102d3e);
     line-height: 1.7;
     word-break: keep-all;
 }
 
 /* ── 블록 4: 하단 연관 메뉴 및 상담 CTA 바 ── */
 #iso-certification .iso-actions {
-    background: linear-gradient(135deg, #0d1e38 0%, #17305a 100%);
-    border: 1.5px solid var(--secondary-color, #c5a059);
+    background: linear-gradient(135deg, #102d3e 0%, #155b60 100%);
+    border: 1.5px solid var(--secondary-color, #d8b45c);
     border-radius: 12px;
     padding: 26px 28px;
     display: flex;
@@ -348,12 +348,12 @@
     display: block;
     font-size: 1.12rem;
     margin-bottom: 4px;
-    color: #f6e3a8;
+    color: #f7d78c;
 }
 
 #iso-certification .iso-actions-copy span {
     font-size: 0.9rem;
-    color: #e2e8f0;
+    color: #dce7e3;
     line-height: 1.6;
     word-break: keep-all;
 }
@@ -456,9 +456,9 @@
         width: 10px;
         height: 10px;
         border-radius: 50%;
-        background: var(--secondary-color, #c5a059);
+        background: var(--secondary-color, #d8b45c);
         border: 2px solid #fff;
-        box-shadow: 0 0 0 2px var(--primary-color, #0d1e38);
+        box-shadow: 0 0 0 2px var(--primary-color, #102d3e);
     }
 
     #iso-certification .iso-tip {
