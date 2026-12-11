@@ -877,10 +877,12 @@
             while (plan.custom.some(function (c) { return c.id === 'c' + n; })) n++;
             var w = Number($('xpAddWin').value) || 0;
             plan.custom.push({ id: 'c' + n, t: t.slice(0, 60), w: w });
+            // 직접 추가한 과제는 이름·기한을 정해서 넣으므로 바로 '확인됨'으로 둔다(2026-12-11 작가님). '수정'으로 풀 수 있다
+            plan.st['c' + n] = { s: '', d: '', m: '', c: 1 };
             $('xpAddText').value = '';
             winOpen[w] = true;
             changed();
-            addMsg('‘' + t.slice(0, 60) + '’을(를) 기한 ' + DUE[w] + ' 구간 맨 아래에 추가했습니다.');
+            addMsg('‘' + t.slice(0, 60) + '’을(를) 기한 ' + DUE[w] + ' 구간 맨 아래에 ‘확인됨’으로 추가했습니다. 고치려면 그 과제의 ‘수정’을 누르세요.');
         }
         $('xpAddBtn').addEventListener('click', addCustom);
         $('xpAddText').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); addCustom(); } });
