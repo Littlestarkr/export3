@@ -1473,3 +1473,15 @@ textarea:focus-visible,
     .contact-info .contact-guide li { font-size: 0.92rem; gap: 8px; }
     .contact-info .contact-guide strong { flex-basis: 5.6em; }
 }
+
+/* 홈 입구 정리 (2026-12-11): 첫 입구는 수출 가이드 버튼을 가장 크게, 셀프체크·90일 계획은 그 아래 한 줄로 */
+.hero-btns { align-items: center; }
+.hero-btns .hero-btn-main { font-size: 1.12rem; padding: 16px 34px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); }
+.hero-btn-main .hero-btn-time { font-weight: 500; opacity: 0.85; }
+.hero-next { max-width: 640px; margin: 14px auto 0; font-size: 0.92rem; line-height: 1.6; color: rgba(255, 255, 255, 0.85); word-break: keep-all; }
+.hero-next a { color: var(--secondary-color); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.hero-next a:hover, .hero-next a:focus-visible { color: #fff; }
+@media (max-width: 520px) {
+    .hero-btns .hero-btn-main { max-width: 320px; font-size: 1.02rem; padding: 14px 18px; }
+    .hero-next { font-size: 0.86rem; padding: 0 6px; }
+}
