@@ -995,3 +995,8 @@
     line-height: 1.6;
 }
 .et-gloss-next a { color: #0d1e38; font-weight: 700; text-decoration: underline; }
+
+/* 계산한 단가가 영문 메일·수출서류 작성기로 이어진다는 안내(2026-12-11) */
+.et-res-carry { margin: 10px 0 0; font-size: .8rem; line-height: 1.55; color: rgba(255, 255, 255, .82); }
+.et-res-carry i { color: #f6e3a8; margin-right: 4px; }
+.et-res-carry strong { color: #fff; }

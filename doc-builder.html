@@ -24,7 +24,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="stylesheet" href="styles.css?v=61">
-    <link rel="stylesheet" href="policy-finance.css?v=24">
+    <link rel="stylesheet" href="policy-finance.css?v=25">
     <link rel="stylesheet" href="export-docs.css?v=6">
     <link rel="stylesheet" href="contract-builder.css?v=4">
     <link rel="stylesheet" href="doc-builder.css?v=3">
@@ -136,7 +136,7 @@
         </div>
         <div class="cb-privacy" role="note">
             <i class="fa-solid fa-lock" aria-hidden="true"></i>
-            <p><strong>입력한 내용은 이 브라우저 안에서만 처리됩니다.</strong> 서버로 보내지 않고, 어디에도 저장하지 않습니다(새로고침하면 지워집니다). ‘계약서 작성기로 이어 쓰기’를 누를 때만 값을 이 탭 안에 잠깐 담았다가, 계약서 작성기가 읽자마자 지웁니다. 실제 계좌번호·회사 정보가 든 초안을 공개된 곳에 올리지 마세요.</p>
+            <p><strong>입력한 내용은 이 브라우저 안에서만 처리됩니다.</strong> 서버로 보내지 않습니다. ‘이 기기에 저장’을 누를 때만 이 기기 브라우저에 남고(계좌 정보는 빼고 저장), 누르지 않으면 새로고침할 때 지워집니다. 단가 계산기에서 계산한 단가가 있으면 첫 품목 단가 칸에 흐린 글자로 보여 줍니다. ‘계약서 작성기로 이어 쓰기’를 누를 때만 값을 이 탭 안에 잠깐 담았다가, 계약서 작성기가 읽자마자 지웁니다. 실제 계좌번호·회사 정보가 든 초안을 공개된 곳에 올리지 마세요.</p>
         </div>
     </div>
 
@@ -149,6 +149,15 @@
                 <div class="divider"></div>
             </div>
             <p class="pf-lead ed-lead">거래 순서대로 놓았습니다. 아래 조건은 <strong>모든 서류가 함께 쓰는 값</strong>이라, 앞 서류에서 넣은 당사자·품목·단가·인코텀즈·결제조건이 뒤 서류에 그대로 이어집니다. 서류 원본은 영문이므로 <strong>상호·주소·품명은 영문으로</strong> 입력하세요.</p>
+
+            <div class="lh-box" id="dbHist">
+                <p class="lh-h"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> 이 기기에 저장한 서류 <span id="dbHistCnt"></span></p>
+                <p class="lh-empty" id="dbHistEmpty">아직 저장한 서류가 없습니다. 초안을 만든 뒤 초안 위 ‘이 기기에 저장’을 누르면 여기에 남습니다.</p>
+                <ul class="lh-list" id="dbHistList"></ul>
+                <p class="lh-foot"><button type="button" class="pf-btn" id="dbHistNew"><i class="fa-solid fa-plus" aria-hidden="true"></i> 새로 작성</button></p>
+                <p class="lh-msg" id="dbHistMsg" role="status" aria-live="polite"></p>
+                <p class="lh-note">한 번 저장하면 그 거래의 당사자·품목·인도·결제 조건·서류 번호가 함께 남아, ‘보기’로 불러와 6종 서류를 다시 만들 수 있습니다. 이 기기 브라우저에만 최근 10건까지 남고 서버로 보내지 않습니다. <strong>은행명·SWIFT·은행 주소·계좌번호는 저장하지 않으니</strong> 불러온 뒤 다시 넣어 주세요. ‘삭제’는 두 번 눌러야 지워지며, 여러 사람이 쓰는 PC에서는 다 쓴 뒤 지워 주세요.</p>
+            </div>
 
             <div class="db-docs" role="radiogroup" aria-label="만들 서류">
                 <label class="db-doc"><input type="radio" name="doc" value="offer" form="cbForm" checked><span class="db-doc-n">1</span><span><strong>오퍼시트</strong><small>Offer sheet</small></span></label>
@@ -229,6 +238,7 @@
                         </div>
                         <p class="cb-hint"><i class="fa-solid fa-calculator" aria-hidden="true"></i> 주문 수량·단가로 금액을, <strong>포장 단위당 수량·중량·용적</strong>으로 포장 수·총중량·CBM을 계산합니다. 선적 수량을 비우면 주문 수량을 그대로 씁니다(분할선적이면 실제 실은 수량을 넣으세요).</p>
                         <p class="cb-hint"><i class="fa-solid fa-barcode" aria-hidden="true"></i> HS코드는 수입국 관세율·원산지 판정·인증 요건이 모두 걸리는 값입니다. 여기 적은 코드는 그대로 서류에 옮겨질 뿐이니, 최종 분류는 관세사나 관세청 유니패스(품목분류)로 확인하세요.</p>
+                        <p class="cb-hint lh-calc" id="dbCalcHint" hidden></p>
                         <div class="cb-items db-items" id="cbItems" aria-label="품목 목록"></div>
                         <button type="button" class="pf-btn cb-add" id="cbAddItem"><i class="fa-solid fa-plus" aria-hidden="true"></i> 품목 추가</button>
                         <div class="cb-total db-totals" aria-live="polite">
@@ -534,6 +544,7 @@
                     <button type="button" class="pf-btn" data-act="doc"><i class="fa-solid fa-file-word" aria-hidden="true"></i> Word(.docx)</button>
                     <button type="button" class="pf-btn" data-act="print"><i class="fa-solid fa-print" aria-hidden="true"></i> 인쇄·PDF 저장</button>
                     <button type="button" class="pf-btn db-all" data-act="all"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> 6종 한 파일(Word)</button>
+                    <button type="button" class="pf-btn" data-act="save"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> 이 기기에 저장</button>
                     <p class="cb-tools-note">조건이나 서류를 바꾸면 초안이 바로 다시 만들어집니다. Word 파일(.docx)은 PC Word·휴대폰 문서 뷰어·한컴오피스·구글 문서에서 열립니다. ‘6종 한 파일’은 오퍼시트·PI·PO·CI·P/L·선적통지를 한 파일에 차례로 담습니다.</p>
                 </div>
                 <article class="cb-doc db-doc-out" id="cbDoc" aria-label="서류 초안 미리보기"></article>
@@ -541,7 +552,7 @@
 
             <div class="ed-warn-full" role="note" aria-labelledby="cbWarnFull">
                 <p class="ed-warn-full-t" id="cbWarnFull"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> 이용 안내(면책)</p>
-                <p>이 도구는 입력한 값을 미리 정해 둔 서식과 예시 문구에 규칙대로 채우는 참고용 도구이며, 법률·통관 자문이나 전문가 검토를 대신하지 않습니다. 서식과 문구는 이 사이트에서 새로 만든 예시로, 특정 거래·수입국 통관 요건·신용장 조건에 맞는다는 보장이 없습니다. 금액·포장 수·중량 계산과 서류 간 불일치 안내는 입력값을 기준으로 몇 가지 대표 사례만 점검하므로, 실제 화물·운송서류·계좌와 반드시 직접 대조하세요. 오퍼의 효력, 계좌·사기 경고 문구의 법적 효력은 나라·사안에 따라 달라 확실하지 않습니다. 이 초안을 이용해 생긴 손해에 대해 사이트 운영자는 책임을 지지 않습니다(이 문장의 효력 범위도 나라·사안에 따라 다를 수 있습니다). 입력 내용은 브라우저 안에서만 처리되며 전송·저장하지 않습니다.</p>
+                <p>이 도구는 입력한 값을 미리 정해 둔 서식과 예시 문구에 규칙대로 채우는 참고용 도구이며, 법률·통관 자문이나 전문가 검토를 대신하지 않습니다. 서식과 문구는 이 사이트에서 새로 만든 예시로, 특정 거래·수입국 통관 요건·신용장 조건에 맞는다는 보장이 없습니다. 금액·포장 수·중량 계산과 서류 간 불일치 안내는 입력값을 기준으로 몇 가지 대표 사례만 점검하므로, 실제 화물·운송서류·계좌와 반드시 직접 대조하세요. 오퍼의 효력, 계좌·사기 경고 문구의 법적 효력은 나라·사안에 따라 달라 확실하지 않습니다. 이 초안을 이용해 생긴 손해에 대해 사이트 운영자는 책임을 지지 않습니다(이 문장의 효력 범위도 나라·사안에 따라 다를 수 있습니다). 입력 내용은 브라우저 안에서만 처리되며 전송하지 않고, ‘이 기기에 저장’을 누른 경우에만 이 기기 브라우저에 남습니다(계좌 정보 제외).</p>
             </div>
         </div>
     </section>
@@ -594,7 +605,7 @@
     <script src="back-nav.js?v=6"></script>
     <script src="doc-templates.js?v=2"></script>
     <script src="docx-export.js?v=2"></script>
-    <script src="doc-builder.js?v=5"></script>
+    <script src="doc-builder.js?v=6"></script>
 </body>
 
 </html>
