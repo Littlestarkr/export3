@@ -126,6 +126,11 @@
             if (k === 'indirect' && forms.indexOf('local') < 0) { add('local', 1, '고른 어려움'); return; }
             add(id, k === 'overdue' ? 0 : (list[id] ? list[id].w : winOf(id)), '고른 어려움', k === 'overdue');
         });
+        // 6-1) 어려운 점 '기타'에 적은 글에서 맞춘 과제(2026-12-11 작가님). 글은 저장하지 않고 과제 id(a.etcT)만 쓴다
+        arr(a.etcT).forEach(function (id) {
+            if (!X.tasks[id]) return;
+            add(id, id === 'overdue' ? 0 : (list[id] ? list[id].w : winOf(id)), '‘기타’에 적은 내용', id === 'overdue');
+        });
         // 7) 과제 수 줄이기(작가님: 15개 정도). 사유가 없는 p2 과제부터 뒤 구간에서 뺀다
         var order = Object.keys(X.tasks);
         // 과제가 가장 많은 구간에서, 그 구간의 뒤쪽 p2 과제부터 뺀다
@@ -397,7 +402,14 @@
     function readPending() {
         var h = null;
         try { h = JSON.parse(sessionStorage.getItem(FROM) || 'null'); } catch (e) {}
-        return h && h.a && typeof h.a === 'object' && h.a.q1 ? h : null;
+        if (!(h && h.a && typeof h.a === 'object' && h.a.q1)) return null;
+        // '기타'에 적은 글은 바로 과제 id 로 바꾸고 글은 지운다(계획·시트에 글을 남기지 않는다, 2026-12-11)
+        if (h.a.q6etc != null) {
+            h.a.etcT = arr(h.a.q6).indexOf('etc') >= 0 ? X.etcTasks(String(h.a.q6etc).slice(0, 100)) : [];
+            delete h.a.q6etc;
+            try { sessionStorage.setItem(FROM, JSON.stringify(h)); } catch (e) {}
+        }
+        return h;
     }
     function dropPending() {
         pending = null;
@@ -419,6 +431,12 @@
                 var labs = labelsOf(q[0], a[q[0]]);
                 if (q[0] === 'q6' && labs.length > 4) labs = labs.slice(0, 4).concat(['외 ' + (labs.length - 4) + '개']);
                 if (labs.length) rows.push([q[1], labs.join(', ')]);
+                if (q[0] === 'q6' && arr(a.q6).indexOf('etc') >= 0) {
+                    var et = arr(a.etcT).filter(function (id) { return X.tasks[id]; });
+                    rows.push(['‘기타’ 내용', et.length
+                        ? '과제 ' + et.length + '개로 반영: ' + et.map(function (id) { return X.tasks[id].t; }).join(' / ')
+                        : '맞는 과제를 찾지 못했습니다. 상담 신청 때 적어 주시면 함께 정리합니다.']);
+                }
             });
         }
         return rows;
