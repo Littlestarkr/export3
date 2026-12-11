@@ -7,7 +7,7 @@
     var SAVE_URL = 'https://script.google.com/macros/s/AKfycbw4X0zifJC896j7imvZxbblBC1wA-M0m3ZjB_G2I7MRQQ3yRS-TQdRFTzfnXnhKCtuxAA/exec';
     var SC_KEY = 'rmSelfCheck';
     var SC_LAST = 'rmSelfCheckLast';
-    // 이전 결과 목록(2026-12-10 작가님: 홈 도구함 '수출역량 셀프측정'에서 이전 결과 보기·새로 체크·결과별 삭제).
+    // 이전 결과 목록(2026-12-10 작가님: 홈 도구함 '수출역량 셀프체크'에서 이전 결과 보기·새로 체크·결과별 삭제).
     // 이 기기 localStorage 'rmSelfCheckHist'(최신순, 최대 10건). 'rmSelfCheck'는 늘 가장 최근 결과(수출 가이드가 읽는다).
     var SC_HIST = 'rmSelfCheckHist', HIST_MAX = 10;
     // 작가님 원문 '다음 행동' 3묶음: a 가격·단가·서류, b 인증·규제·통계, c 자금·무역보험·우대조건
@@ -53,11 +53,11 @@
         }
         return { ans: ans, no: no, missing: missing };
     }
-    // 셀프측정 결과 취합(2026-12-10 작가님): '예'로 답한 수 / 전체 문항 수. 등급·가중치 없음
+    // 셀프체크 결과 취합(2026-12-10 작가님): '예'로 답한 수 / 전체 문항 수. 등급·가중치 없음
     function yesCount(r) { var n = 0; for (var i = 1; i <= 10; i++) if (r.ans[i] === 'y') n++; return n; }
     function tally(r) { return '‘예’ ' + yesCount(r) + ' / 전체 10문항'; }
     function summary(r) {
-        var L = ['[1단계 수출 역량 진단 체크 결과] ' + r.t, '셀프측정 결과: ' + tally(r) + " (산식: '예'로 답한 문항 수 ÷ 전체 문항 수)"];
+        var L = ['[1단계 수출 역량 진단 체크 결과] ' + r.t, '셀프체크 결과: ' + tally(r) + " (산식: '예'로 답한 문항 수 ÷ 전체 문항 수)"];
         L.push('아직: ' + (r.no.length ? r.no.map(function (n) { return n + '. ' + NAMES[n]; }).join(', ') : '없음(모두 예)'));
         var yes = [];
         for (var i = 1; i <= 10; i++) if (r.ans[i] === 'y') yes.push(i + '. ' + NAMES[i]);
