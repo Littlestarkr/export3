@@ -174,6 +174,7 @@
                 d: parseDay(s.d) ? s.d : '',
                 m: String(s.m || '').slice(0, 100)
             };
+            if (s.c === 1 && s.s !== 'na') st[String(id).slice(0, 12)].c = 1;   // '확인'으로 확정한 과제(2026-12-11)
             if (w >= 0) st[String(id).slice(0, 12)].w = w;
         });
         return {
@@ -228,7 +229,7 @@
         var st = {};
         Object.keys(p.st || {}).forEach(function (id) {
             var x = p.st[id] || {};
-            if (x.s || x.d || x.m || x.w >= 0) st[id] = { s: x.s || '', d: x.d || '', m: x.m || '', w: x.w >= 0 ? x.w : -1 };
+            if (x.s || x.d || x.m || x.w >= 0 || x.c) st[id] = { s: x.s || '', d: x.d || '', m: x.m || '', w: x.w >= 0 ? x.w : -1, c: x.c ? 1 : 0 };
         });
         return JSON.stringify([p.start, p.alias, p.a, p.sum, p.tasks, p.custom, st]);
     }
@@ -585,7 +586,8 @@
     }
     function taskRow(t) {
         var s = stOf(t.id);
-        var li = el('li', 'xp-task' + (s.s === 'done' ? ' is-done' : '') + (s.s === 'na' ? ' is-na' : ''));
+        var ok = s.c === 1 && s.s !== 'na';   // '확인'을 눌러 기한·메모를 확정한 과제
+        var li = el('li', 'xp-task' + (s.s === 'done' ? ' is-done' : '') + (s.s === 'na' ? ' is-na' : '') + (ok ? ' is-ok' : ''));
         var top = el('div', 'xp-task-top');
         var lab = el('label', 'xp-check');
         var cb = el('input');
@@ -606,6 +608,7 @@
         if (t.s) badges.appendChild(el('span', 'xp-badge', t.s + '단계'));
         if (t.custom) badges.appendChild(el('span', 'xp-badge is-custom', '직접 추가'));
         (t.f || []).forEach(function (f) { badges.appendChild(el('span', 'xp-badge is-why', f)); });
+        if (ok) badges.appendChild(el('span', 'xp-badge is-ok', '✓ 확인됨'));
         if (s.s === 'done' && s.d) badges.appendChild(el('span', 'xp-badge is-done', s.d.slice(5).replace('-', '.') + ' 완료'));
         top.appendChild(badges);
         li.appendChild(top);
@@ -628,6 +631,7 @@
         DUE.forEach(function (lab, i) { var o = el('option', '', lab); o.value = String(i); due.appendChild(o); });
         due.value = String(t.w);
         due.setAttribute('aria-label', '기한: ' + t.t);
+        due.disabled = ok;
         due.addEventListener('change', function () {
             var v = Number(due.value);
             if (t.custom) plan.custom.forEach(function (c) { if (c.id === t.id) c.w = v; });
@@ -644,11 +648,26 @@
         memo.placeholder = '한 줄 메모(바이어 연락처·금액은 적지 마세요)';
         memo.value = s.m || '';
         memo.setAttribute('aria-label', '메모: ' + t.t);
+        memo.disabled = ok;
         memo.addEventListener('change', function () { s.m = memo.value.slice(0, 100); changed(true); });
         row.appendChild(memo);
+        // '확인': 기한·메모를 확정한다(완료 체크·진행률과는 별개). 확정하면 기한·메모가 잠기고 '수정'으로 다시 고친다
+        if (s.s !== 'na') {
+            var cf = el('button', 'xp-ok' + (ok ? ' is-on' : ''), ok ? '수정' : '확인');
+            cf.type = 'button';
+            cf.setAttribute('aria-pressed', ok ? 'true' : 'false');
+            cf.title = ok ? '확정을 풀고 기한·메모를 다시 고칩니다' : '이 과제의 기한·메모를 확정합니다';
+            cf.addEventListener('click', function () {
+                if (ok) delete s.c;
+                else { s.m = memo.value.slice(0, 100); s.c = 1; }
+                ga('plan_confirm', { state: ok ? 'edit' : 'ok' });
+                changed();
+            });
+            row.appendChild(cf);
+        }
         var na = el('button', 'xp-na', s.s === 'na' ? '해당 없음 취소' : '해당 없음');
         na.type = 'button';
-        na.addEventListener('click', function () { s.s = s.s === 'na' ? '' : 'na'; s.d = ''; changed(); });
+        na.addEventListener('click', function () { s.s = s.s === 'na' ? '' : 'na'; s.d = ''; delete s.c; changed(); });
         row.appendChild(na);
         if (t.custom) {
             var del = el('button', 'xp-na', '삭제');
