@@ -4,7 +4,8 @@
    - 규칙 기반 정적 구현: 서버·API 호출 없음. 입력값은 이 페이지 메모리에만 있다.
      예외: '계약서 작성기로 이어 쓰기'를 누르면 sessionStorage('cbHandoff')에 잠깐 담고, contract-builder.js가 읽자마자 지운다.
      예외: '이 기기에 저장'을 누를 때만 localStorage('dbHist', 최신순 최대 10건)에 남긴다. 은행명·SWIFT·은행 주소·계좌번호는 저장하지 않는다.
-     단가 계산기(export-tools.js)가 남긴 localStorage('etCalcLast')를 읽어 첫 품목 단가 칸에 흐린 기본값으로 보여 준다(칸을 비워 두면 그 값을 쓴다).
+     단가 계산기(export-tools.js)가 남긴 localStorage('etCalcLast' 가장 최근 계산, 'etCalcHist' 저장한 원본·수정본; calc-records.js)를 읽어
+     첫 품목 단가 칸에 흐린 기본값으로 보여 준다(칸을 비워 두면 그 값을 쓴다). '단가 계산 기록에서 가져오기'로 원본·수정본을 고를 수 있다.
    - 서류 문구는 doc-templates.js(window.DB_LIB)에 있다.
    - 구글 애널리틱스에는 '서류 종류·언어·내려받기 형식'만 보내고 입력 내용은 보내지 않는다. */
 (function () {
@@ -93,13 +94,24 @@
 
     /* ───────── 단가 계산기 값(흐린 기본값) ───────── */
     // 도구함 단가 계산기가 이 기기에 남긴 값. 통화가 USD이고 인코텀즈가 계산기 7개 조건 중 하나일 때만 쓴다.
-    var calcCache;
+    var calcCache, calcPickId = '', CR = window.CalcRecords;
     function readCalc() {
-        try {
-            var o = JSON.parse(localStorage.getItem('etCalcLast') || 'null');
-            calcCache = o && o.v === 1 && o.prices ? o : null;
-        } catch (e) { calcCache = null; }
+        var sel = $('dbCalcPick'), wrap = $('dbCalcPickWrap');
+        if (sel && CR) {
+            var n = CR.fillSelect(sel, calcPickId);
+            if (sel.value !== calcPickId) calcPickId = sel.value;   // 고른 기록이 지워졌으면 가장 최근 계산으로
+            if (wrap) wrap.hidden = n === 0;
+        }
+        calcCache = CR ? CR.pick(calcPickId) : null;
         return calcCache;
+    }
+    if ($('dbCalcPick')) {
+        $('dbCalcPick').addEventListener('change', function () {
+            calcPickId = this.value;
+            readCalc();
+            schedule();
+            track('doc_calc_pick', { kind: !calcPickId ? 'last' : (calcCache && calcCache.root ? 'rev' : 'orig') });
+        });
     }
     function calcPrice(cur, inc) {
         var c = calcCache === undefined ? readCalc() : calcCache;
@@ -117,12 +129,13 @@
         if (!c) { hint.hidden = true; return; }
         hint.hidden = false;
         var base = Number(c.qty).toLocaleString('ko-KR') + ' ' + c.unit;
+        var which = calcPickId && CR ? '단가 계산 기록 ‘' + CR.kind(c) + '’(' + CR.stamp(c.t) + ')' : '가장 최근 단가 계산';
         hint.textContent = cp
-            ? '첫 품목 단가 칸의 흐린 글자는 단가 계산기 값입니다(USD · ' + s.incoterm + ' 기준 · 수량 ' + base + '로 계산한 개당 단가). 비워 두면 이 값이 서류에 들어가고, 직접 적으면 적은 값이 쓰입니다. 수량이나 단위가 다르면 다시 계산해 주세요.'
+            ? '첫 품목 단가 칸의 흐린 글자는 ' + which + ' 값입니다(USD · ' + s.incoterm + ' 기준 · 수량 ' + base + '로 계산한 개당 단가). 비워 두면 이 값이 서류에 들어가고, 직접 적으면 적은 값이 쓰입니다. 수량이나 단위가 다르면 다시 계산해 주세요.'
             : '단가 계산기 값은 통화가 USD이고 인코텀즈가 EXW·FCA·FOB·CPT·CFR·CIP·CIF일 때만 첫 품목 단가 칸에 흐린 글자로 나옵니다(지금: ' + (s.cur || 'USD') + ' · ' + s.incoterm + ').';
     }
     // 다른 탭에서 계산기를 바꾸고 돌아오면 다시 읽는다
-    window.addEventListener('storage', function (e) { if (e.key === 'etCalcLast') { readCalc(); schedule(); } });
+    window.addEventListener('storage', function (e) { if (e.key === 'etCalcLast' || e.key === 'etCalcHist') { readCalc(); schedule(); } });
     window.addEventListener('pageshow', function () { readCalc(); if (lastCtx) schedule(); });
     document.addEventListener('visibilitychange', function () { if (!document.hidden) { readCalc(); if (lastCtx) schedule(); } });
 

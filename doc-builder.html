@@ -24,7 +24,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="stylesheet" href="styles.css?v=61">
-    <link rel="stylesheet" href="policy-finance.css?v=25">
+    <link rel="stylesheet" href="policy-finance.css?v=26">
     <link rel="stylesheet" href="export-docs.css?v=6">
     <link rel="stylesheet" href="contract-builder.css?v=4">
     <link rel="stylesheet" href="doc-builder.css?v=3">
@@ -136,7 +136,7 @@
         </div>
         <div class="cb-privacy" role="note">
             <i class="fa-solid fa-lock" aria-hidden="true"></i>
-            <p><strong>입력한 내용은 이 브라우저 안에서만 처리됩니다.</strong> 서버로 보내지 않습니다. ‘이 기기에 저장’을 누를 때만 이 기기 브라우저에 남고(계좌 정보는 빼고 저장), 누르지 않으면 새로고침할 때 지워집니다. 단가 계산기에서 계산한 단가가 있으면 첫 품목 단가 칸에 흐린 글자로 보여 줍니다. ‘계약서 작성기로 이어 쓰기’를 누를 때만 값을 이 탭 안에 잠깐 담았다가, 계약서 작성기가 읽자마자 지웁니다. 실제 계좌번호·회사 정보가 든 초안을 공개된 곳에 올리지 마세요.</p>
+            <p><strong>입력한 내용은 이 브라우저 안에서만 처리됩니다.</strong> 서버로 보내지 않습니다. ‘이 기기에 저장’을 누를 때만 이 기기 브라우저에 남고(계좌 정보는 빼고 저장), 누르지 않으면 새로고침할 때 지워집니다. 단가 계산기에서 계산한 단가가 있으면 첫 품목 단가 칸에 흐린 글자로 보여 주고, 단가 계산기에 저장한 원본·수정본 중에서 골라 쓸 수도 있습니다. ‘계약서 작성기로 이어 쓰기’를 누를 때만 값을 이 탭 안에 잠깐 담았다가, 계약서 작성기가 읽자마자 지웁니다. 실제 계좌번호·회사 정보가 든 초안을 공개된 곳에 올리지 마세요.</p>
         </div>
     </div>
 
@@ -238,6 +238,7 @@
                         </div>
                         <p class="cb-hint"><i class="fa-solid fa-calculator" aria-hidden="true"></i> 주문 수량·단가로 금액을, <strong>포장 단위당 수량·중량·용적</strong>으로 포장 수·총중량·CBM을 계산합니다. 선적 수량을 비우면 주문 수량을 그대로 씁니다(분할선적이면 실제 실은 수량을 넣으세요).</p>
                         <p class="cb-hint"><i class="fa-solid fa-barcode" aria-hidden="true"></i> HS코드는 수입국 관세율·원산지 판정·인증 요건이 모두 걸리는 값입니다. 여기 적은 코드는 그대로 서류에 옮겨질 뿐이니, 최종 분류는 관세사나 관세청 유니패스(품목분류)로 확인하세요.</p>
+                        <div class="lh-pick" id="dbCalcPickWrap" hidden><label for="dbCalcPick">단가 계산 기록에서 가져오기</label><select id="dbCalcPick"></select></div>
                         <p class="cb-hint lh-calc" id="dbCalcHint" hidden></p>
                         <div class="cb-items db-items" id="cbItems" aria-label="품목 목록"></div>
                         <button type="button" class="pf-btn cb-add" id="cbAddItem"><i class="fa-solid fa-plus" aria-hidden="true"></i> 품목 추가</button>
@@ -605,7 +606,8 @@
     <script src="back-nav.js?v=6"></script>
     <script src="doc-templates.js?v=2"></script>
     <script src="docx-export.js?v=2"></script>
-    <script src="doc-builder.js?v=6"></script>
+    <script src="calc-records.js?v=1"></script>
+    <script src="doc-builder.js?v=7"></script>
 </body>
 
 </html>

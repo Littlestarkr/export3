@@ -236,19 +236,17 @@
        고객이 계산기 값을 직접 바꾼 뒤에만 이 기기 localStorage 'etCalcLast'에 남긴다(서버 전송 없음).
        담는 값: 품목명·단위·수량·환율·주력 조건·인코텀즈별 개당 USD 단가. '초기화'를 누르면 지운다. */
     var CALC_KEY = 'etCalcLast';
+    var CR = window.CalcRecords;
     var calcTouched = false;
-    function saveCalc() {
-        if (!calcTouched || !lastCalc) return;
+    function calcSnapshot() {
         var o = { v: 1, t: Date.now(), product: lastCalc.product, unit: lastCalc.unit, qty: lastCalc.qty, fx: lastCalc.fx, focus: lastCalc.focus.code, cur: 'USD', prices: {} };
         lastCalc.rows.forEach(function (r) { o.prices[r.code] = Math.round(r.usd / lastCalc.qty * 100) / 100; });
-        try { localStorage.setItem(CALC_KEY, JSON.stringify(o)); } catch (e) { /* 저장 못 하면 흐린 값만 안 나온다 */ }
-        if (mailReady) syncPricePh();
+        return o;
     }
-    function readCalc() {
-        try {
-            var o = JSON.parse(localStorage.getItem(CALC_KEY) || 'null');
-            return o && o.v === 1 && o.prices && isFinite(o.prices[o.focus]) ? o : null;
-        } catch (e) { return null; }
+    function saveCalc() {
+        if (!calcTouched || !lastCalc) return;
+        try { localStorage.setItem(CALC_KEY, JSON.stringify(calcSnapshot())); } catch (e) { /* 저장 못 하면 흐린 값만 안 나온다 */ }
+        if (mailReady) syncPricePh();
     }
     // 'USD 1.85 / EA (FOB Busan)' 모양의 제시 단가 글자
     function priceText(code, usdUnit, unit) {
@@ -259,6 +257,9 @@
             : code + ' Destination Port';
         return 'USD ' + Number(usdUnit).toFixed(2) + ' / ' + unit + ' (' + portSuffix + ')';
     }
+    // 영문 메일에 쓸 계산 기록: 메일 탭에서 고른 원본·수정본, 고르지 않았으면 가장 최근 계산
+    var mailCalcId = '';
+    function readCalc() { return CR ? CR.pick(mailCalcId) : null; }
     function calcPriceText() {
         var c = readCalc();
         return c ? priceText(c.focus, c.prices[c.focus], c.unit) : '';
@@ -267,7 +268,7 @@
     ['cProduct', 'cUnit', 'cQty', 'cFx', 'cUnitCost', 'cMargin', 'cPack', 'cInland', 'cCustoms', 'cBuffer', 'cFreight', 'cFreightCur', 'cInsRate', 'cFocus'].forEach(function (id) {
         var el = $(id);
         if (!el) return;
-        var on = function () { calcTouched = true; recalc(); };
+        var on = function () { calcTouched = true; recalc(); noteCalcEdit(); };
         el.addEventListener('input', on);
         el.addEventListener('change', on);
     });
@@ -287,10 +288,146 @@
             });
             calcTouched = false;
             try { localStorage.removeItem(CALC_KEY); } catch (e) { /* 무시 */ }
+            viewingCalc = null;
             recalc();
+            renderCalcHist();
             if (mailReady) syncPricePh();
         });
     }
+
+    /* 저장한 단가 계산: '이 기기에 저장'을 누를 때만 localStorage 'etCalcHist'(최대 20건, calc-records.js)에 남긴다.
+       저장한 계산을 '보기'로 불러와 고친 뒤 저장하면 원본은 두고 '수정본 N'을 새로 만든다. 서버 전송 없음. */
+    var CALC_FIELDS = Object.keys(DEFAULTS);
+    var viewingCalc = null, calcEditNoted = false;
+    function calcInputs() {
+        var o = {};
+        CALC_FIELDS.forEach(function (id) { o[id] = $(id) ? String($(id).value).trim() : ''; });
+        return o;
+    }
+    function sameInputs(a, b) {
+        return CALC_FIELDS.every(function (k) { return String((a || {})[k] == null ? '' : a[k]) === String((b || {})[k] == null ? '' : b[k]); });
+    }
+    function calcMsg(t) { if ($('calcHistMsg')) $('calcHistMsg').textContent = t; }
+    function noteCalcEdit() {
+        if (!viewingCalc || calcEditNoted || !CR) return;
+        var r = CR.get(viewingCalc);
+        if (!r || sameInputs(r.inp, calcInputs())) return;
+        calcEditNoted = true;
+        calcMsg('‘' + CR.kind(r) + '’ 값을 고쳤습니다. ‘이 기기에 저장’을 누르면 ‘' + CR.kind(r) + '’은(는) 그대로 두고 수정본이 새로 생깁니다.');
+    }
+    function renderCalcHist() {
+        var ul = $('calcHistList');
+        if (!ul || !CR) return;
+        var h = CR.grouped();
+        $('calcHistCnt').textContent = h.length ? '(' + h.length + '건)' : '';
+        $('calcHistEmpty').hidden = h.length > 0;
+        ul.textContent = '';
+        h.forEach(function (o) {
+            var li = document.createElement('li');
+            li.className = (o.root ? 'lh-rev' : '') + (viewingCalc === o.id ? ' is-viewing' : '');
+            var txt = document.createElement('span');
+            txt.className = 'lh-t';
+            var tag = document.createElement('span');
+            tag.className = 'lh-tag' + (o.root ? ' is-rev' : '');
+            tag.textContent = CR.kind(o);
+            txt.appendChild(tag);
+            var b = document.createElement('strong');
+            b.textContent = o.product || '품목 미입력';
+            txt.appendChild(b);
+            txt.appendChild(document.createTextNode(' · ' + CR.unitText(o) + ' · ' + Number(o.qty).toLocaleString('ko-KR') + ' ' + o.unit + ' · ' + CR.stamp(o.t)));
+            if (o.root) {
+                var src = CR.get(o.from) || CR.get(o.root);
+                var sub = document.createElement('span');
+                sub.className = 'lh-sub';
+                sub.textContent = src ? '‘' + CR.kind(src) + '’(' + CR.stamp(src.t) + ')을 고친 것' : '고친 기록은 삭제됨';
+                txt.appendChild(sub);
+            }
+            var btns = document.createElement('span');
+            btns.className = 'lh-btns';
+            var view = document.createElement('button');
+            view.type = 'button'; view.className = 'lh-btn'; view.textContent = '보기';
+            view.addEventListener('click', function () {
+                CALC_FIELDS.forEach(function (id) { if ($(id) && o.inp && id in o.inp) $(id).value = o.inp[id]; });
+                viewingCalc = o.id;
+                calcEditNoted = false;
+                calcTouched = true;
+                recalc();
+                renderCalcHist();
+                calcMsg('‘' + CR.kind(o) + '’ 계산을 불러왔습니다. 항목을 고친 뒤 ‘이 기기에 저장’을 누르면 이 기록은 그대로 두고 수정본이 새로 생깁니다.');
+                track('tools_calc_hist', { act: 'view', kind: o.root ? 'rev' : 'orig' });
+            });
+            var del = document.createElement('button');
+            del.type = 'button'; del.className = 'lh-btn is-del'; del.textContent = '삭제';
+            var armed = null;
+            del.addEventListener('click', function () {
+                if (!armed) {
+                    del.textContent = '삭제 확인';
+                    del.classList.add('is-armed');
+                    armed = setTimeout(function () { armed = null; del.textContent = '삭제'; del.classList.remove('is-armed'); }, 4000);
+                    return;
+                }
+                clearTimeout(armed);
+                CR.save(CR.list().filter(function (x) { return x.id !== o.id; }));
+                if (viewingCalc === o.id) viewingCalc = null;
+                renderCalcHist();
+                if (mailReady) syncPricePh();
+                calcMsg('‘' + CR.kind(o) + '’ 1건을 이 기기에서 삭제했습니다' + (o.root ? '.' : '(이 원본을 고친 수정본은 남아 있습니다).'));
+                track('tools_calc_hist', { act: 'delete' });
+            });
+            btns.appendChild(view);
+            btns.appendChild(del);
+            li.appendChild(txt);
+            li.appendChild(btns);
+            ul.appendChild(li);
+        });
+    }
+    if ($('calcSaveBtn') && CR) {
+        $('calcSaveBtn').addEventListener('click', function () {
+            if (!lastCalc) recalc();
+            var inp = calcInputs(), base = viewingCalc ? CR.get(viewingCalc) : null;
+            if (base && sameInputs(base.inp, inp)) {
+                calcMsg('불러온 ‘' + CR.kind(base) + '’에서 바뀐 값이 없어 새로 저장하지 않았습니다. 항목을 고친 뒤 저장하면 수정본이 생깁니다.');
+                return;
+            }
+            var o = calcSnapshot();
+            o.id = 'c' + Date.now().toString(36);
+            o.inp = inp;
+            var h = CR.list();
+            if (base) {
+                o.root = base.root || base.id;
+                o.from = base.id;
+                o.rev = 1 + h.reduce(function (m, x) { return x.root === o.root ? Math.max(m, x.rev || 1) : m; }, 0);
+            }
+            h.unshift(o);
+            if (!CR.save(h)) { calcMsg('이 브라우저에서는 저장할 수 없습니다(사생활 보호 모드 등). ‘견적 요약 복사’로 보관해 주세요.'); return; }
+            try { localStorage.setItem(CALC_KEY, JSON.stringify(calcSnapshot())); } catch (e) { /* 무시 */ }
+            viewingCalc = o.id;
+            calcEditNoted = false;
+            renderCalcHist();
+            if (mailReady) syncPricePh();
+            calcMsg((base ? '‘' + CR.kind(base) + '’은(는) 그대로 두고 수정본을 새로 저장했습니다: ‘' + CR.kind(o) + '’.' : '이 기기에 저장했습니다: ‘원본’.') + (h.length > CR.MAX ? ' (20건이 넘어 가장 오래된 기록은 지웠습니다)' : '') + ' 영문 메일·수출서류 작성기에서 골라 쓸 수 있습니다.');
+            if ($('calcHist')) $('calcHist').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            track('tools_calc_hist', { act: 'save', kind: base ? 'rev' : 'orig' });
+        });
+    }
+    if ($('calcNewBtn')) {
+        $('calcNewBtn').addEventListener('click', function () {
+            Object.keys(DEFAULTS).forEach(function (k) { if ($(k)) $(k).value = DEFAULTS[k]; });
+            viewingCalc = null;
+            calcTouched = false;
+            recalc();
+            renderCalcHist();
+            calcMsg('새로 계산합니다. 예시값을 고쳐 넣은 뒤 ‘이 기기에 저장’을 누르면 ‘원본’으로 남습니다.');
+            track('tools_calc_hist', { act: 'new' });
+            if ($('cProduct')) $('cProduct').focus();
+        });
+    }
+    window.addEventListener('storage', function (e) {
+        if (!CR || (e.key !== CR.HIST && e.key !== CALC_KEY)) return;
+        if (viewingCalc && !CR.get(viewingCalc)) viewingCalc = null;
+        renderCalcHist();
+        if (mailReady) syncPricePh();
+    });
 
     if ($('calcCopyBtn')) {
         $('calcCopyBtn').addEventListener('click', function () {
@@ -593,6 +730,12 @@
     function syncPricePh() {
         var el = $('mPrice'), note = $('mPriceCalc');
         if (!el) return;
+        var sel = $('mCalcPick'), wrap = $('mCalcPickWrap');
+        if (sel && CR) {
+            var n = CR.fillSelect(sel, mailCalcId);
+            if (sel.value !== mailCalcId) mailCalcId = sel.value;
+            if (wrap) wrap.hidden = n === 0;
+        }
         var c = readCalc(), txt = calcPriceText();
         if (txt) {
             el.placeholder = txt;
@@ -602,9 +745,18 @@
         }
         if (note) {
             note.hidden = !txt;
-            note.textContent = txt ? '흐린 글자는 단가 계산기 값입니다(' + c.focus + ' 기준, 수량 ' + Number(c.qty).toLocaleString('ko-KR') + ' ' + c.unit + '). 칸을 비워 두면 이 값이 메일에 들어가고, 직접 적으면 적은 값이 쓰입니다.' : '';
+            var which = mailCalcId ? '단가 계산 기록 ‘' + CR.kind(c) + '’(' + CR.stamp(c.t) + ')' : '가장 최근 단가 계산';
+            note.textContent = txt ? '흐린 글자는 ' + which + ' 값입니다(' + c.focus + ' 기준, 수량 ' + Number(c.qty).toLocaleString('ko-KR') + ' ' + c.unit + '). 칸을 비워 두면 이 값이 메일에 들어가고, 직접 적으면 적은 값이 쓰입니다.' : '';
         }
         renderMail();
+    }
+    if ($('mCalcPick')) {
+        $('mCalcPick').addEventListener('change', function () {
+            mailCalcId = this.value;
+            syncPricePh();
+            var c = readCalc();
+            track('tools_calc_pick', { tool: 'mail', kind: !mailCalcId ? 'last' : (c && c.root ? 'rev' : 'orig') });
+        });
     }
 
     /* 이전에 쓴 메일: '이 기기에 저장'을 누를 때만 localStorage 'etMailHist'(최신순 최대 10건)에 남긴다. 서버 전송 없음. */
@@ -1030,6 +1182,7 @@
     renderMail();
     mailReady = true;
     syncPricePh();
+    renderCalcHist();
     renderMailHist();
     renderGlossCats();
     renderGlossary();
