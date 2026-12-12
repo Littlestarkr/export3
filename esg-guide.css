@@ -21,6 +21,189 @@
     color: var(--primary-color);
 }
 
+/* 상단: 내 상황별 우선순위 빠른 찾기 */
+.esg-priority-sec {
+    padding: 28px 0 6px;
+    scroll-margin-top: 84px;
+}
+
+.esg-priority-box {
+    background: linear-gradient(180deg, #fbf9f4 0%, #f5f8f7 100%);
+    border: 1px solid #dfd7c4;
+    border-top: 4px solid var(--secondary-color);
+    border-radius: 14px;
+    padding: 26px 26px 24px;
+}
+
+.esg-priority-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 20px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.esg-priority-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: #8a6a1f;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.esg-priority-head h3 {
+    font-size: 1.28rem;
+    color: var(--primary-color);
+    margin: 0;
+    line-height: 1.35;
+}
+
+.esg-priority-sub {
+    font-size: 0.9rem;
+    color: #51605d;
+    margin: 0;
+    line-height: 1.55;
+}
+
+.esg-priority-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.esg-priority-card {
+    background: #fff;
+    border: 1px solid #e4dfd2;
+    border-radius: 11px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.esg-priority-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(16, 45, 62, 0.08);
+    border-color: var(--secondary-color);
+}
+
+.esg-priority-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.esg-priority-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #e4f0eb;
+    color: var(--primary-color);
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.esg-priority-rank {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #fff4d6;
+    color: #7a5c14;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.esg-priority-card h4 {
+    font-size: 1.03rem;
+    color: var(--primary-color);
+    margin: 0;
+    line-height: 1.42;
+}
+
+.esg-priority-desc {
+    font-size: 0.87rem;
+    color: #555;
+    margin: 0;
+    line-height: 1.58;
+}
+
+.esg-priority-rec {
+    background: #f9f7f2;
+    border-left: 3px solid var(--secondary-color);
+    border-radius: 0 6px 6px 0;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    color: #333;
+    line-height: 1.55;
+    margin: 0;
+}
+
+.esg-priority-rec strong {
+    color: var(--primary-color);
+}
+
+.esg-priority-actions {
+    margin-top: auto;
+    padding-top: 6px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+}
+
+.esg-priority-go {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: var(--primary-color);
+    color: #fff;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.esg-priority-go:hover,
+.esg-priority-go:focus-visible {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+.esg-priority-alt {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 10px;
+    border-radius: 7px;
+    border: 1px solid #d7e1de;
+    background: #f8fbfa;
+    color: var(--primary-color);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.esg-priority-alt:hover,
+.esg-priority-alt:focus-visible {
+    border-color: var(--secondary-color);
+    background: #fff8e6;
+}
+
 .esg-sec-intro {
     font-size: 0.96rem;
     color: #444;
@@ -461,6 +644,28 @@
         margin: 20px 0 0;
         padding: 16px 18px;
         font-size: 0.94rem;
+    }
+
+    .esg-priority-sec {
+        padding: 20px 0 4px;
+        scroll-margin-top: 12px;
+    }
+
+    .esg-priority-box {
+        padding: 18px 16px;
+    }
+
+    .esg-priority-head h3 {
+        font-size: 1.14rem;
+    }
+
+    .esg-priority-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .esg-priority-card {
+        padding: 16px 16px;
     }
 
     .esg-cards-3,
