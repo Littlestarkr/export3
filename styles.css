@@ -1445,12 +1445,12 @@ textarea:focus-visible,
    홈 길이 줄이기 (2026-12-03): 내용은 그대로 두고 여백·배치만 줄이거나 접는다
    ========================================= */
 /* 히어로 안으로 옮긴 리틀스타 역할 소개(옛 .bridge-strip 띠) */
-.hero .hero-bridge { max-width: 640px; margin: 26px auto 0; padding-top: 18px; border-top: 1px solid rgba(169, 229, 213, 0.35); }
+.hero .hero-bridge { max-width: 680px; margin: 26px auto 0; padding-top: 20px; border-top: 1px solid rgba(169, 229, 213, 0.35); }
 .hero .hero-bridge p { margin: 0; word-break: keep-all; }
-.hero .hero-bridge .hero-bridge-title { font-size: 0.98rem; font-weight: 700; color: var(--mint-accent); margin-bottom: 6px; letter-spacing: -0.01em; }
-.hero .hero-bridge .hero-bridge-desc { font-size: 0.95rem; line-height: 1.7; color: #e0efed; }
+.hero .hero-bridge .hero-bridge-title { font-size: 1.2rem; font-weight: 700; color: var(--mint-accent); margin-bottom: 10px; letter-spacing: -0.01em; }
+.hero .hero-bridge .hero-bridge-desc { font-size: 1.06rem; line-height: 1.72; color: #e0efed; }
 .hero .hero-bridge strong { color: var(--gold-bright); } /* 2026-12-03 작가님: 밝은 크림 골드 강조 */
-.hero .hero-bridge .hero-bridge-motto { margin-top: 8px; } /* 2026-12-11 작가님: '모두의 수출' 한 줄 */
+.hero .hero-bridge .hero-bridge-motto { margin-top: 10px; } /* 2026-12-11 작가님: '모두의 수출' 한 줄 */
 
 /* 소개(Expertise): 강점 카드 3개를 낮은 카드로 */
 .about-card { padding: 28px 20px; }
@@ -1470,9 +1470,9 @@ textarea:focus-visible,
 
 @media (max-width: 768px) {
     .section-header { margin-bottom: 32px; }
-    .hero .hero-bridge { margin-top: 20px; padding-top: 14px; }
-    .hero .hero-bridge .hero-bridge-title { font-size: 0.92rem; }
-    .hero .hero-bridge .hero-bridge-desc { font-size: 0.88rem; line-height: 1.65; }
+    .hero .hero-bridge { margin-top: 22px; padding-top: 16px; }
+    .hero .hero-bridge .hero-bridge-title { font-size: 1.1rem; margin-bottom: 8px; white-space: nowrap; }
+    .hero .hero-bridge .hero-bridge-desc { font-size: 0.98rem; line-height: 1.68; }
 
     /* 서비스 카드: 번호를 왼쪽에 두고 여백을 줄인다 */
     .service-item { flex-direction: row; text-align: left; padding: 22px 18px; gap: 14px; }
@@ -1540,12 +1540,14 @@ textarea:focus-visible,
 .hero-btns { align-items: center; }
 .hero-btns .hero-btn-main { font-size: 1.12rem; padding: 16px 34px; box-shadow: 0 6px 18px rgba(16, 45, 62, 0.25); }
 .hero-btn-main .hero-btn-time { font-weight: 500; opacity: 0.85; }
-.hero-next { max-width: 640px; margin: 14px auto 0; font-size: 0.92rem; line-height: 1.6; color: #c7e6df; word-break: keep-all; }
-.hero-next a { color: var(--gold-bright); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.hero-next a:hover, .hero-next a:focus-visible { color: #fff; }
+.hero .hero-next { max-width: 640px; margin: 16px auto 0; font-size: 0.98rem; line-height: 1.65; color: #c7e6df; word-break: keep-all; }
+.hero .hero-next a { color: var(--gold-bright); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.hero .hero-next a:hover, .hero .hero-next a:focus-visible { color: #fff; }
+@media (max-width: 768px) {
+    .hero .hero-next { font-size: 0.92rem; line-height: 1.6; padding: 0 4px; }
+}
 @media (max-width: 520px) {
     .hero-btns .hero-btn-main { max-width: 320px; font-size: 1.02rem; padding: 14px 18px; }
-    .hero-next { font-size: 0.86rem; padding: 0 6px; }
 }
 
 /* GNB '상담 신청'·검색 버튼 반응형 여백 및 상담 섹션 3종 버튼 역할 분리 (2026-12-12) */
