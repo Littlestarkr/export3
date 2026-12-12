@@ -1,0 +1,24 @@
+# PR 및 수동 실행용 경량 품질 점검 워크플로
+# main으로 들어오는 PR마다 JS 문법, JSON·검색 색인, 내부 링크·앵커, 인쇄 CSS, 90일 계획 균형, 셀프체크 동기화를 자동 검사한다.
+name: Quality check
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 배포 전 자동 점검 실행
+        run: node .github/scripts/predeploy_check.mjs .

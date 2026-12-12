@@ -44,6 +44,9 @@ jobs:
           repository: Littlestarkr/claude-code-happyoh
           path: pdftool
 
+      - name: 배포 전 자동 점검 (JS·JSON·내부링크·인쇄·90일계획)
+        run: node export3/.github/scripts/predeploy_check.mjs export3
+
       - name: 사이트 묶기
         run: |
           set -euo pipefail
