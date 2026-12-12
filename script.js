@@ -271,7 +271,7 @@ function togglePrivacy() {
     function setOpen(open, scroll) {
         wrap.classList.toggle('is-collapsed', !open);
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        btn.textContent = open ? '신청 양식 접기' : '상담 신청하기';
+        btn.textContent = open ? '신청 양식 접기' : '무료 상담 신청서 작성하기';
         if (open && scroll) {
             btn.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
         }
