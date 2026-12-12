@@ -1131,8 +1131,12 @@
                 toolMsg('백업을 불러왔습니다.');
             }).catch(function () { toolMsg('90일 수출 실행계획 백업 파일이 아닙니다.'); });
         });
-        $('xpPrint').addEventListener('click', function () {
+        function openAllForPrint() {
             document.querySelectorAll('.xp-win').forEach(function (d) { d.open = true; });
+        }
+        window.addEventListener('beforeprint', openAllForPrint);
+        $('xpPrint').addEventListener('click', function () {
+            openAllForPrint();
             ga('plan_export', { type: 'print' });
             window.print();
         });
