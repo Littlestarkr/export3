@@ -65,23 +65,38 @@
     }
     function build(a) {
         var key = frameKey(a), frame = X.frame[key];
-        var forms = arr(a.q4), pays = arr(a.q7), sizes = arr(a.q2), items = arr(a.q3), iss = arr(a.q6);
+        var forms = arr(a.q4), pays = arr(a.q7), sizes = arr(a.q2), iss = arr(a.q6);
+        var markets = arr(a.q5).filter(function (m) { return m !== 'undecided'; });
         var stageWin = {};
         frame.forEach(function (ss, w) { ss.forEach(function (s) { if (stageWin[s] == null) stageWin[s] = w; }); });
-        var list = {};   // id → { w, f: [사유] , top }
-        function add(id, w, why, top) {
+        var list = {};   // id → { w, f: [사유], top }
+        // pull=true일 때만 기존 과제를 더 앞 구간으로 당긴다(무조건 1~30일로 몰리는 편중 방지)
+        function add(id, w, why, top, pull) {
             if (!X.tasks[id]) return;
             var cur = list[id];
             if (!cur) cur = list[id] = { w: w, f: [], top: !!top };
-            else { cur.w = Math.min(cur.w, w); if (top) cur.top = true; }
+            else {
+                if (pull) cur.w = Math.min(cur.w, w);
+                if (top) cur.top = true;
+            }
             if (why && cur.f.indexOf(why) < 0) cur.f.push(why);
         }
         function winOf(id) {
+            if (id === 'perf') return 2;
+            if (id === 'platform' || id === 'mall') return stageWin[4] != null ? stageWin[4] : 1;
             var s = X.tasks[id].s;
             if (stageWin[s] != null) return stageWin[s];
+            if (s === 6) return 2;
+            if (s === 5) return 1;
+            if (s === 3 && key === 's0d') return 1;
             var best = 0;
             frame.forEach(function (ss, w) { ss.forEach(function (x) { if (x < s) best = Math.max(best, w); }); });
             return best;
+        }
+        function countsW() {
+            var c = [0, 0, 0];
+            Object.keys(list).forEach(function (id) { c[list[id].w]++; });
+            return c;
         }
         // 1) 실적 구간별 뼈대
         Object.keys(X.tasks).forEach(function (id) {
@@ -92,56 +107,176 @@
             if (id === 'insure') return;   // 아래 결제 조건으로 따로 정한다
             add(id, w);
         });
-        // 2) 거래 형태
+        if (key === 's0d') add('account', 1);   // 협상·계약 단계의 외화 계좌·소통 창구는 31~60일 실행 준비에 배치
+
+        // 2) 거래 형태 및 다중 시장·채널 우선순위
         var hasB2c = forms.indexOf('b2c') >= 0;
         var hasB2b = forms.indexOf('b2b') >= 0 || forms.indexOf('relay') >= 0 || forms.indexOf('other') >= 0;
         var exportForms = forms.filter(function (f) { return f !== 'local' && f !== 'import'; });
+        var hasExport = exportForms.length > 0 || !forms.length;
+        var multiScope = markets.length >= 2 || (hasB2b && hasB2c);
+        if (multiScope) {
+            add('focus', 0, '다중 시장·채널 우선순위', true, true);
+            if (list.market && !list.market.f.length) delete list.market;
+        }
         if (hasB2c) {
-            var bw = stageWin[4] != null ? stageWin[4] : winOf('platform');
+            var bw = stageWin[4] != null ? stageWin[4] : 1;
             add('platform', bw, '거래 형태: B2C 온라인 판매');
             add('mall', bw, '거래 형태: B2C 온라인 판매');
-            add('perf', bw, '거래 형태: B2C 온라인 판매');
+            add('perf', 2, '거래 형태: B2C 온라인 판매');
             if (!hasB2b) ['target', 'b2b', 'sample', 'exhibit', 'mail', 'verify'].forEach(function (id) { delete list[id]; });
         }
         if (forms.indexOf('local') >= 0) add('local', 1, '거래 형태: 로컬 수출');
-        if (forms.indexOf('import') >= 0) add('importins', 0, '거래 형태: 수입');
+        if (forms.indexOf('import') >= 0) add('importins', 1, '거래 형태: 수입');
         if (forms.length && !exportForms.length) {
-            // 로컬 수출·수입만 고른 경우: 해외 바이어 발굴 과제는 뺀다
-            ['target', 'b2b', 'sample', 'exhibit', 'mail', 'verify'].forEach(function (id) { delete list[id]; });
+            // 로컬 수출·수입만 고른 경우: 해외 바이어 발굴·재발주 과제는 뺀다
+            ['target', 'b2b', 'sample', 'exhibit', 'mail', 'verify', 'reorder'].forEach(function (id) { delete list[id]; });
         }
-        // 3) 결제 방식: 선수금·신용장 외 결제(외상·추심·기타·아직 모름)가 있거나, 실적 없음 + 계약·협상 중이면 무역보험 확인(작가님 2026-12-10)
+
+        // 3) 협상·샘플 진행(s0d) 및 외상·추심 결제 정합성
         var unpaid = exportForms.length > 0 && pays.some(function (p) { return p === 'collection' || p === 'deferred' || p === 'other' || p === 'unknown'; });
-        if (key === 's0d') add('insure', 0, '수출계약을 준비 중이라 선적 전에 확인');
-        else if (unpaid) add('insure', stageWin[5] != null ? stageWin[5] : (stageWin[6] != null ? stageWin[6] : 2), '결제 방식: 선수금·신용장 외 결제');
-        else if (stageWin[6] != null && exportForms.length) add('insure', stageWin[6]);
+        var hasCreditPay = exportForms.length > 0 && pays.some(function (p) { return p === 'collection' || p === 'deferred'; });
+        if (key === 's0d') {
+            if (hasB2b || !hasB2c) add('verify', 0, '협상·샘플 단계 바이어 사전 검증', false, true);
+            add('insure', 0, unpaid ? '외상거래·선적 전 보험 확인' : '계약·선적 전 보험 확인', false, true);
+            add('pay', 0, '협상·결제조건 사전 확정', false, true);
+            if (hasCreditPay) add('fx', 1, '외상거래 환리스크 대비');
+        } else if (unpaid) {
+            add('insure', stageWin[5] != null ? Math.min(stageWin[5], 1) : 1, '결제 방식: 선수금·신용장 외 결제', false, true);
+            if (hasCreditPay) add('fx', 1, '외상거래 환리스크 대비');
+        } else if (stageWin[6] != null && exportForms.length) {
+            add('insure', stageWin[6]);
+        }
+
         // 4) 회사 규모
-        if (sizes.indexOf('smallbiz') >= 0 || sizes.indexOf('small') >= 0) add('smb', 0, '소상공인·소기업', true);
-        // 5) 1단계 역량 진단
-        if (!Array.isArray(a.sc)) add('sc', 0, '역량 진단을 아직 하지 않음', true);
-        else a.sc.forEach(function (n) { var id = X.scTask[n]; if (id) add(id, 0, '역량 진단 ‘아직’'); });
+        if (sizes.indexOf('smallbiz') >= 0 || sizes.indexOf('small') >= 0) add('smb', 0, '소상공인·소기업', true, true);
+
+        // 5) 1단계 역량 진단: '아직' 항목을 무조건 1~30일에 몰지 않고 성격에 맞는 구간에 배치
+        var earlySc = ['intro', 'price', 'hs', 'cert', 'market'];
+        if (!Array.isArray(a.sc)) {
+            add('sc', 0, '역량 진단을 아직 하지 않음', true, true);
+        } else {
+            a.sc.forEach(function (n) {
+                var id = X.scTask[n];
+                if (!id) return;
+                if (id === 'market' && list.focus) { add('focus', 0, '역량 진단 ‘아직’'); return; }
+                if (list[id]) { add(id, list[id].w, '역량 진단 ‘아직’'); return; }
+                var sw = earlySc.indexOf(id) >= 0 ? (key === 's0d' && id === 'intro' ? 1 : 0)
+                    : id === 'insure' ? ((key === 's0d' || unpaid) ? 0 : (stageWin[6] != null ? stageWin[6] : 1))
+                    : Math.max(winOf(id), 1);
+                add(id, sw, '역량 진단 ‘아직’');
+            });
+        }
+
         // 6) 어려운 점(Q6)
         iss.forEach(function (k) {
             var id = X.issueTask[k];
             if (!id) return;
+            if (id === 'market' && list.focus) { add('focus', 0, '고른 어려움'); return; }
             if (k === 'indirect' && forms.indexOf('local') < 0) { add('local', 1, '고른 어려움'); return; }
-            add(id, k === 'overdue' ? 0 : (list[id] ? list[id].w : winOf(id)), '고른 어려움', k === 'overdue');
+            var iw = k === 'overdue' ? 0 : (list[id] ? list[id].w : winOf(id));
+            add(id, iw, '고른 어려움', k === 'overdue', k === 'overdue');
         });
         // 6-1) 어려운 점 '기타'에 적은 글에서 맞춘 과제(2026-12-11 작가님). 글은 저장하지 않고 과제 id(a.etcT)만 쓴다
         arr(a.etcT).forEach(function (id) {
             if (!X.tasks[id]) return;
-            add(id, id === 'overdue' ? 0 : (list[id] ? list[id].w : winOf(id)), '‘기타’에 적은 내용', id === 'overdue');
+            if (id === 'market' && list.focus) { add('focus', 0, '‘기타’에 적은 내용'); return; }
+            var ew = id === 'overdue' ? 0 : (list[id] ? list[id].w : winOf(id));
+            add(id, ew, '‘기타’에 적은 내용', id === 'overdue', id === 'overdue');
         });
-        // 7) 과제 수 줄이기(작가님: 15개 정도). 사유가 없는 p2 과제부터 뒤 구간에서 뺀다
+
+        // 7) 61~90일 실질 항목 확보 + 적정 개수 정리 + 30/60/90일 균형 배분
         var order = Object.keys(X.tasks);
-        // 과제가 가장 많은 구간에서, 그 구간의 뒤쪽 p2 과제부터 뺀다
+        var defer1 = (X.deferTo1 || []).slice();
+        var defer2 = (X.deferTo2 || []).slice();
+        if (key === 's0d') {
+            defer1.push('intro', 'pay');   // s0d 초반 30일이 과밀하면 소개서 보완·세부 결제조건은 31~60일 계약 단계로 이동 가능
+        }
+        if (hasB2b && hasB2c) {
+            defer2.push('mall', 'platform');   // B2B·B2C 병행 시 2차 채널 입점 실행은 61~90일로 분산 가능
+        }
+        var s0dLock = key === 's0d' ? ['hs', 'cert', 'price', 'verify', 'insure'] : [];
+
+        // 61~90일(w=2)이 3개 미만이면 실제 2~3개월 차에 챙길 사후·후속 항목 보강
+        if (hasExport) {
+            ['reorder', 'keep', 'claim'].forEach(function (id) {
+                if (countsW()[2] < 3 && !list[id]) add(id, 2);
+            });
+        }
+
+        function rebalance() {
+            // 1~30일이 너무 비고 31~60일이 많으면(예: s0 초보 기업) 핵심 선제 검증(HS·인증·견적)을 1~30일로 앞당김
+            var pull0 = ['hs', 'cert', 'price'];
+            for (var p0 = 0; p0 < pull0.length; p0++) {
+                var cp = countsW();
+                if (cp[0] >= 5 || cp[1] <= 5) break;
+                var pid = pull0[p0];
+                if (list[pid] && list[pid].w === 1) list[pid].w = 0;
+            }
+            // 1~30일 과부하 → 31~60일로 자연스럽게 분산
+            for (var guard = 0; guard < 20; guard++) {
+                var c = countsW(), total = c[0] + c[1] + c[2];
+                if (c[0] <= 6 || (c[0] <= 7 && c[0] - c[1] < 3 && c[0] <= Math.ceil(total * 0.42))) break;
+                var mv1 = Object.keys(list).filter(function (id) {
+                    return list[id].w === 0 && !list[id].top && s0dLock.indexOf(id) < 0 && defer1.indexOf(id) >= 0;
+                });
+                if (!mv1.length) {
+                    if (c[0] <= 7) break;
+                    mv1 = Object.keys(list).filter(function (id) {
+                        return list[id].w === 0 && !list[id].top && s0dLock.indexOf(id) < 0 && X.tasks[id].p === 2;
+                    });
+                }
+                if (!mv1.length) break;
+                mv1.sort(function (x, y) {
+                    return (list[x].f.length - list[y].f.length) || (X.tasks[y].p - X.tasks[x].p) || (X.tasks[y].s - X.tasks[x].s) || (defer1.indexOf(x) - defer1.indexOf(y));
+                });
+                list[mv1[0]].w = 1;
+            }
+            // 31~60일 과부하 또는 61~90일 부족 → 61~90일로 자연스럽게 분산
+            for (var guard2 = 0; guard2 < 20; guard2++) {
+                var c2 = countsW();
+                var needW2 = (c2[2] < 3 && c2[1] > 4) || (c2[1] > 6 && c2[1] - c2[2] >= 2) || (c2[1] > 7 && c2[1] > c2[2]);
+                if (!needW2) break;
+                var mv2 = Object.keys(list).filter(function (id) {
+                    return list[id].w === 1 && !list[id].top && defer2.indexOf(id) >= 0;
+                });
+                if (!mv2.length) break;
+                mv2.sort(function (x, y) {
+                    return (list[x].f.length - list[y].f.length) || (X.tasks[y].s - X.tasks[x].s) || (X.tasks[y].p - X.tasks[x].p) || (defer2.indexOf(x) - defer2.indexOf(y));
+                });
+                list[mv2[0]].w = 2;
+            }
+        }
+
+        rebalance();
+
+        // 1차 정리(목표 15개): 사유 없는 p2 과제를 가장 많은 구간(단 4개 이상인 구간)에서 제거
         while (Object.keys(list).length > X.target) {
-            var perW = [0, 0, 0];
-            Object.keys(list).forEach(function (id) { perW[list[id].w]++; });
-            var cand = Object.keys(list).filter(function (id) { return X.tasks[id].p === 2 && !list[id].f.length && !list[id].top; });
+            var perW = countsW();
+            var cand = Object.keys(list).filter(function (id) {
+                return X.tasks[id].p === 2 && !list[id].f.length && !list[id].top && perW[list[id].w] > 3;
+            });
             if (!cand.length) break;
             cand.sort(function (x, y) { return (perW[list[y].w] - perW[list[x].w]) || (order.indexOf(y) - order.indexOf(x)); });
             delete list[cand[0]];
         }
+        // 2차 정리(최대 18개 상한): 다중 선택으로 과제가 너무 많을 때 사유가 적은 p2 과제(외상·직접선택 환리스크 제외)부터 압축
+        var cap = X.max || 18;
+        while (Object.keys(list).length > cap) {
+            var perW2 = countsW();
+            var cand2 = Object.keys(list).filter(function (id) {
+                if (id === 'fx' && (hasCreditPay || iss.indexOf('fx') >= 0)) return false;
+                return X.tasks[id].p === 2 && !list[id].top && perW2[list[id].w] > 3;
+            });
+            if (!cand2.length) break;
+            cand2.sort(function (x, y) {
+                return (list[x].f.length - list[y].f.length) || (perW2[list[y].w] - perW2[list[x].w]) || (order.indexOf(y) - order.indexOf(x));
+            });
+            delete list[cand2[0]];
+        }
+
+        rebalance();
+
         // 정렬: 구간 → 맨 앞 고정 → 단계 → 목록 순서
         return Object.keys(list).map(function (id) { return { id: id, w: list[id].w, f: list[id].f, top: list[id].top }; })
             .sort(function (x, y) {
@@ -462,7 +597,7 @@
         if (sc) {
             scBox.appendChild(el('p', 'xp-ready-big', '‘예’ ' + sc.yes + ' / 전체 10문항'));
             scBox.appendChild(el('p', 'xp-ready-sub', (sc.t ? '체크한 날 ' + sc.t + ' · ' : '') + (sc.not.length ? '‘아직’: ' + sc.not.join(', ') : '모두 ‘예’')));
-            if (sc.not.length) scBox.appendChild(el('p', 'xp-ready-note', '‘아직’ 항목은 계획의 첫 구간(30일 이내) 과제로 넣습니다.'));
+            if (sc.not.length) scBox.appendChild(el('p', 'xp-ready-note', '‘아직’ 항목은 선후 관계에 맞춰 1~30일·31~60일·61~90일 구간에 고르게 배치합니다.'));
         } else {
             scBox.appendChild(el('p', 'xp-ready-sub', '이번 수출 가이드에는 셀프체크 결과가 반영되지 않았습니다.'));
             var p = el('p', 'xp-ready-note', '계획 첫 구간에 ‘수출역량 셀프체크 하기’ 과제를 넣습니다. ');
