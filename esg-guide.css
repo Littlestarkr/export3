@@ -102,7 +102,26 @@
     margin: 0;
 }
 
-/* 섹션 1 각주: Scope 1·2·3 해설 박스 */
+.esg-card-link {
+    margin-top: auto;
+    padding-top: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #8a6a1f;
+    text-decoration: none;
+}
+
+.esg-card-link:hover,
+.esg-card-link:focus-visible {
+    color: var(--primary-color);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* 섹션 1 각주: Scope 1·2·3 및 CSDDD 상세 박스 */
 .esg-scope-box {
     margin-top: 24px;
     background: #f9f7f2;
@@ -110,6 +129,72 @@
     border-radius: 10px;
     padding: 22px 24px;
     scroll-margin-top: 90px;
+}
+
+.esg-csddd-box {
+    border-top: 3px solid var(--secondary-color);
+}
+
+.esg-sub-label {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.esg-sub-label i {
+    color: var(--secondary-color);
+}
+
+.esg-csddd-table td:last-child {
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.esg-csddd-note {
+    margin: 8px 0 0;
+    font-size: 0.83rem;
+    color: #5a6663;
+    font-weight: 500;
+}
+
+.esg-sanction-box {
+    margin-top: 18px;
+    padding: 16px 18px;
+    background: #fff;
+    border: 1px solid #e6d5b8;
+    border-left: 4px solid #b87a24;
+    border-radius: 8px;
+}
+
+.esg-sanction-box .esg-bullets {
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.esg-sanction-box strong {
+    color: var(--primary-color);
+}
+
+.esg-csddd-foot {
+    margin-top: 14px;
+    line-height: 1.6;
+}
+
+.esg-csddd-foot a {
+    color: #8a6a1f;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.esg-csddd-foot a:hover,
+.esg-csddd-foot a:focus-visible {
+    color: var(--primary-color);
 }
 
 .esg-scope-head {
@@ -362,6 +447,20 @@
     .esg-scope-box {
         padding: 18px 16px;
         scroll-margin-top: 12px;
+    }
+
+    .esg-csddd-box .esg-scope-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .esg-csddd-table td:last-child {
+        white-space: normal;
+    }
+
+    .esg-sanction-box {
+        padding: 14px 14px;
     }
 
     .esg-action-box .cg-verify-list li {
