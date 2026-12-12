@@ -335,14 +335,16 @@
 .rm-sc h5 i { color: var(--secondary-color); margin-right: 6px; }
 .rm-sc-lead { margin: 0 0 12px; font-size: .88rem; color: #666; }
 .rm-sc-list { margin: 0; padding: 0; list-style: none; counter-reset: sc; }
-.rm-sc-list > li { counter-increment: sc; display: flex; align-items: center; gap: 10px 16px; padding: 10px 0; border-top: 1px solid #eee3c8; }
+.rm-sc-list > li { counter-increment: sc; display: flex; align-items: center; gap: 10px 16px; padding: 10px 8px; border-top: 1px solid #eee3c8; border-radius: 8px; transition: background-color .15s ease; }
 .rm-sc-list > li:first-child { border-top: 0; }
+.rm-sc-list > li.is-missing { background: #fff1e6; }
 .rm-sc-list p { flex: 1 1 auto; margin: 0; font-size: .9rem; line-height: 1.6; color: #333; word-break: keep-all; }
 .rm-sc-list p::before { content: counter(sc) ". "; font-weight: 700; color: #8a6a1f; }
 .rm-sc-list p strong { color: var(--primary-color); margin-right: 4px; }
 .rm-sc-opt { flex: 0 0 auto; display: inline-flex; gap: 6px; }
 .rm-sc-opt label { display: inline-flex; align-items: center; gap: 4px; padding: 5px 12px; border: 1px solid #d9cfb4; border-radius: 999px; background: #fff; font-size: .88rem; cursor: pointer; white-space: nowrap; }
-.rm-sc-opt label:has(input:checked) { border-color: var(--primary-color); background: var(--primary-color); color: #fff; }
+.rm-sc-opt label:has(input[value="y"]:checked) { border-color: var(--primary-color); background: var(--primary-color); color: #fff; }
+.rm-sc-opt label:has(input[value="n"]:checked) { border-color: #9a5b13; background: #9a5b13; color: #fff; }
 .rm-sc-opt input { margin: 0; accent-color: var(--secondary-color); }
 .rm-sc-consent { display: flex; gap: 8px; align-items: flex-start; margin: 12px 0 0; font-size: .84rem; color: #555; line-height: 1.55; }
 .rm-sc-consent input { margin-top: 3px; }
@@ -351,31 +353,79 @@
 .rm-sc-msg { margin: 8px 0 0; font-size: .86rem; color: #8a3b12; min-height: 1em; }
 .rm-sc-msg:empty { display: none; }
 .rm-sc-result { margin-top: 14px; padding-top: 14px; border-top: 2px dashed #e6d7ad; }
-.rm-sc-sum { margin: 0 0 10px; font-weight: 700; color: var(--primary-color); line-height: 1.6; }
-.rm-sc-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.rm-sc-group { padding: 12px 14px; background: #fff; border: 1px solid #e6e1d4; border-radius: 10px; }
-.rm-sc-group[hidden] { display: none; }
-.rm-sc-gh { margin: 0 0 4px; font-weight: 700; font-size: .92rem; color: var(--primary-color); }
-.rm-sc-gi { margin: 0 0 8px; font-size: .82rem; color: #8a6a1f; line-height: 1.5; }
-.rm-sc-group ul { margin: 0; padding: 0 0 0 18px; font-size: .9rem; line-height: 1.8; }
-.rm-sc-all { margin: 0 0 8px; font-weight: 700; }
+.rm-sc-sum { margin: 0 0 12px; font-weight: 700; color: var(--primary-color); line-height: 1.6; }
+.rm-sc-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.rm-sc-items.is-single { grid-template-columns: minmax(0, 1fr); }
+.rm-sc-items[hidden] { display: none; }
+.rm-sc-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 16px;
+    background: #fff;
+    border: 1px solid #dce7e3;
+    border-left: 4px solid #b8892f;
+    border-radius: 10px;
+}
+.rm-sc-item-h { margin: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rm-sc-item-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--primary-color); color: #f7d78c;
+    font-size: .8rem; font-weight: 700; flex: 0 0 auto;
+}
+.rm-sc-item-h strong { font-size: .95rem; color: var(--primary-color); }
+.rm-sc-item-tag {
+    margin-left: auto;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: #fff4df;
+    color: #8a5a19;
+    font-size: .74rem;
+    font-weight: 700;
+}
+.rm-sc-item-desc { margin: 0; font-size: .88rem; line-height: 1.65; color: #3a4648; word-break: keep-all; }
+.rm-sc-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 2px; }
+.rm-sc-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: #f5f8f7;
+    border: 1px solid #cddcd8;
+    color: var(--primary-color);
+    font-size: .82rem;
+    font-weight: 600;
+    text-decoration: none;
+    line-height: 1.35;
+}
+.rm-sc-link:hover { background: var(--teal-accent, #17665e); border-color: var(--teal-accent, #17665e); color: #fff; }
+.rm-sc-link.is-consult { background: #fffaf0; border-color: #d8b45c; color: #6e4e10; }
+.rm-sc-link.is-consult:hover { background: var(--primary-color); border-color: var(--primary-color); color: #fff; }
+.rm-sc-all { margin: 0 0 8px; font-weight: 700; color: var(--primary-color); }
+.rm-sc-all a { color: var(--teal-accent, #17665e); text-decoration: underline; text-underline-offset: 3px; }
 .rm-sc-next { margin: 14px 0 6px; display: flex; flex-wrap: wrap; gap: 8px; }
 .rm-sc-note { margin: 0; font-size: .8rem; color: #777; }
 @media (min-width: 769px) { #self-check { scroll-margin-top: 90px; } }
-@media (max-width: 1024px) { .rm-sc-groups { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 768px) {
     .rm-sc { padding: 16px 14px 12px; }
-    .rm-sc-list > li { flex-direction: column; align-items: stretch; gap: 6px; }
+    .rm-sc-list > li { flex-direction: column; align-items: stretch; gap: 6px; padding: 10px 6px; }
     .rm-sc-opt { justify-content: flex-start; }
     .rm-sc-opt label { flex: 1 1 0; justify-content: center; padding: 7px 10px; }
+    .rm-sc-items { grid-template-columns: minmax(0, 1fr); }
+    .rm-sc-item { padding: 12px 14px; }
 }
 @media print {
     .rm-sc { break-inside: avoid; border: 1px solid #999; background: #fff; }
     .rm-sc-consent, .rm-sc-actions, .rm-sc-msg, .rm-sc-next, .rm-sc-note, .rm-sc-lead { display: none; }
+    .rm-sc-items { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .rm-sc-item { break-inside: avoid; border: 1px solid #999; border-left-width: 3px; }
+    .rm-sc-item-num { background: #fff; color: #000; border: 1px solid #000; }
+    .rm-sc-link { background: #fff; color: #000; border-color: #999; }
 }
 .rm-sc .btn-outline { color: var(--primary-color); border-color: var(--primary-color); background: #fff; }
 .rm-sc .btn-outline:hover { background: var(--primary-color); color: #fff; }
-.rm-sc-group a { color: var(--primary-color); text-decoration: underline; text-decoration-color: var(--secondary-color); text-underline-offset: 3px; }
 
 /* 셀프체크 이전 결과 목록 (2026-12-10, 홈 도구함 '수출역량 셀프체크') */
 .rm-sc-hist { margin: 0 0 14px; padding: 12px 14px; background: #fff; border: 1px solid #e6d7ad; border-radius: 10px; }

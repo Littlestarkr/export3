@@ -10,10 +10,87 @@
     // 이전 결과 목록(2026-12-10 작가님: 홈 도구함 '수출역량 셀프체크'에서 이전 결과 보기·새로 체크·결과별 삭제).
     // 이 기기 localStorage 'rmSelfCheckHist'(최신순, 최대 10건). 'rmSelfCheck'는 늘 가장 최근 결과(수출 가이드가 읽는다).
     var SC_HIST = 'rmSelfCheckHist', HIST_MAX = 10;
-    // 작가님 원문 '다음 행동' 3묶음: a 가격·단가·서류, b 인증·규제·통계, c 자금·무역보험·우대조건
-    var NAMES = ['', '제품·스펙 준비', '가격·단가 기준', 'HS코드·품목 분류', '해외인증·규제 확인', '전략물자·법규 리스크',
-        '외환·수출 인프라', '목표 시장·채널 방향', '제작·운영 자금 여력', '대금 회수·환리스크 대비', '우대·지원제도 파악'];
+    // 2026-12-12 다듬기: 초보·내수 기업 한 줄 체크용 10개 항목명 및 '아직' 항목별 도구·가이드·1:1 상담 안내
+    var NAMES = ['', '제품·스펙 자료', '수출 견적 기준', 'HS코드 확인', '해외인증·규제 점검', '법령·거래 리스크',
+        '수출·외환 인프라', '시장·판매 채널', '제작·운영 자금', '대금·환리스크 대비', '우대·지원제도 확인'];
     var GROUP = { 1: 'a', 2: 'a', 6: 'a', 3: 'b', 4: 'b', 5: 'b', 7: 'b', 8: 'c', 9: 'c', 10: 'c' };
+    var GUIDE = {
+        1: {
+            text: '제품 사양·소개자료 초안부터 가볍게 잡아 보세요. 수출서류 작성기를 열거나 1:1 상담에서 품목별 핵심 기재 사항을 짚어드립니다.',
+            links: [
+                { t: '수출서류 작성기', u: 'doc-builder.html' },
+                { t: '1:1 상담', u: 'index.html#contact', consult: true }
+            ]
+        },
+        2: {
+            text: '원가·물류비를 조건별로 나눠 보는 것이 중요합니다. 수출 단가 계산기로 기준을 잡아 보시고, 견적·서류 구성은 수출서류 작성기·1:1 상담으로 이어가세요.',
+            links: [
+                { t: '수출 단가 계산기', u: 'export-tools.html#calc' },
+                { t: '수출서류 작성기', u: 'doc-builder.html' },
+                { t: '1:1 상담', u: 'index.html#contact', consult: true }
+            ]
+        },
+        3: {
+            text: '품목번호는 인증·관세·지원사업의 출발점입니다. HS코드 길잡이에서 먼저 찾아보시고, 최종 판정이 필요하면 관세사 검토 및 1:1 상담을 활용하세요.',
+            links: [
+                { t: '무역통계·HS코드 길잡이', u: 'https://www.littlestar.co.kr/lawsearch/trade/', ext: true },
+                { t: '관세사 확인 안내', u: '#ask-expert' },
+                { t: '1:1 상담', u: 'index.html#contact', consult: true }
+            ]
+        },
+        4: {
+            text: '선적 전 필수 인증·라벨·위생 요건을 먼저 확인해야 안전합니다. 해외인증 길잡이와 수출 가이드에서 품목·시장별 체크포인트를 살펴보세요.',
+            links: [
+                { t: '해외인증 길잡이', u: 'cert-guide.html' },
+                { t: '수출 가이드', u: 'export-guide.html' }
+            ]
+        },
+        5: {
+            text: '계약·송금 전 전략물자, 상표 선점, 계좌 변경 메일 여부를 꼭 점검하세요. 법령 길잡이와 무역보험 안내를 확인하시고, 사안별 검토는 전문가·1:1 상담과 상의하세요.',
+            links: [
+                { t: '법령 길잡이', u: 'https://www.littlestar.co.kr/lawsearch/', ext: true },
+                { t: '무역사기 주의', u: 'export-docs.html#fraud' },
+                { t: '무역보험 안내', u: 'trade-insurance.html' },
+                { t: '1:1 상담', u: 'index.html#contact', consult: true }
+            ]
+        },
+        6: {
+            text: '거창한 전담 조직보다 역할 분담과 기본 소통 창구부터 갖추면 충분합니다. 영문 바이어 메일 도구를 써 보시고, 외환·절차 세팅은 1:1 상담에서 정리해 보세요.',
+            links: [
+                { t: '영문 바이어 메일', u: 'export-tools.html#mail' },
+                { t: '1:1 상담', u: 'index.html#contact', consult: true }
+            ]
+        },
+        7: {
+            text: '첫 단추는 타깃 시장과 거래 방식(직접·간접·B2B·B2C)을 좁히는 것입니다. 수출 가이드와 글로벌 진출 안내에서 우리 조건에 맞는 진입 경로와 지원사업을 찾아보세요.',
+            links: [
+                { t: '수출 가이드', u: 'export-guide.html' },
+                { t: '글로벌 진출 안내', u: 'global-expansion.html' }
+            ]
+        },
+        8: {
+            text: '자체자금 외에 정책자금·보증·지원사업 연계 여지를 함께 따져볼 수 있습니다. 정책자금·수출금융을 둘러보시고, 자금 구조 설계는 1:1 상담으로 연결하세요.',
+            links: [
+                { t: '정책자금·수출금융', u: 'policy-finance.html' },
+                { t: '1:1 상담', u: 'index.html#contact', consult: true }
+            ]
+        },
+        9: {
+            text: '대금 미회수나 환율 변동은 미리 대비할수록 비용과 부담이 줄어듭니다. 무역보험·수출 안전망에서 단기수출보험·신용조사·환변동을 확인해 보세요.',
+            links: [
+                { t: '무역보험·수출 안전망', u: 'trade-insurance.html' },
+                { t: '1:1 상담', u: 'index.html#contact', consult: true }
+            ]
+        },
+        10: {
+            text: '기업 속성과 실적·업종에 따라 유리한 트랙과 우대 조건이 달라집니다. 수출 가이드에서 맞춤 제도를 확인하시고, 적용 가능 여부는 1:1 상담에서 점검하세요.',
+            links: [
+                { t: '수출 가이드', u: 'export-guide.html' },
+                { t: '금융 우대조건', u: 'policy-finance.html#preferential-conditions' },
+                { t: '1:1 상담', u: 'index.html#contact', consult: true }
+            ]
+        }
+    };
 
     function ga(name, params) { if (typeof gtag === 'function') gtag('event', name, params || {}); }
     function $(id) { return document.getElementById(id); }
@@ -40,9 +117,14 @@
     /* ---------- 1단계 수출 역량 진단 체크리스트 ---------- */
     var form = $('rmScForm');
     if (!form) return;
-    var res = $('rmScResult'), msg = $('rmScMsg');
+    var res = $('rmScResult'), msg = $('rmScMsg'), itemsBox = $('rmScItems');
     var last = null;   // { t, ans: {1:'y'|'n'} , no: [..] }
 
+    function clearMissing() {
+        Array.prototype.forEach.call(form.querySelectorAll('li[data-sc].is-missing'), function (li) {
+            li.classList.remove('is-missing');
+        });
+    }
     function read() {
         var ans = {}, no = [], missing = [];
         for (var i = 1; i <= 10; i++) {
@@ -56,27 +138,92 @@
     // 셀프체크 결과 취합(2026-12-10 작가님): '예'로 답한 수 / 전체 문항 수. 등급·가중치 없음
     function yesCount(r) { var n = 0; for (var i = 1; i <= 10; i++) if (r.ans[i] === 'y') n++; return n; }
     function tally(r) { return '‘예’ ' + yesCount(r) + ' / 전체 10문항'; }
-    function summary(r) {
-        var L = ['[1단계 수출 역량 진단 체크 결과] ' + r.t, '셀프체크 결과: ' + tally(r) + " (산식: '예'로 답한 문항 수 ÷ 전체 문항 수)"];
-        L.push('아직: ' + (r.no.length ? r.no.map(function (n) { return n + '. ' + NAMES[n]; }).join(', ') : '없음(모두 예)'));
+    function summary(r, focusItem) {
         var yes = [];
-        for (var i = 1; i <= 10; i++) if (r.ans[i] === 'y') yes.push(i + '. ' + NAMES[i]);
-        if (yes.length) L.push('예: ' + yes.join(', '));
+        for (var i = 1; i <= 10; i++) if (r.ans[i] === 'y') yes.push(i + '번');
+        var L = [
+            '[1단계 수출 역량 체크(10문항) 요약] (' + (r.t || today()) + ' · ' + tally(r) + ')',
+            '- 예(준비됨): ' + (yes.length ? yes.join(', ') : '없음'),
+            '- 아직(확인 필요): ' + (r.no.length ? r.no.map(function (n) { return n + '번(' + NAMES[n] + ')'; }).join(', ') : '없음(모두 예)')
+        ];
+        if (focusItem && NAMES[focusItem]) {
+            L.push('- 우선 문의 항목: ' + focusItem + '번(' + NAMES[focusItem] + ')');
+        }
+        L.push('* 점수를 매기지 않은 간편 체크 결과이며, 상세 조건은 상담 시 함께 확인 예정');
         return L.join('\n');
+    }
+    function handoff(focusItem) {
+        if (!last) return;
+        try {
+            sessionStorage.setItem('egHandoff', summary(last, focusItem));
+            sessionStorage.setItem('egHandoffSrc', 'roadmap_check');
+        } catch (e) {}
+    }
+    function renderItems(no) {
+        if (!itemsBox) return;
+        itemsBox.textContent = '';
+        itemsBox.hidden = !no.length;
+        itemsBox.classList.toggle('is-single', no.length === 1);
+        no.forEach(function (n) {
+            var g = GUIDE[n];
+            if (!g) return;
+            var card = document.createElement('article');
+            card.className = 'rm-sc-item';
+
+            var head = document.createElement('p');
+            head.className = 'rm-sc-item-h';
+            var num = document.createElement('span');
+            num.className = 'rm-sc-item-num';
+            num.textContent = String(n);
+            var title = document.createElement('strong');
+            title.textContent = NAMES[n];
+            var tag = document.createElement('span');
+            tag.className = 'rm-sc-item-tag';
+            tag.textContent = '아직';
+            head.appendChild(num);
+            head.appendChild(title);
+            head.appendChild(tag);
+            card.appendChild(head);
+
+            var desc = document.createElement('p');
+            desc.className = 'rm-sc-item-desc';
+            desc.textContent = g.text;
+            card.appendChild(desc);
+
+            var row = document.createElement('div');
+            row.className = 'rm-sc-links';
+            g.links.forEach(function (lk) {
+                var a = document.createElement('a');
+                a.href = lk.u;
+                a.className = lk.consult ? 'rm-sc-link is-consult' : 'rm-sc-link';
+                a.setAttribute('data-rm', 'sc');
+                if (lk.consult) a.setAttribute('data-sc-consult', String(n));
+                if (lk.ext) {
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                }
+                a.appendChild(document.createTextNode(lk.t));
+                if (lk.ext) {
+                    a.appendChild(document.createTextNode(' '));
+                    var ic = document.createElement('i');
+                    ic.className = 'fa-solid fa-arrow-up-right-from-square pf-ext';
+                    ic.setAttribute('aria-hidden', 'true');
+                    a.appendChild(ic);
+                }
+                row.appendChild(a);
+            });
+            card.appendChild(row);
+            itemsBox.appendChild(card);
+        });
     }
     function show(r) {
         $('rmScTally').textContent = tally(r);
         $('rmScSum').textContent = r.no.length
-            ? '‘아직’ ' + r.no.length + '개: ' + r.no.map(function (n) { return NAMES[n]; }).join(', ') + '. 아래에서 먼저 볼 곳을 골라 보세요.'
-            : '10개 모두 ‘예’입니다.';
+            ? '‘아직’ ' + r.no.length + '개 항목만 골라 관련 도구·가이드·1:1 상담을 정리했습니다.'
+            : '10개 문항 모두 ‘예’입니다.';
         var used = {};
-        ['a', 'b', 'c'].forEach(function (g) {
-            var box = res.querySelector('[data-group="' + g + '"]');
-            var items = r.no.filter(function (n) { return GROUP[n] === g; });
-            box.hidden = !items.length;
-            if (items.length) used[g] = 1;
-            box.querySelector('[data-items]').textContent = '‘아직’: ' + items.map(function (n) { return NAMES[n]; }).join(', ');
-        });
+        r.no.forEach(function (n) { if (GROUP[n]) used[GROUP[n]] = 1; });
+        renderItems(r.no);
         $('rmScAll').hidden = r.no.length > 0;
         res.hidden = false;
         return Object.keys(used).join('');
@@ -105,8 +252,13 @@
 
     form.addEventListener('submit', function (e) {
         e.preventDefault();
+        clearMissing();
         var r = read();
         if (r.missing.length) {
+            r.missing.forEach(function (n) {
+                var li = form.querySelector('li[data-sc="' + n + '"]');
+                if (li) li.classList.add('is-missing');
+            });
             msg.textContent = r.missing.join(', ') + '번 항목에 ‘예’ 또는 ‘아직’을 골라 주세요.';
             var first = form.querySelector('input[name="sc' + r.missing[0] + '"]');
             if (first) first.focus();
@@ -125,27 +277,33 @@
         histSet(h);
         renderHist();
         var groups = show(last);
-        ga('roadmap_selfcheck', { not_yet: last.no.length, groups: groups || 'none' });
+        ga('roadmap_selfcheck', { not_yet: last.no.length, groups: groups || 'none', items: last.no.join(',') || 'none' });
         save(last);
         try { res.focus({ preventScroll: true }); } catch (err) {}
         res.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     form.addEventListener('change', function (e) {
-        if (e.target && e.target.type === 'radio' && !res.hidden) { res.hidden = true; msg.textContent = '답을 바꾸셨습니다. ‘다음 할 일 보기’를 다시 눌러 주세요.'; }
+        if (e.target && e.target.type === 'radio') {
+            var li = e.target.closest ? e.target.closest('li[data-sc]') : null;
+            if (li) li.classList.remove('is-missing');
+            if (!res.hidden) { res.hidden = true; msg.textContent = '답을 바꾸셨습니다. ‘다음 할 일 보기’를 다시 눌러 주세요.'; }
+        }
     });
     // '다시 체크'·'새로 체크하기'는 화면의 답만 지운다(이전 결과는 목록의 '삭제'로 지운다)
     form.addEventListener('reset', function () {
+        clearMissing();
         res.hidden = true; msg.textContent = ''; last = null;
         markViewing();
     });
     // 상담 신청: 체크 결과를 '상담 요청 내용'에 채운다(수출 가이드와 같은 egHandoff 방식, script.js가 읽자마자 지운다)
-    $('rmScConsult').addEventListener('click', function () {
-        if (!last) return;
-        try {
-            sessionStorage.setItem('egHandoff', summary(last));
-            sessionStorage.setItem('egHandoffSrc', 'roadmap_check');
-        } catch (e) {}
-    });
+    $('rmScConsult').addEventListener('click', function () { handoff(); });
+    if (itemsBox) {
+        itemsBox.addEventListener('click', function (e) {
+            var a = e.target.closest ? e.target.closest('a[data-sc-consult]') : null;
+            if (!a) return;
+            handoff(Number(a.getAttribute('data-sc-consult')) || 0);
+        });
+    }
 
     /* ---------- 이전 결과 목록 ---------- */
     function okEntry(o) { return !!(o && o.ans && typeof o.ans === 'object' && Array.isArray(o.no)); }
