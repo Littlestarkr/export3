@@ -1449,7 +1449,7 @@ textarea:focus-visible,
 .hero .hero-bridge p { margin: 0; word-break: keep-all; }
 .hero .hero-bridge .hero-bridge-title { font-size: 1.2rem; font-weight: 700; color: var(--mint-accent); margin-bottom: 10px; letter-spacing: -0.01em; }
 .hero .hero-bridge .hero-bridge-desc { font-size: 1.06rem; line-height: 1.72; color: #e0efed; }
-.hero .hero-bridge strong { color: var(--gold-bright); } /* 2026-12-03 작가님: 밝은 크림 골드 강조 */
+.hero .hero-bridge strong { color: inherit; } /* 2026-12-12 작가님: 주변 본문과 같은 색 유지 */
 .hero .hero-bridge .hero-bridge-motto { margin-top: 10px; } /* 2026-12-11 작가님: '모두의 수출' 한 줄 */
 
 /* 소개(Expertise): 강점 카드 3개를 낮은 카드로 */
