@@ -27,8 +27,8 @@
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="styles.css?v=70">
-    <link rel="stylesheet" href="css/site-search.css?v=6">
+    <link rel="stylesheet" href="styles.css?v=71">
+    <link rel="stylesheet" href="css/site-search.css?v=7">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -275,9 +275,10 @@
                     <li><a href="#about">소개</a></li>
                     <li><a href="support-calendar.html">수출캘린더</a></li>
                     <li><a href="#contact" class="btn-nav">상담 신청</a></li>
-                    <li><a href="showcase.html">고객사·협력사</a></li>
+                    <li><a href="showcase.html">고객·협력사</a></li>
                     <li><a href="guestbook.html">응원·질문</a></li>
                     <li><a href="notices.html">핫이슈</a></li>
+                    <li class="nav-search-item"><button type="button" class="nav-search-btn" id="navSearchBtn" aria-label="사이트 검색 열기" aria-haspopup="dialog" aria-expanded="false" aria-controls="siteSearchModal"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button></li>
                 </ul>
             </nav>
         </div>
@@ -294,25 +295,6 @@
             </div>
             <!-- 홈 입구 정리(2026-12-11): 첫 입구는 수출 가이드, 셀프체크·90일 계획은 가이드와 이어지는 단계로 안내 -->
             <p class="hero-next animate-up delay-2">가이드 결과로 <a href="export-plan.html">90일 실행계획</a>을 만들 수 있습니다. 준비 상태부터 짚으려면 <a href="export-roadmap.html#self-check">수출역량 셀프체크</a>(선택, 가이드 추천에 반영)를 먼저 하세요.</p>
-            <!-- 사이트 검색: 색인은 data/site-search.json, 동작은 js/site-search.js (자바스크립트가 켜질 때만 보인다) -->
-            <form class="site-search animate-up delay-2" id="siteSearch" role="search" aria-label="사이트 검색" hidden>
-                <div class="ss-bar">
-                    <i class="fa-solid fa-magnifying-glass ss-icon" aria-hidden="true"></i>
-                    <label class="ss-label" for="siteSearchInput">사이트 검색</label>
-                    <input type="search" id="siteSearchInput" class="ss-input" placeholder="찾는 내용을 입력하세요" autocomplete="off" enterkeyhint="search" maxlength="60" aria-describedby="siteSearchStatus" aria-controls="siteSearchResults">
-                    <button type="submit" class="ss-submit">검색</button>
-                </div>
-                <div class="ss-terms" aria-label="예시 검색어">
-                    <button type="button" data-ss-term="수출바우처">수출바우처</button>
-                    <button type="button" data-ss-term="환변동보험">환변동보험</button>
-                    <button type="button" data-ss-term="HS코드">HS코드</button>
-                    <button type="button" data-ss-term="무역금융">무역금융</button>
-                    <button type="button" data-ss-term="계약서 작성">계약서 작성</button>
-                </div>
-                <p class="ss-note">검색어는 검색을 더 낫게 만들려고 이름 없이 저장합니다. 이름·연락처는 적지 마세요. <a href="privacy.html">개인정보 처리방침</a></p>
-                <p class="ss-status" id="siteSearchStatus" role="status" aria-live="polite"></p>
-                <div class="ss-results" id="siteSearchResults" hidden></div>
-            </form>
             <!-- 리틀스타 역할 소개(2026-12-03 홈 길이 줄이기: 히어로 아래 별도 띠였던 것을 히어로 안으로 합침) -->
             <div class="hero-bridge animate-up delay-2">
                 <p class="hero-bridge-title">정보와 초보수출기업을 잇는 다리</p>
@@ -1157,7 +1139,7 @@
     </div>
 
     <script src="script.js?v=22"></script>
-    <script src="js/site-search.js?v=25"></script>
+    <script src="js/site-search.js?v=26"></script>
     <script>
         function togglePrivacy() {
             var x = document.getElementById("privacy-detail");

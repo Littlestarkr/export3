@@ -1,4 +1,4 @@
-/* 홈 사이트 검색 (2026-11-30)
+/* 사이트 통합 검색 (2026-11-30 · 2026-12-12 상단 메뉴 돋보기 모달 전환)
  * 서버·API 없이 data/site-search.json(제목·키워드 색인)을 브라우저에서 검색해 결과 목록을 보여 준다.
  * 새 페이지·섹션은 JSON의 items 배열에 블록만 더하면 된다(이 파일은 고치지 않는다).
  * 화면은 textContent로만 그리고, 링크는 사이트 안 상대 주소나 https만 허용한다.
@@ -9,19 +9,192 @@
 (function () {
     'use strict';
 
-    var DATA_URL = 'data/site-search.json?v=40';
+    // 404.html처럼 루트 절대 경로('/js/site-search.js')로 불린 경우 데이터·링크도 루트 기준으로 맞춘다
+    var curScript = document.currentScript;
+    var BASE = (curScript && /^\/(?!\/)/.test(curScript.getAttribute('src') || '')) ? '/' : '';
+    var IS_HOME = /(?:^|\/)(?:index\.html)?$/.test(location.pathname);
+
+    var DATA_URL = BASE + 'data/site-search.json?v=40';
     var SHOW_FIRST = 8;      // 처음 보여 줄 결과 수
     var MIN_LEN = 2;         // 검색을 시작할 최소 글자 수(띄어쓰기 제외)
     // 검색어 익명 집계 주소(export-guide.js의 GUIDE_URL과 같은 웹 앱). 비우면 집계하지 않는다.
     var LOG_URL = 'https://script.google.com/macros/s/AKfycbw4X0zifJC896j7imvZxbblBC1wA-M0m3ZjB_G2I7MRQQ3yRS-TQdRFTzfnXnhKCtuxAA/exec';
     var LOG_WAIT = 2000;     // 입력을 멈추고 이만큼 지나면 한 건으로 본다
+    var SAMPLE_TERMS = ['수출바우처', '환변동보험', 'HS코드', '무역금융', '계약서 작성'];
 
+    var trigger = document.getElementById('navSearchBtn');
     var form = document.getElementById('siteSearch');
+    var modal = document.getElementById('siteSearchModal');
+    var closeBtn = null;
+
+    if (!trigger && !form) return;
+
+    function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+    }
+
+    // 상단 메뉴 돋보기 버튼이 있으면 모달 DOM을 한 번만 만들어 붙인다(24개 페이지 공통)
+    if (trigger && !modal) {
+        modal = el('div', 'ss-modal');
+        modal.id = 'siteSearchModal';
+        modal.hidden = true;
+        modal.setAttribute('aria-hidden', 'true');
+
+        var dialog = el('div', 'ss-dialog');
+        dialog.setAttribute('role', 'dialog');
+        dialog.setAttribute('aria-modal', 'true');
+        dialog.setAttribute('aria-labelledby', 'siteSearchTitle');
+
+        var head = el('div', 'ss-head');
+        var heading = el('h2', 'ss-heading');
+        heading.id = 'siteSearchTitle';
+        var hIcon = el('i', 'fa-solid fa-magnifying-glass');
+        hIcon.setAttribute('aria-hidden', 'true');
+        heading.appendChild(hIcon);
+        heading.appendChild(document.createTextNode('리틀스타 통합 검색'));
+
+        closeBtn = el('button', 'ss-close');
+        closeBtn.type = 'button';
+        closeBtn.setAttribute('aria-label', '검색 창 닫기');
+        closeBtn.textContent = '×';
+        head.appendChild(heading);
+        head.appendChild(closeBtn);
+        dialog.appendChild(head);
+
+        form = el('form', 'site-search');
+        form.id = 'siteSearch';
+        form.setAttribute('role', 'search');
+        form.setAttribute('aria-label', '사이트 검색');
+
+        var bar = el('div', 'ss-bar');
+        var bIcon = el('i', 'fa-solid fa-magnifying-glass ss-icon');
+        bIcon.setAttribute('aria-hidden', 'true');
+        var lbl = el('label', 'ss-label', '사이트 검색');
+        lbl.setAttribute('for', 'siteSearchInput');
+        var inp = el('input', 'ss-input');
+        inp.type = 'search';
+        inp.id = 'siteSearchInput';
+        inp.placeholder = '찾는 내용을 입력하세요';
+        inp.autocomplete = 'off';
+        inp.setAttribute('enterkeyhint', 'search');
+        inp.maxLength = 60;
+        inp.setAttribute('aria-describedby', 'siteSearchStatus');
+        inp.setAttribute('aria-controls', 'siteSearchResults');
+        var sub = el('button', 'ss-submit', '검색');
+        sub.type = 'submit';
+        bar.appendChild(bIcon);
+        bar.appendChild(lbl);
+        bar.appendChild(inp);
+        bar.appendChild(sub);
+        form.appendChild(bar);
+
+        var terms = el('div', 'ss-terms');
+        terms.setAttribute('aria-label', '추천 검색어');
+        terms.appendChild(el('span', 'ss-terms-label', '추천'));
+        SAMPLE_TERMS.forEach(function (term) {
+            var tb = el('button', null, term);
+            tb.type = 'button';
+            tb.setAttribute('data-ss-term', term);
+            terms.appendChild(tb);
+        });
+        form.appendChild(terms);
+
+        var note = el('p', 'ss-note');
+        note.appendChild(document.createTextNode('검색어는 검색을 더 낫게 만들려고 이름 없이 저장합니다. 이름·연락처는 적지 마세요. '));
+        var priv = el('a', null, '개인정보 처리방침');
+        priv.href = BASE + 'privacy.html';
+        note.appendChild(priv);
+        form.appendChild(note);
+
+        var st = el('p', 'ss-status');
+        st.id = 'siteSearchStatus';
+        st.setAttribute('role', 'status');
+        st.setAttribute('aria-live', 'polite');
+        form.appendChild(st);
+
+        var res = el('div', 'ss-results');
+        res.id = 'siteSearchResults';
+        res.hidden = true;
+        form.appendChild(res);
+
+        dialog.appendChild(form);
+        modal.appendChild(dialog);
+        document.body.appendChild(modal);
+    }
+
     if (!form) return;
     var input = document.getElementById('siteSearchInput');
     var box = document.getElementById('siteSearchResults');
     var status = document.getElementById('siteSearchStatus');
     form.hidden = false;
+
+    var prevOverflow = '';
+    function isModalOpen() {
+        return !!(modal && !modal.hidden);
+    }
+    function openModal() {
+        if (!modal) return;
+        prevOverflow = document.body.style.overflow;
+        modal.hidden = false;
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        if (trigger) trigger.setAttribute('aria-expanded', 'true');
+        load().catch(function () {});
+        setTimeout(function () {
+            if (input) {
+                input.focus();
+                input.select();
+            }
+        }, 0);
+    }
+    function closeModal(restoreFocus) {
+        if (!modal || modal.hidden) return;
+        flush('');
+        modal.hidden = true;
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = prevOverflow;
+        if (trigger) {
+            trigger.setAttribute('aria-expanded', 'false');
+            if (restoreFocus !== false) trigger.focus({ preventScroll: true });
+        }
+    }
+
+    if (trigger && modal) {
+        trigger.addEventListener('click', function () {
+            if (isModalOpen()) closeModal(true);
+            else openModal();
+        });
+        if (closeBtn) {
+            closeBtn.addEventListener('click', function () { closeModal(true); });
+        }
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) closeModal(true);
+        });
+        document.addEventListener('keydown', function (e) {
+            if (!isModalOpen()) return;
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                closeModal(true);
+                return;
+            }
+            if (e.key !== 'Tab') return;
+            var focusables = Array.prototype.slice.call(
+                modal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')
+            ).filter(function (node) { return node.offsetParent !== null; });
+            if (!focusables.length) return;
+            var first = focusables[0], last = focusables[focusables.length - 1];
+            if (e.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+                e.preventDefault();
+                first.focus();
+            }
+        });
+    }
 
     // 문장으로 물을 때 결과를 흐리는 낱말
     var STOP = ['어떻게', '어디서', '어디에', '어디', '방법', '알려', '알려주세요', '주세요', '하고', '싶어요', '싶다', '싶은데',
@@ -222,16 +395,11 @@
             .map(function (r) { return r.it.raw; });
     }
 
-    function el(tag, cls, text) {
-        var e = document.createElement(tag);
-        if (cls) e.className = cls;
-        if (text != null) e.textContent = text;
-        return e;
-    }
-
     function hrefOf(u) {
-        // 홈 안 항목은 '#…'로 바꿔 페이지를 다시 불러오지 않는다
-        return /^index\.html#/.test(u) ? u.slice('index.html'.length) : u;
+        if (/^https:/i.test(u)) return u;
+        // 홈에서는 'index.html#…'를 '#…'로 바꿔 페이지를 다시 불러오지 않는다
+        if (IS_HOME && /^index\.html#/.test(u)) return u.slice('index.html'.length);
+        return BASE + u;
     }
 
     function renderItem(r) {
@@ -302,9 +470,9 @@
             empty.appendChild(el('p', null, '낱말을 줄이거나 다른 말(예: 무보 → 무역보험, PI → 견적송장)로 찾아보세요. 우리 회사에 맞는 곳을 바로 찾으려면 아래를 이용해 주세요.'));
             var links = el('p', 'ss-empty-links');
             var g = el('a', 'ss-empty-link', '3분 맞춤 수출 가이드');
-            g.href = 'export-guide.html';
+            g.href = BASE + 'export-guide.html';
             var c = el('a', 'ss-empty-link', '1:1 상담 신청');
-            c.href = '#contact';
+            c.href = IS_HOME ? '#contact' : BASE + 'index.html#contact';
             links.appendChild(g);
             links.appendChild(c);
             empty.appendChild(links);
@@ -378,7 +546,7 @@
         }).catch(function () {
             clearBox();
             box.hidden = false;
-            status.textContent = '검색 목록을 불러오지 못했습니다. 잠시 뒤 다시 시도하거나 아래 서비스 메뉴를 이용해 주세요.';
+            status.textContent = '검색 목록을 불러오지 못했습니다. 잠시 뒤 다시 시도하거나 상단 서비스 메뉴를 이용해 주세요.';
         });
     }
 
@@ -400,26 +568,23 @@
             input.value = b.getAttribute('data-ss-term');
             fromChip = true;
             run(true);
+            input.focus();
         });
     });
 
-    // Esc: 지우기 / ↓: 첫 결과로, 결과 안에서 ↑↓ 이동
+    // ↓: 첫 결과로, 결과 안에서 ↑↓ 이동
     input.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-            input.value = '';
-            run(true);
-        } else if (e.key === 'ArrowDown') {
+        if (e.key === 'ArrowDown') {
             var first = box.querySelector('a');
             if (first) { e.preventDefault(); first.focus(); }
         }
     });
     box.addEventListener('keydown', function (e) {
-        if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'Escape') return;
+        if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
         var links = Array.prototype.slice.call(box.querySelectorAll('a'));
         var i = links.indexOf(document.activeElement);
         if (i === -1) return;
         e.preventDefault();
-        if (e.key === 'Escape') { input.focus(); return; }
         if (e.key === 'ArrowDown' && links[i + 1]) links[i + 1].focus();
         if (e.key === 'ArrowUp') (links[i - 1] || input).focus();
     });
@@ -435,13 +600,14 @@
     // 화면을 떠날 때 남은 검색을 보낸다
     window.addEventListener('pagehide', function () { flush(''); });
 
-    // 홈 안 항목(#contact 등)은 고정 헤더 높이만큼 띄워 부드럽게 이동
+    // 같은 페이지 안 항목(#contact 등)은 모달을 닫고 고정 헤더 높이만큼 띄워 부드럽게 이동
     box.addEventListener('click', function (e) {
         var a = e.target.closest && e.target.closest('a[href^="#"]');
         if (!a) return;
         var target = document.querySelector(a.getAttribute('href'));
         if (!target) return;
         e.preventDefault();
+        closeModal(false);
         var offset = window.matchMedia('(max-width: 768px)').matches ? 0 : 80;
         var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         // #contact는 script.js가 같은 클릭에서 양식을 펼친다

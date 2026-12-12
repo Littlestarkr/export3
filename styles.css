@@ -128,7 +128,7 @@ header .container {
 nav ul {
     display: flex;
     align-items: center;
-    gap: 30px;
+    gap: 24px;
 }
 
 nav a {
@@ -160,6 +160,35 @@ nav a:hover {
     background-color: var(--primary-color, #102d3e);
     border-color: var(--primary-color, #102d3e);
     color: var(--gold-bright, #f7d78c) !important;
+}
+
+/* 상단 메뉴 끝 통합 검색 돋보기 버튼 (2026-12-12) */
+.nav-search-item {
+    display: inline-flex;
+    align-items: center;
+}
+
+.nav-search-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1.5px solid #cfe0d9;
+    border-radius: 50%;
+    background-color: var(--accent-color, #f5f8f7);
+    color: var(--teal-accent, #17665e);
+    font-size: 0.96rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.nav-search-btn:hover {
+    background-color: var(--teal-accent, #17665e);
+    border-color: var(--teal-accent, #17665e);
+    color: #fff;
 }
 
 /* Hero Section */
@@ -1519,13 +1548,15 @@ textarea:focus-visible,
     .hero-next { font-size: 0.86rem; padding: 0 6px; }
 }
 
-/* GNB '상담 신청' 버튼 반응형 여백 및 상담 섹션 3종 버튼 역할 분리 (2026-12-12) */
+/* GNB '상담 신청'·검색 버튼 반응형 여백 및 상담 섹션 3종 버튼 역할 분리 (2026-12-12) */
 @media (min-width: 769px) and (max-width: 960px) {
     nav ul { gap: 10px; }
     .btn-nav { padding: 6px 12px; font-size: 0.88rem; }
+    .nav-search-btn { width: 32px; height: 32px; font-size: 0.9rem; }
 }
 @media (max-width: 768px) {
     .btn-nav { padding: 5px 12px; font-size: 0.88rem; }
+    .nav-search-btn { width: 32px; height: 32px; font-size: 0.88rem; }
 }
 
 #contact .contact-info {
