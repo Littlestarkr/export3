@@ -27,7 +27,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="styles.css?v=69">
+    <link rel="stylesheet" href="styles.css?v=70">
     <link rel="stylesheet" href="css/site-search.css?v=6">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -560,7 +560,7 @@
     <style>
       .ls-faq-section {
         max-width: 960px;
-        margin: 72px auto;
+        margin: 80px auto;
         padding: 0 20px;
       }
       @media (max-width: 768px) {
@@ -569,30 +569,44 @@
         }
       }
       .ls-faq-header {
-        margin-bottom: 26px;
-        border-left: 4px solid #17665e;
-        padding-left: 16px;
+        text-align: center;
+        margin-bottom: 40px;
       }
       .ls-faq-eyebrow {
-        font-size: 0.78rem;
+        font-size: 0.9rem;
         font-weight: 700;
-        letter-spacing: 0.08em;
-        color: #17665e;
+        letter-spacing: 2px;
+        color: var(--teal-accent, #17665e);
         text-transform: uppercase;
-        margin: 0 0 6px;
+        margin: 0 0 10px;
       }
       .ls-faq-title {
-        font-size: 1.45rem;
-        font-weight: 800;
-        color: #102d3e;
-        margin: 0 0 8px;
+        font-family: var(--font-heading);
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: var(--primary-color, #102d3e);
+        margin: 0;
         line-height: 1.35;
+        word-break: keep-all;
       }
       .ls-faq-sub {
-        font-size: 0.95rem;
+        font-size: 0.98rem;
         color: #50646c;
-        margin: 0;
-        line-height: 1.55;
+        margin: 16px auto 0;
+        max-width: 680px;
+        line-height: 1.7;
+        word-break: keep-all;
+      }
+      @media (max-width: 768px) {
+        .ls-faq-header {
+          margin-bottom: 28px;
+        }
+        .ls-faq-title {
+          font-size: 1.65rem;
+        }
+        .ls-faq-sub {
+          font-size: 0.92rem;
+        }
       }
       .ls-faq-list {
         display: flex;
@@ -683,17 +697,19 @@
       }
       .ls-faq-btn-primary {
         display: inline-block;
-        background: #17665e;
-        color: #ffffff !important;
+        background: var(--gold-bright, #f7d78c);
+        color: var(--primary-color, #102d3e) !important;
         text-decoration: none;
-        font-size: 0.92rem;
+        font-size: 0.95rem;
         font-weight: 700;
-        padding: 11px 20px;
+        padding: 12px 22px;
         border-radius: 8px;
         white-space: nowrap;
+        transition: background-color 0.2s ease, transform 0.2s ease;
       }
       .ls-faq-btn-primary:hover {
-        background: #b0881f;
+        background: #ebc568;
+        color: var(--primary-color, #102d3e) !important;
       }
     </style>
 
@@ -701,6 +717,7 @@
       <div class="ls-faq-header">
         <p class="ls-faq-eyebrow">EXPORT CONSULTING FAQ</p>
         <h2 id="ls-faq-heading" class="ls-faq-title">초보수출기업 · 중소기업 수출컨설팅 자주 묻는 질문</h2>
+        <div class="divider"></div>
         <p class="ls-faq-sub">초보수출기업 지원 컨설팅 포털 리틀스타(오주현 경영지도사 · Happy Oh Consulting)가 내수·초보수출기업 대표님들께 가장 많이 받는 수출컨설팅 핵심 질문을 정리했습니다.</p>
       </div>
 
@@ -745,7 +762,7 @@
         <div class="container">
             <div class="section-header">
                 <span class="section-subtitle">Get In Touch</span>
-                <h3>Contact Info</h3>
+                <h3>상담 및 문의 안내</h3>
                 <div class="divider"></div>
             </div>
 
@@ -757,25 +774,14 @@
                     </p>
                     <ul class="contact-guide">
                         <li><strong>해 드리는 일</strong><span>수출 단계 진단, 바이어 발굴, 정책자금·수출금융, 무역보험 활용 안내</span></li>
-                        <li><strong>비용</strong><span>당분간 상담 신청 시 무료 상담</span></li>
+                        <li><strong>비용</strong><span>상담 신청 시 무료 상담</span></li>
                         <li><strong>회신</strong><span>상담 신청 후 영업일 기준 2일 이내 회신드립니다</span></li>
                     </ul>
-
-                    <div class="contact-btns">
-                        <a href="https://open.kakao.com/o/sYyKojDh" target="_blank" rel="noopener noreferrer" class="btn-kakao">
-                            <img src="kakao-talk.svg"
-                                alt="카카오톡">
-                            1:1 수출상담 (클릭)
-                        </a>
-                        <a href="mailto:happyojh@gmail.com" class="btn-email">
-                            <i class="fas fa-envelope"></i>
-                            happyojh@gmail.com
-                        </a>
-                    </div>
                 </div>
 
                 <div class="contact-toggle-wrap">
-                    <button type="button" class="btn btn-primary contact-toggle" id="contactToggle" aria-expanded="false" aria-controls="contactFormWrap">상담 신청하기</button>
+                    <button type="button" class="btn btn-primary contact-toggle" id="contactToggle" aria-expanded="false" aria-controls="contactFormWrap">무료 상담 신청서 작성하기</button>
+                    <p class="contact-primary-note">기업 현황을 남겨 주시면 맞춤 검토 후 회신드립니다</p>
                 </div>
 
                 <div class="contact-form-wrapper form-gap is-collapsed" id="contactFormWrap">
@@ -829,6 +835,20 @@
                         <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
                         <button type="button" class="btn contact-close" id="contactClose" aria-controls="contactFormWrap">닫기</button>
                     </form>
+                </div>
+
+                <div class="contact-sub-channels" aria-label="다른 문의 방법">
+                    <p class="contact-sub-label">간편 문의나 자료 첨부가 필요하시면 아래 채널을 이용해 주세요</p>
+                    <div class="contact-btns">
+                        <a href="https://open.kakao.com/o/sYyKojDh" target="_blank" rel="noopener noreferrer" class="btn-kakao">
+                            <img src="kakao-talk.svg" alt="카카오톡">
+                            <span><strong>카카오톡 간편 문의</strong><small>1:1 오픈채팅</small></span>
+                        </a>
+                        <a href="mailto:happyojh@gmail.com" class="btn-email">
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                            <span><strong>이메일 · 자료 첨부</strong><small>happyojh@gmail.com</small></span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1136,7 +1156,7 @@
         </div>
     </div>
 
-    <script src="script.js?v=21"></script>
+    <script src="script.js?v=22"></script>
     <script src="js/site-search.js?v=25"></script>
     <script>
         function togglePrivacy() {

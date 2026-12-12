@@ -24,9 +24,9 @@
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="styles.css?v=69">
+    <link rel="stylesheet" href="styles.css?v=70">
     <link rel="stylesheet" href="policy-finance.css?v=41">
-    <link rel="stylesheet" href="export-guide.css?v=45">
+    <link rel="stylesheet" href="export-guide.css?v=46">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -182,7 +182,7 @@
                 <!-- 시작 화면 -->
                 <div class="eg-view" id="egStart">
                     <h3 class="eg-h">수출 가이드</h3>
-                    <p class="eg-lead">회사 현황 <span data-eg-count>8</span>가지만 알려 주시면 됩니다. 3분이면 끝납니다.</p>
+                    <p class="eg-lead"><strong>4단계 · 총 <span data-eg-count>8</span>문항</strong>만 고르면 됩니다. 3분이면 끝납니다.</p>
                     <ol class="eg-steps-preview">
                         <li>최근 1년(또는 전년도) 수출 및 매출실적·진행 중인 거래</li>
                         <li>회사 규모·우대 조건·품목</li>
@@ -193,12 +193,16 @@
                         <label class="eg-check"><input type="checkbox" id="egConsent"> <span>고른 답을 이름·연락처 없이 통계용으로 저장하는 데 동의합니다(선택). 저장하면 이 기기에서만 이전 결과를 다시 볼 수 있습니다. <a href="privacy.html">개인정보 처리방침</a></span></label>
                     </div>
                     <input type="text" id="egHp" class="hp-field" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-                    <p class="eg-note eg-start-roadmap"><i class="fa-solid fa-route" aria-hidden="true"></i> 수출 전 과정을 순서대로 먼저 보고 싶다면 <a href="export-roadmap.html">수출 6단계 로드맵</a></p>
                     <p class="eg-note eg-start-sc eg-plan-want" id="egPlanWant" hidden><i class="fa-solid fa-list-check" aria-hidden="true"></i> 90일 수출 실행계획을 만들러 오셨습니다. 수출 가이드를 마치면 결과 화면의 <strong>‘이 결과로 90일 실행계획 만들기’</strong>로 계획 화면에 돌아가 이어서 만듭니다.</p>
-                    <p class="eg-note eg-start-sc" id="egScInvite"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> 시작하기 전에 내 회사의 준비 상태부터 가볍게 짚어보고 싶다면? <a href="export-roadmap.html#self-check" data-eg-link="roadmap-selfcheck">수출역량 셀프체크 먼저 해보기</a></p>
                     <p class="eg-note eg-start-sc" id="egScNote" hidden><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> <span id="egScNoteText"></span> <a href="export-roadmap.html#self-check">다시 체크</a> · <button type="button" class="eg-link-btn" id="egScClear">반영하지 않기</button></p>
-                    <button type="button" class="btn btn-primary eg-begin" id="egBegin">시작하기 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
-                    <p class="eg-note eg-start-domestic"><i class="fa-solid fa-building" aria-hidden="true"></i> 아직 수출 계획이 없는 내수기업이라면 <a href="policy-finance.html">정책자금·금융</a> · <a href="government-support.html">정부지원사업</a> · <a href="biz-cert.html">기업인증</a> 바로 보기</p>
+                    <div class="eg-begin-wrap">
+                        <button type="button" class="btn btn-primary eg-begin" id="egBegin">시작하기 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                    </div>
+                    <div class="eg-start-links">
+                        <p class="eg-note eg-start-roadmap"><i class="fa-solid fa-route" aria-hidden="true"></i> 수출 전 과정을 순서대로 먼저 보고 싶다면 <a href="export-roadmap.html">수출 6단계 로드맵</a></p>
+                        <p class="eg-note eg-start-sc" id="egScInvite"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> 시작하기 전에 내 회사의 준비 상태부터 가볍게 짚어보고 싶다면? <a href="export-roadmap.html#self-check" data-eg-link="roadmap-selfcheck">수출역량 셀프체크 먼저 해보기</a></p>
+                        <p class="eg-note eg-start-domestic"><i class="fa-solid fa-building" aria-hidden="true"></i> 아직 수출 계획이 없는 내수기업이라면 <a href="policy-finance.html">정책자금·금융</a> · <a href="government-support.html">정부지원사업</a> · <a href="biz-cert.html">기업인증</a> 바로 보기</p>
+                    </div>
                     <div class="eg-history" id="egHistory" hidden>
                         <h4>이 기기에 저장한 이전 결과</h4>
                         <ul id="egHistoryList"></ul>

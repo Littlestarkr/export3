@@ -3,21 +3,41 @@
    기본 변수·헤더·푸터는 styles.css, 히어로·하단 상담(.pf-cta)은 policy-finance.css 를 공유한다.
    ========================================= */
 
+/* 수출 가이드 상단 여백 축소: 첫 화면에서 '시작하기' 버튼까지 바로 보이도록 (2026-12-12) */
+.pf-hero {
+    padding: 96px 0 30px;
+}
+.pf-hero .section-subtitle {
+    margin-bottom: 6px;
+    font-size: 0.84rem;
+}
+.pf-hero h2 {
+    font-size: 2.25rem;
+    margin: 2px 0 10px;
+}
+.pf-hero p {
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 780px;
+    margin: 0 auto;
+}
+
 .eg-warn {
-    margin: 28px auto 0;
+    margin: 14px auto 0;
     max-width: 860px;
     background: #fff8e6;
-    border: 2px solid #d4a853;
-    border-left-width: 6px;
+    border: 1.5px solid #d4a853;
+    border-left-width: 5px;
     border-radius: 10px;
-    padding: 14px 18px;
-    line-height: 1.7;
+    padding: 10px 15px;
+    font-size: 0.9rem;
+    line-height: 1.55;
     color: #3d3320;
 }
 .eg-warn i { color: #8a6a1f; margin-right: 4px; }
 .eg-warn strong { color: var(--primary-color); }
 
-.eg-section { padding: 36px 0 70px; }
+.eg-section { padding: 16px 0 64px; }
 
 .eg-app {
     max-width: 860px;
@@ -27,7 +47,7 @@
     border-top: 5px solid var(--secondary-color);
     border-radius: 14px;
     box-shadow: 0 10px 30px rgba(16, 45, 62, 0.08);
-    padding: 34px 38px;
+    padding: 24px 32px 28px;
     overflow-anchor: none;
 }
 .eg-app .btn-outline {
@@ -42,62 +62,73 @@
 
 .eg-h, .eg-q-title {
     color: var(--primary-color);
-    font-size: 1.45rem;
-    line-height: 1.45;
-    margin-bottom: 10px;
+    font-size: 1.38rem;
+    line-height: 1.4;
+    margin-bottom: 6px;
 }
 .eg-h:focus, .eg-q-title:focus { outline: none; }
-.eg-lead { color: #444; line-height: 1.7; margin-bottom: 14px; }
+.eg-lead { color: #444; line-height: 1.6; margin-bottom: 12px; font-size: 0.96rem; }
+.eg-lead strong { color: var(--primary-color); }
 
 .eg-steps-preview {
     counter-reset: egs;
     list-style: none;
     padding: 0;
-    margin: 0 0 20px;
+    margin: 0 0 14px;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 9px;
 }
 .eg-steps-preview li {
     counter-increment: egs;
     background: var(--accent-color);
+    border: 1px solid #e1ece8;
     border-radius: 8px;
-    padding: 10px 12px 10px 44px;
-    position: relative;
-    color: #333;
-    line-height: 1.5;
-}
-.eg-steps-preview li::before {
-    content: counter(egs);
-    position: absolute;
-    left: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: var(--primary-color);
-    color: var(--secondary-color);
-    font-weight: 700;
-    font-size: 0.8rem;
+    padding: 9px 12px;
     display: flex;
     align-items: center;
-    justify-content: center;
+    gap: 10px;
+    color: #333;
+    font-size: 0.93rem;
+    line-height: 1.45;
+}
+.eg-steps-preview li::before {
+    content: "STEP " counter(egs);
+    flex: none;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--primary-color);
+    color: var(--gold-bright, #f7d78c);
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+    line-height: 1.5;
+    white-space: nowrap;
 }
 
 .eg-consent {
     background: #f5f8f7;
     border: 1px solid #dfe4ee;
     border-radius: 8px;
-    padding: 12px 14px;
-    margin-bottom: 18px;
+    padding: 10px 13px;
+    margin-bottom: 14px;
 }
-.eg-check { display: flex; gap: 10px; align-items: flex-start; line-height: 1.6; font-size: 0.93rem; color: #333; cursor: pointer; }
-.eg-check input { margin-top: 5px; width: 18px; height: 18px; flex: none; accent-color: var(--primary-color); }
+.eg-check { display: flex; gap: 10px; align-items: flex-start; line-height: 1.55; font-size: 0.9rem; color: #333; cursor: pointer; }
+.eg-check input { margin-top: 4px; width: 17px; height: 17px; flex: none; accent-color: var(--primary-color); }
 .eg-check a { color: var(--primary-color); text-decoration: underline; }
 
-.eg-begin { font-size: 1.05rem; padding: 14px 34px; }
+.eg-begin-wrap { margin: 4px 0 0; }
+.eg-begin { font-size: 1.05rem; padding: 13px 36px; box-shadow: 0 4px 12px rgba(16, 45, 62, 0.12); }
 .eg-begin i { margin-left: 6px; }
+.eg-start-links {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed #dce7e3;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.eg-start-links .eg-note { margin: 0; }
 
 .eg-history { margin-top: 26px; padding-top: 18px; border-top: 1px dashed #d8d2c2; }
 .eg-history h4 { color: var(--primary-color); font-size: 1rem; margin-bottom: 10px; }
@@ -433,8 +464,12 @@
 .eg-copy-ta { position: fixed; left: -9999px; top: 0; }
 
 @media (max-width: 768px) {
-    .eg-section { padding: 24px 0 50px; }
-    .eg-app { padding: 22px 16px; border-radius: 12px; }
+    .pf-hero { padding: 32px 0 26px; }
+    .pf-hero h2 { font-size: 1.55rem; }
+    .pf-hero p { font-size: 0.92rem; }
+    .eg-warn { margin-top: 12px; padding: 10px 12px; font-size: 0.85rem; }
+    .eg-section { padding: 14px 0 48px; }
+    .eg-app { padding: 20px 16px; border-radius: 12px; }
     .eg-h, .eg-q-title { font-size: 1.2rem; }
     .eg-steps-preview, .eg-opts { grid-template-columns: minmax(0, 1fr); }
     .eg-opts-grouped .eg-opts, .eg-opts.eg-opts-grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
