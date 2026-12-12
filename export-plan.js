@@ -136,10 +136,13 @@
         // 3) 협상·샘플 진행(s0d) 및 외상·추심 결제 정합성
         var unpaid = exportForms.length > 0 && pays.some(function (p) { return p === 'collection' || p === 'deferred' || p === 'other' || p === 'unknown'; });
         var hasCreditPay = exportForms.length > 0 && pays.some(function (p) { return p === 'collection' || p === 'deferred'; });
+        var isNego = a.q1 === 's0' && a.q1b === 'nego';
         if (key === 's0d') {
             if (hasB2b || !hasB2c) add('verify', 0, '협상·샘플 단계 바이어 사전 검증', false, true);
+            if (isNego && (hasB2b || !hasB2c)) add('sample', 0, '협상·샘플 진행 중', false, true);
+            if (isNego) add('nego', 1, '협상·샘플 진행 중');
             add('insure', 0, unpaid ? '외상거래·선적 전 보험 확인' : '계약·선적 전 보험 확인', false, true);
-            add('pay', 0, '협상·결제조건 사전 확정', false, true);
+            add('pay', 1, '협상·결제조건 사전 확정');
             if (hasCreditPay) add('fx', 1, '외상거래 환리스크 대비');
         } else if (unpaid) {
             add('insure', stageWin[5] != null ? Math.min(stageWin[5], 1) : 1, '결제 방식: 선수금·신용장 외 결제', false, true);
@@ -191,11 +194,14 @@
         var defer2 = (X.deferTo2 || []).slice();
         if (key === 's0d') {
             defer1.push('intro', 'pay');   // s0d 초반 30일이 과밀하면 소개서 보완·세부 결제조건은 31~60일 계약 단계로 이동 가능
+            defer2.push('target');         // 진행 중인 협상·주문이 있을 때 추가 바이어 발굴은 61~90일 확장 구간으로 분산 가능
         }
         if (hasB2b && hasB2c) {
-            defer2.push('mall', 'platform');   // B2B·B2C 병행 시 2차 채널 입점 실행은 61~90일로 분산 가능
+            // B2B·B2C 병행 시 플랫폼 선정(platform)은 31~60일에 두고, 2차 채널 입점 실행(mall)만 61~90일로 분산
+            defer2.push('mall');
         }
         var s0dLock = key === 's0d' ? ['hs', 'cert', 'price', 'verify', 'insure'] : [];
+        if (isNego) s0dLock.push('sample');
 
         // 61~90일(w=2)이 3개 미만이면 실제 2~3개월 차에 챙길 사후·후속 항목 보강
         if (hasExport) {
@@ -260,12 +266,13 @@
             cand.sort(function (x, y) { return (perW[list[y].w] - perW[list[x].w]) || (order.indexOf(y) - order.indexOf(x)); });
             delete list[cand[0]];
         }
-        // 2차 정리(최대 18개 상한): 다중 선택으로 과제가 너무 많을 때 사유가 적은 p2 과제(외상·직접선택 환리스크 제외)부터 압축
+        // 2차 정리(최대 18개 상한): 다중 선택으로 과제가 너무 많을 때 사유가 적은 p2 과제(외상 환리스크·협상 중 샘플/협상 제외)부터 압축
         var cap = X.max || 18;
         while (Object.keys(list).length > cap) {
             var perW2 = countsW();
             var cand2 = Object.keys(list).filter(function (id) {
                 if (id === 'fx' && (hasCreditPay || iss.indexOf('fx') >= 0)) return false;
+                if (isNego && (id === 'sample' || id === 'nego')) return false;
                 return X.tasks[id].p === 2 && !list[id].top && perW2[list[id].w] > 3;
             });
             if (!cand2.length) break;
@@ -707,6 +714,12 @@
         $('xpNo').textContent = (hasRev ? kindOf(plan) + ' · ' : '') + (plan.sheet ? '계획번호 ' + plan.sheet.no + ' · ' : '');
         $('xpFrozen').hidden = !plan.fz;
         $('xpBasis').textContent = basisText();
+        var hint = $('xpCreditHint');
+        if (hint) {
+            var pa = plan.a || {}, pForms = arr(pa.q4), pPays = arr(pa.q7);
+            var pExp = !pForms.length || pForms.some(function (f) { return f !== 'local' && f !== 'import'; });
+            hint.hidden = !(pExp && pPays.some(function (p) { return p === 'deferred' || p === 'collection'; }));
+        }
         var cm = String(plan.cm || '').trim();
         $('xpCm').hidden = !cm;
         $('xpCmText').textContent = cm;
