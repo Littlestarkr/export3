@@ -1334,13 +1334,19 @@ textarea:focus-visible,
 .ai-modal-box {
     max-width: 460px;
     width: 100%;
+    max-height: calc(100vh - 48px);
+    max-height: calc(100dvh - 48px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
     padding: 28px 24px 24px;
     border-radius: 14px;
     border-top: 4px solid var(--teal-accent);
 }
 .ai-modal-header {
+    flex: none;
     padding-right: 32px;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
 }
 .ai-modal-header h3 {
     display: flex;
@@ -1366,16 +1372,21 @@ textarea:focus-visible,
 .ai-modal-list {
     list-style: none;
     margin: 0;
-    padding: 0;
+    padding: 0 2px 2px 0;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
 }
 .ai-modal-link {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 14px 16px;
+    padding: 13px 16px;
     background: var(--accent-color);
     border: 1px solid var(--border-soft);
     border-radius: 10px;
@@ -1420,15 +1431,17 @@ textarea:focus-visible,
     }
     .ai-modal-box {
         max-width: 460px;
+        max-height: calc(100vh - 32px);
+        max-height: calc(100dvh - 32px);
         min-height: 0;
         border-radius: 14px;
-        padding: 24px 18px 20px;
+        padding: 22px 16px 18px;
     }
     .ai-modal-header h3 {
         font-size: 1.15rem;
     }
     .ai-modal-link {
-        padding: 13px 14px;
+        padding: 12px 14px;
         gap: 10px;
     }
     .ai-modal-name {

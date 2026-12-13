@@ -233,6 +233,8 @@ function openAiInfoModal() {
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     modal.scrollTop = 0;
+    const list = modal.querySelector('.ai-modal-list');
+    if (list) list.scrollTop = 0;
     aiModalOpener = document.activeElement;
     const closeBtn = modal.querySelector('.modal-close');
     if (closeBtn) closeBtn.focus({ preventScroll: true });
