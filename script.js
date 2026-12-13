@@ -216,10 +216,6 @@ window.addEventListener('popstate', () => {
     if (aiModal && aiModal.classList.contains('active') && !(history.state && history.state.aiInfo)) {
         hideAiInfoModal();
     }
-    const caseModal = document.getElementById('consultingCaseModal');
-    if (caseModal && caseModal.classList.contains('active') && !(history.state && history.state.consultingCase)) {
-        hideConsultingCaseModal();
-    }
 });
 
 function closeResumeModalOnOverlay(event) {
@@ -271,57 +267,15 @@ function closeAiInfoModalOnOverlay(event) {
     }
 }
 
-// 수출 컨설팅 사례 모달 열기/닫기
-let caseModalOpener = null;
-function openConsultingCaseModal() {
-    const modal = document.getElementById('consultingCaseModal');
-    if (!modal) return;
-    modal.classList.add('active');
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    modal.scrollTop = 0;
-    caseModalOpener = document.activeElement;
-    const closeBtn = modal.querySelector('.modal-close');
-    if (closeBtn) closeBtn.focus({ preventScroll: true });
-    try { history.pushState({ consultingCase: true }, ''); } catch (e) {}
-}
-
-function hideConsultingCaseModal() {
-    const modal = document.getElementById('consultingCaseModal');
-    if (!modal) return;
-    modal.classList.remove('active');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    if (caseModalOpener && document.contains(caseModalOpener)) caseModalOpener.focus({ preventScroll: true });
-    caseModalOpener = null;
-}
-
-function closeConsultingCaseModal() {
-    const modal = document.getElementById('consultingCaseModal');
-    if (!modal || !modal.classList.contains('active')) return;
-    if (history.state && history.state.consultingCase) {
-        history.back();
-    } else {
-        hideConsultingCaseModal();
-    }
-}
-
-function closeConsultingCaseModalOnOverlay(event) {
-    if (event.target.id === 'consultingCaseModal') {
-        closeConsultingCaseModal();
-    }
-}
-
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-        closeConsultingCaseModal();
         closeAiInfoModal();
         closeResumeModal();
         return;
     }
     // 팝업이 열려 있는 동안 Tab 키가 팝업 밖으로 나가지 않게 한다
     if (e.key !== 'Tab') return;
-    const modal = document.querySelector('#consultingCaseModal.active, #aiInfoModal.active, #resumeModal.active');
+    const modal = document.querySelector('#aiInfoModal.active, #resumeModal.active');
     if (!modal) return;
     const items = modal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
     if (!items.length) return;

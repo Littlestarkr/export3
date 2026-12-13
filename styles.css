@@ -1133,13 +1133,13 @@ nav a:hover {
 .writing-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 .writing-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--border-soft); border-top: 3px solid var(--teal-accent); border-radius: 10px; padding: 26px 22px; text-decoration: none; color: var(--text-color); transition: var(--transition); }
 .writing-card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(16, 45, 62, 0.12); }
-.writing-card-btn { font: inherit; text-align: left; width: 100%; cursor: pointer; align-items: flex-start; }
 .writing-icon { font-size: 1.6rem; color: var(--teal-accent); margin-bottom: 14px; }
 .writing-tag { font-size: 0.8rem; color: var(--teal-accent); font-weight: 700; letter-spacing: 0.02em; }
 .writing-card h4 { margin: 6px 0 10px; font-size: 1.1rem; line-height: 1.4; color: var(--primary-color); }
 .writing-card p { margin: 0 0 18px; font-size: 0.92rem; line-height: 1.65; color: #50646c; flex: 1; }
 .writing-column-list { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; width: 100%; }
-.writing-column-link { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 11px 14px; background: var(--accent-color); border: 1px solid var(--border-soft); border-radius: 8px; color: var(--primary-color); font-size: 0.94rem; font-weight: 600; text-decoration: none; transition: var(--transition); }
+.writing-column-link { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; max-width: 100%; padding: 11px 14px; background: var(--accent-color); border: 1px solid var(--border-soft); border-radius: 8px; color: var(--primary-color); font-size: 0.94rem; font-weight: 600; text-decoration: none; transition: var(--transition); }
+.writing-column-link span { min-width: 0; }
 .writing-column-link:hover { background: var(--mint-soft); border-color: var(--teal-accent); color: var(--teal-accent); }
 .writing-column-link i { color: var(--teal-accent); font-size: 0.78rem; flex: none; }
 .writing-more { font-size: 0.88rem; font-weight: 700; color: var(--teal-accent); }
@@ -1176,7 +1176,7 @@ nav a:hover {
 .writing-latest-title { font-size: 1.45rem; line-height: 1.45; color: var(--primary-color); font-weight: 700; word-break: keep-all; }
 @media (max-width: 768px) { .writing-latest { margin: -10px 0 16px; padding: 18px 16px; } .writing-latest-label { font-size: 0.78rem; } .writing-latest-title { font-size: 1.15rem; } .writing-latest .writing-more { white-space: normal; } .writing-archive-toggle { font-size: 0.82rem; padding: 6px 12px; } .writing-archive-title { font-size: 0.92rem; } }
 @media (max-width: 1024px) { .writing-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 768px) { .writing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .writing-card { min-width: 0; word-break: keep-all; overflow-wrap: anywhere; padding: 16px 12px; } .writing-card h4 { font-size: 1rem; } .writing-card p { font-size: 0.85rem; line-height: 1.55; margin-bottom: 12px; } .writing-column-list { gap: 8px; } .writing-column-link { padding: 8px 7px; font-size: 0.78rem; letter-spacing: -0.03em; gap: 3px; white-space: nowrap; } .writing-column-link i { font-size: 0.68rem; } .writing-icon { font-size: 1.3rem; margin-bottom: 8px; } .writing-more { font-size: 0.8rem; } .writing-more i { font-size: 0.65rem; margin-left: 3px; } }
+@media (max-width: 768px) { .writing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .writing-card { min-width: 0; word-break: keep-all; overflow-wrap: anywhere; padding: 16px 12px; } .writing-card h4 { font-size: 1rem; } .writing-card p { font-size: 0.85rem; line-height: 1.55; margin-bottom: 12px; } .writing-column-list { gap: 8px; } .writing-column-link { padding: 8px 7px; font-size: clamp(0.68rem, 3.1vw, 0.78rem); letter-spacing: -0.04em; gap: 3px; white-space: nowrap; } .writing-column-link i { font-size: 0.65rem; } .writing-icon { font-size: 1.3rem; margin-bottom: 8px; } .writing-more { font-size: 0.8rem; } .writing-more i { font-size: 0.65rem; margin-left: 3px; } }
 
 .stat-number sup { font-size: 0.6em; font-weight: 700; vertical-align: super; line-height: 0; margin-left: 1px; }
 
@@ -1459,51 +1459,6 @@ textarea:focus-visible,
 }
 @media (prefers-reduced-motion: reduce) {
     .ai-modal-link:hover { transform: none; }
-}
-/* 수출 컨설팅 사례 안내 팝업 모달 (2026-12-13) */
-.case-modal-box {
-    max-width: 420px;
-}
-.case-modal-box .ai-modal-header {
-    margin-bottom: 18px;
-}
-.case-modal-body {
-    background: var(--accent-color);
-    border: 1px solid var(--border-soft);
-    border-radius: 10px;
-    padding: 36px 20px;
-    text-align: center;
-}
-.case-modal-coming {
-    margin: 0;
-    font-family: var(--font-heading);
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--teal-accent);
-    letter-spacing: 0.02em;
-}
-.case-modal-footer {
-    margin-top: 18px;
-    text-align: center;
-}
-.case-modal-confirm {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 110px;
-    padding: 10px 24px;
-    background: var(--teal-accent);
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    font: inherit;
-    font-size: 0.92rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: var(--transition);
-}
-.case-modal-confirm:hover {
-    background: var(--primary-color);
 }
 /* 상담 양식: 선택 항목 표시 */
 .form-optional { font-weight: 400; font-size: .85em; color: #698087; }
