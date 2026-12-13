@@ -1350,6 +1350,7 @@ textarea:focus-visible,
     font-size: 1.25rem;
     font-weight: 700;
     color: var(--primary-color);
+    word-break: keep-all;
 }
 .ai-modal-header h3 i {
     color: var(--teal-accent);
