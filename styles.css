@@ -101,7 +101,7 @@ header {
     top: 0;
     width: 100%;
     z-index: 1000;
-    padding: 15px 0;
+    padding: 11px 0;
 }
 
 header .container {
@@ -819,15 +819,16 @@ nav a:hover {
 
     header {
         position: static;
+        padding: 8px 0;
     }
 
     header .container {
         flex-direction: column;
-        gap: 15px;
+        gap: 8px;
     }
 
     nav ul {
-        gap: 10px 15px;
+        gap: 5px 15px;
         flex-wrap: wrap;
         justify-content: center;
     }
@@ -1156,7 +1157,7 @@ nav a:hover {
     }
 
     header .container {
-        padding: 5px 20px;
+        padding: 2px 20px;
     }
 }
 /* 이력서 모달: 이전 화면으로 돌아가기 */
@@ -1766,8 +1767,8 @@ textarea:focus-visible,
     .nav-search-btn { width: 32px; height: 32px; font-size: 0.9rem; }
 }
 @media (max-width: 768px) {
-    .btn-nav { padding: 5px 12px; font-size: 0.88rem; }
-    .nav-search-btn { width: 32px; height: 32px; font-size: 0.88rem; }
+    .btn-nav { padding: 4px 12px; font-size: 0.88rem; }
+    .nav-search-btn { width: 30px; height: 30px; font-size: 0.86rem; }
 }
 
 #contact .contact-info {
