@@ -959,6 +959,13 @@ nav a:hover {
     line-height: 1.2;
 }
 
+.book-title-sub {
+    display: block;
+    font-size: 0.72em;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
 .book-divider {
     margin: 20px 0;
 }
