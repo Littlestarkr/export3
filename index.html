@@ -27,7 +27,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
     <link rel="manifest" href="manifest.webmanifest?v=2">
-    <link rel="stylesheet" href="styles.css?v=87">
+    <link rel="stylesheet" href="styles.css?v=88">
     <link rel="stylesheet" href="css/site-search.css?v=7">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -127,6 +127,15 @@
               "name": "초보수출기업 3분 맞춤형 수출 가이드",
               "description": "수출·매출실적, 기업 규모·우대조건, 품목, 애로사항에 맞춰 초보수출기업과 중소기업에 적합한 정책자금·무역보험·정부지원사업을 안내하는 무료 도구",
               "url": "https://www.littlestar.co.kr/export-guide.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "정부 수출지원사업 연간 캘린더",
+              "description": "수출성장패키지·수출기반바우처·수출 규제 대응 지원·글로벌 소상공인 육성·정책자금·지자체 무역보험료 지원 등 1~12월 공고 시기와 사전 준비 체크리스트를 한눈에 확인하는 무료 캘린더",
+              "url": "https://www.littlestar.co.kr/support-calendar.html"
             }
           }
         ]
@@ -311,7 +320,10 @@
                 <h3>전문 컨설팅 서비스</h3>
                 <div class="divider"></div>
             </div>
-            <a class="roadmap-banner" href="export-roadmap.html"><span class="roadmap-banner-badge">수출 순서 점검</span><span class="roadmap-banner-text"><strong>수출 6단계 로드맵</strong> 수출 역량 진단부터 대금 회수까지 순서대로 보기</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <div class="service-banners">
+                <a class="roadmap-banner" href="export-roadmap.html"><span class="roadmap-banner-badge">수출 순서 점검</span><span class="roadmap-banner-text"><strong>수출 6단계 로드맵</strong> 수출 역량 진단부터 대금 회수까지 순서대로 보기</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                <a class="roadmap-banner is-calendar" href="support-calendar.html"><span class="roadmap-banner-badge">1~12월 공고 일정</span><span class="roadmap-banner-text"><strong>수출지원사업 캘린더</strong> 2027년 수출바우처·규제대응·정책자금 월별 공고 한눈에 보기</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
             <div class="services-grid">
                 <a href="policy-finance.html" class="service-item service-link">
                     <div class="service-icon">01</div>
@@ -348,6 +360,7 @@
                 <ul class="tool-strip-list">
                     <li><a class="tool-chip" href="export-roadmap.html#self-check"><i aria-hidden="true" class="fa-solid fa-clipboard-check"></i><span>수출역량 셀프체크</span></a></li>
                     <li><a class="tool-chip is-featured" href="export-guide.html"><i aria-hidden="true" class="fa-solid fa-compass"></i><span>수출 가이드</span></a></li>
+                    <li><a class="tool-chip is-featured" href="support-calendar.html"><i aria-hidden="true" class="fa-regular fa-calendar-days"></i><span>수출지원사업 캘린더</span></a></li>
                     <li><a class="tool-chip" href="export-plan.html"><i aria-hidden="true" class="fa-solid fa-calendar-check"></i><span>90일 수출 실행계획</span></a></li>
                     <li><a class="tool-chip" href="export-tools.html"><i aria-hidden="true" class="fa-solid fa-calculator"></i><span>단가·영문메일</span></a></li>
                     <li><a class="tool-chip" href="doc-builder.html"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i><span>수출서류 작성기</span></a></li>
@@ -677,6 +690,24 @@
         background: #ebc568;
         color: var(--primary-color, #102d3e) !important;
       }
+      .ls-faq-btn-secondary {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.12);
+        color: #ffffff !important;
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: 700;
+        padding: 12px 20px;
+        border-radius: 8px;
+        white-space: nowrap;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+      }
+      .ls-faq-btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.22);
+        border-color: #f3d27a;
+        color: #ffffff !important;
+      }
     </style>
 
     <section id="export-consulting-faq" class="ls-faq-section" aria-labelledby="ls-faq-heading">
@@ -720,6 +751,7 @@
         </div>
         <div class="ls-faq-cta-actions">
           <a href="export-guide.html" class="ls-faq-btn-primary">3분 맞춤형 수출 가이드 →</a>
+          <a href="support-calendar.html" class="ls-faq-btn-secondary">수출지원사업 캘린더 →</a>
         </div>
       </div>
     </section>

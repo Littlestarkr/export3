@@ -295,3 +295,55 @@
     .sc-dept-card { padding: 16px 15px; }
 }
 
+/* 분기별 핵심 공고 한눈에 보기 (#quarterly-summary) — 정적 HTML 요약 */
+#quarterly-summary { scroll-margin-top: 90px; }
+.sc-quarter-sec { background: #fff; border-bottom: 1px solid #e6eaf2; }
+.sc-quarter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.sc-quarter-card {
+    background: #f9fbfc; border: 1px solid #e1e8ee; border-top: 4px solid var(--primary-color, #102d3e);
+    border-radius: 12px; padding: 18px 20px;
+}
+.sc-quarter-card.is-peak { border-top-color: var(--secondary-color, #d8b45c); background: #fdfbf5; }
+.sc-quarter-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.sc-quarter-head h4 { margin: 0; font-size: 1.02rem; color: var(--primary-color, #102d3e); }
+.sc-quarter-badge {
+    font-size: 0.78rem; font-weight: 700; color: #155b60; background: #e4f2f0;
+    padding: 2px 9px; border-radius: 999px; white-space: nowrap;
+}
+.sc-quarter-card.is-peak .sc-quarter-badge { background: #f6e7c1; color: #6e4e10; }
+.sc-quarter-card p { margin: 0 0 8px; font-size: 0.9rem; line-height: 1.65; color: #2f3b49; word-break: keep-all; }
+.sc-quarter-card p:last-child { margin-bottom: 0; }
+.sc-quarter-card strong { color: var(--primary-color, #102d3e); }
+
+/* 수출캘린더 자주 묻는 질문 (#sc-faq) */
+#sc-faq { scroll-margin-top: 90px; }
+.sc-faq-sec { background: #f8f9fc; border-bottom: 1px solid #e6eaf2; }
+.sc-faq-list { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.sc-faq-item {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 2px 8px rgba(16, 45, 62, 0.04); transition: border-color 0.2s ease;
+}
+.sc-faq-item[open] { border-color: #155b60; }
+.sc-faq-item summary {
+    list-style: none; cursor: pointer; padding: 17px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    font-weight: 700; color: var(--primary-color, #102d3e);
+}
+.sc-faq-item summary::-webkit-details-marker { display: none; }
+.sc-faq-item summary::after {
+    content: "+"; font-size: 1.35rem; font-weight: 500; color: #155b60; flex-shrink: 0; line-height: 1;
+}
+.sc-faq-item[open] summary::after { content: "−"; }
+.sc-faq-q { margin: 0; font-size: 0.98rem; line-height: 1.5; font-weight: 700; color: var(--primary-color, #102d3e); word-break: keep-all; }
+.sc-faq-a {
+    margin: 0; padding: 0 20px 18px; font-size: 0.92rem; line-height: 1.75; color: #334155; word-break: keep-all;
+}
+.sc-faq-a a { color: #102d3e; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 768px) {
+    #quarterly-summary, #sc-faq { scroll-margin-top: 120px; }
+    .sc-quarter-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .sc-quarter-card { padding: 16px 15px; }
+    .sc-faq-item summary { padding: 15px 16px; }
+    .sc-faq-a { padding: 0 16px 16px; }
+}
