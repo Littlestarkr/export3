@@ -997,6 +997,10 @@ nav a:hover {
     .book-content h3 {
         font-size: 2.2rem;
     }
+
+    .book-divider {
+        margin: 18px auto 22px;
+    }
 }
 
 /* Privacy Section Styles */
