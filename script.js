@@ -208,9 +208,13 @@ function closeResumeModal() {
 }
 
 window.addEventListener('popstate', () => {
-    const modal = document.getElementById('resumeModal');
-    if (modal && modal.classList.contains('active') && !(history.state && history.state.resume)) {
+    const resumeModal = document.getElementById('resumeModal');
+    if (resumeModal && resumeModal.classList.contains('active') && !(history.state && history.state.resume)) {
         hideResumeModal();
+    }
+    const aiModal = document.getElementById('aiInfoModal');
+    if (aiModal && aiModal.classList.contains('active') && !(history.state && history.state.aiInfo)) {
+        hideAiInfoModal();
     }
 });
 
@@ -220,15 +224,57 @@ function closeResumeModalOnOverlay(event) {
     }
 }
 
+// AI 수출정보 모달 열기/닫기
+let aiModalOpener = null;
+function openAiInfoModal() {
+    const modal = document.getElementById('aiInfoModal');
+    if (!modal) return;
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    modal.scrollTop = 0;
+    aiModalOpener = document.activeElement;
+    const closeBtn = modal.querySelector('.modal-close');
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
+    try { history.pushState({ aiInfo: true }, ''); } catch (e) {}
+}
+
+function hideAiInfoModal() {
+    const modal = document.getElementById('aiInfoModal');
+    if (!modal) return;
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (aiModalOpener && document.contains(aiModalOpener)) aiModalOpener.focus({ preventScroll: true });
+    aiModalOpener = null;
+}
+
+function closeAiInfoModal() {
+    const modal = document.getElementById('aiInfoModal');
+    if (!modal || !modal.classList.contains('active')) return;
+    if (history.state && history.state.aiInfo) {
+        history.back();
+    } else {
+        hideAiInfoModal();
+    }
+}
+
+function closeAiInfoModalOnOverlay(event) {
+    if (event.target.id === 'aiInfoModal') {
+        closeAiInfoModal();
+    }
+}
+
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+        closeAiInfoModal();
         closeResumeModal();
         return;
     }
     // 팝업이 열려 있는 동안 Tab 키가 팝업 밖으로 나가지 않게 한다
     if (e.key !== 'Tab') return;
-    const modal = document.getElementById('resumeModal');
-    if (!modal || !modal.classList.contains('active')) return;
+    const modal = document.querySelector('#aiInfoModal.active, #resumeModal.active');
+    if (!modal) return;
     const items = modal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
     if (!items.length) return;
     const first = items[0], last = items[items.length - 1];

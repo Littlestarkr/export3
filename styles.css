@@ -1314,15 +1314,128 @@ textarea:focus-visible,
 .tool-strip-title { margin: 0; font-weight: 700; color: var(--primary-color); font-size: 1.05rem; white-space: nowrap; }
 .tool-strip-title i { color: var(--teal-accent); margin-right: 6px; }
 .tool-strip-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; flex: 1; }
-.tool-chip { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 1px solid var(--border-soft); border-radius: 999px; background: var(--accent-color); color: var(--primary-color); font-size: 0.92rem; font-weight: 600; text-decoration: none; transition: var(--transition); }
+.tool-chip { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 1px solid var(--border-soft); border-radius: 999px; background: var(--accent-color); color: var(--primary-color); font-family: inherit; font-size: 0.92rem; font-weight: 600; text-decoration: none; cursor: pointer; transition: var(--transition); }
 .tool-chip i { color: var(--teal-accent); font-size: 0.9rem; }
 .tool-chip:hover { border-color: var(--teal-accent); background: var(--mint-soft); transform: translateY(-2px); }
 @media (max-width: 768px) {
     .tool-strip { margin-top: 24px; padding: 16px 14px; flex-direction: column; align-items: stretch; gap: 12px; }
     .tool-strip-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .tool-strip-list li { min-width: 0; }
-    .tool-chip { width: 100%; height: 100%; padding: 10px 10px; gap: 6px; border-radius: 10px; font-size: 0.8rem; letter-spacing: -0.02em; justify-content: flex-start; word-break: keep-all; }
+    .tool-chip { width: 100%; height: 100%; padding: 10px 10px; gap: 6px; border-radius: 10px; font-size: 0.8rem; letter-spacing: -0.02em; justify-content: flex-start; text-align: left; word-break: keep-all; }
     .tool-chip i { font-size: 0.8rem; flex: none; }
+}
+
+/* AI 수출정보 안내 팝업 모달 (2026-12-13) */
+.ai-modal-overlay.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.ai-modal-box {
+    max-width: 460px;
+    width: 100%;
+    padding: 28px 24px 24px;
+    border-radius: 14px;
+    border-top: 4px solid var(--teal-accent);
+}
+.ai-modal-header {
+    padding-right: 32px;
+    margin-bottom: 18px;
+}
+.ai-modal-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 6px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+.ai-modal-header h3 i {
+    color: var(--teal-accent);
+    font-size: 1.15rem;
+}
+.ai-modal-desc {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: #50646c;
+    word-break: keep-all;
+}
+.ai-modal-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.ai-modal-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--accent-color);
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: var(--transition);
+}
+.ai-modal-link:hover {
+    background: var(--mint-soft);
+    border-color: var(--teal-accent);
+    transform: translateY(-1px);
+}
+.ai-modal-num {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--teal-accent);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.ai-modal-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.45;
+    word-break: keep-all;
+}
+.ai-modal-ext {
+    flex: none;
+    color: var(--teal-accent);
+    font-size: 0.85rem;
+}
+@media (max-width: 768px) {
+    .ai-modal-overlay {
+        padding: 16px;
+    }
+    .ai-modal-box {
+        max-width: 460px;
+        min-height: 0;
+        border-radius: 14px;
+        padding: 24px 18px 20px;
+    }
+    .ai-modal-header h3 {
+        font-size: 1.15rem;
+    }
+    .ai-modal-link {
+        padding: 13px 14px;
+        gap: 10px;
+    }
+    .ai-modal-name {
+        font-size: 0.9rem;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ai-modal-link:hover { transform: none; }
 }
 /* 상담 양식: 선택 항목 표시 */
 .form-optional { font-weight: 400; font-size: .85em; color: #698087; }
