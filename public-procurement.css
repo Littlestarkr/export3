@@ -390,7 +390,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 10px;
+    border-radius: 10px;
 }
 
 /* ── 관련 공식 사이트 5종 그리드 ── */
