@@ -915,6 +915,14 @@ nav a:hover {
 }
 
 /* Book Section */
+.book-section-header {
+    margin-bottom: 32px;
+}
+
+.book-section-header .section-subtitle {
+    margin-bottom: 0;
+}
+
 .book-container {
     display: flex;
     align-items: center;
@@ -984,6 +992,10 @@ nav a:hover {
 }
 
 @media (max-width: 768px) {
+    .section-header.book-section-header {
+        margin-bottom: 22px;
+    }
+
     .book-container {
         flex-direction: column;
         text-align: center;
