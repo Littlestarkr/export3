@@ -100,7 +100,7 @@ ul.xp-list { list-style: none; margin: 0; padding: 0 16px 8px; }
 }
 
 @media print {
-    header, nav, .pf-hero-btns, .xp-add, .xp-share, .xp-tools, .xp-load, .xp-na, .xp-ok, .pf-cta, footer, .skip-link, .pf-floatnav, .pf-floatnav-r, #xpToolMsg, #xpList, #xpRebuilt, #xpFrozen, #xpMain > .xp-small { display: none !important; }
+    header, nav, .pf-hero-btns, .xp-add, .xp-share, .xp-tools, .xp-load, .xp-na, .xp-ok, .pf-cta, footer, .skip-link, .pf-floatnav, .pf-floatnav-r, #xpToolMsg, #xpList, #xpRebuilt, #xpFrozen, #xpStartGuide, #xpMain > .xp-small { display: none !important; }
     .pf-hero { padding: 0 0 8px !important; background: none !important; color: #000 !important; }
     .pf-hero h2, .pf-hero p, .pf-hero .section-subtitle, .pf-asof { color: #000 !important; }
     .xp-section { padding-top: 8px; padding-bottom: 24px; }
@@ -187,4 +187,17 @@ ul.xp-list { list-style: none; margin: 0; padding: 0 16px 8px; }
     body.xp-print-report-mode > *:not(#xpPrintReport) { display: none !important; }
     body.xp-print-report-mode > #xpPrintReport { display: block !important; width: 100%; }
 }
+
+/* 처음 실행계획 시작 시 완료·불필요 항목 체크 안내 (2026-12-14) */
+.xp-start-guide { margin: 12px 0 0; padding: 12px 15px; background: #f2f8f6; border: 1px solid #c8ded7; border-left: 4px solid #17665e; border-radius: 8px; color: #243b42; font-size: 0.89rem; line-height: 1.62; word-break: keep-all; }
+.xp-start-guide-title { margin: 0 0 6px; font-weight: 700; color: #102d3e; font-size: 0.93rem; }
+.xp-start-guide-title i { color: #17665e; margin-right: 5px; }
+.xp-start-guide-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.xp-start-guide-list strong { color: #102d3e; }
+.xp-start-guide-sub { color: #4c646b; font-size: 0.84rem; }
+@media (max-width: 768px) {
+    .xp-start-guide { padding: 11px 13px; font-size: 0.86rem; }
+    .xp-start-guide-sub { display: inline; }
+}
+
 
