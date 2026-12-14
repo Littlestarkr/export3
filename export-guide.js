@@ -1136,9 +1136,17 @@
             add('op-semas', 9, "거래 형태로 'B2C 온라인 판매'를 골라서(소상공인 대상, 모집 시기 공고 확인)");
             priMap['op-semas'] = 1;
             pinned.push('op-semas');
+            if (reg && reg.v === 'seoul' && ctx.sme) {
+                add('sba-ecommerce', 9, "서울 소재 중소기업 + 'B2C 온라인 판매'를 골라서(SBA 9개 글로벌 채널 입점·마케팅 지원, 통상 3~4월 공고)");
+                priMap['sba-ecommerce'] = 1;
+                pinned.push('sba-ecommerce');
+            }
             // 2026-11-30 작가님: B2C 선택 시 B2C 수출실적 인정받기 안내도 함께(기존 3곳 뒤)
             add('c-perf', 8, "거래 형태로 'B2C 온라인 판매'를 골라서(B2C 해외 배송을 수출실적으로 인정받는 방법 · 일부 공고 확인)");
             pinned.push('c-perf');
+        } else if (reg && reg.v === 'seoul' && ctx.sme) {
+            var sbaPts = (issues.indexOf('mall') >= 0 || issues.indexOf('promo') >= 0) ? 6 : 3;
+            add('sba-ecommerce', sbaPts, "사업장 소재지로 '서울특별시'를 골라서(서울 소재 중소기업 전용 SBA 해외 온라인 시장 진출 지원사업 · 9개 글로벌 채널, 통상 3~4월 공고)");
         }
 
         // 2026-12-09 작가님: 수출 6단계 로드맵(단계별 꼭 챙길 것)을 모든 응답자에게 '먼저 볼 곳' 우선 추천(글로벌 진출 분야).
@@ -1293,6 +1301,7 @@
                 if (ctx.hasAny(['buyer', 'mall']) || ctx.b2c || (ctx.a && ctx.a.q1b === 'prep')) return 93;
                 return 92;
             }
+            if (id === 'sba-ecommerce') return (ctx.b2c || ctx.hasAny(['mall', 'promo'])) ? 93 : 91;
             if (id === 'seoul-shinbo') return (ctx.smallbiz || ctx.has2('small') || (ctx.regionMatch && ctx.regionMatch.hasQ2Pref)) ? 94 : (ctx.region && ctx.region.nonCapital ? 84 : 74);
             if (id === 'esg-guide') return ctx.issues.indexOf('esg') >= 0 ? 95 : 81;
             if (id === 'semas-general') return ctx.smallbiz ? 84 : 62;

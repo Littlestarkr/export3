@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 94;
+    var MAP_VERSION = 95;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -268,6 +268,7 @@
         'cert-elec':          '통상 2·5·8·10월 공고',
         'gm-kosmes':          '2026년은 3월 공고(마감)',
         'op-semas':           '연도별 공고 확인',
+        'sba-ecommerce':      '통상 3~4월 공고 (2026년 3.25~4.8)',
         'ip-help':            '통상 2~3월 공고',
         'ip-desk':            '통상 2~3월 공고',
         'rnd-pre':            '통상 1~2월 공고',
@@ -343,6 +344,7 @@
         { k: ['원클릭', '원클릭보증'], ids: ['kibo-oneclick'] },
         { k: ['투자연계', '보증연계투자', '엔젤투자', 'vc투자'], ids: ['kibo-invest', 'kibo-star'] },
         { k: ['온라인', '쇼핑몰', '아마존', '쇼피', '이베이', '큐텐', '파워셀러', '역직구', '이커머스', 'b2c'], ids: ['c-amazon', 'gm-kosmes', 'op-semas', 'b2c', 'c-more', 'k-domestic'] },
+        { k: ['sba', '서울경제진흥원'], ids: ['sba-ecommerce'] },
         { k: ['b2b', '플랫폼'], ids: ['b-b2b', 'buykorea'] },
         { k: ['물류', '배송', '운송', '포워딩', '포워더', '풀필먼트', 'ems'], ids: ['logi-support', 'c-logi', 'customs'] },
         { k: ['홍보', '카탈로그', '브로슈어', '홈페이지', '영문', '동영상', '영상', '상세페이지', '디자인', '마케팅'], ids: ['voucher', 'k-aitc', 'gobizkorea'] },
@@ -624,6 +626,7 @@
         'gm-kosmes':   { t: '글로벌 쇼핑몰 판매지원(중진공·고비즈코리아)', u: 'global-mall.html', d: '아마존·쇼피 등 글로벌 쇼핑몰 입점과 마케팅을 수행기관을 통해 지원하는 중기부·중진공(고비즈코리아) 사업입니다(K-유망 소비재(뷰티·패션·식품·생활용품)를 생산·유통하는 중소기업 대상). 2026년 모집은 마감되었으니 다음 모집 시기는 공고 확인이 필요합니다.' },
         'c-perf':      { t: 'B2C 수출실적 인정받기 (목록통관 vs 간이수출신고)', u: 'global-expansion.html#c-perf', d: 'B2C 해외 배송을 정책자금·지원사업 신청 때 수출실적으로 인정받는 3가지 경로(관세청 정식 통관·간이수출신고 등)와 준비 순서를 정리했습니다. 일부 수치·제도는 공고 확인이 필요합니다.' },
         'op-semas':    { t: '해외 온라인 플랫폼 판로지원(소진공)', u: 'overseas-platform.html', d: '소상공인의 해외 온라인 플랫폼 입점·활용(마케팅)·물류를 단계별로 지원하는 중기부·소진공 사업입니다(소상공인 대상). 모집 시기·기업당 금액은 공고 확인이 필요합니다.' },
+        'sba-ecommerce': { t: '서울경제진흥원(SBA) 해외 온라인 시장 진출 지원사업', u: 'global-expansion.html#c-sba', d: '자체 브랜드(상품)를 보유한 서울시 소재 중소기업(2026년 840개사 내외)을 대상으로 아마존·틱톡샵·큐텐재팬·라쿠텐·쇼피 등 9개 글로벌 채널 입점 교육·계정 세팅·기획전·광고·SNS 마케팅을 지원합니다(통상 3~4월 공고).' },
         'k-domestic':  { t: 'KOTRA 내수기업 수출기업화', u: 'global-expansion.html#k-domestic', d: '전년도 통관 실적 10만 달러 미만 내수·수출초보기업에 수출전문위원 1:1 멘토링, 수출전략보고서, 해외무역관 바이어 매칭, KOTRA 해외 마케팅 사업 우대를 지원하는 제도입니다(로컬 수취액은 실적에서 제외).' },
         'semas-innov': { t: '소진공 혁신성장촉진자금(혁신형)', u: 'policy-finance.html?org=semas#semas-direct', d: "'수출 소상공인'(최근 1년 이내 직·간접 수출실적 1,000달러 이상인 소상공인)이 대상인 정책자금입니다. 한도·금리·업종 등 세부 요건은 소진공 공고를 확인하세요." },
         'trade-stats': { t: '무역통계·HS코드 길잡이', u: 'https://www.littlestar.co.kr/lawsearch/trade/', ext: true, d: '품목(HS코드)별 수출 통계와 유망 시장을 찾아봅니다.' },
@@ -1320,6 +1323,13 @@
             if (c.b2c) return "B2C + '해외 온라인 쇼핑몰 입점이 어렵다'를 골라서(소진공 해외 온라인 플랫폼 판로지원 · 소상공인 대상, 공고 확인)";
             return '';
         }},
+        { id: 'sba-ecommerce', pri: 2, match: function (c) {
+            if (!(c.region && c.region.v === 'seoul') || !c.sme) return '';
+            if (c.b2c || c.hasAny(['mall', 'promo'])) {
+                return '서울 소재 중소기업 + 해외 온라인·B2C 진출 조건이라서(SBA 해외 온라인 시장 진출 지원사업 · 아마존·쇼피·큐텐·틱톡샵 등 9개 글로벌 채널 입점·마케팅 지원, 통상 3~4월 공고)';
+            }
+            return "사업장 소재지로 '서울특별시'를 골라서(서울 소재 중소기업 전용 SBA 해외 온라인 시장 진출 지원사업 · 9개 글로벌 이커머스 채널 입점·마케팅 지원, 통상 3~4월 공고)";
+        }},
         { id: 'c-amazon', pri: 2, match: function (c) {
             return (!c.pureB2b && c.hasAny(['mall']))
                 ? "'해외 온라인 쇼핑몰 입점이 어렵다'를 골라서(아마존 글로벌 셀링 4단계 입점전략 · FBA 물류 가이드)" : '';
@@ -1645,6 +1655,7 @@
               { id: 'c-amazon', when: function (c) { return c.b2c || (!c.pureB2b && c.issues.indexOf('mall') >= 0); } },
               { id: 'gm-kosmes', when: function (c) { return c.b2c || (!c.pureB2b && c.issues.indexOf('mall') >= 0); } },
               { id: 'op-semas', when: function (c) { return c.b2c || (!c.pureB2b && c.issues.indexOf('mall') >= 0); } },
+              { id: 'sba-ecommerce', when: function (c) { return !!(c.region && c.region.v === 'seoul' && c.sme); } },
               { id: 'b2c', when: function (c) { return c.b2c || (!c.pureB2b && c.issues.indexOf('mall') >= 0); } },
               { id: 'c-more', when: function (c) { return c.b2c || (!c.pureB2b && c.issues.indexOf('mall') >= 0); } }
           ] },
