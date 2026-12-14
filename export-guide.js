@@ -24,7 +24,8 @@
     var NOW_KEY = 'egNow';   // 이 탭에서 마지막으로 본 결과(뒤로가기 복원용, sessionStorage)
     var LAST_KEY = 'egLast';
     var HAND_KEY = 'egHandoff';
-    var REPORT_KEY = 'egReport'; // 상담 신청 시 작가님 메일 첨부용 전체 추천 결과(sessionStorage)
+    var REPORT_KEY = 'egReport'; // 상담 신청 시 메일 첨부용 전체 추천 결과(sessionStorage)
+    var LAST_REPORT_KEY = 'egLastReport'; // 90일 실행계획 경유 상담 신청 시에도 함께 첨부하기 위한 최신 결과(localStorage)
     var HIST_MAX = 20;
 
     var a = {};          // 답
@@ -257,12 +258,12 @@
     }
 
     if ($('egScClear')) $('egScClear').addEventListener('click', function () {
-        try { localStorage.removeItem(M.selfCheck.key); } catch (e) {}
+        try { localStorage.removeItem(M.selfCheck.key); localStorage.removeItem('rmSelfCheckReport'); } catch (e) {}
         $('egScNote').hidden = true;
         if ($('egScInvite')) $('egScInvite').hidden = false;
     });
     $('egClearHist').addEventListener('click', function () {
-        try { localStorage.removeItem(HIST_KEY); } catch (e) {}
+        try { localStorage.removeItem(HIST_KEY); localStorage.removeItem(LAST_REPORT_KEY); } catch (e) {}
         renderStart();
     });
     $('egBegin').addEventListener('click', function () {
@@ -1944,6 +1945,7 @@
                 // '기타'에 적은 글은 90일 계획 쪽에서 과제로만 바꾸고 바로 지운다(계획·시트에 글은 남기지 않음, 2026-12-11)
                 if (arr(a.q6).indexOf('etc') >= 0 && etcValue()) keep.q6etc = etcValue();
                 sessionStorage.setItem('xpFromGuide', JSON.stringify({ a: keep, sum: (lastSummary || '').split('\n')[0].slice(0, 300) }));
+                if (lastReport) localStorage.setItem(LAST_REPORT_KEY, JSON.stringify(lastReport));
             } catch (e) {}
         });
         pl.appendChild(plA);
@@ -3360,6 +3362,7 @@
             forms: formsData,
             localNote: isLocalOnly ? ($('egLocalNote').textContent || '').trim() : ''
         };
+        try { localStorage.setItem(LAST_REPORT_KEY, JSON.stringify(lastReport)); } catch (e) {}
         if (restoring) return rec;
         $('egResTitle').focus({ preventScroll: true });
         scrollToApp();
@@ -3420,7 +3423,11 @@
                 hist.unshift({ id: id, t: today(), a: a, v: M.version });
                 lsSet(HIST_KEY, hist.slice(0, HIST_MAX));
                 lastSummary = summaryText(true);
-                if (lastReport) { lastReport.id = id; lastReport.summary = lastSummary; }
+                if (lastReport) {
+                    lastReport.id = id;
+                    lastReport.summary = lastSummary;
+                    try { localStorage.setItem(LAST_REPORT_KEY, JSON.stringify(lastReport)); } catch (e) {}
+                }
                 syncPrintHeader();
                 msg.textContent = '접수번호 ' + id + '로 익명 저장했습니다. 이 결과는 이 기기에서만 다시 볼 수 있습니다.';
             })
@@ -3578,7 +3585,10 @@
         var cc = e.target.closest && e.target.closest('a[data-eg-cat-consult]');
         if (cc) {
             // 문서 캡처 단계에서 넣은 결과 요약 끝에 관심 분야를 덧붙인다
-            try { if (lastSummary) sessionStorage.setItem(HAND_KEY, lastSummary + '\n관심 분야: ' + svcName(cc.dataset.egCatConsult) + '(분야별 보기에서 상담 신청)'); } catch (err) {}
+            try {
+                if (lastSummary) sessionStorage.setItem(HAND_KEY, lastSummary + '\n관심 분야: ' + svcName(cc.dataset.egCatConsult) + '(분야별 보기에서 상담 신청)');
+                if (lastReport) sessionStorage.setItem(REPORT_KEY, JSON.stringify(lastReport));
+            } catch (err) {}
             ga('guide_to_contact', { method: 'form', link_area: 'category_' + cc.dataset.egCatConsult });
         }
         var x = e.target.closest && e.target.closest('[data-eg-link]');

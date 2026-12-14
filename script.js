@@ -65,8 +65,22 @@ document.addEventListener('DOMContentLoaded', () => {
                 const data = new URLSearchParams(formData);
                 data.set('privacy_agreement', 'Y');
                 data.set('action', 'consult');
-                if (window.egReportJson) {
-                    data.set('guide_report', window.egReportJson);
+                const incBox = document.getElementById('egIncludeReports');
+                const includeReports = !incBox || incBox.checked;
+                let attachedCount = 0;
+                if (includeReports) {
+                    if (window.egSelfCheckJson) {
+                        data.set('selfcheck_report', window.egSelfCheckJson);
+                        attachedCount++;
+                    }
+                    if (window.egReportJson) {
+                        data.set('guide_report', window.egReportJson);
+                        attachedCount++;
+                    }
+                    if (window.egPlanReportJson) {
+                        data.set('plan_report', window.egPlanReportJson);
+                        attachedCount++;
+                    }
                 }
 
                 // Check if scriptURL is set (simple check)
@@ -84,9 +98,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     .then(response => response.json())
                     .then(response => {
                         if (response.result === 'success') {
-                            setStatus('success', `감사합니다, ${name}님. 상담 신청이 접수되었습니다. 빠른 시일 내에 연락드리겠습니다.`);
+                            setStatus('success', attachedCount
+                                ? `감사합니다, ${name}님. 상담 신청이 접수되었으며 완료하신 결과(PDF·TXT)를 입력하신 이메일로도 함께 보내드렸습니다. 빠른 시일 내에 연락드리겠습니다.`
+                                : `감사합니다, ${name}님. 상담 신청이 접수되었습니다. 빠른 시일 내에 연락드리겠습니다.`);
                             form.reset();
                             window.egReportJson = '';
+                            window.egSelfCheckJson = '';
+                            window.egPlanReportJson = '';
                             // 방문 통계: 상담 신청 1건 기록 (개인정보는 전송하지 않음)
                             try { if (typeof gtag === 'function') { gtag('event', 'generate_lead', window.egLeadSource ? { form_name: 'consulting', lead_source: window.egLeadSource } : { form_name: 'consulting' }); } } catch (e) {}
                             // 수출 가이드에서 넘어온 신청이면 '가이드 결과로 돌아가기' 단추를 보여 준다(2026-11-30 작가님).
@@ -387,53 +405,134 @@ function togglePrivacy() {
     });
 })();
 
-// 수출 가이드(export-guide.html)에서 '상담 신청서로' 넘어오면 결과 요약을 '상담 요청 내용'에 채운다.
-// sessionStorage 'egHandoff'·'egReport'는 읽자마자 지운다. 신청 성공 시 generate_lead 에 lead_source 'export_guide'가 붙는다.
+// 셀프체크·수출 가이드·90일 수출 실행계획에서 '상담 신청'으로 넘어오거나 이 기기에서 완료한 결과가 있으면
+// 모든 완료 결과(셀프체크·수출 가이드·90일 계획)를 함께 모아 신청자와 오주현 경영지도사 이메일에 PDF·TXT로 발송한다.
 (function () {
+    var SC_NAMES = ['', '제품·스펙 자료', '수출 견적 기준', 'HS코드 확인', '해외인증·규제 점검', '법령·거래 리스크',
+        '수출·외환 인프라', '시장·판매 채널', '제작·운영 자금', '대금·환리스크 대비', '우대·지원제도 확인'];
+    function validJson(raw) {
+        if (!raw) return '';
+        try { var o = JSON.parse(raw); return (o && typeof o === 'object') ? raw : ''; } catch (e) { return ''; }
+    }
+    function fallbackSelfCheck() {
+        try {
+            var o = JSON.parse(localStorage.getItem('rmSelfCheck') || 'null');
+            if (!o || !o.ans || typeof o.ans !== 'object' || !Array.isArray(o.no)) return '';
+            var yes = [], items = [];
+            for (var i = 1; i <= 10; i++) {
+                var v = o.ans[i] === 'y' ? 'y' : 'n';
+                if (v === 'y') yes.push(i + '번');
+                items.push({ n: i, name: SC_NAMES[i] || '', val: v, guide: '' });
+            }
+            var tallyTxt = '‘예’ ' + yes.length + ' / 전체 10문항';
+            var sum = [
+                '[1단계 수출 역량 체크(10문항) 요약] (' + (o.t || '') + ' · ' + tallyTxt + ')',
+                '- 예(준비됨): ' + (yes.length ? yes.join(', ') : '없음'),
+                '- 아직(확인 필요): ' + (o.no.length ? o.no.map(function (n) { return n + '번(' + (SC_NAMES[n] || '') + ')'; }).join(', ') : '없음(모두 예)')
+            ].join('\n');
+            return JSON.stringify({
+                v: '1', t: o.t || '', at: o.at || '', yesCount: yes.length, total: 10,
+                tally: tallyTxt, no: o.no, focus: null, items: items, summary: sum
+            });
+        } catch (e) { return ''; }
+    }
+
     var text = '';
+    var src = '';
+    var scJson = '';
     var reportJson = '';
-    var src = '';   // 'roadmap_check' = 로드맵 1단계 수출 역량 진단 체크리스트, 'export_plan' = 90일 수출 실행계획에서 넘어옴(2026-12-10)
+    var planJson = '';
     try {
         text = sessionStorage.getItem('egHandoff') || '';
         sessionStorage.removeItem('egHandoff');
         src = sessionStorage.getItem('egHandoffSrc') || '';
         sessionStorage.removeItem('egHandoffSrc');
-        reportJson = sessionStorage.getItem('egReport') || '';
+
+        scJson = validJson(sessionStorage.getItem('rmScReport') || '');
+        sessionStorage.removeItem('rmScReport');
+        if (!scJson) scJson = validJson(localStorage.getItem('rmSelfCheckReport') || '') || fallbackSelfCheck();
+
+        reportJson = validJson(sessionStorage.getItem('egReport') || '');
         sessionStorage.removeItem('egReport');
+        if (!reportJson) reportJson = validJson(localStorage.getItem('egLastReport') || '');
+
+        planJson = validJson(sessionStorage.getItem('xpReport') || '');
+        sessionStorage.removeItem('xpReport');
+        if (!planJson) planJson = validJson(localStorage.getItem('xpLastReport') || '');
     } catch (e) { return; }
-    if (!text) return;
+
     var msg = document.getElementById('message');
     var wrap = document.getElementById('contactFormWrap');
-    if (!msg || !wrap) return;
-    window.egLeadSource = src === 'roadmap_check' ? 'roadmap_check' : src === 'export_plan' ? 'export_plan' : 'export_guide';
-    if (reportJson) window.egReportJson = reportJson;
-    // 요약 끝에 '(상담 요청 추가 내용): '을 붙여 이어서 적게 하고, 처음 칸을 누르면 커서를 맨 끝(그 문구 뒤)에 둔다(2026-11-22 작가님)
-    var TAIL = '\n(상담 요청 추가 내용): ';
-    if (!msg.value.trim()) {
-        msg.value = text.slice(0, 1500 - TAIL.length) + TAIL;
-        var placed = false;
-        msg.addEventListener('focus', function () {
-            if (placed) return;
-            placed = true;
-            setTimeout(function () {
-                var end = msg.value.length;
-                try { msg.setSelectionRange(end, end); } catch (e) {}
-                msg.scrollTop = msg.scrollHeight;
-            }, 0);
-        });
+    var form = document.getElementById('consultingForm');
+    if (!msg || !wrap || !form) return;
+
+    var parts = [];
+    if (scJson) { window.egSelfCheckJson = scJson; parts.push('1단계 셀프체크'); }
+    if (reportJson) { window.egReportJson = reportJson; parts.push('수출 가이드 전체 결과'); }
+    if (planJson) { window.egPlanReportJson = planJson; parts.push('90일 수출 실행계획'); }
+
+    if (!text && !parts.length) return;
+
+    if (text) {
+        window.egLeadSource = src === 'roadmap_check' ? 'roadmap_check' : src === 'export_plan' ? 'export_plan' : 'export_guide';
+        // 요약 끝에 '(상담 요청 추가 내용): '을 붙여 이어서 적게 하고, 처음 칸을 누르면 커서를 맨 끝(그 문구 뒤)에 둔다(2026-11-22 작가님)
+        var TAIL = '\n(상담 요청 추가 내용): ';
+        var bodyTxt = text;
+        if (parts.length > 1) {
+            bodyTxt = '[함께 전달되는 결과: ' + parts.join(' · ') + ']\n' + bodyTxt;
+        }
+        if (!msg.value.trim()) {
+            msg.value = bodyTxt.slice(0, 1500 - TAIL.length) + TAIL;
+            var placed = false;
+            msg.addEventListener('focus', function () {
+                if (placed) return;
+                placed = true;
+                setTimeout(function () {
+                    var end = msg.value.length;
+                    try { msg.setSelectionRange(end, end); } catch (e) {}
+                    msg.scrollTop = msg.scrollHeight;
+                }, 0);
+            });
+        }
     }
-    var note = document.createElement('p');
+
+    var note = document.createElement('div');
     note.className = 'eg-handoff';
     note.setAttribute('role', 'status');
-    note.textContent = src === 'export_plan'
-        ? '90일 수출 실행계획의 진행 상황을 \'상담 요청 내용\'에 넣어 두었습니다. 맨 끝 \'(상담 요청 추가 내용):\' 뒤에 이어서 적어 주세요. 기업명·성함·연락처·이메일은 직접 입력해 주세요.'
-        : src === 'roadmap_check'
-        ? '1단계 수출 역량 진단 체크 결과를 \'상담 요청 내용\'에 넣어 두었습니다. 맨 끝 \'(상담 요청 추가 내용):\' 뒤에 이어서 적어 주세요. 기업명·성함·연락처·이메일은 직접 입력해 주세요.'
-        : reportJson
-        ? '수출 가이드 결과 요약을 \'상담 요청 내용\'에 넣어 두었습니다(화면에 나온 전체 추천 결과도 상담 참고용으로 함께 전달됩니다). 맨 끝 \'(상담 요청 추가 내용):\' 뒤에 이어서 적어 주세요. 기업명·성함·연락처·이메일은 직접 입력해 주세요.'
-        : '수출 가이드 결과 요약을 \'상담 요청 내용\'에 넣어 두었습니다. 맨 끝 \'(상담 요청 추가 내용):\' 뒤에 이어서 적어 주세요. 기업명·성함·연락처·이메일은 직접 입력해 주세요.';
-    var form = document.getElementById('consultingForm');
-    (form || wrap).insertBefore(note, (form || wrap).firstChild);
+    var leadP = document.createElement('p');
+    leadP.style.margin = '0';
+    if (text) {
+        leadP.textContent = src === 'export_plan'
+            ? '90일 수출 실행계획의 진행 상황을 \'상담 요청 내용\'에 넣어 두었습니다. 맨 끝 \'(상담 요청 추가 내용):\' 뒤에 이어서 적어 주세요. 기업명·성함·연락처·이메일은 직접 입력해 주세요.'
+            : src === 'roadmap_check'
+            ? '1단계 수출 역량 진단 체크 결과를 \'상담 요청 내용\'에 넣어 두었습니다. 맨 끝 \'(상담 요청 추가 내용):\' 뒤에 이어서 적어 주세요. 기업명·성함·연락처·이메일은 직접 입력해 주세요.'
+            : '수출 가이드 결과 요약을 \'상담 요청 내용\'에 넣어 두었습니다. 맨 끝 \'(상담 요청 추가 내용):\' 뒤에 이어서 적어 주세요. 기업명·성함·연락처·이메일은 직접 입력해 주세요.';
+        note.appendChild(leadP);
+    }
+    if (parts.length) {
+        var lbl = document.createElement('label');
+        lbl.style.display = 'flex';
+        lbl.style.alignItems = 'flex-start';
+        lbl.style.gap = '8px';
+        lbl.style.marginTop = text ? '8px' : '0';
+        lbl.style.cursor = 'pointer';
+        lbl.style.fontWeight = '600';
+        var cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.id = 'egIncludeReports';
+        cb.checked = true;
+        cb.style.marginTop = '3px';
+        cb.style.flexShrink = '0';
+        var span = document.createElement('span');
+        span.textContent = '완료한 결과 함께 발송 (' + parts.join(' · ') + ') — 상담 신청 시 신청자 이메일과 오주현 경영지도사에게 PDF·TXT 파일로 함께 보내드립니다.';
+        lbl.appendChild(cb);
+        lbl.appendChild(span);
+        note.appendChild(lbl);
+    }
+    form.insertBefore(note, form.firstChild);
+
+    if (!text) return;
+
     // 양식을 펼친 채로 '상담 요청 내용'이 든 신청서 첫머리(이 안내 문구)로 바로 이동한다.
     // 예전에는 단추 클릭으로 펼친 뒤 브라우저가 주소의 #contact(Contact Info 맨 위)로 다시 끌어올려,
     // 카카오톡·이메일 단추부터 보이고 양식은 한참 아래에 있었다(2026-11-24 작가님).

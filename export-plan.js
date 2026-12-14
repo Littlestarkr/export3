@@ -11,6 +11,7 @@
     if (!X) return;
     var SAVE_URL = 'https://script.google.com/macros/s/AKfycbw4X0zifJC896j7imvZxbblBC1wA-M0m3ZjB_G2I7MRQQ3yRS-TQdRFTzfnXnhKCtuxAA/exec';
     var KEY = 'xpPlan', FROM = 'xpFromGuide';
+    var PLAN_REPORT_KEY = 'xpLastReport';
     // 이전 계획 목록(2026-12-10 작가님: 홈 도구함 '90일 수출 실행계획'에서 이전 계획 열기·새로 만들기·계획별 삭제).
     // 지금 보는 계획은 'xpPlan', 나머지는 이 기기 localStorage 'xpPlans'(최신순, 최대 LIST_MAX건). 삭제는 이 기기에서만 지운다.
     var LIST_KEY = 'xpPlans', LIST_MAX = 10;
@@ -303,7 +304,13 @@
     }
 
     /* ---------- 저장 ---------- */
-    function store() { try { localStorage.setItem(KEY, JSON.stringify(plan)); } catch (e) {} }
+    function store() {
+        try {
+            localStorage.setItem(KEY, JSON.stringify(plan));
+            var rep = buildPlanReport();
+            if (rep) localStorage.setItem(PLAN_REPORT_KEY, JSON.stringify(rep));
+        } catch (e) {}
+    }
     function load() {
         try {
             var o = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -371,7 +378,7 @@
         l.unshift(plan);
         listSet(l);
         plan = null;
-        try { localStorage.removeItem(KEY); } catch (e) {}
+        try { localStorage.removeItem(KEY); localStorage.removeItem(PLAN_REPORT_KEY); } catch (e) {}
         return true;
     }
     /* ---------- 수정본(2026-12-11) ----------
@@ -506,7 +513,7 @@
             had = plan;
             clearTimeout(saveTimer); saveTimer = null;
             plan = null; snap = null;
-            try { localStorage.removeItem(KEY); } catch (e) {}
+            try { localStorage.removeItem(KEY); localStorage.removeItem(PLAN_REPORT_KEY); } catch (e) {}
             showEmpty();
         } else {
             var l = listGet();
@@ -879,10 +886,14 @@
     function openTitles() {
         return allTasks().filter(function (t) { var s = (plan.st[t.id] || {}).s; return s !== 'done' && s !== 'na'; }).map(function (t) { return t.t; });
     }
+    function dayLabel() {
+        var d = dayNo();
+        return d < 1 ? '시작 전' : d > X.days ? X.days + '일 지남(' + d + '일째)' : '오늘 ' + d + '일째';
+    }
     function summaryText(compact) {
         var list = allTasks(), all = counts(list), L = [];
         L.push('[90일 수출 실행계획]' + (plan.alias ? ' ' + plan.alias : '') + (plan.rev ? ' (수정본 ' + plan.rev + ')' : '') + (plan.sheet ? ' · 계획번호 ' + plan.sheet.no : ''));
-        L.push('시작일 ' + plan.start + ' · ' + $('xpDay').textContent + ' · 진행률 ' + all.pct + '% (' + all.done + '/' + all.n + ')');
+        L.push('시작일 ' + plan.start + ' · ' + dayLabel() + ' · 진행률 ' + all.pct + '% (' + all.done + '/' + all.n + ')');
         L.push(basisText());
         DUE.forEach(function (lab, w) {
             var mine = list.filter(function (t) { return t.w === w; });
@@ -897,6 +908,47 @@
             });
         });
         return L.join('\n');
+    }
+    function buildPlanReport() {
+        if (!plan) return null;
+        var list = allTasks(), all = counts(list);
+        var windows = [];
+        DUE.forEach(function (lab, w) {
+            var mine = list.filter(function (t) { return t.w === w; });
+            if (w === 3 && !mine.length) return;
+            var c = counts(mine);
+            windows.push({
+                label: lab,
+                done: c.done,
+                total: c.n,
+                tasks: mine.map(function (t) {
+                    var s = plan.st[t.id] || {};
+                    return {
+                        title: t.t,
+                        status: s.s === 'done' ? 'done' : s.s === 'na' ? 'na' : 'open',
+                        confirmed: !!s.c,
+                        memo: s.m || '',
+                        custom: !!t.custom,
+                        doneAt: s.d || ''
+                    };
+                })
+            });
+        });
+        return {
+            v: '1',
+            alias: plan.alias || '',
+            rev: plan.rev || 0,
+            no: (plan.sheet && plan.sheet.no) ? plan.sheet.no : '',
+            start: plan.start || '',
+            dayText: dayLabel(),
+            pct: all.pct,
+            done: all.done,
+            total: all.n,
+            basis: basisText(),
+            cm: plan.cm || '',
+            summary: summaryText(false),
+            windows: windows
+        };
     }
     function memoText() {
         return allTasks().filter(function (t) { return (plan.st[t.id] || {}).m; }).map(function (t) { return t.t.slice(0, 30) + ': ' + plan.st[t.id].m; }).join('\n');
@@ -1144,6 +1196,12 @@
             try {
                 sessionStorage.setItem('egHandoff', summaryText(true));
                 sessionStorage.setItem('egHandoffSrc', 'export_plan');
+                var rep = buildPlanReport();
+                if (rep) {
+                    var json = JSON.stringify(rep);
+                    sessionStorage.setItem('xpReport', json);
+                    localStorage.setItem(PLAN_REPORT_KEY, json);
+                }
             } catch (e) {}
             if (plan.sheet) saveSheet();
             ga('plan_to_contact');

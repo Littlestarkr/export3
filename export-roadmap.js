@@ -6,6 +6,7 @@
     'use strict';
     var SAVE_URL = 'https://script.google.com/macros/s/AKfycbw4X0zifJC896j7imvZxbblBC1wA-M0m3ZjB_G2I7MRQQ3yRS-TQdRFTzfnXnhKCtuxAA/exec';
     var SC_KEY = 'rmSelfCheck';
+    var SC_REPORT = 'rmSelfCheckReport';
     var SC_LAST = 'rmSelfCheckLast';
     // 이전 결과 목록(2026-12-10 작가님: 홈 도구함 '수출역량 셀프체크'에서 이전 결과 보기·새로 체크·결과별 삭제).
     // 이 기기 localStorage 'rmSelfCheckHist'(최신순, 최대 10건). 'rmSelfCheck'는 늘 가장 최근 결과(수출 가이드가 읽는다).
@@ -152,11 +153,49 @@
         L.push('* 점수를 매기지 않은 간편 체크 결과이며, 상세 조건은 상담 시 함께 확인 예정');
         return L.join('\n');
     }
+    function buildScReport(r, focusItem) {
+        if (!r || !r.ans) return null;
+        var items = [];
+        for (var i = 1; i <= 10; i++) {
+            var val = r.ans[i] === 'y' ? 'y' : 'n';
+            items.push({
+                n: i,
+                name: NAMES[i] || '',
+                val: val,
+                guide: (val === 'n' && GUIDE[i]) ? GUIDE[i].text : ''
+            });
+        }
+        return {
+            v: '1',
+            t: r.t || today(),
+            at: r.at || '',
+            yesCount: yesCount(r),
+            total: 10,
+            tally: tally(r),
+            no: Array.isArray(r.no) ? r.no.slice() : [],
+            focus: (focusItem && NAMES[focusItem]) ? { n: focusItem, name: NAMES[focusItem] } : null,
+            items: items,
+            summary: summary(r, focusItem)
+        };
+    }
+    function saveScReport(r, focusItem) {
+        try {
+            var rep = buildScReport(r, focusItem);
+            if (rep) localStorage.setItem(SC_REPORT, JSON.stringify(rep));
+            else localStorage.removeItem(SC_REPORT);
+        } catch (e) {}
+    }
     function handoff(focusItem) {
         if (!last) return;
         try {
+            var rep = buildScReport(last, focusItem);
             sessionStorage.setItem('egHandoff', summary(last, focusItem));
             sessionStorage.setItem('egHandoffSrc', 'roadmap_check');
+            if (rep) {
+                var json = JSON.stringify(rep);
+                sessionStorage.setItem('rmScReport', json);
+                localStorage.setItem(SC_REPORT, json);
+            }
         } catch (e) {}
     }
     function renderItems(no) {
@@ -272,6 +311,7 @@
         msg.textContent = '';
         last = { v: 1, id: Date.now().toString(36), t: today(), at: nowText(), ans: r.ans, no: r.no };
         try { localStorage.setItem(SC_KEY, JSON.stringify(last)); } catch (err) {}
+        saveScReport(last);
         var h = histGet();
         h.unshift(last);
         histSet(h);
@@ -321,6 +361,7 @@
             if (inp) inp.checked = true;
         }
         last = o;
+        saveScReport(o);
         show(o);
         markViewing();
     }
@@ -373,8 +414,13 @@
                 try { cur = JSON.parse(localStorage.getItem(SC_KEY) || 'null'); } catch (e) {}
                 if (!cur || !cur.id || cur.id === o.id) {
                     try {
-                        if (rest.length) localStorage.setItem(SC_KEY, JSON.stringify(rest[0]));
-                        else localStorage.removeItem(SC_KEY);
+                        if (rest.length) {
+                            localStorage.setItem(SC_KEY, JSON.stringify(rest[0]));
+                            saveScReport(rest[0]);
+                        } else {
+                            localStorage.removeItem(SC_KEY);
+                            localStorage.removeItem(SC_REPORT);
+                        }
                     } catch (e) {}
                 }
                 if (last && last.id === o.id) form.reset();
