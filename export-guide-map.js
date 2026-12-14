@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 93;
+    var MAP_VERSION = 94;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -306,7 +306,7 @@
     // 적은 글은 아래 낱말과 맞춰 안내한다(소문자로 바꿔 '포함' 여부만 본다). 시트에는 글을 보내지 않고 '기타' 선택 여부만 저장한다.
     var ETC_KEYWORDS = [
         { k: ['전시', '박람회', '엑스포', '상담회', 'expo', 'fair'], ids: ['k-exhib', 'akei'] },
-        { k: ['바이어', '거래처', '수입상', '판로', 'buyer'], ids: ['buyer', 'ksight', 'buykorea'] },
+        { k: ['바이어', '거래처', '수입상', '판로', 'buyer'], ids: ['buyer', 'ksight', 'buykorea', 'k-domestic'] },
         { k: ['시장조사', '시장 조사', '유망시장', '유망 시장'], ids: ['k-market', 'trade-stats'] },
         { k: ['지사'], ids: ['k-branch'] },
         { k: ['보증', '대출', '융자', '자금', '정책자금', '운전자금', '시설자금'], ids: ['policy-fund', 'guarantee', 'kodit', 'kibo'] },
@@ -342,7 +342,7 @@
         { k: ['스마트공장', '스마트제조'], ids: ['kosmes-smart', 'kibo-smart', 'kodit-esg'] },
         { k: ['원클릭', '원클릭보증'], ids: ['kibo-oneclick'] },
         { k: ['투자연계', '보증연계투자', '엔젤투자', 'vc투자'], ids: ['kibo-invest', 'kibo-star'] },
-        { k: ['온라인', '쇼핑몰', '아마존', '쇼피', '이베이', '큐텐', '파워셀러', '역직구', '이커머스', 'b2c'], ids: ['c-amazon', 'gm-kosmes', 'op-semas', 'b2c', 'c-more'] },
+        { k: ['온라인', '쇼핑몰', '아마존', '쇼피', '이베이', '큐텐', '파워셀러', '역직구', '이커머스', 'b2c'], ids: ['c-amazon', 'gm-kosmes', 'op-semas', 'b2c', 'c-more', 'k-domestic'] },
         { k: ['b2b', '플랫폼'], ids: ['b-b2b', 'buykorea'] },
         { k: ['물류', '배송', '운송', '포워딩', '포워더', '풀필먼트', 'ems'], ids: ['logi-support', 'c-logi', 'customs'] },
         { k: ['홍보', '카탈로그', '브로슈어', '홈페이지', '영문', '동영상', '영상', '상세페이지', '디자인', '마케팅'], ids: ['voucher', 'k-aitc', 'gobizkorea'] },
@@ -624,7 +624,7 @@
         'gm-kosmes':   { t: '글로벌 쇼핑몰 판매지원(중진공·고비즈코리아)', u: 'global-mall.html', d: '아마존·쇼피 등 글로벌 쇼핑몰 입점과 마케팅을 수행기관을 통해 지원하는 중기부·중진공(고비즈코리아) 사업입니다(K-유망 소비재(뷰티·패션·식품·생활용품)를 생산·유통하는 중소기업 대상). 2026년 모집은 마감되었으니 다음 모집 시기는 공고 확인이 필요합니다.' },
         'c-perf':      { t: 'B2C 수출실적 인정받기 (목록통관 vs 간이수출신고)', u: 'global-expansion.html#c-perf', d: 'B2C 해외 배송을 정책자금·지원사업 신청 때 수출실적으로 인정받는 3가지 경로(관세청 정식 통관·간이수출신고 등)와 준비 순서를 정리했습니다. 일부 수치·제도는 공고 확인이 필요합니다.' },
         'op-semas':    { t: '해외 온라인 플랫폼 판로지원(소진공)', u: 'overseas-platform.html', d: '소상공인의 해외 온라인 플랫폼 입점·활용(마케팅)·물류를 단계별로 지원하는 중기부·소진공 사업입니다(소상공인 대상). 모집 시기·기업당 금액은 공고 확인이 필요합니다.' },
-        'k-domestic':  { t: 'KOTRA 내수기업 수출기업화', u: 'global-expansion.html#k-domestic', d: '전년도 통관 실적 10만 달러 미만 기업의 첫 수출을 돕는 사업입니다(로컬 수취액은 실적에서 제외).' },
+        'k-domestic':  { t: 'KOTRA 내수기업 수출기업화', u: 'global-expansion.html#k-domestic', d: '전년도 통관 실적 10만 달러 미만 내수·수출초보기업에 수출전문위원 1:1 멘토링, 수출전략보고서, 해외무역관 바이어 매칭, KOTRA 해외 마케팅 사업 우대를 지원하는 제도입니다(로컬 수취액은 실적에서 제외).' },
         'semas-innov': { t: '소진공 혁신성장촉진자금(혁신형)', u: 'policy-finance.html?org=semas#semas-direct', d: "'수출 소상공인'(최근 1년 이내 직·간접 수출실적 1,000달러 이상인 소상공인)이 대상인 정책자금입니다. 한도·금리·업종 등 세부 요건은 소진공 공고를 확인하세요." },
         'trade-stats': { t: '무역통계·HS코드 길잡이', u: 'https://www.littlestar.co.kr/lawsearch/trade/', ext: true, d: '품목(HS코드)별 수출 통계와 유망 시장을 찾아봅니다.' },
         'buyer':       { t: '바이어 발굴 안내', u: 'global-expansion.html#buyer', d: 'K-SIGHT·트라이빅·Trade Map·B2B 플랫폼 등 바이어 찾는 길을 모았습니다.' },
@@ -1371,10 +1371,32 @@
                 ? "'HS코드·관세·통관·FTA를 모른다'를 골라서(협정별 FTA 관세율·원산지 결정기준·원산지증명서 C/O 발급 안내)" : '';
         }},
         { id: 'k-domestic', pri: 2, match: function (c) {
-            if (c.st <= 3 && c.hasAny(['buyer', 'market', 'support', 'need:market', 'need:fund', 'form:local']))
-                return c.whyTags(['buyer', 'market', 'support', 'need:market', 'need:fund', 'form:local']);
-            if (c.rev === 1 && c.st <= 3) return c.noRev ? '매출 없음 초기 기업(기초 수출 준비)이라서' : '매출 1억 원 미만 초기 기업(기초 수출 준비)이라서';
-            return '';
+            if (c.st > 3 || !c.smeOrMid) return '';
+            var importOnly = c.forms.length === 1 && c.forms[0] === 'import' && !c.hasAny(['buyer', 'market', 'support', 'mall', 'need:market', 'need:fund']);
+            if (importOnly) return '';
+            var isB2c = c.b2c || c.hasAny(['mall']);
+            if (c.hasAny(['buyer']) && isB2c) {
+                return "수출실적 10만 달러 미만 + '바이어를 못 찾겠다'·B2C 추진 기업이라서(KOTRA 수출전문위원 1:1 멘토링·해외무역관 바이어 매칭·해외 마케팅 우대)";
+            }
+            if (c.hasAny(['buyer'])) {
+                return "'바이어를 못 찾겠다'를 골라서(수출실적 10만 달러 미만 대상 · KOTRA 수출전문위원 1:1 멘토링 및 131개 해외무역관 바이어 인콰이어리 매칭)";
+            }
+            if (isB2c) {
+                return '수출실적 10만 달러 미만 B2C 추진 기업이라서(KOTRA 수출전문위원 1:1 멘토링·수출전략보고서·해외 마케팅 사업 우대)';
+            }
+            if (c.hasAny(['market', 'support', 'need:market', 'need:fund', 'form:local'])) {
+                return c.whyTags(['market', 'support', 'need:market', 'need:fund', 'form:local']) + '(수출실적 10만 달러 미만 대상 · 수출전문위원 1:1 멘토링·바이어 매칭·유관기관 연계)';
+            }
+            if (c.a && c.a.q1b === 'prep') {
+                return c.st === 0
+                    ? '수출실적 없음 · 아직 바이어 발굴·거래 진행 전이라서(KOTRA 수출전문위원 1:1 멘토링·바이어 매칭·수출전략보고서)'
+                    : '수출실적 10만 달러 미만 · 새 바이어 발굴·거래 준비 단계라서(KOTRA 수출전문위원 1:1 멘토링·바이어 매칭)';
+            }
+            if (c.st >= 1) {
+                return '최근 1년(전년도) 수출실적 10만 달러 미만 수출초보기업 대상이라서(KOTRA 수출전문위원 1:1 멘토링·해외무역관 바이어 매칭·마케팅 우대)';
+            }
+            if (c.rev === 1) return c.noRev ? '매출 없음 초기 기업(KOTRA 수출전문위원 1:1 멘토링·첫 수출 지원)이라서' : '매출 1억 원 미만 초기 기업(KOTRA 수출전문위원 1:1 멘토링·첫 수출 지원)이라서';
+            return '수출실적 없음(내수기업) 대상이라서(KOTRA 수출전문위원 1:1 멘토링·수출전략보고서·바이어 매칭·유관기관 연계)';
         }},
         { id: 'voucher', pri: 2, match: function (c) {
             var menus = [];
@@ -1610,6 +1632,7 @@
           ] },
         { t: '바이어 발굴·판로', on: ['buyer', 'market', 'mall', 'need:market', 'form:b2b', 'form:b2c'],
           items: [
+              { id: 'k-domestic', when: function (c) { return c.st <= 3 && c.smeOrMid; } },
               { id: 'buyer', on: ['form:b2b', 'buyer'] },
               { id: 'ksight', on: ['form:b2b', 'buyer'] },
               { id: 'b-data', on: ['form:b2b', 'buyer', 'market', 'need:market'] },
@@ -1709,8 +1732,8 @@
     // 수출 형태별 참고(결과 화면 아래 작은 묶음)
     var FORM_LINKS = {
         local: ['bok-local', 'utradehub', 'kita-perf', 'k-domestic', 'qna-fx'],
-        b2c:   ['c-amazon', 'gm-kosmes', 'op-semas', 'b2c', 'c-perf'],
-        b2b:   ['buyer', 'doc-builder'],
+        b2c:   ['c-amazon', 'gm-kosmes', 'op-semas', 'b2c', 'c-perf', 'k-domestic'],
+        b2b:   ['buyer', 'doc-builder', 'k-domestic'],
         relay: ['ksure-plus', 'claim-exempt'],
         import: ['import-ins', 'customs', 'trade-stats'],
         other: []

@@ -731,9 +731,16 @@
         var directExport = forms.some(function (f) { return f !== 'local' && f !== 'import'; });
 
         // 1) 수출실적 단계 기본 추천(●)
+        var kDomOk = st <= 3 && !has2('large') && !(forms.length === 1 && forms[0] === 'import' && issues.indexOf('buyer') < 0 && issues.indexOf('market') < 0 && issues.indexOf('support') < 0 && issues.indexOf('mall') < 0);
         Object.keys(M.stageMap).forEach(function (id) {
+            if (id === 'k-domestic' && !kDomOk) return;
             if (M.stageMap[id].s[st] === 2) add(id, 2, '수출실적 ' + stShort + ' 단계에서 많이 쓰는 제도라서');
         });
+        if (kDomOk && a.q1b === 'prep') {
+            add('k-domestic', 3, st === 0
+                ? '아직 바이어 발굴·거래 진행 전 내수기업이라서(KOTRA 수출전문위원 1:1 멘토링·바이어 매칭)'
+                : '수출실적 10만 달러 미만 · 새 바이어 발굴·거래 준비 단계라서(KOTRA 수출전문위원 1:1 멘토링·바이어 매칭)');
+        }
         if (st === 0 && (a.q1b === 'nego' || a.q1b === 'order')) {
             add('doc-builder', 2, '첫 거래를 진행 중이라서');
             add('fraud', 2, '첫 거래를 진행 중이라서');
@@ -748,7 +755,10 @@
 
         // 2) 애로사항(Q6)
         var I = {
-            buyer:   function (w) { add('buyer', 3, w); if (st === 0) add('k-domestic', 2, w); },
+            buyer:   function (w) {
+                add('buyer', 3, w);
+                if (kDomOk) add('k-domestic', 4, w + '(수출실적 10만 달러 미만 · KOTRA 수출전문위원 1:1 멘토링 및 해외무역관 바이어 매칭)');
+            },
             docs:    function (w) { add('doc-builder', 3, w); add('export-docs', 2, w); add('contract', 2, w); },
             collect: function (w) { add(ins, 9, w + '(수출실적이 없어도 선적 전 단기수출보험 가입 검토)'); if (hasItem('service')) add('ksure-service', 6, w); add('credit', 5, w + '(거래 전 바이어 신용 확인)'); add('claim', 2, w); },
             importer: function (w) { add('credit', 9, w + '(계약·선적 전 해외 바이어 신용도·재무상태 사전 확인)'); add(ins, 5, w); },
@@ -774,7 +784,8 @@
             },
             hs:      function (w) { add('customs', 8, w); add('trade-stats', 8, w); add('fta-portal', 6, w); add('trade-navi', 4, w); add('lawsearch', 2, w); },
             support: function (w) {
-                add('voucher', 3, w); add('k-domestic', 2, w);
+                add('voucher', 3, w);
+                if (kDomOk) add('k-domestic', 3, w);
                 if (has2('pre')) add('rnd-pre', 3, w);
                 else if (has2('startup')) add('rnd-early', 3, w);
                 else if (has2('y7')) add('rnd-leap', 3, w);
@@ -793,6 +804,7 @@
                 consultTop = true; urgentConsult = true;
             },
             mall: function (w) {
+                if (kDomOk) add('k-domestic', 3, w + '(수출실적 10만 달러 미만 · KOTRA 수출전문위원 1:1 멘토링·해외 마케팅 우대)');
                 if (pureB2b) {
                     add('b-b2b', 5, w); add('gobizkorea', 4, w); add('buykorea', 3, w);
                     return;
@@ -843,7 +855,7 @@
             var low = etcText.toLowerCase(), hit = 0;
             (M.etcKeywords || []).forEach(function (g) {
                 if (!g.k.some(function (w) { return low.indexOf(w) >= 0; })) return;
-                g.ids.forEach(function (id, j) { if (M.links[id]) { add(id, j === 0 ? 5 : 3, "'기타'에 적어 주신 내용과 관련된 곳이라서"); hit++; } });
+                g.ids.forEach(function (id, j) { if (M.links[id] && (id !== 'k-domestic' || kDomOk)) { add(id, j === 0 ? 5 : 3, "'기타'에 적어 주신 내용과 관련된 곳이라서"); hit++; } });
             });
             if (!hit) { etcNoMatch = true; consultTop = true; }
         } else if (issues.indexOf('etc') >= 0) consultTop = true;
@@ -859,8 +871,11 @@
         // 3) 수출 형태(Q4)
         forms.forEach(function (f) {
             var w = "거래 형태로 '" + label('q4', f) + "'를 골라서";
-            if (f === 'local') { add('k-domestic', 2, w); add('qna-fx', 2, w); }
-            if (f === 'b2c') add('b2c', 2, w);
+            if (f === 'local') { if (kDomOk) add('k-domestic', 2, w); add('qna-fx', 2, w); }
+            if (f === 'b2c') {
+                add('b2c', 2, w);
+                if (kDomOk) add('k-domestic', 3, w + '(수출실적 10만 달러 미만 B2C 추진 기업 · KOTRA 수출전문위원 1:1 멘토링·수출전략보고서)');
+            }
             if (f === 'b2b') { add('buyer', 2, w); add('doc-builder', 1, w); }
             if (f === 'relay') { add('ksure-plus', 2, w); add('claim-exempt', 2, w); }
             if (f === 'import') { add('import-ins', 3, w); add('customs', 2, w); add('trade-stats', 1, w); add('lawsearch', 1, w); }
@@ -951,7 +966,7 @@
         if (rev === 1) {
             var wr1 = noRev ? '매출 없음 초기 기업이라서' : '매출 1억 원 미만 초기 기업이라서';
             add('rnd', 2, wr1); add('k-aitc', 2, wr1);
-            if (st <= 3) add('k-domestic', 2, wr1);
+            if (kDomOk) add('k-domestic', 2, wr1);
         } else if (rev === 2) {
             var wr2 = '매출 1억~5억 원 미만 소상공인·소기업이라서';
             add('voucher', 2, wr2); add('policy-fund', 1, wr2);
@@ -1177,6 +1192,7 @@
         // 자격 기준 거르기
         var list = order.filter(function (id) {
             if (dfSkip(id) || sizeSkip(id)) return false;
+            if (id === 'k-domestic' && !kDomOk) return false;
             if (has2('small') && !has2('smallbiz') && id.indexOf('semas-') === 0) return false; // 소기업은 참고 칸에만
             var sm = M.stageMap[id];
             if (sm && sm.hard && sm.s[st] === 0) return false;
@@ -1215,7 +1231,7 @@
             if (!g.on.some(function (t) { return tags.indexOf(t) >= 0; })) return;
             var ids = [];
             g.items.forEach(function (it) {
-                if (!M.links[it.id] || shown.indexOf(it.id) >= 0 || dfSkip(it.id) || sizeSkip(it.id) || (has2('small') && !has2('smallbiz') && it.id.indexOf('semas-') === 0)) return;
+                if (!M.links[it.id] || shown.indexOf(it.id) >= 0 || dfSkip(it.id) || sizeSkip(it.id) || (it.id === 'k-domestic' && !kDomOk) || (has2('small') && !has2('smallbiz') && it.id.indexOf('semas-') === 0)) return;
                 if (it.skipIf && it.skipIf.some(function (sid) { return shown.indexOf(sid) >= 0; })) return;
                 if (it.st && it.st.indexOf(st) < 0) return;
                 if (it.on && !it.on.some(function (t) { return tags.indexOf(t) >= 0; })) return;
@@ -1272,7 +1288,11 @@
             };
             if (fixed[id]) return fixed[id];
             if (id === 'kodit-senior') return (ctx.senior || ctx.restart) ? 85 : 62;
-            if (id === 'k-domestic') return ctx.st <= 3 ? 85 : 70;
+            if (id === 'k-domestic') {
+                if (ctx.st > 3) return 70;
+                if (ctx.hasAny(['buyer', 'mall']) || ctx.b2c || (ctx.a && ctx.a.q1b === 'prep')) return 93;
+                return 92;
+            }
             if (id === 'seoul-shinbo') return (ctx.smallbiz || ctx.has2('small') || (ctx.regionMatch && ctx.regionMatch.hasQ2Pref)) ? 94 : (ctx.region && ctx.region.nonCapital ? 84 : 74);
             if (id === 'esg-guide') return ctx.issues.indexOf('esg') >= 0 ? 95 : 81;
             if (id === 'semas-general') return ctx.smallbiz ? 84 : 62;
@@ -2946,7 +2966,13 @@
             }
         }
         if (todos.length < 3 && M.links.voucher) {
-            pushTodo('수출바우처·KOTRA 내수기업 수출기업화 공고 확인', '마케팅·인증·물류·통번역 비용을 줄여 주는 핵심 지원사업의 신청 시기를 챙기세요.', stageIdx(a.q1) === 0 && M.links['k-domestic'] ? 'k-domestic' : 'voucher');
+            var stTodo = stageIdx(a.q1);
+            var kDomTodo = stTodo <= 3 && !has2('large') && M.links['k-domestic'];
+            pushTodo(
+                kDomTodo ? '수출바우처·KOTRA 내수기업 수출기업화 공고 확인' : '수출바우처 공고 확인',
+                kDomTodo ? '수출전문위원 1:1 멘토링·바이어 매칭과 마케팅·인증·물류 비용 지원사업의 신청 시기를 챙기세요.' : '마케팅·인증·물류·통번역 비용을 줄여 주는 핵심 지원사업의 신청 시기를 챙기세요.',
+                kDomTodo && (stTodo === 0 || iss.indexOf('buyer') >= 0 || arr(a.q4).indexOf('b2c') >= 0) ? 'k-domestic' : 'voucher'
+            );
         }
         // 남은 칸은 core/top에서 채움
         rec.top.concat((rec.progTiers && rec.progTiers.core) || []).forEach(function (r) {
@@ -3255,8 +3281,13 @@
         fList.textContent = '';
         var anyForm = false;
         var formsData = [];
+        var stForm = stageIdx(a.q1);
         forms.forEach(function (f) {
-            var ids = M.formLinks[f] || [];
+            var ids = (M.formLinks[f] || []).filter(function (id) {
+                if (!M.links[id]) return false;
+                if (id === 'k-domestic' && (has2('large') || stForm > 3)) return false;
+                return true;
+            });
             if (!ids.length) return;
             anyForm = true;
             var li = el('li');
