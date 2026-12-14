@@ -28,18 +28,82 @@
 
     function safeUrl(u) {
         u = String(u || '').trim();
-        return /^https?:\/\//i.test(u) ? u : '';
+        if (/^https?:\/\//i.test(u)) return u;
+        if (/^[a-z0-9-]+\.html([?#].*)?$/i.test(u)) return SITE_ORIGIN + u;
+        return '';
+    }
+
+    function keepUnits(s) {
+        return String(s == null ? '' : s)
+            .replace(/(\d+(?:[.,]\d+)?(?:천|만|억)?)\s+(원|달러|건|개|일째|개월|년)/g, '$1\u00a0$2')
+            .replace(/(오늘)\s+(\d+일째)/g, '$1\u00a0$2');
+    }
+
+    function cleanUrgentMsg(s) {
+        var t = String(s || '').replace(/\s+/g, ' ').trim();
+        t = t.replace(/^\[?긴급\s*안내(?:\s*[\(（—\-][^\)）\]]*[\)）\]])?\s*:?\s*/i, '');
+        t = t.replace(/아래\s*버튼으로\s*긴급\s*1:1\s*상담을\s*신청해\s*주시면/, '리틀스타 긴급 1:1 상담을 신청해 주시면');
+        return t.trim();
+    }
+
+    function stripBoilerplate(t) {
+        return t
+            .replace(/(^|\.\s+)(?:세부\s*(?:요건|조건|내용|사항|기준|절차|일정)|모집\s*시기|일부\s*수치·제도|한도·금리·업종\s*등\s*세부)[^.]*?(?:공고를\s*확인하세요|확인이\s*필요합니다|확인하세요)\.?\s*$/g, function (_, p1) {
+                return p1 === '' ? '' : '.';
+            })
+            .replace(/\s*,\s*(?:신보|기보|중진공|소진공|관할\s*재단|개별)\s*공고\s*확인\)/g, ')')
+            .replace(/\.{2,}$/, '.')
+            .trim();
     }
 
     function shortDesc(s, maxLen) {
-        var t = String(s || '').replace(/\s+/g, ' ').trim();
-        var lim = maxLen || 92;
+        var t = stripBoilerplate(String(s || '').replace(/\s+/g, ' ').trim());
+        var lim = maxLen || 145;
         if (t.length <= lim) return t;
-        var cut = t.slice(0, lim);
-        var dot = cut.lastIndexOf('.');
-        if (dot > lim * 0.55) return cut.slice(0, dot + 1);
-        var sp = cut.lastIndexOf(' ');
-        return (sp > lim * 0.6 ? cut.slice(0, sp) : cut) + '…';
+
+        var depth = 0, lastSent = -1, lastClause = -1, lastTopSpace = -1;
+        var minSent = Math.floor(lim * 0.45);
+        for (var i = 0; i < t.length && i < lim; i++) {
+            var ch = t.charAt(i);
+            if (ch === '(') depth++;
+            else if (ch === ')' && depth > 0) depth--;
+            if (depth === 0) {
+                if (ch === '.') {
+                    var prev = i > 0 ? t.charAt(i - 1) : '';
+                    var next = i + 1 < t.length ? t.charAt(i + 1) : '';
+                    var isDec = /\d/.test(prev) && /\d/.test(next);
+                    var isDom = /[a-z0-9]/i.test(prev) && /[a-z0-9]/i.test(next);
+                    if (!isDec && !isDom && (next === '' || next === ' ') && i >= minSent) lastSent = i;
+                } else if (ch === ')' && i >= lim * 0.48) {
+                    lastClause = i;
+                } else if ((ch === ',' || ch === '·') && i >= lim * 0.52) {
+                    lastClause = i - 1;
+                } else if (ch === ' ') {
+                    lastTopSpace = i;
+                }
+            }
+        }
+        if (lastSent >= minSent) return t.slice(0, lastSent + 1).trim();
+
+        var d2 = 0;
+        for (var j = 0; j < t.length && j < lim + 30; j++) {
+            var c2 = t.charAt(j);
+            if (c2 === '(') d2++;
+            else if (c2 === ')' && d2 > 0) d2--;
+            if (j >= lim && d2 === 0 && c2 === '.') {
+                var p2 = j > 0 ? t.charAt(j - 1) : '';
+                var n2 = j + 1 < t.length ? t.charAt(j + 1) : '';
+                if (!(/\d/.test(p2) && /\d/.test(n2)) && !(/[a-z0-9]/i.test(p2) && /[a-z0-9]/i.test(n2)) && (n2 === '' || n2 === ' ')) {
+                    return t.slice(0, j + 1).trim();
+                }
+            }
+        }
+
+        var cutIdx = lastClause >= lim * 0.48 ? lastClause + 1 : (lastTopSpace >= lim * 0.5 ? lastTopSpace : lim);
+        var out = t.slice(0, cutIdx).replace(/[\s,·:\-/(]+$/, '').trim();
+        var openP = out.lastIndexOf('('), closeP = out.lastIndexOf(')');
+        if (openP > closeP) out = out.slice(0, openP).replace(/[\s,·:\-/]+$/, '').trim();
+        return out ? (out + '…') : (t.slice(0, lim) + '…');
     }
 
     function todayStr() {
@@ -410,25 +474,26 @@
     function reportStyles() {
         return [
             '.lsr-wrap{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#1e293b;font-size:12.5px;line-height:1.58;background:#ffffff;word-break:keep-all;overflow-wrap:break-word;}',
-            '.lsr-hdr{background:#102d3e;color:#ffffff;padding:20px 24px 16px;border-bottom:4px solid #d8b45c;-webkit-print-color-adjust:exact;print-color-adjust:exact;}',
+            '.lsr-hdr{display:block;background:#102d3e;color:#ffffff;padding:18px 22px 15px;border-bottom:4px solid #d8b45c;-webkit-print-color-adjust:exact;print-color-adjust:exact;}',
             '.lsr-kicker{font-size:10px;letter-spacing:0.09em;text-transform:uppercase;color:#e8cf86;font-weight:700;margin:0 0 4px;}',
-            '.lsr-hdr h1{margin:0 0 10px;font-size:19px;font-weight:700;letter-spacing:-0.02em;line-height:1.3;color:#ffffff;}',
-            '.lsr-meta{border-top:1px solid rgba(255,255,255,0.2);padding-top:9px;font-size:11.5px;color:#e2e8f0;display:flex;flex-wrap:wrap;gap:4px 16px;}',
+            '.lsr-hdr h1{margin:0 0 9px;font-size:18.5px;font-weight:700;letter-spacing:-0.02em;line-height:1.3;color:#ffffff;}',
+            '.lsr-meta{border-top:1px solid rgba(255,255,255,0.22);padding-top:8px;font-size:11.3px;color:#e2e8f0;display:flex;flex-wrap:wrap;gap:4px 16px;}',
             '.lsr-meta strong{color:#ffffff;font-weight:600;}',
-            '.lsr-body{padding:20px 24px 24px;}',
-            '.lsr-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px;break-inside:avoid;page-break-inside:avoid;}',
-            '.lsr-kpi{border:1px solid #cbd5e1;border-top:3px solid #155b60;border-radius:5px;padding:8px 10px;background:#f8fafc;-webkit-print-color-adjust:exact;print-color-adjust:exact;}',
-            '.lsr-kpi-l{font-size:10.5px;color:#64748b;font-weight:600;margin-bottom:2px;}',
-            '.lsr-kpi-v{font-size:12.5px;color:#102d3e;font-weight:700;line-height:1.35;}',
-            '.lsr-kpi-s{font-size:10.5px;color:#475569;margin-top:2px;}',
-            '.lsr-sec{font-size:14.5px;font-weight:700;color:#102d3e;border-bottom:2px solid #155b60;padding-bottom:5px;margin:20px 0 10px;break-after:avoid;page-break-after:avoid;display:flex;align-items:center;gap:7px;}',
+            '.lsr-body{padding:18px 22px 22px;}',
+            '.lsr-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px;break-inside:avoid;page-break-inside:avoid;}',
+            '.lsr-kpi{border:1px solid #cbd5e1;border-top:3px solid #155b60;border-radius:6px;padding:9px 11px;background:#f8fafc;-webkit-print-color-adjust:exact;print-color-adjust:exact;}',
+            '.lsr-kpi-l{font-size:10.5px;color:#64748b;font-weight:600;margin-bottom:3px;letter-spacing:-0.01em;}',
+            '.lsr-kpi-v{font-size:12.5px;color:#102d3e;font-weight:700;line-height:1.35;margin-bottom:3px;}',
+            '.lsr-kpi-s{font-size:10.5px;color:#475569;line-height:1.45;}',
+            '.lsr-kpi-line{display:block;margin-top:1px;}',
+            '.lsr-sec{font-size:14.5px;font-weight:700;color:#102d3e;border-bottom:2px solid #155b60;padding-bottom:5px;margin:18px 0 10px;break-after:avoid;page-break-after:avoid;display:flex;align-items:center;gap:7px;}',
             '.lsr-sec-num{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:4px;background:#102d3e;color:#ffffff;font-size:11.5px;font-weight:700;flex-shrink:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}',
             '.lsr-sec-num.is-app{background:#155b60;font-size:10.5px;}',
             '.lsr-sub{font-size:12.5px;font-weight:700;color:#155b60;margin:12px 0 6px;break-after:avoid;page-break-after:avoid;}',
             '.lsr-tbl{width:100%;border-collapse:collapse;margin-bottom:10px;font-size:12px;table-layout:fixed;}',
             '.lsr-tbl tr{break-inside:avoid;page-break-inside:avoid;}',
-            '.lsr-tbl th{background:#f1f5f9;color:#102d3e;text-align:left;padding:7px 9px;border:1px solid #cbd5e1;width:23%;font-weight:700;vertical-align:top;word-break:keep-all;-webkit-print-color-adjust:exact;print-color-adjust:exact;}',
-            '.lsr-tbl td{padding:7px 10px;border:1px solid #cbd5e1;color:#334155;vertical-align:top;word-break:keep-all;overflow-wrap:break-word;}',
+            '.lsr-tbl th{background:#f1f5f9;color:#102d3e;text-align:left;padding:7px 9px;border:1px solid #cbd5e1;width:20%;font-weight:700;vertical-align:top;word-break:keep-all;-webkit-print-color-adjust:exact;print-color-adjust:exact;}',
+            '.lsr-tbl td{padding:7px 11px;border:1px solid #cbd5e1;color:#334155;vertical-align:top;word-break:keep-all;overflow-wrap:break-word;}',
             '.lsr-box{border:1px solid #cbd5e1;background:#f8fafc;border-radius:5px;padding:10px 13px;margin-bottom:10px;font-size:12px;break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact;}',
             '.lsr-box.teal{background:#eef6f5;border-color:#b7d7d4;border-left:4px solid #155b60;}',
             '.lsr-box.gold{background:#fffaf0;border-color:#e6d19a;border-left:4px solid #d8b45c;}',
@@ -437,9 +502,9 @@
             '.lsr-sc-chip{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#ffffff;border:1px solid #e2e8f0;border-radius:4px;padding:4px 8px;font-size:11.5px;}',
             '.lsr-st-yes{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:999px;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact;}',
             '.lsr-st-no{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:999px;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact;}',
-            '.lsr-card{border:1px solid #e2e8f0;border-left:3px solid #d8b45c;border-radius:4px;padding:7px 11px;margin-bottom:6px;break-inside:avoid;page-break-inside:avoid;background:#ffffff;}',
-            '.lsr-card-t{font-weight:700;color:#102d3e;margin-bottom:2px;font-size:12.5px;}',
-            '.lsr-card-d{color:#475569;font-size:11.5px;}',
+            '.lsr-card{border:1px solid #e2e8f0;border-left:3px solid #d8b45c;border-radius:4px;padding:8px 11px;margin-bottom:6px;break-inside:avoid;page-break-inside:avoid;background:#ffffff;}',
+            '.lsr-card-t{font-weight:700;color:#102d3e;margin-bottom:3px;font-size:12.5px;}',
+            '.lsr-card-d{color:#475569;font-size:11.5px;line-height:1.52;}',
             '.lsr-badge{display:inline-block;background:#102d3e;color:#ffffff;font-size:10px;font-weight:700;padding:1px 5px;border-radius:3px;margin-right:4px;vertical-align:middle;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact;}',
             '.lsr-badge.urgent{background:#c0392b;}',
             '.lsr-badge.ok{background:#17665e;}',
@@ -454,19 +519,24 @@
             '.lsr-tasks li:last-child{border-bottom:none;}',
             '.lsr-task-empty{color:#64748b;font-style:italic;}',
             '.lsr-task-memo{color:#155b60;font-size:11px;margin-left:18px;margin-top:2px;}',
-            '.lsr-line{margin:0 0 4px;padding-left:11px;text-indent:-11px;}',
+            '.lsr-line{margin:0 0 6px;padding-left:11px;text-indent:-11px;line-height:1.54;}',
             '.lsr-line:last-child{margin-bottom:0;}',
-            '.lsr-rem-list{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0;padding:0;list-style:none;}',
-            '.lsr-rem-list li{font-size:11.5px;line-height:1.55;}',
-            '.lsr-rem-dot{color:#94a3b8;margin-right:3px;}',
+            '.lsr-rem-group{border:1px solid #cbd5e1;border-radius:5px;margin-bottom:10px;background:#ffffff;}',
+            '.lsr-rem-hdr{display:flex;align-items:center;justify-content:space-between;padding:6px 11px;background:#f1f5f9;border-bottom:1px solid #cbd5e1;font-weight:700;font-size:12px;color:#102d3e;break-after:avoid;page-break-after:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact;}',
+            '.lsr-rem-cnt{font-size:11px;font-weight:600;color:#155b60;}',
+            '.lsr-rem-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin:0;padding:4px 12px 6px;list-style:none;}',
+            '.lsr-rem-list li{display:flex;align-items:flex-start;gap:5px;padding:4px 0;border-bottom:1px dotted #e2e8f0;font-size:11.3px;line-height:1.45;break-inside:avoid;page-break-inside:avoid;}',
+            '.lsr-rem-dot{color:#155b60;font-weight:700;flex-shrink:0;line-height:1.45;}',
             '.lsr-wrap a{color:#102d3e;text-decoration:none;font-weight:700;}',
             '.lsr-wrap a:hover{text-decoration:underline;color:#155b60;}',
+            '.lsr-wrap a.lsr-rem-link{color:#155b60;text-decoration:underline;text-decoration-color:rgba(21,91,96,0.38);text-underline-offset:2px;font-weight:600;}',
+            '.lsr-wrap a.lsr-rem-link:hover{color:#102d3e;text-decoration-color:#102d3e;}',
             '.lsr-wrap a.lsr-cta{color:#155b60;text-decoration:underline;font-weight:700;}',
             '.lsr-url-hint{font-size:10.5px;color:#64748b;margin-top:4px;}',
             '.lsr-steps{margin:6px 0 0;padding-left:18px;}',
             '.lsr-steps li{margin-bottom:4px;}',
-            '.lsr-foot{margin-top:18px;padding-top:10px;border-top:1px solid #cbd5e1;font-size:10.8px;color:#64748b;line-height:1.5;break-inside:avoid;page-break-inside:avoid;}',
-            '@media (max-width:640px){.lsr-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.lsr-sc-grid{grid-template-columns:1fr;}.lsr-body{padding:14px 14px 18px;}.lsr-hdr{padding:16px 14px;}.lsr-tbl th{width:30%;}}'
+            '.lsr-foot{display:block;margin-top:16px;padding-top:10px;border-top:1px solid #cbd5e1;font-size:10.8px;color:#64748b;line-height:1.5;break-inside:avoid;page-break-inside:avoid;}',
+            '@media (max-width:640px){.lsr-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.lsr-sc-grid,.lsr-rem-list{grid-template-columns:1fr;}.lsr-body{padding:14px 14px 18px;}.lsr-hdr{padding:16px 14px;}.lsr-tbl th{width:28%;}}'
         ].join('');
     }
 
@@ -511,22 +581,28 @@
         var secIdx = 0;
         function nextSec() { secIdx++; return String(secIdx); }
 
-        function linkHtml(title, url) {
+        function linkHtml(title, url, clsName) {
             var u = safeUrl(url);
             if (!u) return '<strong>' + esc(title) + '</strong>';
-            return '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(title) + '</a>';
+            var ca = clsName ? (' class="' + esc(clsName) + '"') : '';
+            return '<a' + ca + ' href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(title) + '</a>';
         }
         function badgeHtml(b) {
             if (!b) return '';
             var c = b === '지금 필수' ? 'lsr-badge urgent' : 'lsr-badge';
             return '<span class="' + c + '">' + esc(b) + '</span>';
         }
+        function kpiSubHtml(lines) {
+            return lines.filter(Boolean).map(function (ln) {
+                return '<span class="lsr-kpi-line">' + esc(keepUnits(ln)) + '</span>';
+            }).join('');
+        }
 
         var h = [];
         h.push('<div class="lsr-wrap">');
 
-        // Executive Header
-        h.push('<header class="lsr-hdr">');
+        // Executive Header (div 사용하여 @media print 의 header 숨김 규칙에 영향받지 않도록 함)
+        h.push('<div class="lsr-hdr">');
         h.push('<div class="lsr-kicker">LITTLESTAR · HAPPYOH CONSULTING EXECUTIVE BRIEF</div>');
         h.push('<h1>' + esc(docTitleOf(ctx)) + '</h1>');
         h.push('<div class="lsr-meta">');
@@ -538,31 +614,43 @@
         if (rep && rep.id) h.push('<span><strong>가이드 접수번호:</strong> ' + esc(rep.id) + '</span>');
         if (pl && pl.no) h.push('<span><strong>계획번호:</strong> ' + esc(pl.no) + '</span>');
         h.push('<span><strong>작성:</strong> 리틀스타 · HappyOh Consulting (오주현 경영지도사)</span>');
-        h.push('</div></header>');
+        h.push('</div></div>');
 
         h.push('<div class="lsr-body">');
 
-        // Executive KPI Strip
+        // Executive KPI Strip (줄바꿈·단위 붙임 정리)
         var kpiStage = prof.exportPerf ? ('수출실적 ' + prof.exportPerf) : (pl ? '90일 실행계획' : '수출 가이드 진단');
-        var kpiStageSub = [prof.dealState, prof.revenue ? ('연매출 ' + prof.revenue) : ''].filter(Boolean).join(' · ') || '맞춤 단계별 분석';
+        var kpiStageLines = [];
+        if (prof.dealState) kpiStageLines.push(prof.dealState);
+        if (prof.revenue) kpiStageLines.push('연매출 ' + prof.revenue);
+        if (!kpiStageLines.length) kpiStageLines.push('맞춤 단계별 분석');
+
         var kpiSc = sc ? (sc.tally || '완료') : '미진행';
-        var kpiScSub = sc ? ((sc.items && sc.items.filter(function (x) { return x.val !== 'y'; }).length === 0) ? '기초 준비 완료' : '기초 보완 항목 확인') : '1단계 체크리스트 권장';
+        var kpiScLines = [sc ? ((sc.items && sc.items.filter(function (x) { return x.val !== 'y'; }).length === 0) ? '기초 준비 완료' : '기초 보완 항목 확인') : '1단계 체크리스트 권장'];
+
         var kpiRec = rep ? ('핵심 ' + (cls.strategy.length + cls.finance.length + cls.support.length) + '건 선별') : '원문 링크 연동';
-        var kpiRecSub = rep ? ('먼저 볼 곳 ' + cls.topCount + '건 · 제도 ' + cls.progsCount + '건' + (cls.remaining.total ? ' · 부록 ' + cls.remaining.total + '건' : '')) : '수출 가이드 결과 바로가기';
+        var kpiRecLines = rep
+            ? ['먼저 볼 곳 ' + cls.topCount + '건 · 제도 ' + cls.progsCount + '건', cls.remaining.total ? ('부록 ' + cls.remaining.total + '건 포함') : '']
+            : ['수출 가이드 결과 바로가기'];
+
         var kpi4Label = pl ? '90일 실행계획' : '타깃 시장 · 결제';
         var kpi4Val = pl ? ('진행률 ' + (pl.pct || 0) + '% (' + (pl.done || 0) + '/' + (pl.total || 0) + ')') : shortDesc(prof.markets || '목표 시장 검토 중', 24);
-        var kpi4Sub = pl ? ('시작일 ' + (pl.start || ctx.dateStr) + (pl.dayText ? ' · ' + pl.dayText : '')) : shortDesc(prof.payments || prof.channels || '채널·결제 조건 점검', 26);
+        var kpi4Lines = pl
+            ? ['시작일 ' + (pl.start || ctx.dateStr), pl.dayText || '']
+            : [shortDesc(prof.payments || prof.channels || '채널·결제 조건 점검', 28)];
 
         h.push('<div class="lsr-kpi-grid">');
-        h.push('<div class="lsr-kpi"><div class="lsr-kpi-l">수출 단계 · 규모</div><div class="lsr-kpi-v">' + esc(kpiStage) + '</div><div class="lsr-kpi-s">' + esc(kpiStageSub) + '</div></div>');
-        h.push('<div class="lsr-kpi"><div class="lsr-kpi-l">1단계 역량 셀프체크</div><div class="lsr-kpi-v">' + esc(kpiSc) + '</div><div class="lsr-kpi-s">' + esc(kpiScSub) + '</div></div>');
-        h.push('<div class="lsr-kpi"><div class="lsr-kpi-l">맞춤 지원 추천</div><div class="lsr-kpi-v">' + esc(kpiRec) + '</div><div class="lsr-kpi-s">' + esc(kpiRecSub) + '</div></div>');
-        h.push('<div class="lsr-kpi"><div class="lsr-kpi-l">' + esc(kpi4Label) + '</div><div class="lsr-kpi-v">' + esc(kpi4Val) + '</div><div class="lsr-kpi-s">' + esc(kpi4Sub) + '</div></div>');
+        h.push('<div class="lsr-kpi"><div class="lsr-kpi-l">수출 단계 · 규모</div><div class="lsr-kpi-v">' + esc(keepUnits(kpiStage)) + '</div><div class="lsr-kpi-s">' + kpiSubHtml(kpiStageLines) + '</div></div>');
+        h.push('<div class="lsr-kpi"><div class="lsr-kpi-l">1단계 역량 셀프체크</div><div class="lsr-kpi-v">' + esc(keepUnits(kpiSc)) + '</div><div class="lsr-kpi-s">' + kpiSubHtml(kpiScLines) + '</div></div>');
+        h.push('<div class="lsr-kpi"><div class="lsr-kpi-l">맞춤 지원 추천</div><div class="lsr-kpi-v">' + esc(keepUnits(kpiRec)) + '</div><div class="lsr-kpi-s">' + kpiSubHtml(kpiRecLines) + '</div></div>');
+        h.push('<div class="lsr-kpi"><div class="lsr-kpi-l">' + esc(kpi4Label) + '</div><div class="lsr-kpi-v">' + esc(keepUnits(kpi4Val)) + '</div><div class="lsr-kpi-s">' + kpiSubHtml(kpi4Lines) + '</div></div>');
         h.push('</div>');
 
-        // 긴급 안내(연체·미수금 등)는 초반 상단에 부각 배치
+        // 긴급 안내(연체·미수금 등)는 초반 상단에 부각 배치 (중복 접두사 제거)
         if (rep && rep.urgent && rep.urgentMsg) {
-            h.push('<div class="lsr-box urgent"><strong>[긴급 안내 — 연체·미수금 사후 대응 최우선]</strong> ' + esc(rep.urgentMsg) + '</div>');
+            var urgClean = cleanUrgentMsg(rep.urgentMsg);
+            h.push('<div class="lsr-box urgent"><strong>[긴급 안내 — 연체·미수금 사후 대응 최우선]</strong> ' + esc(urgClean) +
+                ' <a class="lsr-cta" style="color:#991b1b;" href="' + esc(CONTACT_URL) + '" target="_blank" rel="noopener noreferrer">긴급 1:1 상담 신청 →</a></div>');
         }
 
         // SECTION 1: 셀프체크 및 수출 가이드 요약
@@ -575,7 +663,7 @@
             if (prof.dealState) perfBits.push('진행 거래 ' + prof.dealState);
             if (prof.dealAmount) perfBits.push('계약금액 ' + prof.dealAmount);
             if (prof.revenue) perfBits.push('연매출 ' + prof.revenue);
-            if (perfBits.length) h.push('<tr><th>실적 및 진행 상태</th><td>' + esc(perfBits.join(' / ')) + '</td></tr>');
+            if (perfBits.length) h.push('<tr><th>실적 및 진행 상태</th><td>' + esc(keepUnits(perfBits.join(' / '))) + '</td></tr>');
 
             var attrBits = [];
             if (prof.region) attrBits.push(prof.region + ' 소재');
@@ -631,7 +719,7 @@
                 h.push('<h3 class="lsr-sub">2-1. 지금 먼저 볼 전략·로드맵·채널 안내</h3>');
                 cls.strategy.forEach(function (it) {
                     h.push('<div class="lsr-card"><div class="lsr-card-t">' + badgeHtml(it.badge) + linkHtml(it.title, it.url) + '</div>');
-                    if (it.desc) h.push('<div class="lsr-card-d">' + esc(shortDesc(it.desc, 98)) + '</div>');
+                    if (it.desc) h.push('<div class="lsr-card-d">' + esc(shortDesc(it.desc, 190)) + '</div>');
                     h.push('</div>');
                 });
             }
@@ -642,14 +730,14 @@
                 if (cls.finance.length) {
                     h.push('<tr><th>정책자금·보증</th><td>');
                     cls.finance.forEach(function (it) {
-                        h.push('<div class="lsr-line">• ' + linkHtml(it.title, it.url) + (it.desc ? ' — <span style="color:#475569;">' + esc(shortDesc(it.desc, 70)) + '</span>' : '') + '</div>');
+                        h.push('<div class="lsr-line">• ' + linkHtml(it.title, it.url) + (it.desc ? ' — <span style="color:#475569;">' + esc(shortDesc(it.desc, 145)) + '</span>' : '') + '</div>');
                     });
                     h.push('</td></tr>');
                 }
                 if (cls.support.length) {
                     h.push('<tr><th>판로·마케팅·특화 지원사업</th><td>');
                     cls.support.forEach(function (it) {
-                        h.push('<div class="lsr-line">• ' + linkHtml(it.title, it.url) + (it.desc ? ' — <span style="color:#475569;">' + esc(shortDesc(it.desc, 70)) + '</span>' : '') + '</div>');
+                        h.push('<div class="lsr-line">• ' + linkHtml(it.title, it.url) + (it.desc ? ' — <span style="color:#475569;">' + esc(shortDesc(it.desc, 145)) + '</span>' : '') + '</div>');
                     });
                     h.push('</td></tr>');
                 }
@@ -670,14 +758,14 @@
                 if (cls.insurance.length) {
                     h.push('<tr><th>무역보험·신용조사</th><td>');
                     cls.insurance.forEach(function (it) {
-                        h.push('<div class="lsr-line">• ' + linkHtml(it.title, it.url) + (it.desc ? ' — <span style="color:#475569;">' + esc(shortDesc(it.desc, 70)) + '</span>' : '') + '</div>');
+                        h.push('<div class="lsr-line">• ' + linkHtml(it.title, it.url) + (it.desc ? ' — <span style="color:#475569;">' + esc(shortDesc(it.desc, 145)) + '</span>' : '') + '</div>');
                     });
                     h.push('</td></tr>');
                 }
                 if (cls.checkpoints.length) {
                     h.push('<tr><th>품목·시장 체크</th><td>');
                     cls.checkpoints.forEach(function (cp) {
-                        h.push('<div class="lsr-line">• <strong>[' + esc(cp.label) + ']</strong> ' + esc(cp.text) + (cp.url ? ' (' + linkHtml('안내 바로가기', cp.url) + ')' : '') + '</div>');
+                        h.push('<div class="lsr-line">• <strong>[' + esc(cp.label) + ']</strong> ' + esc(cp.text) + (cp.url ? ' (' + linkHtml('안내 바로가기', cp.url, 'lsr-cta') + ')' : '') + '</div>');
                     });
                     h.push('</td></tr>');
                 }
@@ -699,7 +787,7 @@
         if (pl) {
             h.push('<h2 class="lsr-sec"><span class="lsr-sec-num">' + nextSec() + '</span>90일 실행 계획' + (pl.alias ? ' — ' + esc(pl.alias) : '') + '</h2>');
             var plMeta = [];
-            if (pl.start) plMeta.push('시작일 ' + esc(pl.start) + (pl.dayText ? ' (' + esc(pl.dayText) + ')' : ''));
+            if (pl.start) plMeta.push('시작일 ' + esc(pl.start) + (pl.dayText ? ' (' + esc(keepUnits(pl.dayText)) + ')' : ''));
             if (pl.total != null) plMeta.push('진행률 ' + esc((pl.pct || 0) + '% (' + (pl.done || 0) + '/' + pl.total + ')'));
             if (pl.no) plMeta.push('계획번호 ' + esc(pl.no));
             h.push('<div class="lsr-box teal"><strong>운영 기준 (권장 출발선 + 건별 수동 조정):</strong> 디폴트 일정은 강제 정답이 아닌 권장 출발선이며, <a class="lsr-cta" href="' + esc(ctx.planUrl) + '" target="_blank" rel="noopener noreferrer">90일 실행계획 화면</a>에서 기업 준비 속도·인증 기간·현장 상황에 맞춰 항목별로 <strong>30일 이내 / 31~60일 / 61~90일 / 91일 이상</strong> 중 자유롭게 조정할 수 있습니다.' +
@@ -752,11 +840,10 @@
         }
         h.push('</div>');
 
-        // 부록: 나머지 추천 항목 제목 + 링크 (분야별 묶음)
+        // 부록: 나머지 추천 항목 제목 + 링크 (2단 그리드 · 항목별 개별 클릭 링크)
         if (rep && cls.remaining && cls.remaining.total > 0) {
             h.push('<h2 class="lsr-sec"><span class="lsr-sec-num is-app">부록</span>나머지 추천 항목 한눈에 보기 (분야별 제목 + 바로가기 · ' + cls.remaining.total + '건)</h2>');
-            h.push('<div class="lsr-box">본문 핵심 선별에 포함되지 않은 나머지 추천 제도·기관을 분야별로 묶어 정리했습니다. 관심 있는 제목을 클릭하시면 해당 안내 페이지로 바로 이동합니다.</div>');
-            h.push('<table class="lsr-tbl">');
+            h.push('<div class="lsr-box">본문 핵심 선별에 포함되지 않은 나머지 추천 제도·기관을 분야별로 묶어 정리했습니다. 밑줄이 표시된 각 제목을 클릭하시면 해당 안내 페이지로 바로 이동합니다.</div>');
             var remGroups = [
                 { key: 'fin', label: '정책자금·보증' },
                 { key: 'sup', label: '지원사업·마케팅·판로' },
@@ -765,19 +852,20 @@
             remGroups.forEach(function (g) {
                 var arr = cls.remaining[g.key] || [];
                 if (!arr.length) return;
-                h.push('<tr><th>' + esc(g.label) + '<br><span style="font-weight:400;color:#64748b;font-size:11px;">(' + arr.length + '건)</span></th><td><ul class="lsr-rem-list">');
+                h.push('<div class="lsr-rem-group">');
+                h.push('<div class="lsr-rem-hdr"><span>' + esc(g.label) + '</span><span class="lsr-rem-cnt">' + arr.length + '건</span></div>');
+                h.push('<ul class="lsr-rem-list">');
                 arr.forEach(function (it) {
-                    h.push('<li><span class="lsr-rem-dot">•</span>' + linkHtml(it.title, it.url) + '</li>');
+                    h.push('<li><span class="lsr-rem-dot">•</span><span>' + linkHtml(it.title, it.url, 'lsr-rem-link') + '</span></li>');
                 });
-                h.push('</ul></td></tr>');
+                h.push('</ul></div>');
             });
-            h.push('</table>');
         }
 
-        h.push('<footer class="lsr-foot">');
+        h.push('<div class="lsr-foot">');
         h.push('<div>※ 본 보고서는 입력하신 조건을 규칙에 맞춰 정리한 1차 진단·실행 안내이며, 개별 법률·세무·금융 자문이 아닙니다. 지원사업의 한도·비율·모집 일정 및 법령·규정은 기관 공고에 따라 바뀔 수 있으므로 신청 전 반드시 최신 공고를 확인하세요.</div>');
         h.push('<div style="margin-top:3px;"><strong>리틀스타 · HappyOh Consulting (오주현 경영지도사)</strong> &nbsp;|&nbsp; <a class="lsr-cta" href="' + esc(SITE_ORIGIN) + '" target="_blank" rel="noopener noreferrer">www.littlestar.co.kr</a> &nbsp;|&nbsp; 카카오톡 오픈채팅 <a class="lsr-cta" href="' + esc(KAKAO_URL) + '" target="_blank" rel="noopener noreferrer">바로 문의하기</a></div>');
-        h.push('</footer>');
+        h.push('</div>');
 
         h.push('</div></div>');
         return h.join('');
@@ -842,7 +930,8 @@
         if (rep && rep.urgent && rep.urgentMsg) {
             L.push('');
             L.push('[! 긴급 안내 — 연체·미수금 사후 대응 최우선]');
-            L.push('• ' + rep.urgentMsg);
+            L.push('• ' + cleanUrgentMsg(rep.urgentMsg));
+            L.push('  → 긴급 1:1 상담 신청: ' + CONTACT_URL);
         }
 
         // Section 1
@@ -912,7 +1001,7 @@
                 L.push('');
                 L.push('[2-1. 지금 먼저 볼 전략·로드맵·채널 안내]');
                 cls.strategy.forEach(function (it) {
-                    L.push('• ' + (it.badge ? '[' + it.badge + '] ' : '') + it.title + (it.desc ? ' — ' + shortDesc(it.desc, 85) : ''));
+                    L.push('• ' + (it.badge ? '[' + it.badge + '] ' : '') + it.title + (it.desc ? ' — ' + shortDesc(it.desc, 190) : ''));
                     if (it.url) L.push('  바로가기: ' + it.url);
                 });
             }
@@ -922,13 +1011,13 @@
                 if (cls.finance.length) {
                     L.push('• 정책자금·보증:');
                     cls.finance.forEach(function (it) {
-                        L.push('  - ' + it.title + (it.desc ? ' (' + shortDesc(it.desc, 70) + ')' : '') + (it.url ? ' | ' + it.url : ''));
+                        L.push('  - ' + it.title + (it.desc ? ' (' + shortDesc(it.desc, 145) + ')' : '') + (it.url ? ' | ' + it.url : ''));
                     });
                 }
                 if (cls.support.length) {
                     L.push('• 판로·마케팅·특화 지원사업:');
                     cls.support.forEach(function (it) {
-                        L.push('  - ' + it.title + (it.desc ? ' (' + shortDesc(it.desc, 70) + ')' : '') + (it.url ? ' | ' + it.url : ''));
+                        L.push('  - ' + it.title + (it.desc ? ' (' + shortDesc(it.desc, 145) + ')' : '') + (it.url ? ' | ' + it.url : ''));
                     });
                 }
             }

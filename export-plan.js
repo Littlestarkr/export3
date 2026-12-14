@@ -197,7 +197,6 @@
         var defer2 = (X.deferTo2 || []).slice();
         if (key === 's0d') {
             defer1.push('intro', 'pay');   // s0d 초반 30일이 과밀하면 소개서 보완·세부 결제조건은 31~60일 계약 단계로 이동 가능
-            defer2.push('target');         // 진행 중인 협상·주문이 있을 때 추가 바이어 발굴은 61~90일 확장 구간으로 분산 가능
         }
         if (hasB2b && hasB2c) {
             // B2B·B2C 병행 시 플랫폼 선정(platform)은 31~60일에 두고, 2차 채널 입점 실행(mall)만 61~90일로 분산
@@ -205,6 +204,37 @@
         }
         var s0dLock = key === 's0d' ? ['hs', 'cert', 'price', 'verify', 'insure'] : [];
         if (isNego) s0dLock.push('sample');
+
+        // 선행 과제가 후행 과제보다 뒤 구간에 놓이지 않도록 보장할 쌍 ([선행, 후행])
+        var prereqPairs = [
+            ['focus', 'market'],
+            ['target', 'b2b'],
+            ['target', 'mail'],
+            ['target', 'verify'],
+            ['b2b', 'mail'],
+            ['platform', 'mall'],
+            ['mall', 'perf'],
+            ['price', 'match'],
+            ['match', 'shipdocs']
+        ];
+        function blocksAfter(id, nextW) {
+            return prereqPairs.some(function (pr) {
+                return pr[0] === id && list[pr[1]] && nextW > list[pr[1]].w;
+            });
+        }
+        function enforcePrereq() {
+            for (var pass = 0; pass < 3; pass++) {
+                var changed = false;
+                prereqPairs.forEach(function (pr) {
+                    var aId = pr[0], bId = pr[1];
+                    if (list[aId] && list[bId] && list[aId].w > list[bId].w) {
+                        list[aId].w = list[bId].w;
+                        changed = true;
+                    }
+                });
+                if (!changed) break;
+            }
+        }
 
         // 61~90일(w=2)이 3개 미만이면 실제 2~3개월 차에 챙길 사후·후속 항목 보강
         if (hasExport) {
@@ -222,17 +252,17 @@
                 var pid = pull0[p0];
                 if (list[pid] && list[pid].w === 1) list[pid].w = 0;
             }
-            // 1~30일 과부하 → 31~60일로 자연스럽게 분산
+            // 1~30일 과부하 → 31~60일로 자연스럽게 분산 (선행 과제가 후행 과제보다 뒤로 밀리지 않도록 체크)
             for (var guard = 0; guard < 20; guard++) {
                 var c = countsW(), total = c[0] + c[1] + c[2];
                 if (c[0] <= 6 || (c[0] <= 7 && c[0] - c[1] < 3 && c[0] <= Math.ceil(total * 0.42))) break;
                 var mv1 = Object.keys(list).filter(function (id) {
-                    return list[id].w === 0 && !list[id].top && s0dLock.indexOf(id) < 0 && defer1.indexOf(id) >= 0;
+                    return list[id].w === 0 && !list[id].top && s0dLock.indexOf(id) < 0 && defer1.indexOf(id) >= 0 && !blocksAfter(id, 1);
                 });
                 if (!mv1.length) {
                     if (c[0] <= 7) break;
                     mv1 = Object.keys(list).filter(function (id) {
-                        return list[id].w === 0 && !list[id].top && s0dLock.indexOf(id) < 0 && X.tasks[id].p === 2;
+                        return list[id].w === 0 && !list[id].top && s0dLock.indexOf(id) < 0 && X.tasks[id].p === 2 && !blocksAfter(id, 1);
                     });
                 }
                 if (!mv1.length) break;
@@ -247,7 +277,7 @@
                 var needW2 = (c2[2] < 3 && c2[1] > 4) || (c2[1] > 6 && c2[1] - c2[2] >= 2) || (c2[1] > 7 && c2[1] > c2[2]);
                 if (!needW2) break;
                 var mv2 = Object.keys(list).filter(function (id) {
-                    return list[id].w === 1 && !list[id].top && defer2.indexOf(id) >= 0;
+                    return list[id].w === 1 && !list[id].top && defer2.indexOf(id) >= 0 && !blocksAfter(id, 2);
                 });
                 if (!mv2.length) break;
                 mv2.sort(function (x, y) {
@@ -255,6 +285,7 @@
                 });
                 list[mv2[0]].w = 2;
             }
+            enforcePrereq();
         }
 
         rebalance();

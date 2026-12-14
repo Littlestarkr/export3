@@ -249,6 +249,7 @@ var MAX_SUB_REPORT = 50000;
 var SITE_ORIGIN_ = 'https://www.littlestar.co.kr/';
 var GUIDE_FALLBACK_URL_ = SITE_ORIGIN_ + 'export-guide.html';
 var PLAN_PAGE_URL_ = SITE_ORIGIN_ + 'export-plan.html';
+var CONTACT_URL_ = SITE_ORIGIN_ + 'index.html#contact';
 var KAKAO_URL_ = 'https://open.kakao.com/o/sYyKojDh';
 
 function parseJson_(raw, maxLen) {
@@ -273,7 +274,9 @@ function esc_(s) {
 
 function safeUrl_(u) {
   u = String(u || '').trim();
-  return /^https?:\/\//i.test(u) ? u : '';
+  if (/^https?:\/\//i.test(u)) return u;
+  if (/^[a-z0-9-]+\.html([?#].*)?$/i.test(u)) return SITE_ORIGIN_ + u;
+  return '';
 }
 
 function safeFilePart_(s) {
@@ -284,15 +287,77 @@ function safeFilePart_(s) {
     .slice(0, 24);
 }
 
-function shortDesc_(s, maxLen) {
+function keepUnits_(s) {
+  return String(s == null ? '' : s)
+    .replace(/(\d+(?:[.,]\d+)?(?:천|만|억)?)\s+(원|달러|건|개|일째|개월|년)/g, '$1\u00a0$2')
+    .replace(/(오늘)\s+(\d+일째)/g, '$1\u00a0$2');
+}
+
+function cleanUrgentMsg_(s) {
   var t = String(s || '').replace(/\s+/g, ' ').trim();
-  var lim = maxLen || 95;
+  t = t.replace(/^\[?긴급\s*안내(?:\s*[\(（—\-][^\)）\]]*[\)）\]])?\s*:?\s*/i, '');
+  t = t.replace(/아래\s*버튼으로\s*긴급\s*1:1\s*상담을\s*신청해\s*주시면/, '리틀스타 긴급 1:1 상담을 신청해 주시면');
+  return t.trim();
+}
+
+function stripBoilerplate_(t) {
+  return t
+    .replace(/(^|\.\s+)(?:세부\s*(?:요건|조건|내용|사항|기준|절차|일정)|모집\s*시기|일부\s*수치·제도|한도·금리·업종\s*등\s*세부)[^.]*?(?:공고를\s*확인하세요|확인이\s*필요합니다|확인하세요)\.?\s*$/g, function (_, p1) {
+      return p1 === '' ? '' : '.';
+    })
+    .replace(/\s*,\s*(?:신보|기보|중진공|소진공|관할\s*재단|개별)\s*공고\s*확인\)/g, ')')
+    .replace(/\.{2,}$/, '.')
+    .trim();
+}
+
+function shortDesc_(s, maxLen) {
+  var t = stripBoilerplate_(String(s || '').replace(/\s+/g, ' ').trim());
+  var lim = maxLen || 145;
   if (t.length <= lim) return t;
-  var cut = t.slice(0, lim);
-  var dot = cut.lastIndexOf('.');
-  if (dot > lim * 0.55) return cut.slice(0, dot + 1);
-  var sp = cut.lastIndexOf(' ');
-  return (sp > lim * 0.6 ? cut.slice(0, sp) : cut) + '…';
+
+  var depth = 0, lastSent = -1, lastClause = -1, lastTopSpace = -1;
+  var minSent = Math.floor(lim * 0.45);
+  for (var i = 0; i < t.length && i < lim; i++) {
+    var ch = t.charAt(i);
+    if (ch === '(') depth++;
+    else if (ch === ')' && depth > 0) depth--;
+    if (depth === 0) {
+      if (ch === '.') {
+        var prev = i > 0 ? t.charAt(i - 1) : '';
+        var next = i + 1 < t.length ? t.charAt(i + 1) : '';
+        var isDec = /\d/.test(prev) && /\d/.test(next);
+        var isDom = /[a-z0-9]/i.test(prev) && /[a-z0-9]/i.test(next);
+        if (!isDec && !isDom && (next === '' || next === ' ') && i >= minSent) lastSent = i;
+      } else if (ch === ')' && i >= lim * 0.48) {
+        lastClause = i;
+      } else if ((ch === ',' || ch === '·') && i >= lim * 0.52) {
+        lastClause = i - 1;
+      } else if (ch === ' ') {
+        lastTopSpace = i;
+      }
+    }
+  }
+  if (lastSent >= minSent) return t.slice(0, lastSent + 1).trim();
+
+  var d2 = 0;
+  for (var j = 0; j < t.length && j < lim + 30; j++) {
+    var c2 = t.charAt(j);
+    if (c2 === '(') d2++;
+    else if (c2 === ')' && d2 > 0) d2--;
+    if (j >= lim && d2 === 0 && c2 === '.') {
+      var p2 = j > 0 ? t.charAt(j - 1) : '';
+      var n2 = j + 1 < t.length ? t.charAt(j + 1) : '';
+      if (!(/\d/.test(p2) && /\d/.test(n2)) && !(/[a-z0-9]/i.test(p2) && /[a-z0-9]/i.test(n2)) && (n2 === '' || n2 === ' ')) {
+        return t.slice(0, j + 1).trim();
+      }
+    }
+  }
+
+  var cutIdx = lastClause >= lim * 0.48 ? lastClause + 1 : (lastTopSpace >= lim * 0.5 ? lastTopSpace : lim);
+  var out = t.slice(0, cutIdx).replace(/[\s,·:\-/(]+$/, '').trim();
+  var openP = out.lastIndexOf('('), closeP = out.lastIndexOf(')');
+  if (openP > closeP) out = out.slice(0, openP).replace(/[\s,·:\-/]+$/, '').trim();
+  return out ? (out + '…') : (t.slice(0, lim) + '…');
 }
 
 function guideResultUrl_(rep) {
@@ -662,7 +727,8 @@ function buildReportTxt_(rep, p, nowStr, sc, pl) {
   if (rep && rep.urgent && rep.urgentMsg) {
     L.push('');
     L.push('[! 긴급 안내 — 연체·미수금 사후 대응 최우선]');
-    L.push('• ' + rep.urgentMsg);
+    L.push('• ' + cleanUrgentMsg_(rep.urgentMsg));
+    L.push('  → 긴급 1:1 상담 신청: ' + CONTACT_URL_);
   }
 
   // 1. 셀프체크 및 수출 가이드 요약
@@ -737,7 +803,7 @@ function buildReportTxt_(rep, p, nowStr, sc, pl) {
       L.push('');
       L.push('[2-1. 지금 먼저 볼 전략·로드맵·채널 안내]');
       cls.strategy.forEach(function (it) {
-        L.push('• ' + (it.badge ? '[' + it.badge + '] ' : '') + it.title + (it.desc ? ' — ' + shortDesc_(it.desc, 85) : ''));
+        L.push('• ' + (it.badge ? '[' + it.badge + '] ' : '') + it.title + (it.desc ? ' — ' + shortDesc_(it.desc, 190) : ''));
         if (it.url) L.push('  바로가기: ' + it.url);
       });
     }
@@ -748,13 +814,13 @@ function buildReportTxt_(rep, p, nowStr, sc, pl) {
       if (cls.finance.length) {
         L.push('• 정책자금·보증:');
         cls.finance.forEach(function (it) {
-          L.push('  - ' + it.title + (it.desc ? ' (' + shortDesc_(it.desc, 70) + ')' : '') + (it.url ? ' | ' + it.url : ''));
+          L.push('  - ' + it.title + (it.desc ? ' (' + shortDesc_(it.desc, 145) + ')' : '') + (it.url ? ' | ' + it.url : ''));
         });
       }
       if (cls.support.length) {
         L.push('• 판로·마케팅·특화 지원사업:');
         cls.support.forEach(function (it) {
-          L.push('  - ' + it.title + (it.desc ? ' (' + shortDesc_(it.desc, 70) + ')' : '') + (it.url ? ' | ' + it.url : ''));
+          L.push('  - ' + it.title + (it.desc ? ' (' + shortDesc_(it.desc, 145) + ')' : '') + (it.url ? ' | ' + it.url : ''));
         });
       }
     }
@@ -859,10 +925,11 @@ function buildReportTxt_(rep, p, nowStr, sc, pl) {
 }
 
 function buildReportHtml_(rep, p, nowStr, sc, pl) {
-  function linkHtml(title, url) {
+  function linkHtml(title, url, clsName) {
     var u = safeUrl_(url);
     if (!u) return '<strong>' + esc_(title) + '</strong>';
-    return '<a href="' + esc_(u) + '">' + esc_(title) + '</a>';
+    var ca = clsName ? (' class="' + esc_(clsName) + '"') : '';
+    return '<a' + ca + ' href="' + esc_(u) + '">' + esc_(title) + '</a>';
   }
   function badgeHtml(b) {
     if (!b) return '';
@@ -895,7 +962,7 @@ function buildReportHtml_(rep, p, nowStr, sc, pl) {
   h.push('h3.sub{font-size:9.4pt;color:#155b60;margin:10px 0 5px;page-break-after:avoid;}');
   h.push('table.tbl{width:100%;border-collapse:collapse;margin-bottom:10px;font-size:8.7pt;table-layout:fixed;}');
   h.push('table.tbl tr{page-break-inside:avoid;}');
-  h.push('table.tbl th{background:#f1f5f9;color:#102d3e;text-align:left;padding:6px 8px;border:1px solid #cbd5e1;width:23%;font-weight:700;vertical-align:top;word-break:keep-all;}');
+  h.push('table.tbl th{background:#f1f5f9;color:#102d3e;text-align:left;padding:6px 8px;border:1px solid #cbd5e1;width:20%;font-weight:700;vertical-align:top;word-break:keep-all;}');
   h.push('table.tbl td{padding:6px 9px;border:1px solid #cbd5e1;color:#334155;vertical-align:top;word-break:keep-all;overflow-wrap:break-word;}');
   h.push('.box{border:1px solid #cbd5e1;background:#f8fafc;border-radius:4px;padding:9px 12px;margin-bottom:9px;font-size:8.7pt;page-break-inside:avoid;}');
   h.push('.box.teal{background:#eef6f5;border-color:#b7d7d4;border-left:4px solid #155b60;}');
@@ -910,16 +977,22 @@ function buildReportHtml_(rep, p, nowStr, sc, pl) {
   h.push('.st-no{display:inline-block;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;font-size:7.4pt;font-weight:700;padding:0 5px;border-radius:8px;}');
   h.push('.g-item{border:1px solid #e2e8f0;border-left:3px solid #d8b45c;border-radius:4px;padding:6px 10px;margin-bottom:5px;page-break-inside:avoid;}');
   h.push('.g-title{font-weight:700;color:#102d3e;margin-bottom:2px;}');
-  h.push('.g-desc{color:#475569;font-size:8.3pt;}');
-  h.push('.line-item{margin:0 0 4px;padding-left:10px;text-indent:-10px;}');
+  h.push('.g-desc{color:#475569;font-size:8.3pt;line-height:1.5;}');
+  h.push('.line-item{margin:0 0 5px;padding-left:10px;text-indent:-10px;line-height:1.52;}');
   h.push('.line-item:last-child{margin-bottom:0;}');
-  h.push('.rem-item{display:inline-block;margin:0 10px 3px 0;font-size:8.3pt;line-height:1.5;}');
-  h.push('.rem-dot{color:#94a3b8;margin-right:3px;}');
+  h.push('.rem-group{border:1px solid #cbd5e1;border-radius:4px;margin-bottom:9px;}');
+  h.push('.rem-hdr{background:#f1f5f9;color:#102d3e;font-weight:700;font-size:8.7pt;padding:5px 10px;border-bottom:1px solid #cbd5e1;page-break-after:avoid;}');
+  h.push('.rem-cnt{color:#155b60;font-weight:600;font-size:8pt;margin-left:6px;}');
+  h.push('.rem-tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8.1pt;}');
+  h.push('.rem-tbl tr{page-break-inside:avoid;}');
+  h.push('.rem-tbl td{width:50%;padding:4px 9px;border-bottom:1px dotted #e2e8f0;vertical-align:top;word-break:keep-all;line-height:1.45;}');
+  h.push('.rem-dot{color:#155b60;font-weight:700;margin-right:4px;}');
   h.push('.badge{display:inline-block;background:#102d3e;color:#fff;font-size:7.2pt;font-weight:700;padding:1px 5px;border-radius:3px;vertical-align:middle;white-space:nowrap;}');
   h.push('.badge.urgent{background:#c0392b;}');
   h.push('.badge.sub{background:#64748b;}');
   h.push('.badge.ok{background:#17665e;}');
   h.push('a{color:#102d3e;text-decoration:none;font-weight:700;}');
+  h.push('a.rem-link{color:#155b60;text-decoration:underline;font-weight:600;}');
   h.push('.cta-link{color:#155b60;text-decoration:underline;font-weight:700;}');
   h.push('.url-hint{font-size:7.6pt;color:#64748b;margin-top:3px;}');
   h.push('.bucket{border:1px solid #cbd5e1;border-radius:4px;margin-bottom:8px;}');
@@ -948,9 +1021,10 @@ function buildReportHtml_(rep, p, nowStr, sc, pl) {
   if (p && p.email) metaLine2Parts.push('이메일: ' + esc_(p.email));
   h.push('<div class="hdr-meta">' + metaLine1 + (metaLine2Parts.length ? '<br>' + metaLine2Parts.join(' &nbsp;|&nbsp; ') : '') + '</div></div>');
 
-  // 긴급 안내(연체·미수금 등)는 상단 초반에 최우선 부각
+  // 긴급 안내(연체·미수금 등)는 상단 초반에 최우선 부각 (중복 접두사 제거)
   if (rep && rep.urgent && rep.urgentMsg) {
-    h.push('<div class="box urgent"><strong>[긴급 안내 — 연체·미수금 사후 대응 최우선]</strong> ' + esc_(rep.urgentMsg) + '</div>');
+    h.push('<div class="box urgent"><strong>[긴급 안내 — 연체·미수금 사후 대응 최우선]</strong> ' + esc_(cleanUrgentMsg_(rep.urgentMsg)) +
+           ' <a class="cta-link" style="color:#991b1b;" href="' + esc_(CONTACT_URL_) + '">긴급 1:1 상담 신청 →</a></div>');
   }
 
   // 1. 셀프체크 및 수출 가이드 요약
@@ -963,7 +1037,7 @@ function buildReportHtml_(rep, p, nowStr, sc, pl) {
     if (prof.dealState) perfBits.push('진행 거래 ' + prof.dealState);
     if (prof.dealAmount) perfBits.push('계약금액 ' + prof.dealAmount);
     if (prof.revenue) perfBits.push('연매출 ' + prof.revenue);
-    if (perfBits.length) h.push('<tr><th>실적 및 진행 상태</th><td>' + esc_(perfBits.join(' / ')) + '</td></tr>');
+    if (perfBits.length) h.push('<tr><th>실적 및 진행 상태</th><td>' + esc_(keepUnits_(perfBits.join(' / '))) + '</td></tr>');
 
     var attrBits = [];
     if (prof.region) attrBits.push(prof.region + ' 소재');
@@ -1029,7 +1103,7 @@ function buildReportHtml_(rep, p, nowStr, sc, pl) {
       h.push('<h3 class="sub">2-1. 지금 먼저 볼 전략·로드맵·채널 안내</h3>');
       cls.strategy.forEach(function (it) {
         h.push('<div class="g-item"><div class="g-title">' + badgeHtml(it.badge) + linkHtml(it.title, it.url) + '</div>');
-        if (it.desc) h.push('<div class="g-desc">' + esc_(shortDesc_(it.desc, 95)) + '</div>');
+        if (it.desc) h.push('<div class="g-desc">' + esc_(shortDesc_(it.desc, 190)) + '</div>');
         h.push('</div>');
       });
     }
@@ -1040,14 +1114,14 @@ function buildReportHtml_(rep, p, nowStr, sc, pl) {
       if (cls.finance.length) {
         h.push('<tr><th>정책자금·보증</th><td>');
         cls.finance.forEach(function (it) {
-          h.push('<div class="line-item">• ' + linkHtml(it.title, it.url) + (it.desc ? ' — <span style="color:#475569;">' + esc_(shortDesc_(it.desc, 68)) + '</span>' : '') + '</div>');
+          h.push('<div class="line-item">• ' + linkHtml(it.title, it.url) + (it.desc ? ' — <span style="color:#475569;">' + esc_(shortDesc_(it.desc, 145)) + '</span>' : '') + '</div>');
         });
         h.push('</td></tr>');
       }
       if (cls.support.length) {
         h.push('<tr><th>판로·마케팅·특화 지원사업</th><td>');
         cls.support.forEach(function (it) {
-          h.push('<div class="line-item">• ' + linkHtml(it.title, it.url) + (it.desc ? ' — <span style="color:#475569;">' + esc_(shortDesc_(it.desc, 68)) + '</span>' : '') + '</div>');
+          h.push('<div class="line-item">• ' + linkHtml(it.title, it.url) + (it.desc ? ' — <span style="color:#475569;">' + esc_(shortDesc_(it.desc, 145)) + '</span>' : '') + '</div>');
         });
         h.push('</td></tr>');
       }
@@ -1068,14 +1142,14 @@ function buildReportHtml_(rep, p, nowStr, sc, pl) {
       if (cls.insurance.length) {
         h.push('<tr><th>무역보험·신용조사</th><td>');
         cls.insurance.forEach(function (it) {
-          h.push('<div class="line-item">• ' + linkHtml(it.title, it.url) + (it.desc ? ' — <span style="color:#475569;">' + esc_(shortDesc_(it.desc, 68)) + '</span>' : '') + '</div>');
+          h.push('<div class="line-item">• ' + linkHtml(it.title, it.url) + (it.desc ? ' — <span style="color:#475569;">' + esc_(shortDesc_(it.desc, 145)) + '</span>' : '') + '</div>');
         });
         h.push('</td></tr>');
       }
       if (cls.checkpoints.length) {
         h.push('<tr><th>품목·시장 체크</th><td>');
         cls.checkpoints.forEach(function (cp) {
-          h.push('<div class="line-item">• <strong>[' + esc_(cp.label) + ']</strong> ' + esc_(cp.text) + (cp.url ? ' (' + linkHtml('안내 바로가기', cp.url) + ')' : '') + '</div>');
+          h.push('<div class="line-item">• <strong>[' + esc_(cp.label) + ']</strong> ' + esc_(cp.text) + (cp.url ? ' (' + linkHtml('안내 바로가기', cp.url, 'cta-link') + ')' : '') + '</div>');
         });
         h.push('</td></tr>');
       }
@@ -1092,7 +1166,7 @@ function buildReportHtml_(rep, p, nowStr, sc, pl) {
   if (pl) {
     h.push('<h2 class="sec"><span class="sec-num">3</span>90일 실행 계획' + (pl.alias ? ' — ' + esc_(pl.alias) : '') + '</h2>');
     var plMetaBits = [];
-    if (pl.start) plMetaBits.push('시작일 ' + esc_(pl.start) + (pl.dayText ? ' (' + esc_(pl.dayText) + ')' : ''));
+    if (pl.start) plMetaBits.push('시작일 ' + esc_(pl.start) + (pl.dayText ? ' (' + esc_(keepUnits_(pl.dayText)) + ')' : ''));
     if (pl.total != null) plMetaBits.push('진행률 ' + esc_((pl.pct || 0) + '% (' + (pl.done || 0) + '/' + pl.total + ')'));
     if (pl.no) plMetaBits.push('계획번호 ' + esc_(pl.no));
     h.push('<div class="box teal"><strong>운영 기준 (권장 출발선 + 건별 수동 조정):</strong> 디폴트 일정은 강제 정답이 아닌 권장 출발선이며, <a class="cta-link" href="' + esc_(planUrl) + '">90일 실행계획 화면</a>에서 기업 준비 속도·인증 기간·현장 상황에 맞춰 항목별로 <strong>30일 이내 / 31~60일 / 61~90일 / 91일 이상</strong> 중 자유롭게 조정할 수 있습니다.' +
@@ -1132,11 +1206,10 @@ function buildReportHtml_(rep, p, nowStr, sc, pl) {
   }
   h.push('</div>');
 
-  // 부록: 나머지 추천 항목 제목 + 링크 (분야별 묶음)
+  // 부록: 나머지 추천 항목 제목 + 링크 (2단 표 레이아웃 · 항목별 개별 클릭 링크)
   if (rep && cls.remaining && cls.remaining.total > 0) {
     h.push('<h2 class="sec"><span class="sec-num app">부록</span>나머지 추천 항목 한눈에 보기 (분야별 제목 + 바로가기 · ' + cls.remaining.total + '건)</h2>');
-    h.push('<div class="box">본문 핵심 선별에 포함되지 않은 나머지 추천 제도·기관을 분야별로 묶어 정리했습니다. 관심 있는 제목을 클릭하시면 해당 안내 페이지로 바로 이동합니다.</div>');
-    h.push('<table class="tbl">');
+    h.push('<div class="box">본문 핵심 선별에 포함되지 않은 나머지 추천 제도·기관을 분야별로 묶어 정리했습니다. 밑줄이 표시된 각 제목을 클릭하시면 해당 안내 페이지로 바로 이동합니다.</div>');
     var remGroups = [
       { key: 'fin', label: '정책자금·보증' },
       { key: 'sup', label: '지원사업·마케팅·판로' },
@@ -1145,13 +1218,22 @@ function buildReportHtml_(rep, p, nowStr, sc, pl) {
     remGroups.forEach(function (g) {
       var arr = cls.remaining[g.key] || [];
       if (!arr.length) return;
-      h.push('<tr><th>' + esc_(g.label) + '<br><span style="font-weight:400;color:#64748b;font-size:8pt;">(' + arr.length + '건)</span></th><td>');
-      arr.forEach(function (it) {
-        h.push('<span class="rem-item"><span class="rem-dot">•</span>' + linkHtml(it.title, it.url) + '</span>');
-      });
-      h.push('</td></tr>');
+      h.push('<div class="rem-group">');
+      h.push('<div class="rem-hdr">' + esc_(g.label) + '<span class="rem-cnt">(' + arr.length + '건)</span></div>');
+      h.push('<table class="rem-tbl">');
+      for (var ri = 0; ri < arr.length; ri += 2) {
+        var r1 = arr[ri], r2 = arr[ri + 1];
+        h.push('<tr>');
+        h.push('<td><span class="rem-dot">•</span>' + linkHtml(r1.title, r1.url, 'rem-link') + '</td>');
+        if (r2) {
+          h.push('<td><span class="rem-dot">•</span>' + linkHtml(r2.title, r2.url, 'rem-link') + '</td>');
+        } else {
+          h.push('<td></td>');
+        }
+        h.push('</tr>');
+      }
+      h.push('</table></div>');
     });
-    h.push('</table>');
   }
 
   h.push('<div class="foot">※ 본 보고서는 입력하신 조건을 규칙에 맞춰 정리한 1차 진단·실행 안내이며, 개별 법률·세무·금융 자문이 아닙니다. 지원사업의 한도·비율·모집 일정 및 법령·규정은 기관 공고에 따라 바뀔 수 있으므로 신청 전 반드시 최신 공고를 확인하세요.<br><strong>리틀스타 · HappyOh Consulting (오주현 경영지도사)</strong> &nbsp;|&nbsp; <a class="cta-link" href="' + esc_(SITE_ORIGIN_) + '">www.littlestar.co.kr</a> &nbsp;|&nbsp; 카카오톡 오픈채팅 <a class="cta-link" href="' + esc_(KAKAO_URL_) + '">바로 문의하기</a></div>');
