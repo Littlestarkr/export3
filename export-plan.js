@@ -915,9 +915,9 @@
         var windows = [];
         DUE.forEach(function (lab, w) {
             var mine = list.filter(function (t) { return t.w === w; });
-            if (w === 3 && !mine.length) return;
             var c = counts(mine);
             windows.push({
+                w: w,
                 label: lab,
                 done: c.done,
                 total: c.n,
@@ -935,7 +935,7 @@
             });
         });
         return {
-            v: '1',
+            v: '2',
             alias: plan.alias || '',
             rev: plan.rev || 0,
             no: (plan.sheet && plan.sheet.no) ? plan.sheet.no : '',
@@ -946,6 +946,7 @@
             total: all.n,
             basis: basisText(),
             cm: plan.cm || '',
+            planUrl: 'https://www.littlestar.co.kr/export-plan.html',
             summary: summaryText(false),
             windows: windows
         };

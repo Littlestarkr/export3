@@ -3134,7 +3134,7 @@
             body.appendChild(go);
             card.appendChild(body);
             top.appendChild(card);
-            topData.push({ badge: badge, title: tName, why: r.why || '', desc: tDesc, url: absUrl(linkUrl(r.id)) });
+            topData.push({ id: r.id, cat: svcCat(r.id), badge: badge, title: tName, why: r.why || '', desc: tDesc, url: absUrl(linkUrl(r.id)) });
         });
 
         // 정책금융·지원사업: 3단계 강약(핵심 펼침 / 추가 검토 접힘 / 특수·향후 참고 접힘)
@@ -3172,7 +3172,7 @@
         function mapProgData(list) {
             return (list || []).map(function (r) {
                 var badge = r.id === 'debt-collect' ? '지금 필수' : (r.pri === 1 ? '우선 검토' : '');
-                return { badge: badge, title: linkTitle(r.id), why: r.why || '', desc: linkDesc(r.id), url: absUrl(linkUrl(r.id)) };
+                return { id: r.id, cat: svcCat(r.id), badge: badge, title: linkTitle(r.id), why: r.why || '', desc: linkDesc(r.id), url: absUrl(linkUrl(r.id)) };
             });
         }
         function previewNames(list) {
@@ -3334,12 +3334,72 @@
             // 뒤로가기·상담 신청 뒤 '결과로 돌아가기'로 되살린 결과: 저장했던 접수번호를 그대로 보여 준다(2026-11-30)
             $('egSaveMsg').textContent = '접수번호 ' + saved.id + '로 익명 저장했습니다. 이 결과는 이 기기에서만 다시 볼 수 있습니다.';
         }
+        function buildResultUrl(idOpt) {
+            try {
+                var qs = new URLSearchParams();
+                if (a.q1) qs.set('q1', a.q1);
+                if (a.q1b) qs.set('q1b', a.q1b);
+                if (a.q1r) qs.set('q1r', a.q1r);
+                if (dealObj() && a.q1c) qs.set('q1c', a.q1c);
+                var q2v = Array.isArray(a.q2) ? a.q2 : (a.q2 ? [a.q2] : []);
+                if (q2v.length) qs.set('q2', q2v.join(','));
+                if (a.q2reg) qs.set('q2reg', a.q2reg);
+                if (has2('proc_cert') && arr(a.q2proc).length) qs.set('q2proc', arr(a.q2proc).join(','));
+                var q3v = items();
+                if (q3v.length) qs.set('q3', q3v.join(','));
+                if (arr(a.q4).length) qs.set('q4', arr(a.q4).join(','));
+                if (arr(a.q5).length) qs.set('q5', arr(a.q5).join(','));
+                if (arr(a.q6).length) qs.set('q6', arr(a.q6).join(','));
+                if (arr(a.q7).length) qs.set('q7', arr(a.q7).join(','));
+                if (Array.isArray(a.sc)) qs.set('sc', a.sc.length ? a.sc.join(',') : 'none');
+                var ridStr = idOpt || (saved && saved.id ? saved.id : '');
+                if (/^EG-\d{6}-[A-Z0-9]{4}$/.test(ridStr)) qs.set('id', ridStr);
+                var qStr = qs.toString();
+                return qStr ? (SITE_ORIGIN + 'export-guide.html?' + qStr) : (SITE_ORIGIN + 'export-guide.html');
+            } catch (e) {
+                return SITE_ORIGIN + 'export-guide.html';
+            }
+        }
+        function buildProfileData() {
+            var stObj = M.stages[stageIdx(a.q1)];
+            var rgObj = regionObj();
+            var q2Arr = Array.isArray(a.q2) ? a.q2.slice() : (a.q2 ? [a.q2] : []);
+            var issArr = arr(a.q6).filter(function (k) { return k !== 'etc'; }).map(function (k) { return M.issues[k]; });
+            if (arr(a.q6).indexOf('etc') >= 0) issArr.push('기타');
+            return {
+                exportPerf: stObj ? stObj.label : '',
+                stageCode: a.q1 || '',
+                dealState: q1bShort(),
+                dealCode: a.q1b || '',
+                revenue: a.q1r ? label('q1r', a.q1r) : '',
+                dealAmount: dealObj() ? dealObj().label : '',
+                region: rgObj ? rgObj.label : '',
+                regionShort: rgObj ? rgObj.short : '',
+                shinbo: rgObj ? rgObj.shinbo : '',
+                nonCapital: !!(rgObj && rgObj.nonCapital),
+                companyAttr: listLabels('q2', q2Arr),
+                q2Codes: q2Arr,
+                items: listLabels('q3', items()),
+                itemCodes: items(),
+                markets: listLabels('q5', a.q5),
+                marketCodes: arr(a.q5),
+                channels: listLabels('q4', a.q4),
+                channelCodes: arr(a.q4),
+                payments: listLabels('q7', a.q7),
+                paymentCodes: arr(a.q7),
+                issues: issArr.join(', '),
+                issueCodes: arr(a.q6),
+                issueEtc: arr(a.q6).indexOf('etc') >= 0 ? etcValue() : ''
+            };
+        }
         lastSummary = summaryText(true);
         lastReport = {
-            v: '1',
+            v: '2',
             mapV: String(M.version || ''),
             id: (saved && saved.id) ? saved.id : '',
             date: today(),
+            resultUrl: buildResultUrl(),
+            profile: buildProfileData(),
             oneLine: oneLineTxt,
             summary: lastSummary,
             roadmap: rRoadmap,
@@ -3426,6 +3486,9 @@
                 if (lastReport) {
                     lastReport.id = id;
                     lastReport.summary = lastSummary;
+                    if (lastReport.resultUrl && lastReport.resultUrl.indexOf('id=') < 0) {
+                        lastReport.resultUrl += (lastReport.resultUrl.indexOf('?') >= 0 ? '&' : '?') + 'id=' + encodeURIComponent(id);
+                    }
                     try { localStorage.setItem(LAST_REPORT_KEY, JSON.stringify(lastReport)); } catch (e) {}
                 }
                 syncPrintHeader();
@@ -3570,6 +3633,7 @@
         a = {}; step = 0; moreViewed = false; saved = null; lastReport = null; viewMode = 'summary'; nowClear();
         if ($('egClientName')) $('egClientName').value = '';
         if ($('egClientMemo')) $('egClientMemo').value = '';
+        try { if (window.location.search) history.replaceState(history.state, '', window.location.pathname + (window.location.hash || '')); } catch (e) {}
         rid = newRid();
         // 시작 화면 항목까지 되돌아가 이번 회차 항목을 지운다(뒤로가기를 눌러도 지난 질문으로 돌아가지 않게)
         var back = curDepth() - baseDepth;
@@ -3610,6 +3674,73 @@
         } catch (e) {}
         return 'other';
     }
+    // 이메일·PDF 보고서의 '가이드 결과 원문 링크'로 진입 시 익명 코드만 검증해 결과 화면을 바로 연다(개인정보 없음, 2026-12-14)
+    function parseResultFromUrl() {
+        try {
+            if (!window.location.search) return null;
+            var qs = new URLSearchParams(window.location.search);
+            var q1 = qs.get('q1') || '';
+            var validQ1 = (M.stages || []).some(function (s) { return s.v === q1; });
+            if (!validQ1) return null;
+            function validOpts(qid) {
+                var q = qById(qid);
+                return q && Array.isArray(q.options) ? q.options.map(function (o) { return o.v; }) : [];
+            }
+            function pickOne(key, list) {
+                var val = qs.get(key) || '';
+                return list.indexOf(val) >= 0 ? val : '';
+            }
+            function pickMany(key, list) {
+                var raw = qs.get(key) || '';
+                if (!raw) return [];
+                var out = [];
+                raw.split(',').slice(0, 30).forEach(function (c) {
+                    if (list.indexOf(c) >= 0 && out.indexOf(c) < 0) out.push(c);
+                });
+                return out;
+            }
+            var parsed = { q1: q1 };
+            var q1b = pickOne('q1b', validOpts('q1b'));
+            if (q1b) parsed.q1b = q1b;
+            var q1r = pickOne('q1r', (M.revenues || []).map(function (o) { return o.v; }));
+            if (q1r) parsed.q1r = q1r;
+            var q1c = pickOne('q1c', (M.deals || []).map(function (o) { return o.v; }));
+            if (q1c && (q1b === 'nego' || q1b === 'order')) parsed.q1c = q1c;
+            var q2 = pickMany('q2', validOpts('q2'));
+            if (q2.length) parsed.q2 = q2;
+            var q2reg = pickOne('q2reg', (M.regions || []).map(function (o) { return o.v; }));
+            if (q2reg) parsed.q2reg = q2reg;
+            var q2proc = pickMany('q2proc', (M.q2ProcOpts || []).map(function (o) { return o.v; }));
+            if (q2proc.length) parsed.q2proc = q2proc;
+            var q3 = pickMany('q3', validOpts('q3'));
+            if (q3.length) parsed.q3 = q3;
+            var q4 = pickMany('q4', validOpts('q4'));
+            if (q4.length) parsed.q4 = q4;
+            var q5 = pickMany('q5', validOpts('q5'));
+            if (q5.length) parsed.q5 = q5;
+            var q6Valid = Object.keys(M.issues || {}).concat(['etc']);
+            var q6 = pickMany('q6', q6Valid);
+            if (q6.length) parsed.q6 = q6;
+            var q7 = pickMany('q7', validOpts('q7'));
+            if (q7.length) parsed.q7 = q7;
+            var scRaw = qs.get('sc');
+            if (scRaw === 'none') {
+                parsed.sc = [];
+            } else if (scRaw) {
+                var scArr = [];
+                scRaw.split(',').slice(0, 10).forEach(function (n) {
+                    var num = Number(n);
+                    if (num >= 1 && num <= 10 && scArr.indexOf(num) < 0) scArr.push(num);
+                });
+                parsed.sc = scArr;
+            }
+            var idRaw = (qs.get('id') || '').trim();
+            var savedObj = /^EG-\d{6}-[A-Z0-9]{4}$/.test(idRaw) ? { id: idRaw } : null;
+            return { a: parsed, saved: savedObj, fromLink: true };
+        } catch (e) {
+            return null;
+        }
+    }
     window.addEventListener('pagehide', function () {
         if (vRes.hidden) { nowClear(); return; }
         var v = null;
@@ -3617,11 +3748,11 @@
         if (v) { v.y = window.pageYOffset; nowSet(v); }
     });
     (function boot() {
-        var v = null;
+        var v = parseResultFromUrl();
         // 홈 상담 신청 성공 뒤 '수출 가이드 결과로 돌아가기'(script.js)로 왔으면 egReturn 표시가 있다(읽자마자 지움, 2026-11-30).
         var ret = false;
         try { ret = sessionStorage.getItem('egReturn') === '1'; sessionStorage.removeItem('egReturn'); } catch (e) {}
-        if (ret || navType() === 'back_forward') {
+        if (!v && (ret || navType() === 'back_forward')) {
             try { v = JSON.parse(sessionStorage.getItem(NOW_KEY) || 'null'); } catch (e) {}
         }
         if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -3634,8 +3765,11 @@
         a = v.a; a.q3 = items(a); saved = v.saved || null; step = 0;
         // 같은 항목을 다시 연 것이면(새로 고침·뒤로가기) 그 회차를 이어 받아, 뒤로가기로 마지막 질문에 갈 수 있다
         if (hs0 && hs0.eg === 'res') { rid = hs0.rid; baseDepth = hs0.egBase || 0; }
-        else { rid = newRid(); baseDepth = curDepth(); hReplace('res', { fh: !!v.fromHistory }); }
-        renderResult(v.fromHistory, true);
+        else { rid = newRid(); baseDepth = curDepth(); hReplace('res', { fh: !!(v.fromHistory || v.fromLink) }); }
+        renderResult(!!(v.fromHistory || v.fromLink), true);
+        if (v.fromLink) {
+            $('egSaveMsg').textContent = '보고서·이메일 링크로 연 맞춤 수출 가이드 결과입니다' + (saved && saved.id ? '(접수번호 ' + saved.id + ')' : '') + '. 아래 추천 사업별 링크를 눌러 상세 안내를 바로 둘러보실 수 있습니다.';
+        }
         var y = v.y || 0;
         var go = function () { window.scrollTo(0, y); };
         go();
