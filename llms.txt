@@ -39,6 +39,7 @@
 - [해외규격인증 획득 가이드](https://www.littlestar.co.kr/cert-guide.html): 화장품(EU CPNP·미국 FDA), 의료기기·전자(CE·UL), 식품(할랄) 등 해외인증 요건 및 중기부 인증비 50~70% 지원사업 안내.
 - [수출 중소기업 ESG 대응 가이드](https://www.littlestar.co.kr/esg-guide.html): EU 공급망 실사 지침(CSDDD)·CBAM·Scope 3 대응, EU·미국·일본·중국 수출국별 공급망 ESG 항목, 지속가능경영보고서 준비, 정부 지원사업 및 3가지 액션 플랜 안내.
 - [기업인증 안내](https://www.littlestar.co.kr/biz-cert.html): 벤처기업, 이노비즈, 메인비즈, 기업부설연구소 등 수출·금융 우대를 받기 위한 기업인증 요건 정리.
+- [전국 시·도별 경제진흥원 안내](https://www.littlestar.co.kr/regional-agency.html): 서울경제진흥원(SBA)·경기도경제과학진흥원(GBSA) 등 전국 17개 시·도 대표 경제·기업진흥 기관의 공식 사이트, 주요 사업 및 수출지원 프로그램 정리.
 
 ## 수출 실무 도구 · 계약서 · 법령 검색
 - [수출서류 실무 안내](https://www.littlestar.co.kr/export-docs.html): 인보이스(CI), 패킹리스트(PL), 선하증권(B/L), 원산지증명서, 간접수출 구매확인서·내국신용장 등 필수 무역서류 해설.

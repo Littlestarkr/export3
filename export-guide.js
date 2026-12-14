@@ -464,7 +464,7 @@
                     var regLab = el('label', 'eg-reg-label');
                     regLab.setAttribute('for', 'egRegion');
                     regLab.appendChild(document.createTextNode('사업장 소재지 (시·도) '));
-                    regLab.appendChild(el('small', null, '선택 사항 · 관할 지역신보·지자체 단체보험·비수도권 지역우대 매칭'));
+                    regLab.appendChild(el('small', null, '선택 사항 · 관할 지역신보·해당 지역 경제진흥원·지자체 단체보험·비수도권 지역우대 매칭'));
                     var regSel = el('select', 'eg-reg-select');
                     regSel.id = 'egRegion';
                     var defOpt = el('option', null, '선택 안 함 (전국 공통 안내)');
@@ -480,7 +480,11 @@
                     function syncRegHint() {
                         var curRg = regionObj(regSel.value);
                         if (curRg && curRg.nonCapital) {
-                            regHint.textContent = '✓ ' + curRg.label + ' (비수도권) — 결과에서 중진공 한도 확대(60억→70억)·신보 지역성장형 보증·혁신바우처 보조율 우대·TIPS 선투자 완화 등 지역우대 혜택도 함께 추천합니다.';
+                            var agTxt = curRg.agency ? ('·' + curRg.agency.name) : '';
+                            regHint.textContent = '✓ ' + curRg.label + ' (비수도권) — 결과에서 ' + curRg.shinbo + agTxt + '과 함께 중진공 한도 확대(60억→70억)·신보 지역성장형 보증·혁신바우처 보조율 우대·TIPS 선투자 완화 등 지역우대 혜택을 추천합니다.';
+                            regHint.hidden = false;
+                        } else if (curRg && curRg.agency) {
+                            regHint.textContent = '✓ ' + curRg.label + ' — 결과에서 관할 ' + curRg.shinbo + '과 ' + curRg.agency.name + ' 지원사업을 함께 추천합니다.';
                             regHint.hidden = false;
                         } else {
                             regHint.textContent = '';
@@ -1125,6 +1129,17 @@
             priMap['seoul-shinbo'] = 1;
             pinned.push('seoul-shinbo');
         }
+        // 2026-12-14 작가님: 지역별 지역신보(사업장 소재지 시·도) 선택 시 해당 지역 경제진흥원도 함께 추천
+        if (reg && reg.agency && M.links['regional-agency']) {
+            var wAgency = "사업장 소재지로 '" + reg.label + " (" + reg.shinbo + ")'를 골라서(" +
+                reg.agency.name + ' — ' + reg.agency.exportSupport + ')';
+            var sbaPinned = (reg.v === 'seoul' && forms.indexOf('b2c') >= 0 && ctx.sme);
+            if (!sbaPinned) {
+                add('regional-agency', 10, wAgency);
+                priMap['regional-agency'] = 1;
+                pinned.push('regional-agency');
+            }
+        }
         if (forms.indexOf('b2c') >= 0) {
             var wAmz = "거래 형태로 'B2C 온라인 판매'를 골라서(필수 추천)";
             add('c-amazon', 10, wAmz);
@@ -1303,6 +1318,7 @@
                 return 92;
             }
             if (id === 'sba-ecommerce') return (ctx.b2c || ctx.hasAny(['mall', 'promo'])) ? 93 : 91;
+            if (id === 'regional-agency') return 92;
             if (id === 'seoul-shinbo') return (ctx.smallbiz || ctx.has2('small') || (ctx.regionMatch && ctx.regionMatch.hasQ2Pref)) ? 94 : (ctx.region && ctx.region.nonCapital ? 84 : 74);
             if (id === 'esg-guide') return ctx.issues.indexOf('esg') >= 0 ? 95 : 81;
             if (id === 'semas-general') return ctx.smallbiz ? 84 : 62;
@@ -1386,6 +1402,10 @@
             var rm = curRegionMatch();
             if (rm) return rm.pageUrl;
         }
+        if (id === 'regional-agency') {
+            var rgAgU = regionObj();
+            if (rgAgU && rgAgU.agency) return 'regional-agency.html#' + rgAgU.agency.anchor;
+        }
         return M.links[id].u;
     }
     function linkTitle(id) {
@@ -1394,12 +1414,22 @@
             if (rm && rm.hasQ2Pref) return rm.rg.shinbo + ' (' + rm.q2Tags.slice(0, 2).join('·') + ' 우대)';
             if (rm) return rm.rg.shinbo + ' (' + rm.rg.short + ' 지역신보)';
         }
+        if (id === 'regional-agency') {
+            var rgAgT = regionObj();
+            if (rgAgT && rgAgT.agency) return rgAgT.agency.name + ' (' + rgAgT.short + ' 경제진흥원)';
+        }
         return M.links[id].t;
     }
     function linkDesc(id) {
         if (id === 'seoul-shinbo') {
             var rm = curRegionMatch();
             if (rm && rm.desc) return rm.desc;
+        }
+        if (id === 'regional-agency') {
+            var rgAgD = regionObj();
+            if (rgAgD && rgAgD.agency) {
+                return rgAgD.label + ' 대표 기업·수출지원 기관 — 주요 사업: ' + rgAgD.agency.mainBiz + ' / 수출지원: ' + rgAgD.agency.exportSupport + '. 소재지 기준·세부 공고는 공식 누리집에서 확인하세요.';
+            }
         }
         return (M.links[id] && M.links[id].d) || '';
     }
@@ -1417,7 +1447,7 @@
         var u = String(linkUrl(id) || '');
         if (/^policy-finance\.html/.test(u)) return 'fin';
         if (/^trade-insurance\.html/.test(u) || /ksure\.or\.kr/.test(u)) return 'ins';
-        if (/^(government-support|biz-cert)\.html/.test(u) || /exportvoucher\.com/.test(u)) return 'gov';
+        if (/^(government-support|biz-cert|regional-agency)\.html/.test(u) || /exportvoucher\.com/.test(u)) return 'gov';
         return 'glb';
     }
     function svcBadgeEl(id) {
@@ -2767,6 +2797,16 @@
                 label: rg.shinbo + ' 주요 상품 보기',
                 ext: !rmLoc
             });
+            if (rg.agency) {
+                itemsData.push({
+                    tag: '지역 경제진흥원',
+                    name: rg.agency.name + ' (' + rg.short + ' 기업·수출지원)',
+                    desc: rg.label + ' 소재 기업 대상 주요 사업(' + rg.agency.mainBiz + ') 및 수출지원(' + rg.agency.exportSupport + ') 공고를 함께 확인하세요.',
+                    href: 'regional-agency.html#' + rg.agency.anchor,
+                    label: rg.agency.name + ' 안내 보기',
+                    ext: false
+                });
+            }
         }
         if (sme) {
             itemsData.push({
@@ -2959,21 +2999,22 @@
             var rmTd = curRegionMatch();
             var tdHref = rmTd ? rmTd.pageUrl : rg.url;
             var tdLabel = rg.shinbo + ' 주요 상품 보기';
+            var agTodoTxt = rg.agency ? (' · ' + rg.agency.name + ' 수출지원') : '';
             if (rmTd && rmTd.hasQ2Pref) {
                 pushTodo(
-                    rg.shinbo + ' ' + rmTd.q2Tags.slice(0, 2).join('·') + ' 우대보증 확인',
-                    rg.label + ' 소재 기업 맞춤 보증(' + rmTd.q2Names.slice(0, 2).join(', ') + ')과 지자체 무역보험료·수출지원 공고를 확인하세요.',
+                    rg.shinbo + ' ' + rmTd.q2Tags.slice(0, 2).join('·') + ' 우대보증 및 ' + (rg.agency ? rg.agency.name : rg.short + ' 지자체 지원') + ' 확인',
+                    rg.label + ' 소재 기업 맞춤 보증(' + rmTd.q2Names.slice(0, 2).join(', ') + ')과 지자체 무역보험료' + agTodoTxt + ' 공고를 확인하세요.',
                     'seoul-shinbo', tdHref, tdLabel, !rmTd
                 );
             } else if (rg.nonCapital) {
                 var nonCapList = (rmTd && rmTd.names.length) ? rmTd.names.slice(0, 2).join(', ') : '지자체 협약보증·이차보전';
                 pushTodo(
-                    rg.shinbo + ' 및 ' + rg.short + ' 비수도권 지역우대 확인',
-                    rg.label + ' 소재 비수도권 기업은 관할 지역신보(' + nonCapList + '), 지자체 단체보험과 함께 중진공 한도 확대(70억)·신보 지역우대·혁신바우처 보조율 우대 등을 확인하세요.',
+                    rg.shinbo + ' 및 ' + (rg.agency ? rg.agency.name : rg.short + ' 비수도권 지역우대') + ' 확인',
+                    rg.label + ' 소재 비수도권 기업은 관할 지역신보(' + nonCapList + ')' + agTodoTxt + ', 지자체 단체보험과 함께 중진공 한도 확대(70억)·신보 지역우대·혁신바우처 보조율 우대 등을 확인하세요.',
                     'seoul-shinbo', tdHref, tdLabel, !rmTd
                 );
             } else {
-                pushTodo(rg.shinbo + ' 및 ' + rg.short + ' 지자체 지원 확인', rg.label + ' 소재 기업 관할 지역신보 보증과 연초 지자체 무역보험료·수출지원 공고를 확인하세요.', 'seoul-shinbo', tdHref, tdLabel, !rmTd);
+                pushTodo(rg.shinbo + ' 및 ' + (rg.agency ? rg.agency.name : rg.short + ' 지자체 지원') + ' 확인', rg.label + ' 소재 기업 관할 지역신보 보증' + agTodoTxt + '과 연초 지자체 무역보험료 공고를 확인하세요.', 'seoul-shinbo', tdHref, tdLabel, !rmTd);
             }
         }
         if (todos.length < 3 && M.links.voucher) {
