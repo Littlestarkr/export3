@@ -60,6 +60,7 @@ ul.xp-list { list-style: none; margin: 0; padding: 0 16px 8px; }
 .xp-na { font-size: 0.8rem; padding: 4px 10px; border: 1px solid #ccd3de; background: #fff; border-radius: 5px; cursor: pointer; color: #556; }
 .xp-ok { font-size: 0.8rem; padding: 4px 12px; border: 1px solid #102d3e; background: #fff; border-radius: 5px; cursor: pointer; color: #102d3e; font-weight: 600; }
 .xp-ok.is-on { border-color: #ccd3de; color: #556; font-weight: 500; }
+.xp-ok.is-pending { background: #102d3e; color: #fff; border-color: #102d3e; }
 .xp-task.is-ok { border-left: 3px solid #2e8b57; padding-left: 10px; background: #f6fbf8; }
 .xp-task.is-ok .xp-due select, .xp-task.is-ok .xp-memo { background: #f1f4f2; color: #334; border-color: #d6e3da; }
 .xp-badge.is-ok { background: #e6f4ea; color: #1e6b34; font-weight: 600; }

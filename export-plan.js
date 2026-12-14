@@ -18,6 +18,8 @@
     var MAX_CUSTOM = 5;
     var plan = null;
     var winOpen = {}; // 구간별 펼침 상태(다시 그려도 유지)
+    var pendingDue = {}; // 기한을 골랐으나 아직 '확인'을 누르지 않은 임시 선택값(과제 id → 구간 0~3)
+    var lastPlanRef = null; // 다른 계획으로 바뀔 때 pendingDue 초기화용
     var saveTimer = null;
     var savedFor = null; // 시트 저장이 끝난(그 뒤 고치지 않은) 계획 — '지금 저장' 단추를 회색으로 보인다(2026-12-11 작가님)
 
@@ -707,6 +709,7 @@
         return '이 계획의 근거: ' + (parts.length ? parts.join(' / ') : (plan.sum || '수출 가이드 답')) + ' → 1~30일은 로드맵 ' + w0 + '단계 ' + X.stageNames[w0] + '부터';
     }
     function render() {
+        if (plan !== lastPlanRef) { pendingDue = {}; lastPlanRef = plan; }
         var nc = plan.custom.length;
         $('xpAddCnt').textContent = '(' + nc + '/' + MAX_CUSTOM + ')';
         $('xpAddBtn').disabled = nc >= MAX_CUSTOM;
@@ -810,16 +813,10 @@
         var row = el('div', 'xp-task-sub');
         var due = el('select');
         DUE.forEach(function (lab, i) { var o = el('option', '', lab); o.value = String(i); due.appendChild(o); });
-        due.value = String(t.w);
+        var hasPend = !ok && s.s !== 'na' && (t.id in pendingDue) && pendingDue[t.id] !== t.w;
+        due.value = String(hasPend ? pendingDue[t.id] : t.w);
         due.setAttribute('aria-label', '기한: ' + t.t);
-        due.disabled = ok;
-        due.addEventListener('change', function () {
-            var v = Number(due.value);
-            if (t.custom) plan.custom.forEach(function (c) { if (c.id === t.id) c.w = v; });
-            else if (v === t.w0) delete s.w; else s.w = v;
-            winOpen[v] = true;
-            changed();
-        });
+        due.disabled = ok || s.s === 'na';
         var dl = el('label', 'xp-due', '기한 ');
         dl.appendChild(due);
         row.appendChild(dl);
@@ -829,26 +826,44 @@
         memo.placeholder = '한 줄 메모(바이어 연락처·금액은 적지 마세요)';
         memo.value = s.m || '';
         memo.setAttribute('aria-label', '메모: ' + t.t);
-        memo.disabled = ok;
+        memo.disabled = ok || s.s === 'na';
         memo.addEventListener('change', function () { s.m = memo.value.slice(0, 100); changed(true); });
         row.appendChild(memo);
-        // '확인': 기한·메모를 확정한다(완료 체크·진행률과는 별개). 확정하면 기한·메모가 잠기고 '수정'으로 다시 고친다
+        // '확인': 기한·메모를 확정하고, 기한 구간을 바꿨다면 이때 선택한 구간으로 이동한다(완료 체크·진행률과는 별개).
+        var cf = null;
         if (s.s !== 'na') {
-            var cf = el('button', 'xp-ok' + (ok ? ' is-on' : ''), ok ? '수정' : '확인');
+            cf = el('button', 'xp-ok' + (ok ? ' is-on' : '') + (hasPend ? ' is-pending' : ''), ok ? '수정' : '확인');
             cf.type = 'button';
             cf.setAttribute('aria-pressed', ok ? 'true' : 'false');
-            cf.title = ok ? '확정을 풀고 기한·메모를 다시 고칩니다' : '이 과제의 기한·메모를 확정합니다';
+            cf.title = ok ? '확정을 풀고 기한·메모를 다시 고칩니다' : '선택한 기한·메모를 확정합니다(기한 변경 시 해당 구간으로 이동)';
             cf.addEventListener('click', function () {
-                if (ok) delete s.c;
-                else { s.m = memo.value.slice(0, 100); s.c = 1; }
+                if (ok) {
+                    delete s.c;
+                    delete pendingDue[t.id];
+                } else {
+                    var v = Number(due.value);
+                    if (t.custom) plan.custom.forEach(function (c) { if (c.id === t.id) c.w = v; });
+                    else if (v === t.w0) delete s.w; else s.w = v;
+                    if (v !== t.w) winOpen[v] = true;
+                    delete pendingDue[t.id];
+                    s.m = memo.value.slice(0, 100);
+                    s.c = 1;
+                }
                 ga('plan_confirm', { state: ok ? 'edit' : 'ok' });
                 changed();
             });
             row.appendChild(cf);
         }
+        // 기한 구간 선택 시 즉시 이동하지 않고, '확인'을 누른 뒤에 해당 구간으로 이동한다(2026-12-14)
+        due.addEventListener('change', function () {
+            var v = Number(due.value);
+            if (v === t.w) delete pendingDue[t.id];
+            else pendingDue[t.id] = v;
+            if (cf) cf.classList.toggle('is-pending', v !== t.w);
+        });
         var na = el('button', 'xp-na', s.s === 'na' ? '해당 없음 취소' : '해당 없음');
         na.type = 'button';
-        na.addEventListener('click', function () { s.s = s.s === 'na' ? '' : 'na'; s.d = ''; delete s.c; changed(); });
+        na.addEventListener('click', function () { s.s = s.s === 'na' ? '' : 'na'; s.d = ''; delete s.c; delete pendingDue[t.id]; changed(); });
         row.appendChild(na);
         if (t.custom) {
             var del = el('button', 'xp-na', '삭제');
