@@ -1184,10 +1184,82 @@
                 toolMsg('백업을 불러왔습니다.');
             }).catch(function () { toolMsg('90일 수출 실행계획 백업 파일이 아닙니다.'); });
         });
+        function downloadBlob(blob, filename) {
+            var a = el('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = filename;
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+            setTimeout(function () { try { URL.revokeObjectURL(a.href); } catch (e) {} }, 2000);
+        }
+        function curReportOpts() {
+            var plRep = buildPlanReport();
+            return {
+                pl: plRep,
+                planAnswers: plan && plan.a ? plan.a : null
+            };
+        }
+        if ($('xpDownloadHtml')) {
+            $('xpDownloadHtml').addEventListener('click', function () {
+                if (!plan || !window.LS_REPORT) return;
+                try {
+                    var opts = curReportOpts();
+                    var rep = window.LS_REPORT.loadStoredGuide();
+                    opts.rep = rep;
+                    var html = window.LS_REPORT.buildStandaloneHtml(opts);
+                    var base = window.LS_REPORT.fileBaseName(rep, '', opts.pl);
+                    downloadBlob(new Blob(['\uFEFF' + html], { type: 'text/html;charset=utf-8' }), base + '.html');
+                    toolMsg('전문가 컨설팅 보고서(.html)를 저장했습니다. 파일을 열면 PDF 인쇄와 추천 사업 링크 이동이 바로 가능합니다.');
+                    ga('plan_export', { type: 'html' });
+                } catch (e) {
+                    toolMsg('보고서 저장에 실패했습니다. 인쇄 / PDF 보고서를 이용해 주세요.');
+                }
+            });
+        }
+        if ($('xpDownloadTxt')) {
+            $('xpDownloadTxt').addEventListener('click', function () {
+                if (!plan || !window.LS_REPORT) return;
+                try {
+                    var opts = curReportOpts();
+                    var rep = window.LS_REPORT.loadStoredGuide();
+                    opts.rep = rep;
+                    var txt = window.LS_REPORT.buildTxt(opts);
+                    var base = window.LS_REPORT.fileBaseName(rep, '', opts.pl);
+                    downloadBlob(new Blob(['\uFEFF' + txt], { type: 'text/plain;charset=utf-8' }), base + '.txt');
+                    toolMsg('수출 가이드·90일 실행계획 보고서(.txt)를 저장했습니다.');
+                    ga('plan_export', { type: 'txt' });
+                } catch (e) {
+                    toolMsg('보고서 저장에 실패했습니다.');
+                }
+            });
+        }
+        function ensurePrintReportStyle() {
+            if (!window.LS_REPORT || document.getElementById('xpPrintReportStyle')) return;
+            var st = document.createElement('style');
+            st.id = 'xpPrintReportStyle';
+            st.textContent = window.LS_REPORT.styles();
+            document.head.appendChild(st);
+        }
         function openAllForPrint() {
+            var sheet = $('xpPrintReport');
+            if (sheet && window.LS_REPORT && plan && !$('xpMain').hidden) {
+                ensurePrintReportStyle();
+                sheet.innerHTML = window.LS_REPORT.buildBodyHtml(curReportOpts());
+                sheet.removeAttribute('aria-hidden');
+                document.body.classList.add('xp-print-report-mode');
+                return;
+            }
             document.querySelectorAll('.xp-win').forEach(function (d) { d.open = true; });
         }
+        function cleanupAfterPrint() {
+            document.body.classList.remove('xp-print-report-mode');
+            var sheet = $('xpPrintReport');
+            if (sheet) {
+                sheet.textContent = '';
+                sheet.setAttribute('aria-hidden', 'true');
+            }
+        }
         window.addEventListener('beforeprint', openAllForPrint);
+        window.addEventListener('afterprint', cleanupAfterPrint);
         $('xpPrint').addEventListener('click', function () {
             openAllForPrint();
             ga('plan_export', { type: 'print' });

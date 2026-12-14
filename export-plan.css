@@ -179,3 +179,12 @@ ul.xp-list { list-style: none; margin: 0; padding: 0 16px 8px; }
     .xp-ready-btns .btn { flex: 1 1 100%; justify-content: center; text-align: center; }
 }
 @media print { .xp-ready, .xp-newbox { display: none !important; } }
+
+/* 전문가 컨설팅 A4 인쇄/PDF 전용 보고서 시트 (2026-12-14) */
+.xp-print-report { display: none; }
+@media print {
+    body.xp-print-report-mode { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+    body.xp-print-report-mode > *:not(#xpPrintReport) { display: none !important; }
+    body.xp-print-report-mode > #xpPrintReport { display: block !important; width: 100%; }
+}
+
