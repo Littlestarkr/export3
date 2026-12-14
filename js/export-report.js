@@ -1,0 +1,724 @@
+/* =========================================
+   리틀스타 컨설팅 보고서 포맷 생성기 (js/export-report.js, 2026-12-14)
+   - 상담 신청 없이 셀프체크 + 수출 가이드만 완료한 고객(및 컨설턴트 미팅용)을 위해
+     브라우저 안에서 전문가 컨설팅 보고서 형식(HTML 저장 / A4 PDF 인쇄 / TXT 요약)을 즉시 생성한다.
+   - 서버 전송 없음(개인정보 브라우저 로컬 처리), XSS 방어(esc / safeUrl) 적용.
+   ========================================= */
+(function (global) {
+    'use strict';
+
+    var SITE_ORIGIN = 'https://www.littlestar.co.kr/';
+    var GUIDE_FALLBACK = SITE_ORIGIN + 'export-guide.html';
+    var PLAN_URL = SITE_ORIGIN + 'export-plan.html';
+    var ROADMAP_SC_URL = SITE_ORIGIN + 'export-roadmap.html#self-check';
+    var CONTACT_URL = SITE_ORIGIN + 'index.html#contact';
+    var KAKAO_URL = 'https://open.kakao.com/o/sYyKojDh';
+    var SC_NAMES = ['', '제품·스펙 자료', '수출 견적 기준', 'HS코드 확인', '해외인증·규제 점검', '법령·거래 리스크',
+        '수출·외환 인프라', '시장·판매 채널', '제작·운영 자금', '대금·환리스크 대비', '우대·지원제도 확인'];
+
+    function esc(s) {
+        return String(s == null ? '' : s)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function safeUrl(u) {
+        u = String(u || '').trim();
+        return /^https?:\/\//i.test(u) ? u : '';
+    }
+
+    function shortDesc(s, maxLen) {
+        var t = String(s || '').replace(/\s+/g, ' ').trim();
+        var lim = maxLen || 92;
+        if (t.length <= lim) return t;
+        var cut = t.slice(0, lim);
+        var dot = cut.lastIndexOf('.');
+        if (dot > lim * 0.55) return cut.slice(0, dot + 1);
+        var sp = cut.lastIndexOf(' ');
+        return (sp > lim * 0.6 ? cut.slice(0, sp) : cut) + '…';
+    }
+
+    function todayStr() {
+        var d = new Date();
+        var p = function (n) { return (n < 10 ? '0' : '') + n; };
+        return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+    }
+
+    function safeFilePart(s) {
+        return String(s || '')
+            .replace(/[\r\n\t\u0000-\u001f\\/:*?"<>|]+/g, ' ')
+            .replace(/\s+/g, '_')
+            .replace(/^_+|_+$/g, '')
+            .slice(0, 24);
+    }
+
+    function loadStoredSelfCheck() {
+        try {
+            var rawRep = localStorage.getItem('rmSelfCheckReport');
+            if (rawRep) {
+                var r = JSON.parse(rawRep);
+                if (r && typeof r === 'object' && (Array.isArray(r.items) || r.tally)) return r;
+            }
+        } catch (e) {}
+        try {
+            var raw = localStorage.getItem('rmSelfCheck');
+            if (!raw) return null;
+            var o = JSON.parse(raw);
+            if (!o || !o.ans) return null;
+            var items = [], yesCnt = 0;
+            for (var i = 1; i <= 10; i++) {
+                var val = o.ans[i] === 'y' ? 'y' : 'n';
+                if (val === 'y') yesCnt++;
+                items.push({ n: i, name: SC_NAMES[i], val: val });
+            }
+            return {
+                v: '1',
+                t: String(o.t || '').slice(0, 10),
+                yesCount: yesCnt,
+                total: 10,
+                tally: '‘예’ ' + yesCnt + ' / 전체 10문항',
+                no: Array.isArray(o.no) ? o.no.slice() : [],
+                items: items
+            };
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function inferProfile(rep) {
+        if (rep && rep.profile && typeof rep.profile === 'object') return rep.profile;
+        return {
+            exportPerf: '', stageCode: '', dealState: '', dealCode: '', revenue: '', dealAmount: '',
+            region: '', regionShort: '', nonCapital: false, companyAttr: '', q2Codes: [],
+            items: '', markets: '', marketCodes: [], channels: '', channelCodes: [],
+            payments: '', paymentCodes: [], issues: '', issueCodes: [], issueEtc: ''
+        };
+    }
+
+    function itemCat(it) {
+        if (!it) return 'glb';
+        if (it.cat) return it.cat;
+        var u = String(it.url || '');
+        if (/policy-finance\.html/i.test(u)) return 'fin';
+        if (/trade-insurance\.html|ksure\.or\.kr/i.test(u)) return 'ins';
+        if (/government-support\.html|biz-cert\.html|exportvoucher\.com/i.test(u)) return 'gov';
+        return 'glb';
+    }
+
+    function classifyGuide(rep) {
+        var out = {
+            topCount: 0, progsCount: 0, extraCount: 0,
+            strategy: [], finance: [], support: [], insurance: [], checkpoints: [],
+            hasEuEsg: false, esgUrl: ''
+        };
+        if (!rep) return out;
+        var topList = rep.top || [];
+        var coreList = (rep.progs && rep.progs.core) || [];
+        var subList = (rep.progs && rep.progs.sub) || [];
+        var refList = (rep.progs && rep.progs.ref) || [];
+        out.topCount = topList.length;
+        out.progsCount = coreList.length + subList.length + refList.length;
+        (rep.extra || []).forEach(function (g) { out.extraCount += (g.items || []).length; });
+
+        var seen = {};
+        function keyOf(it) { return String((it && (it.id || it.title)) || '').trim(); }
+        function mark(it) { var k = keyOf(it); if (!k || seen[k]) return false; seen[k] = 1; return true; }
+
+        function isStrategyTop(it) {
+            var cat = itemCat(it);
+            var t = String(it.title || '');
+            var u = String(it.url || '');
+            if (cat === 'fin' || cat === 'ins') return false;
+            if (/글로벌 쇼핑몰 판매지원|해외 온라인 플랫폼 판로지원|서울경제진흥원|SBA/i.test(t)) return false;
+            if (/export-roadmap\.html|smb-export|c-amazon|c-perf|k-domestic|voucher|b-search|c-flow/i.test(u)) return true;
+            return cat === 'glb';
+        }
+
+        topList.forEach(function (it) {
+            if (out.strategy.length >= 5) return;
+            if (isStrategyTop(it) && mark(it)) out.strategy.push(it);
+        });
+        if (!out.strategy.length && topList.length) {
+            topList.slice(0, 4).forEach(function (it) {
+                if (itemCat(it) !== 'fin' && itemCat(it) !== 'ins' && mark(it)) out.strategy.push(it);
+            });
+        }
+
+        var allPool = topList.concat(coreList).concat(subList);
+        allPool.forEach(function (it) {
+            if (out.finance.length >= 5) return;
+            if (itemCat(it) === 'fin' && mark(it)) out.finance.push(it);
+        });
+
+        allPool.forEach(function (it) {
+            if (out.insurance.length >= 4) return;
+            if (itemCat(it) === 'ins' && mark(it)) out.insurance.push(it);
+        });
+
+        allPool.concat(refList).forEach(function (it) {
+            if (!out.hasEuEsg && /esg-guide\.html/i.test(String(it.url || ''))) {
+                out.hasEuEsg = true;
+                out.esgUrl = safeUrl(it.url);
+            }
+        });
+
+        topList.concat(coreList).concat(subList).forEach(function (it) {
+            if (out.support.length >= 5) return;
+            var cat = itemCat(it);
+            var u = String(it.url || '');
+            if (cat === 'fin' || cat === 'ins') return;
+            if (/esg-guide\.html/i.test(u)) return;
+            if (mark(it)) out.support.push(it);
+        });
+
+        if (rep.itemGuide) {
+            var ig = rep.itemGuide;
+            (ig.alerts || []).forEach(function (t) { out.checkpoints.push({ label: '주의', text: t, url: '' }); });
+            (ig.priTips || []).forEach(function (pt) {
+                out.checkpoints.push({ label: pt.label || '품목 체크', text: pt.text + (pt.chk ? ' (' + pt.chk + ')' : ''), url: '' });
+            });
+            (ig.tips || []).slice(0, 2).forEach(function (t) { out.checkpoints.push({ label: '품목 팁', text: t, url: '' }); });
+        }
+        if (out.hasEuEsg) {
+            out.checkpoints.push({
+                label: '유럽(EU) 규제',
+                text: '유럽 수출 시 공급망 실사(CSDDD)·탄소국경조정제도(CBAM) 등 ESG 대응 가이드를 사전 참고하세요.',
+                url: out.esgUrl
+            });
+        }
+        if (!out.checkpoints.length && (rep.practice || []).length) {
+            rep.practice.slice(0, 3).forEach(function (pr) {
+                out.checkpoints.push({ label: pr.label || '실무 체크', text: pr.text, url: pr.insure ? safeUrl(pr.insure.url) : '' });
+            });
+        }
+        return out;
+    }
+
+    function buildSelfCheckSummary(sc) {
+        if (!sc) return '';
+        var items = sc.items || [];
+        var noItems = items.filter(function (it) { return it.val !== 'y'; });
+        var yesItems = items.filter(function (it) { return it.val === 'y'; });
+        if (items.length && noItems.length === items.length) {
+            return '10개 항목 모두 ‘아직’ 단계로, 초기 기초 세팅부터 차근히 밟아갈 시점입니다.';
+        }
+        if (items.length && noItems.length === 0) {
+            return '10개 항목 모두 ‘예’로 기초 준비가 갖춰진 상태이며, 본격적인 바이어·거래 실행과 고도화에 집중하실 수 있습니다.';
+        }
+        if (items.length) {
+            var noNames = noItems.map(function (it) { return it.name; }).slice(0, 5).join(', ') +
+                (noItems.length > 5 ? ' 외 ' + (noItems.length - 5) + '건' : '');
+            return '준비됨 ' + yesItems.length + '개 / 보완 필요 ' + noItems.length + '개(' + noNames + ')로, 미준비 항목부터 순차 보완하시면 안전합니다.';
+        }
+        return sc.tally ? (sc.tally + ' (점수·등급 없는 간편 역량 점검)') : '';
+    }
+
+    function buildOpinion(sc, rep, prof) {
+        var attrBits = [];
+        if (prof.region) attrBits.push(prof.region + ' 소재');
+        if (prof.companyAttr) attrBits.push(prof.companyAttr.replace(/,\s*/g, ' · '));
+        var lead = attrBits.length ? (attrBits.join(' ') + ' 기업으로, ') : '';
+
+        var stageCode = prof.stageCode || (prof.exportPerf === '없음' ? 's0' : '');
+        var dealCode = prof.dealCode || (/협상|샘플/.test(prof.dealState) ? 'nego' : /주문|계약/.test(prof.dealState) ? 'order' : 'prep');
+        var isCredit = /외상|추심/.test(prof.payments || '') || (prof.paymentCodes || []).some(function (c) { return c === 'deferred' || c === 'collection'; });
+        var hasB2c = /B2C/.test(prof.channels || '') || (prof.channelCodes || []).indexOf('b2c') >= 0;
+        var hasB2b = /B2B|일반수출/.test(prof.channels || '') || (prof.channelCodes || []).indexOf('b2b') >= 0;
+
+        var stateDesc = '';
+        if (rep && rep.urgent) {
+            stateDesc = '현재 연체·미수금 사후 대응이 최우선으로 필요한 상황입니다.';
+        } else if (stageCode === 's0' && (dealCode === 'nego' || dealCode === 'order')) {
+            stateDesc = '수출실적은 아직 없지만 실제 거래(' + (prof.dealState || '협상·계약') + ')가 진행 중인 중요한 시점입니다.';
+        } else if (stageCode === 's0' || !prof.exportPerf) {
+            stateDesc = '수출 준비 단계에서 ';
+            if (sc && sc.items && sc.items.length) {
+                var noCnt = sc.items.filter(function (it) { return it.val !== 'y'; }).length;
+                if (noCnt === sc.items.length) stateDesc += '체크리스트 10개 항목을 모두 ‘아직’으로 점검하신 상태입니다.';
+                else if (noCnt === 0) stateDesc += '체크리스트 10개 항목을 모두 ‘예’로 점검하신 상태입니다.';
+                else stateDesc += '체크리스트 10개 중 ' + noCnt + '개 항목이 보완 필요한 상태입니다.';
+            } else {
+                stateDesc += '기초 준비와 맞춤 지원사업 매칭을 함께 세팅할 시점입니다.';
+            }
+        } else {
+            stateDesc = '기존 수출 경험(' + prof.exportPerf + ')을 바탕으로 거래 확대와 리스크 관리 고도화를 함께 추진할 단계입니다.';
+        }
+
+        var finInsPart = isCredit ? '맞춤 정책자금·보증 및 단기수출보험/신용조사 세팅' : '맞춤 정책자금·보증 및 결제·환리스크 안전망 세팅';
+        var chanPart = (hasB2c && hasB2b) ? '영문 자료 등록 및 바이어 발굴·해외 온라인 채널 실행'
+            : hasB2c ? '영문 상품 콘텐츠 준비 및 해외 온라인 쇼핑몰 입점·물류 실행'
+            : '영문 제품 자료 등록 및 타깃 바이어 발굴·제안 실행';
+
+        var flow = '';
+        if (rep && rep.urgent) {
+            flow = '우선 ① 연체·미수금 채권 보전 및 무역보험·법률 사후 대응 → ② 기존 계약·결제 조건 재점검 → ③ 향후 거래 전 국외기업 신용조사·단기수출보험 체계화 순서로 대응하시기 바랍니다.';
+        } else if (stageCode === 's0' && (dealCode === 'nego' || dealCode === 'order')) {
+            flow = '초기 계약 건은 ① 바이어 실재 검증 및 HS코드·필수 인증·수출 견적(EXW·FOB·CIF) 확정 → ② ' + finInsPart + ' → ③ 계약 이행·선적 서류 점검 및 대금 회수 관리의 흐름으로 챙기시면 안전합니다.';
+        } else if (stageCode === 's0' || !prof.exportPerf) {
+            flow = '초기에는 챙길 항목이 많아 보여도 ① 1차 타깃 국가·채널 압축 및 제품/HS코드·해외인증 확인 → ② ' + finInsPart + ' → ③ ' + chanPart + '의 흐름으로 우선순위를 두면 무리 없이 준비할 수 있습니다.';
+        } else {
+            flow = '① 기존 거래의 인증·결제·환리스크 점검 → ② 수출바우처·정책금융·우대보증을 활용한 자금·마케팅 효율화 → ③ ' + chanPart + '의 순서로 확장하시면 효과적입니다.';
+        }
+
+        return {
+            summary: lead + stateDesc + ' ' + flow,
+            nextSteps: [
+                '리틀스타 ‘수출 가이드 결과 원문 링크’에서 추천된 정책자금·보증·무역보험·지원사업별 상세 요건과 최신 공고를 직접 둘러보세요.',
+                '구체적인 실행 일정이 필요하시면 ‘90일 수출 실행계획’에서 30일 / 31~60일 / 61~90일 / 91일 이상 구간별로 과제를 자유롭게 배치해 보세요.',
+                '세부 자금 구조·지원사업 매칭·거래 조건 점검은 1:1 상담 신청 또는 카카오톡 오픈채팅으로 언제든 문의하실 수 있습니다.'
+            ]
+        };
+    }
+
+    function reportStyles() {
+        return [
+            '.lsr-wrap{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#1e293b;font-size:12.5px;line-height:1.58;background:#ffffff;}',
+            '.lsr-hdr{background:#102d3e;color:#ffffff;padding:20px 24px 16px;border-bottom:4px solid #d8b45c;-webkit-print-color-adjust:exact;print-color-adjust:exact;}',
+            '.lsr-kicker{font-size:10px;letter-spacing:0.09em;text-transform:uppercase;color:#e8cf86;font-weight:700;margin:0 0 4px;}',
+            '.lsr-hdr h1{margin:0 0 10px;font-size:19px;font-weight:700;letter-spacing:-0.02em;line-height:1.3;color:#ffffff;}',
+            '.lsr-meta{border-top:1px solid rgba(255,255,255,0.2);padding-top:9px;font-size:11.5px;color:#e2e8f0;display:flex;flex-wrap:wrap;gap:4px 16px;}',
+            '.lsr-meta strong{color:#ffffff;font-weight:600;}',
+            '.lsr-body{padding:20px 24px 24px;}',
+            '.lsr-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:18px;}',
+            '.lsr-kpi{border:1px solid #cbd5e1;border-top:3px solid #155b60;border-radius:5px;padding:8px 10px;background:#f8fafc;-webkit-print-color-adjust:exact;print-color-adjust:exact;}',
+            '.lsr-kpi-l{font-size:10.5px;color:#64748b;font-weight:600;margin-bottom:2px;}',
+            '.lsr-kpi-v{font-size:12.5px;color:#102d3e;font-weight:700;line-height:1.35;}',
+            '.lsr-kpi-s{font-size:10.5px;color:#475569;margin-top:2px;}',
+            '.lsr-sec{font-size:14.5px;font-weight:700;color:#102d3e;border-bottom:2px solid #155b60;padding-bottom:5px;margin:20px 0 10px;page-break-after:avoid;display:flex;align-items:center;gap:7px;}',
+            '.lsr-sec-num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:4px;background:#102d3e;color:#ffffff;font-size:11.5px;font-weight:700;flex-shrink:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}',
+            '.lsr-sub{font-size:12.5px;font-weight:700;color:#155b60;margin:12px 0 6px;page-break-after:avoid;}',
+            '.lsr-tbl{width:100%;border-collapse:collapse;margin-bottom:10px;font-size:12px;}',
+            '.lsr-tbl th{background:#f1f5f9;color:#102d3e;text-align:left;padding:6px 9px;border:1px solid #cbd5e1;width:22%;font-weight:700;vertical-align:top;-webkit-print-color-adjust:exact;print-color-adjust:exact;}',
+            '.lsr-tbl td{padding:6px 9px;border:1px solid #cbd5e1;color:#334155;vertical-align:top;}',
+            '.lsr-box{border:1px solid #cbd5e1;background:#f8fafc;border-radius:5px;padding:10px 13px;margin-bottom:10px;font-size:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact;}',
+            '.lsr-box.teal{background:#eef6f5;border-color:#b7d7d4;border-left:4px solid #155b60;}',
+            '.lsr-box.gold{background:#fffaf0;border-color:#e6d19a;border-left:4px solid #d8b45c;}',
+            '.lsr-box.urgent{background:#fdecec;border-color:#e5a9a9;border-left:4px solid #c0392b;color:#7f1d1d;}',
+            '.lsr-sc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px;margin-top:8px;}',
+            '.lsr-sc-chip{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#ffffff;border:1px solid #e2e8f0;border-radius:4px;padding:4px 8px;font-size:11.5px;}',
+            '.lsr-st-yes{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:999px;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact;}',
+            '.lsr-st-no{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:999px;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact;}',
+            '.lsr-card{border:1px solid #e2e8f0;border-left:3px solid #d8b45c;border-radius:4px;padding:7px 11px;margin-bottom:6px;page-break-inside:avoid;background:#ffffff;}',
+            '.lsr-card-t{font-weight:700;color:#102d3e;margin-bottom:2px;font-size:12.5px;}',
+            '.lsr-card-d{color:#475569;font-size:11.5px;}',
+            '.lsr-badge{display:inline-block;background:#102d3e;color:#ffffff;font-size:10px;font-weight:700;padding:1px 5px;border-radius:3px;margin-right:4px;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact;}',
+            '.lsr-badge.urgent{background:#c0392b;}',
+            '.lsr-line{margin:0 0 4px;}',
+            '.lsr-line:last-child{margin-bottom:0;}',
+            '.lsr-wrap a{color:#102d3e;text-decoration:none;font-weight:700;}',
+            '.lsr-wrap a:hover{text-decoration:underline;color:#155b60;}',
+            '.lsr-wrap a.lsr-cta{color:#155b60;text-decoration:underline;font-weight:700;}',
+            '.lsr-url{font-size:10.5px;color:#64748b;word-break:break-all;margin-top:4px;}',
+            '.lsr-steps{margin:6px 0 0;padding-left:18px;}',
+            '.lsr-steps li{margin-bottom:4px;}',
+            '.lsr-foot{margin-top:18px;padding-top:10px;border-top:1px solid #cbd5e1;font-size:10.8px;color:#64748b;line-height:1.5;}',
+            '@media (max-width:640px){.lsr-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.lsr-sc-grid{grid-template-columns:1fr;}.lsr-body{padding:14px 14px 18px;}.lsr-hdr{padding:16px 14px;}.lsr-tbl th{width:30%;}}'
+        ].join('');
+    }
+
+    function buildBodyHtml(opts) {
+        var rep = opts && opts.rep;
+        if (!rep) return '';
+        var sc = opts.sc !== undefined ? opts.sc : loadStoredSelfCheck();
+        var clientName = String(opts.clientName || '').trim();
+        var clientMemo = String(opts.clientMemo || '').trim();
+        var prof = inferProfile(rep);
+        var cls = classifyGuide(rep);
+        var opinion = buildOpinion(sc, rep, prof);
+        var dateStr = rep.date || todayStr();
+        var resUrl = safeUrl(rep.resultUrl) || GUIDE_FALLBACK;
+
+        function linkHtml(title, url) {
+            var u = safeUrl(url);
+            if (!u) return '<strong>' + esc(title) + '</strong>';
+            return '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(title) + '</a>';
+        }
+        function badgeHtml(b) {
+            if (!b) return '';
+            var c = b === '지금 필수' ? 'lsr-badge urgent' : 'lsr-badge';
+            return '<span class="' + c + '">' + esc(b) + '</span>';
+        }
+
+        var docTitle = clientName
+            ? (clientName + ' 수출 역량 진단 및 맞춤 수출 가이드 보고서')
+            : (sc ? '수출 역량 진단 및 맞춤 수출 가이드 보고서' : '초보수출기업 맞춤 수출 가이드 보고서');
+
+        var h = [];
+        h.push('<div class="lsr-wrap">');
+
+        // Executive Header
+        h.push('<header class="lsr-hdr">');
+        h.push('<div class="lsr-kicker">LITTLESTAR · HAPPYOH CONSULTING EXECUTIVE BRIEF</div>');
+        h.push('<h1>' + esc(docTitle) + '</h1>');
+        h.push('<div class="lsr-meta">');
+        if (clientName) h.push('<span><strong>대상 기업:</strong> ' + esc(clientName) + '</span>');
+        h.push('<span><strong>작성일:</strong> ' + esc(dateStr) + '</span>');
+        if (rep.id) h.push('<span><strong>접수번호:</strong> ' + esc(rep.id) + '</span>');
+        h.push('<span><strong>작성:</strong> 리틀스타 · HappyOh Consulting (오주현 경영지도사)</span>');
+        h.push('</div></header>');
+
+        h.push('<div class="lsr-body">');
+
+        // Executive KPI Strip
+        var kpiStage = prof.exportPerf ? ('수출실적 ' + prof.exportPerf) : '수출 가이드 진단';
+        var kpiStageSub = [prof.dealState, prof.revenue ? ('연매출 ' + prof.revenue) : ''].filter(Boolean).join(' · ') || '맞춤 단계별 분석';
+        var kpiSc = sc ? (sc.tally || '완료') : '미진행';
+        var kpiScSub = sc ? ((sc.items && sc.items.filter(function (x) { return x.val !== 'y'; }).length === 0) ? '기초 준비 완료' : '기초 보완 항목 확인') : '1단계 체크리스트 권장';
+        var kpiRec = '핵심 ' + (cls.strategy.length + cls.finance.length + cls.support.length) + '건 선별';
+        var kpiRecSub = '전체 추천 먼저 볼 곳 ' + cls.topCount + '건 · 제도 ' + cls.progsCount + '건';
+        var kpiMkt = prof.markets || '목표 시장 검토 중';
+        var kpiMktSub = prof.payments || prof.channels || '채널·결제 조건 점검';
+
+        h.push('<div class="lsr-kpi-grid">');
+        h.push('<div class="lsr-kpi"><div class="lsr-kpi-l">수출 단계 · 규모</div><div class="lsr-kpi-v">' + esc(kpiStage) + '</div><div class="lsr-kpi-s">' + esc(kpiStageSub) + '</div></div>');
+        h.push('<div class="lsr-kpi"><div class="lsr-kpi-l">1단계 역량 셀프체크</div><div class="lsr-kpi-v">' + esc(kpiSc) + '</div><div class="lsr-kpi-s">' + esc(kpiScSub) + '</div></div>');
+        h.push('<div class="lsr-kpi"><div class="lsr-kpi-l">맞춤 지원 추천</div><div class="lsr-kpi-v">' + esc(kpiRec) + '</div><div class="lsr-kpi-s">' + esc(kpiRecSub) + '</div></div>');
+        h.push('<div class="lsr-kpi"><div class="lsr-kpi-l">타깃 시장 · 결제</div><div class="lsr-kpi-v">' + esc(shortDesc(kpiMkt, 24)) + '</div><div class="lsr-kpi-s">' + esc(shortDesc(kpiMktSub, 26)) + '</div></div>');
+        h.push('</div>');
+
+        // SECTION 1: 셀프체크 및 수출 가이드 요약
+        h.push('<h2 class="lsr-sec"><span class="lsr-sec-num">1</span>셀프체크 및 기업 현황 요약</h2>');
+        h.push('<h3 class="lsr-sub">1-1. 기업 현황 및 주요 애로사항 요약</h3>');
+        h.push('<table class="lsr-tbl">');
+        var perfBits = [];
+        if (prof.exportPerf) perfBits.push('수출실적 ' + prof.exportPerf);
+        if (prof.dealState) perfBits.push('진행 거래 ' + prof.dealState);
+        if (prof.dealAmount) perfBits.push('계약금액 ' + prof.dealAmount);
+        if (prof.revenue) perfBits.push('연매출 ' + prof.revenue);
+        if (perfBits.length) h.push('<tr><th>실적 및 진행 상태</th><td>' + esc(perfBits.join(' / ')) + '</td></tr>');
+
+        var attrBits = [];
+        if (prof.region) attrBits.push(prof.region + ' 소재');
+        if (prof.companyAttr) attrBits.push(prof.companyAttr.replace(/,\s*/g, ' · '));
+        if (attrBits.length) h.push('<tr><th>기업 속성·소재지</th><td>' + esc(attrBits.join(' · ')) + '</td></tr>');
+
+        var bizBits = [];
+        if (prof.items) bizBits.push(prof.items);
+        if (prof.markets) bizBits.push(prof.markets);
+        if (prof.channels) bizBits.push(prof.channels);
+        if (prof.payments) bizBits.push(prof.payments);
+        if (bizBits.length) h.push('<tr><th>품목·시장·채널·결제</th><td>' + esc(bizBits.join(' / ')) + '</td></tr>');
+
+        if (prof.issues) h.push('<tr><th>주요 어려움</th><td>' + esc(prof.issues + (prof.issueEtc ? ' (기타: ' + prof.issueEtc + ')' : '')) + '</td></tr>');
+        h.push('</table>');
+
+        h.push('<h3 class="lsr-sub">1-2. 1단계 수출 역량 셀프체크 결과</h3>');
+        if (sc) {
+            h.push('<div class="lsr-box teal">');
+            h.push('<div><strong>진단 결과: ' + esc(sc.tally || '완료') + '</strong> <span style="color:#475569;font-size:11px;">(' + (sc.t ? '체크일 ' + esc(sc.t) + ' · ' : '') + '점수·등급 없는 간편 역량 점검)</span></div>');
+            var scSum = buildSelfCheckSummary(sc);
+            if (scSum) h.push('<div style="margin-top:3px;">' + esc(scSum) + '</div>');
+            if ((sc.items || []).length) {
+                h.push('<div class="lsr-sc-grid">');
+                sc.items.forEach(function (it) {
+                    var yes = it.val === 'y';
+                    h.push('<div class="lsr-sc-chip"><span>' + esc(it.n + '. ' + (it.name || '')) + '</span><span class="' + (yes ? 'lsr-st-yes' : 'lsr-st-no') + '">' + (yes ? '예' : '아직') + '</span></div>');
+                });
+                h.push('</div>');
+            }
+            h.push('</div>');
+        } else {
+            h.push('<div class="lsr-box">1단계 수출 역량 셀프체크(10문항) 기록이 아직 없습니다. <a class="lsr-cta" href="' + esc(ROADMAP_SC_URL) + '" target="_blank" rel="noopener noreferrer">1분 간편 셀프체크 바로가기 →</a> 에서 현재 준비 상태를 함께 점검해 보실 수 있습니다.</div>');
+        }
+
+        // SECTION 2: 맞춤 수출 가이드 결과
+        h.push('<h2 class="lsr-sec"><span class="lsr-sec-num">2</span>맞춤 수출 가이드 결과 (핵심 선별)</h2>');
+        h.push('<div class="lsr-box">전체 추천 항목(<strong>먼저 볼 곳 ' + cls.topCount + '건</strong>, <strong>정책금융·무역보험·지원사업 ' + cls.progsCount + '건</strong> 등) 중 우선 검토할 핵심 항목을 선별 정리했습니다. 각 항목 제목이나 하단 <strong>원문 링크</strong>를 클릭하시면 리틀스타에서 추천 사업별 상세 요건과 공고를 직접 둘러보실 수 있습니다. <span style="color:#64748b;">(세부 요건·한도·일정은 각 기관 최신 공고 확인 필요)</span></div>');
+
+        if (rep.urgent && rep.urgentMsg) {
+            h.push('<div class="lsr-box urgent"><strong>[긴급 안내 — 연체·미수금 사후 대응]</strong> ' + esc(rep.urgentMsg) + '</div>');
+        }
+        if (rep.dealFund && (rep.dealFund.rows || []).length) {
+            h.push('<div class="lsr-box gold"><strong>[수출계약 보유 기업 우선 자금 경로]</strong>');
+            rep.dealFund.rows.slice(0, 4).forEach(function (r) {
+                h.push('<div class="lsr-line">• ' + esc(r.org) + ' <span class="lsr-badge">' + esc(r.status) + '</span> ' + linkHtml(r.product, r.url) + '</div>');
+            });
+            h.push('</div>');
+        }
+
+        if (cls.strategy.length) {
+            h.push('<h3 class="lsr-sub">2-1. 지금 먼저 볼 전략·로드맵·채널 안내</h3>');
+            cls.strategy.forEach(function (it) {
+                h.push('<div class="lsr-card"><div class="lsr-card-t">' + badgeHtml(it.badge) + linkHtml(it.title, it.url) + '</div>');
+                if (it.desc) h.push('<div class="lsr-card-d">' + esc(shortDesc(it.desc, 98)) + '</div>');
+                h.push('</div>');
+            });
+        }
+
+        if (cls.finance.length || cls.support.length) {
+            h.push('<h3 class="lsr-sub">2-2. 맞춤 정책금융·보증 및 지원사업 (핵심 선별)</h3>');
+            h.push('<table class="lsr-tbl">');
+            if (cls.finance.length) {
+                h.push('<tr><th>정책자금·보증</th><td>');
+                cls.finance.forEach(function (it) {
+                    h.push('<div class="lsr-line">• ' + linkHtml(it.title, it.url) + (it.desc ? ' — <span style="color:#475569;">' + esc(shortDesc(it.desc, 70)) + '</span>' : '') + '</div>');
+                });
+                h.push('</td></tr>');
+            }
+            if (cls.support.length) {
+                h.push('<tr><th>판로·마케팅·<br>특화 지원사업</th><td>');
+                cls.support.forEach(function (it) {
+                    h.push('<div class="lsr-line">• ' + linkHtml(it.title, it.url) + (it.desc ? ' — <span style="color:#475569;">' + esc(shortDesc(it.desc, 70)) + '</span>' : '') + '</div>');
+                });
+                h.push('</td></tr>');
+            }
+            h.push('</table>');
+        }
+
+        if (rep.localBenefit && (rep.localBenefit.items || []).length) {
+            h.push('<div class="lsr-box teal"><strong>[' + esc(rep.localBenefit.title || '비수도권 지역우대 혜택') + ']</strong>');
+            rep.localBenefit.items.slice(0, 3).forEach(function (it) {
+                h.push('<div class="lsr-line">• ' + linkHtml(it.name, it.url) + '</div>');
+            });
+            h.push('</div>');
+        }
+
+        if (cls.insurance.length || cls.checkpoints.length) {
+            h.push('<h3 class="lsr-sub">2-3. 외상거래·리스크 방어 및 품목 체크포인트</h3>');
+            h.push('<table class="lsr-tbl">');
+            if (cls.insurance.length) {
+                h.push('<tr><th>무역보험·신용조사</th><td>');
+                cls.insurance.forEach(function (it) {
+                    h.push('<div class="lsr-line">• ' + linkHtml(it.title, it.url) + (it.desc ? ' — <span style="color:#475569;">' + esc(shortDesc(it.desc, 70)) + '</span>' : '') + '</div>');
+                });
+                h.push('</td></tr>');
+            }
+            if (cls.checkpoints.length) {
+                h.push('<tr><th>품목·시장 체크</th><td>');
+                cls.checkpoints.forEach(function (cp) {
+                    h.push('<div class="lsr-line">• <strong>[' + esc(cp.label) + ']</strong> ' + esc(cp.text) + (cp.url ? ' (' + linkHtml('안내 바로가기', cp.url) + ')' : '') + '</div>');
+                });
+                h.push('</td></tr>');
+            }
+            h.push('</table>');
+        }
+
+        h.push('<div class="lsr-box gold"><strong>리틀스타에서 전체 추천 사업 직접 둘러보기:</strong> 본 보고서는 핵심 항목만 요약했습니다. ' +
+            '<a class="lsr-cta" href="' + esc(resUrl) + '" target="_blank" rel="noopener noreferrer">내 맞춤 수출 가이드 전체 결과 원문 열기 →</a> 를 클릭하시면 전체 추천 ' + cls.progsCount + '건과 유관 기관·포털별 상세 페이지를 바로 확인하실 수 있습니다.' +
+            '<div class="lsr-url">' + esc(resUrl) + '</div></div>');
+
+        // SECTION 3: HappyOh 의견 및 다음 실행 단계
+        h.push('<h2 class="lsr-sec"><span class="lsr-sec-num">3</span>HappyOh 컨설팅 의견 및 다음 실행 단계</h2>');
+        h.push('<div class="lsr-box gold">');
+        h.push('<div style="margin-bottom:8px;"><strong>■ 전체 요약 의견</strong><br>' + esc(opinion.summary) + '</div>');
+        if (clientMemo) {
+            h.push('<div style="margin-bottom:8px;padding-top:7px;border-top:1px dashed #d8b45c;"><strong>■ 컨설턴트·기업 메모</strong><br>' + esc(clientMemo).replace(/\n/g, '<br>') + '</div>');
+        }
+        h.push('<div style="padding-top:7px;border-top:1px dashed #d8b45c;"><strong>■ 권장 다음 실행 단계 (Next Steps)</strong>');
+        h.push('<ol class="lsr-steps">');
+        h.push('<li><strong>추천 사업 직접 둘러보기:</strong> <a class="lsr-cta" href="' + esc(resUrl) + '" target="_blank" rel="noopener noreferrer">수출 가이드 결과 원문</a>에서 우리 기업 조건에 맞는 지원사업별 상세 요건과 공고 시기를 확인하세요.</li>');
+        h.push('<li><strong>90일 실행계획 세팅:</strong> <a class="lsr-cta" href="' + esc(PLAN_URL) + '" target="_blank" rel="noopener noreferrer">90일 수출 실행계획 만들기</a>에서 과제를 30일 / 31~60일 / 61~90일 / 91일 이상으로 직접 조정하며 관리하세요.</li>');
+        h.push('<li><strong>1:1 전문가 상담 연결:</strong> 세부 자금 구조·지원사업 매칭·거래 조건 점검이 필요하면 <a class="lsr-cta" href="' + esc(CONTACT_URL) + '" target="_blank" rel="noopener noreferrer">1:1 상담 신청</a> 또는 <a class="lsr-cta" href="' + esc(KAKAO_URL) + '" target="_blank" rel="noopener noreferrer">카카오톡 오픈채팅</a>을 이용해 주세요.</li>');
+        h.push('</ol></div>');
+        h.push('</div>');
+
+        h.push('<footer class="lsr-foot">');
+        h.push('<div>※ 본 보고서는 입력하신 조건을 규칙에 맞춰 정리한 1차 진단·실행 안내이며, 개별 법률·세무·금융 자문이 아닙니다. 지원 대상·한도·모집 일정은 각 기관 최신 공고를 반드시 확인하세요.</div>');
+        h.push('<div style="margin-top:3px;"><strong>리틀스타 · HappyOh Consulting (오주현 경영지도사)</strong> &nbsp;|&nbsp; <a class="lsr-cta" href="' + esc(SITE_ORIGIN) + '" target="_blank" rel="noopener noreferrer">www.littlestar.co.kr</a> &nbsp;|&nbsp; 카카오톡 오픈채팅 <a class="lsr-cta" href="' + esc(KAKAO_URL) + '" target="_blank" rel="noopener noreferrer">바로 문의하기</a></div>');
+        h.push('</footer>');
+
+        h.push('</div></div>');
+        return h.join('');
+    }
+
+    function buildStandaloneHtml(opts) {
+        var rep = opts && opts.rep;
+        if (!rep) return '';
+        var clientName = String(opts.clientName || '').trim();
+        var resUrl = safeUrl(rep.resultUrl) || GUIDE_FALLBACK;
+        var title = clientName
+            ? (clientName + ' — 수출 역량 진단 및 맞춤 수출 가이드 보고서')
+            : '리틀스타 수출 역량 진단 및 맞춤 수출 가이드 보고서';
+
+        return [
+            '<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">',
+            '<meta name="viewport" content="width=device-width,initial-scale=1.0">',
+            '<title>' + esc(title) + '</title>',
+            '<style>',
+            '@page{size:A4;margin:12mm 11mm;}',
+            '*{box-sizing:border-box;}',
+            'body{margin:0;padding:18px 14px 36px;background:#eef2f6;font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;}',
+            '.lsr-toolbar{max-width:820px;margin:0 auto 12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:#102d3e;color:#fff;border-radius:8px;font-size:12.5px;}',
+            '.lsr-toolbar-btns{display:flex;flex-wrap:wrap;gap:8px;}',
+            '.lsr-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:6px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;border:1px solid rgba(255,255,255,0.28);background:rgba(255,255,255,0.1);color:#fff;}',
+            '.lsr-btn.is-gold{background:#d8b45c;border-color:#d8b45c;color:#102d3e;}',
+            '.lsr-paper{max-width:820px;margin:0 auto;border-radius:8px;overflow:hidden;box-shadow:0 8px 28px rgba(16,45,62,0.12);border:1px solid #cbd5e1;background:#fff;}',
+            reportStyles(),
+            '@media print{.lsr-toolbar{display:none !important;}body{background:#fff;padding:0;}.lsr-paper{max-width:100%;box-shadow:none;border:none;border-radius:0;}}',
+            '</style></head><body>',
+            '<div class="lsr-toolbar">',
+            '<span><strong>리틀스타 컨설팅 보고서</strong> · 오프라인 보관 및 PDF 출력용</span>',
+            '<div class="lsr-toolbar-btns">',
+            '<a class="lsr-btn" href="' + esc(resUrl) + '" target="_blank" rel="noopener noreferrer">추천 사업 원문 열기 ↗</a>',
+            '<button type="button" class="lsr-btn is-gold" onclick="window.print()">인쇄 / PDF 저장</button>',
+            '</div></div>',
+            '<div class="lsr-paper">' + buildBodyHtml(opts) + '</div>',
+            '</body></html>'
+        ].join('');
+    }
+
+    function buildTxt(opts) {
+        var rep = opts && opts.rep;
+        if (!rep) return '';
+        var sc = opts.sc !== undefined ? opts.sc : loadStoredSelfCheck();
+        var clientName = String(opts.clientName || '').trim();
+        var clientMemo = String(opts.clientMemo || '').trim();
+        var prof = inferProfile(rep);
+        var cls = classifyGuide(rep);
+        var opinion = buildOpinion(sc, rep, prof);
+        var dateStr = rep.date || todayStr();
+        var resUrl = safeUrl(rep.resultUrl) || GUIDE_FALLBACK;
+
+        var L = [];
+        var hr = '============================================================';
+        var sub = '------------------------------------------------------------';
+        L.push(hr);
+        L.push((clientName ? clientName + ' ' : '') + (sc ? '수출 역량 진단 및 맞춤 수출 가이드 보고서' : '초보수출기업 맞춤 수출 가이드 보고서'));
+        L.push(hr);
+        if (clientName) L.push('• 대상 기업: ' + clientName);
+        L.push('• 작성일: ' + dateStr + (rep.id ? ' (가이드 접수번호: ' + rep.id + ')' : ''));
+        L.push('• 작성: 리틀스타 · HappyOh Consulting (오주현 경영지도사)');
+
+        L.push('');
+        L.push(sub);
+        L.push('1. 셀프체크 및 기업 현황 요약');
+        L.push(sub);
+        L.push('[1-1. 기업 현황 및 주요 애로사항 요약]');
+        var perfBits = [];
+        if (prof.exportPerf) perfBits.push('수출실적 ' + prof.exportPerf);
+        if (prof.dealState) perfBits.push('진행 거래 ' + prof.dealState);
+        if (prof.dealAmount) perfBits.push('계약금액 ' + prof.dealAmount);
+        if (prof.revenue) perfBits.push('연매출 ' + prof.revenue);
+        if (perfBits.length) L.push('• 실적 및 진행 상태: ' + perfBits.join(' / '));
+
+        var attrBits = [];
+        if (prof.region) attrBits.push(prof.region + ' 소재');
+        if (prof.companyAttr) attrBits.push(prof.companyAttr.replace(/,\s*/g, ' · '));
+        if (attrBits.length) L.push('• 기업 속성·소재지: ' + attrBits.join(' · '));
+
+        var bizBits = [];
+        if (prof.items) bizBits.push(prof.items);
+        if (prof.markets) bizBits.push(prof.markets);
+        if (prof.channels) bizBits.push(prof.channels);
+        if (prof.payments) bizBits.push(prof.payments);
+        if (bizBits.length) L.push('• 품목·시장·채널·결제: ' + bizBits.join(' / '));
+        if (prof.issues) L.push('• 주요 어려움: ' + prof.issues + (prof.issueEtc ? ' (기타: ' + prof.issueEtc + ')' : ''));
+
+        L.push('');
+        L.push('[1-2. 1단계 수출 역량 셀프체크 결과]');
+        if (sc) {
+            L.push('• 진단 결과: ' + (sc.tally || '완료') + (sc.t ? ' (체크일 ' + sc.t + ')' : ''));
+            var scSum = buildSelfCheckSummary(sc);
+            if (scSum) L.push('• 현재 상태 요약: ' + scSum);
+            if ((sc.items || []).length) {
+                var yesNames = sc.items.filter(function (it) { return it.val === 'y'; }).map(function (it) { return it.name; });
+                var noNames = sc.items.filter(function (it) { return it.val !== 'y'; }).map(function (it) { return it.name; });
+                if (yesNames.length) L.push('• 준비됨(예): ' + yesNames.join(', '));
+                if (noNames.length) L.push('• 보완 필요(아직): ' + noNames.join(', '));
+            }
+        } else {
+            L.push('• 1단계 셀프체크 미진행 (바로가기: ' + ROADMAP_SC_URL + ')');
+        }
+
+        L.push('');
+        L.push(sub);
+        L.push('2. 맞춤 수출 가이드 결과 (핵심 선별)');
+        L.push(sub);
+        L.push('※ 전체 추천 항목(먼저 볼 곳 ' + cls.topCount + '건, 정책금융·무역보험·지원사업 ' + cls.progsCount + '건 등) 중 우선 검토할 핵심 항목만 선별했습니다.');
+        L.push('※ [중요] 아래 원문 링크를 누르시면 리틀스타에서 추천된 모든 사업의 상세 페이지로 바로 이동해 둘러보실 수 있습니다.');
+        L.push('   → 내 맞춤 수출 가이드 원문 보기: ' + resUrl);
+
+        if (rep.urgent && rep.urgentMsg) {
+            L.push('');
+            L.push('[! 긴급 안내 — 연체·미수금 사후 대응]');
+            L.push('• ' + rep.urgentMsg);
+        }
+        if (rep.dealFund && (rep.dealFund.rows || []).length) {
+            L.push('');
+            L.push('[수출계약 보유 기업 우선 자금 경로]');
+            rep.dealFund.rows.slice(0, 4).forEach(function (r) {
+                L.push('• ' + r.org + ' [' + r.status + '] — ' + r.product + (r.url ? ' | ' + r.url : ''));
+            });
+        }
+        if (cls.strategy.length) {
+            L.push('');
+            L.push('[2-1. 지금 먼저 볼 전략·로드맵·채널 안내]');
+            cls.strategy.forEach(function (it) {
+                L.push('• ' + (it.badge ? '[' + it.badge + '] ' : '') + it.title + (it.desc ? ' — ' + shortDesc(it.desc, 85) : ''));
+                if (it.url) L.push('  바로가기: ' + it.url);
+            });
+        }
+        if (cls.finance.length || cls.support.length) {
+            L.push('');
+            L.push('[2-2. 맞춤 정책금융·보증 및 지원사업 (핵심 선별)]');
+            if (cls.finance.length) {
+                L.push('• 정책자금·보증:');
+                cls.finance.forEach(function (it) {
+                    L.push('  - ' + it.title + (it.desc ? ' (' + shortDesc(it.desc, 70) + ')' : '') + (it.url ? ' | ' + it.url : ''));
+                });
+            }
+            if (cls.support.length) {
+                L.push('• 판로·마케팅·특화 지원사업:');
+                cls.support.forEach(function (it) {
+                    L.push('  - ' + it.title + (it.desc ? ' (' + shortDesc(it.desc, 70) + ')' : '') + (it.url ? ' | ' + it.url : ''));
+                });
+            }
+        }
+        if (rep.localBenefit && (rep.localBenefit.items || []).length) {
+            L.push('');
+            L.push('[' + (rep.localBenefit.title || '비수도권 지역우대 혜택') + ']');
+            rep.localBenefit.items.slice(0, 3).forEach(function (it) {
+                L.push('• ' + it.name + (it.url ? ' | ' + it.url : ''));
+            });
+        }
+        if (cls.insurance.length || cls.checkpoints.length) {
+            L.push('');
+            L.push('[2-3. 외상거래·리스크 방어 및 품목 체크포인트]');
+            if (cls.insurance.length) {
+                L.push('• 무역보험·신용조사: ' + cls.insurance.map(function (it) { return it.title; }).join(', '));
+                cls.insurance.slice(0, 2).forEach(function (it) {
+                    if (it.url) L.push('  - ' + it.title + ': ' + it.url);
+                });
+            }
+            cls.checkpoints.forEach(function (cp) {
+                L.push('• [' + cp.label + '] ' + cp.text + (cp.url ? ' (' + cp.url + ')' : ''));
+            });
+        }
+
+        L.push('');
+        L.push(sub);
+        L.push('3. HappyOh 컨설팅 의견 및 다음 실행 단계');
+        L.push(sub);
+        L.push('• 전체 요약 의견: ' + opinion.summary);
+        if (clientMemo) L.push('• 컨설턴트·기업 메모: ' + clientMemo);
+        L.push('• 권장 다음 단계:');
+        L.push('  1) 수출 가이드 원문 링크에서 추천 사업 상세 둘러보기: ' + resUrl);
+        L.push('  2) 90일 수출 실행계획(30일/60일/90일/91일 이상 일정 관리): ' + PLAN_URL);
+        L.push('  3) 1:1 상담 신청(' + CONTACT_URL + ') · 카카오톡 오픈채팅(' + KAKAO_URL + ')');
+
+        L.push('');
+        L.push(hr);
+        L.push('[면책 안내] 본 보고서는 규칙 기반 1차 안내이며, 지원 대상·한도·일정은 각 기관 최신 공고를 확인하세요.');
+        L.push('오주현 경영지도사 / HappyOh Consulting · 리틀스타 ' + SITE_ORIGIN);
+        L.push(hr);
+        return L.join('\n');
+    }
+
+    function fileBaseName(rep, clientName) {
+        var tag = (rep && rep.id) ? rep.id : todayStr().replace(/-/g, '');
+        var co = safeFilePart(clientName);
+        return '리틀스타_수출가이드_보고서_' + (co ? co + '_' : '') + tag;
+    }
+
+    global.LS_REPORT = {
+        loadStoredSelfCheck: loadStoredSelfCheck,
+        styles: reportStyles,
+        buildBodyHtml: buildBodyHtml,
+        buildStandaloneHtml: buildStandaloneHtml,
+        buildTxt: buildTxt,
+        fileBaseName: fileBaseName
+    };
+})(window);

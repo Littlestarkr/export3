@@ -1616,3 +1616,13 @@ body.eg-res-open .eg-faq-section { display: none; }
 .eg-plan-want { background: #fff8e6; border: 1px solid #e3c77d; border-radius: 8px; padding: 8px 12px; }
 .eg-roadmap-plan.is-want { margin-top: 10px; padding: 10px 12px; border: 2px solid #d4a853; border-radius: 8px; background: #fff8e6; font-weight: 600; }
 .eg-roadmap-plan.is-want .eg-plan-btn { font-size: .95rem; }
+
+/* 전문가 컨설팅 A4 인쇄/PDF 전용 보고서 시트 (2026-12-14) */
+.eg-print-report { display: none; }
+@media print {
+    @page { size: A4; margin: 12mm 11mm; }
+    body.eg-print-report-mode { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+    body.eg-print-report-mode > *:not(#egPrintReport) { display: none !important; }
+    body.eg-print-report-mode > #egPrintReport { display: block !important; width: 100%; }
+}
+

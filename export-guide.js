@@ -3577,41 +3577,87 @@
         });
         ga('guide_to_contact', { method: 'copy' });
     });
+    function downloadBlob(blob, filename) {
+        var url = URL.createObjectURL(blob);
+        var aEl = document.createElement('a');
+        aEl.href = url;
+        aEl.download = filename;
+        document.body.appendChild(aEl);
+        aEl.click();
+        document.body.removeChild(aEl);
+        setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1000);
+    }
+    function curReportOpts() {
+        return {
+            rep: lastReport,
+            clientName: $('egClientName') ? String($('egClientName').value || '').trim() : '',
+            clientMemo: $('egClientMemo') ? String($('egClientMemo').value || '').trim() : ''
+        };
+    }
+    var dlHtmlBtn = $('egDownloadHtml');
+    if (dlHtmlBtn) {
+        dlHtmlBtn.addEventListener('click', function () {
+            if (!lastReport || !window.LS_REPORT) return;
+            try {
+                var opts = curReportOpts();
+                var html = window.LS_REPORT.buildStandaloneHtml(opts);
+                var base = window.LS_REPORT.fileBaseName(lastReport, opts.clientName);
+                downloadBlob(new Blob(['\uFEFF' + html], { type: 'text/html;charset=utf-8' }), base + '.html');
+                $('egCopyMsg').textContent = '전문가 컨설팅 보고서(.html)를 저장했습니다. 파일을 열면 바로 PDF 인쇄와 추천 사업 링크 이동이 가능합니다.';
+                ga('guide_to_contact', { method: 'download_html' });
+            } catch (e) {
+                $('egCopyMsg').textContent = '파일 저장에 실패했습니다. 인쇄 / PDF 보고서를 이용해 주세요.';
+            }
+        });
+    }
     var dlTxtBtn = $('egDownloadTxt');
     if (dlTxtBtn) {
         dlTxtBtn.addEventListener('click', function () {
             if (!lastReport) return;
             try {
-                var cName = $('egClientName') ? String($('egClientName').value || '').trim() : '';
-                var cMemo = $('egClientMemo') ? String($('egClientMemo').value || '').trim() : '';
-                var headExtra = '';
-                if (cName || cMemo) {
-                    headExtra = (cName ? '기업명: ' + cName + '\n' : '') + (cMemo ? '컨설턴트 메모: ' + cMemo + '\n' : '') + '\n';
+                var opts = curReportOpts();
+                var txt, filename;
+                if (window.LS_REPORT) {
+                    txt = window.LS_REPORT.buildTxt(opts);
+                    filename = window.LS_REPORT.fileBaseName(lastReport, opts.clientName) + '.txt';
+                } else {
+                    var headExtra = '';
+                    if (opts.clientName || opts.clientMemo) {
+                        headExtra = (opts.clientName ? '기업명: ' + opts.clientName + '\n' : '') + (opts.clientMemo ? '컨설턴트 메모: ' + opts.clientMemo + '\n' : '') + '\n';
+                    }
+                    txt = headExtra + formatReportTxt(lastReport);
+                    var tag = (lastReport.id || today().replace(/-/g, ''));
+                    var safeName = opts.clientName ? opts.clientName.replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 20) + '_' : '';
+                    filename = '수출가이드_' + safeName + tag + '.txt';
                 }
-                var txt = headExtra + formatReportTxt(lastReport);
-                var blob = new Blob(['\uFEFF' + txt], { type: 'text/plain;charset=utf-8' });
-                var url = URL.createObjectURL(blob);
-                var aEl = document.createElement('a');
-                var tag = (lastReport.id || today().replace(/-/g, ''));
-                var safeName = cName ? cName.replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 20) + '_' : '';
-                aEl.href = url;
-                aEl.download = '수출가이드_' + safeName + tag + '.txt';
-                document.body.appendChild(aEl);
-                aEl.click();
-                document.body.removeChild(aEl);
-                setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1000);
-                $('egCopyMsg').textContent = '전체 추천 결과를 텍스트 파일(.txt)로 저장했습니다.';
+                downloadBlob(new Blob(['\uFEFF' + txt], { type: 'text/plain;charset=utf-8' }), filename);
+                $('egCopyMsg').textContent = '핵심 요약 보고서(.txt)를 저장했습니다.';
                 ga('guide_to_contact', { method: 'download_txt' });
             } catch (e) {
-                $('egCopyMsg').textContent = '파일 저장에 실패했습니다. 결과 복사 또는 인쇄 / PDF 저장을 이용해 주세요.';
+                $('egCopyMsg').textContent = '파일 저장에 실패했습니다. 결과 복사 또는 인쇄 / PDF 보고서를 이용해 주세요.';
             }
         });
     }
-    // 인쇄 / PDF 저장 시 접힌 아코디언(<details>)이 크롬·사파리 등에서도 빠짐없이 출력되도록 펼쳤다가 복원한다.
+    // 인쇄 / PDF 저장 시 전문가 컨설팅 A4 보고서 시트(#egPrintReport)를 그려 출력한다(2026-12-14).
     var printOpened = [];
+    function ensurePrintReportStyle() {
+        if (!window.LS_REPORT || document.getElementById('egPrintReportStyle')) return;
+        var st = document.createElement('style');
+        st.id = 'egPrintReportStyle';
+        st.textContent = window.LS_REPORT.styles();
+        document.head.appendChild(st);
+    }
     function openFoldsForPrint() {
         if (vRes.hidden) return;
         syncPrintHeader();
+        var sheet = $('egPrintReport');
+        if (sheet && window.LS_REPORT && lastReport) {
+            ensurePrintReportStyle();
+            sheet.innerHTML = window.LS_REPORT.buildBodyHtml(curReportOpts());
+            sheet.removeAttribute('aria-hidden');
+            document.body.classList.add('eg-print-report-mode');
+            return;
+        }
         printOpened = [];
         [].forEach.call(vRes.querySelectorAll('details'), function (d) {
             if (d.id === 'egConsultantBox') return;
@@ -3619,6 +3665,12 @@
         });
     }
     function restoreFoldsAfterPrint() {
+        document.body.classList.remove('eg-print-report-mode');
+        var sheet = $('egPrintReport');
+        if (sheet) {
+            sheet.textContent = '';
+            sheet.setAttribute('aria-hidden', 'true');
+        }
         printOpened.forEach(function (d) { d.open = false; });
         printOpened = [];
     }
