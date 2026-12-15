@@ -25,7 +25,7 @@
     <link rel="manifest" href="manifest.webmanifest?v=2">
     <link rel="stylesheet" href="styles.css?v=87">
     <link rel="stylesheet" href="css/site-search.css?v=7">
-    <link rel="stylesheet" href="policy-finance.css?v=43">
+    <link rel="stylesheet" href="policy-finance.css?v=44">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -180,7 +180,7 @@
                     </ul>
                 </div>
             </div>
-            <p class="pf-asof"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> 페이지 최종 수정 <time datetime="2026-12-09">2026년 12월 9일</time> · 한도·금리 등은 각 기관 공식 안내를 옮겨 적은 시점 기준이며(원문과 다시 대조한 날짜가 아닙니다), 기관 공고에 따라 수시로 바뀝니다. 신청 전 항목 아래 원문 링크에서 최신 내용을 확인하세요.</p>
+            <p class="pf-asof"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> 페이지 최종 수정 <time datetime="2026-12-15">2026년 12월 15일</time> · 한도·금리 등은 각 기관 공식 안내를 옮겨 적은 시점 기준이며(원문과 다시 대조한 날짜가 아닙니다), 기관 공고에 따라 수시로 바뀝니다. 신청 전 항목 아래 원문 링크에서 최신 내용을 확인하세요.</p>
         </div>
     </section>
 
@@ -193,29 +193,59 @@
                     <span class="pf-pref-eyebrow">FINANCING PREFERENTIAL CONDITIONS</span>
                     <h3 class="pf-pref-title">기업 금융 우대조건 및 지원제도 매칭</h3>
                     <p class="pf-pref-desc">
-                        정책자금 신청 전 우리 회사가 보유한(또는 취득 가능한) 우대조건을 먼저 확인하세요.
-                        금리 인하·보증료 감면·한도 확대는 물론 공공조달·세제·R&amp;D 혜택까지 한눈에 비교할 수 있습니다.
+                        정책자금 신청 전 우리 회사가 보유한(또는 취득 가능한) 우대조건을 세분된 분야별로 확인하세요.
+                        금리 인하·보증료 감면·한도 확대는 물론 공공조달·세제·R&amp;D 혜택까지 11개 기관 자금을 한곳에서 검색·비교할 수 있습니다.
                     </p>
                 </div>
 
-                <!-- 카테고리 탭 & 전체 펼치기 버튼 -->
+                <!-- 우대조건·자금 빠른 검색 -->
+                <div class="pf-pref-search-wrap">
+                    <div class="pf-pref-search-box">
+                        <i class="fa-solid fa-magnifying-glass pf-pref-search-ico" aria-hidden="true"></i>
+                        <input type="search" id="pfPrefSearch" class="pf-pref-search-input"
+                            placeholder="우대조건·자금명·기관명 검색 (예: ESG, 지방, 특허)"
+                            aria-label="우대조건 및 자금 검색" autocomplete="off">
+                        <button type="button" id="pfPrefSearchClear" class="pf-pref-search-clear" aria-label="검색어 지우기" hidden>&times;</button>
+                    </div>
+                    <div class="pf-pref-quick-tags" aria-label="자주 찾는 우대조건 키워드">
+                        <span class="pf-pref-quick-label">추천 검색</span>
+                        <button type="button" class="pf-pref-qtag" data-q="ESG">ESG·탄소</button>
+                        <button type="button" class="pf-pref-qtag" data-q="비수도권">비수도권·지방</button>
+                        <button type="button" class="pf-pref-qtag" data-q="청년">청년</button>
+                        <button type="button" class="pf-pref-qtag" data-q="수출">수출</button>
+                        <button type="button" class="pf-pref-qtag" data-q="소상공인">소상공인</button>
+                        <button type="button" class="pf-pref-qtag" data-q="특허">특허·IP</button>
+                        <button type="button" class="pf-pref-qtag" data-q="AI">AI·첨단</button>
+                        <button type="button" class="pf-pref-qtag" data-q="관세">관세·경영애로</button>
+                        <button type="button" class="pf-pref-qtag" data-q="농식품">농식품·콘텐츠</button>
+                        <button type="button" class="pf-pref-qtag" data-q="고용">고용·상생</button>
+                    </div>
+                    <div class="pf-pref-search-status" id="pfPrefStatus" aria-live="polite" hidden></div>
+                </div>
+
+                <!-- 카테고리 탭 & 전체 펼치기 버튼 (10개 세분 카테고리 + 전체 보기) -->
                 <div class="pf-pref-controls">
                     <div class="pf-pref-tabs" role="tablist" aria-label="우대조건 카테고리">
-                        <button type="button" class="pf-pref-tab is-active" role="tab" aria-selected="true" data-filter="all">전체 보기 (15)</button>
-                        <button type="button" class="pf-pref-tab" role="tab" aria-selected="false" data-filter="startup">창업·연령 (3)</button>
+                        <button type="button" class="pf-pref-tab is-active" role="tab" aria-selected="true" data-filter="all">전체 보기 (28)</button>
+                        <button type="button" class="pf-pref-tab" role="tab" aria-selected="false" data-filter="startup">창업·연령 (5)</button>
                         <button type="button" class="pf-pref-tab" role="tab" aria-selected="false" data-filter="social">여성·장애인·사회적 (3)</button>
-                        <button type="button" class="pf-pref-tab" role="tab" aria-selected="false" data-filter="cert">혁신인증·연구소 (4)</button>
-                        <button type="button" class="pf-pref-tab" role="tab" aria-selected="false" data-filter="extra">수출·ESG·지역 시너지 (3)</button>
-                        <button type="button" class="pf-pref-tab" role="tab" aria-selected="false" data-filter="mfg">제조업 (3)</button>
+                        <button type="button" class="pf-pref-tab" role="tab" aria-selected="false" data-filter="cert">혁신인증·기술·IP (8)</button>
+                        <button type="button" class="pf-pref-tab" role="tab" aria-selected="false" data-filter="export">수출·무역 (4)</button>
+                        <button type="button" class="pf-pref-tab" role="tab" aria-selected="false" data-filter="esg">ESG·친환경·안전 (2)</button>
+                        <button type="button" class="pf-pref-tab" role="tab" aria-selected="false" data-filter="local">지역·지방 (2)</button>
+                        <button type="button" class="pf-pref-tab" role="tab" aria-selected="false" data-filter="job">고용·상생 (2)</button>
+                        <button type="button" class="pf-pref-tab" role="tab" aria-selected="false" data-filter="mfg">제조업·소부장 (3)</button>
+                        <button type="button" class="pf-pref-tab" role="tab" aria-selected="false" data-filter="smallbiz">소상공인·소공인 (3)</button>
+                        <button type="button" class="pf-pref-tab" role="tab" aria-selected="false" data-filter="crisis">경영애로·관세·전환 (3)</button>
                     </div>
                     <button type="button" class="pf-pref-toggle-all" id="pfToggleAllBtn">모두 펼치기</button>
                 </div>
 
                 <!-- 아코디언 카드 목록 -->
-                <div class="pf-pref-list" id="pfCardList">
+                <div class="pf-pref-list" id="pfCardList" data-active="all">
 
-                    <!-- 청년창업기업 / 청년기업 (2026-12-09 작가님: 청년 우대 우선 노출, 맨 앞·기본 펼침) -->
-                    <details class="pf-pref-card" data-category="startup" id="pref-youth" open>
+                    <!-- 1. 청년창업기업 / 청년기업 (청년 우대 우선 노출, 맨 앞·기본 펼침) -->
+                    <details class="pf-pref-card" data-category="startup" data-keywords="청년 만39세 청년전용창업자금 청년고용연계자금 청년희망드림보증 IBK유망청년창업대출 중진공 소진공 기보 신보 기업은행" id="pref-youth" open>
                         <summary class="pf-pref-summary">
                             <div class="pf-pref-summary-main">
                                 <div class="pf-pref-summary-top">
@@ -226,6 +256,7 @@
                                 <div class="pf-pref-badges">
                                     <span class="pf-pref-badge">연 2.5% 고정금리</span>
                                     <span class="pf-pref-badge">보증료 연 0.3% 고정</span>
+                                    <span class="pf-pref-badge">IBK 유망청년창업</span>
                                     <span class="pf-pref-badge is-gold">취득세 감면 5년 우대</span>
                                 </div>
                             </div>
@@ -239,6 +270,7 @@
                                     <li><span class="pf-pref-org">[소상공인시장진흥공단]</span> <a class="pf-inlink" href="?org=semas#semas-proxy">청년고용연계자금</a> (업력 3년 미만 만 39세 이하 청년 소상공인 또는 청년 고용 소상공인, 한도 7천만 원, 5년(거치 2년), 기준금리 + 0.0%p)</li>
                                     <li><span class="pf-pref-org">[기술보증기금]</span> <a class="pf-inlink" href="?org=kibo#kibo-youth">청년창업기업 우대 프로그램</a> (창업 5년 이내·경영주 만 17~39세 기술창업기업, 보증금액 3억 이내, <strong>보증료 연 0.3% 고정</strong>, 보증비율 95%(창업 1년 이내 또는 1억 이하는 100% 가능))</li>
                                     <li><span class="pf-pref-org">[신용보증기금]</span> <a class="pf-inlink" href="?org=kodit#kodit-start">청년희망드림보증</a> (창업 7년 이내·대표자 만 17~39세 제조업·유망창업 등, 한도 3억, 보증비율 95%, <strong>보증료 0.3% 고정</strong>)</li>
+                                    <li><span class="pf-pref-org">[IBK기업은행]</span> <a class="pf-inlink" href="?org=ibk#ibk-innov">IBK유망청년창업대출</a> (신보·기보 업무협약 기반 유망 청년창업기업 전용 운전자금 대출)</li>
                                 </ul>
                             </div>
                             <div class="pf-pref-box is-nonfin">
@@ -247,23 +279,25 @@
                                     <li><span class="pf-pref-org">[국세청·지자체]</span> 청년창업벤처기업 취득세(75%)·재산세 감면 대상 기간 확대 (일반 4년 → <strong>5년 이내</strong>)</li>
                                     <li><span class="pf-pref-org">[중기부·TIPA]</span> 딥테크 R&amp;D 우대 대상 포함</li>
                                     <li><span class="pf-pref-org">[중진공·소진공]</span> 청년창업사관학교 입교·사업화 연계, 통상임대료 부담경감 우대</li>
+                                    <li><span class="pf-pref-org">[지역신보]</span> 시·군 청년·창업 소상공인 특례보증 연계 (<a class="pf-inlink" href="?org=seoul#shinbo-all">전국 17개 지역신보 보기</a>)</li>
                                 </ul>
                             </div>
                         </div>
                     </details>
 
-                    <!-- 1. 창업기업 -->
-                    <details class="pf-pref-card" data-category="startup" open>
+                    <!-- 2. 예비창업 · 창업기업 (7년 이내) -->
+                    <details class="pf-pref-card" data-category="startup" data-keywords="창업 예비창업 스타트업 7년이내 신산업 10년 창업기반지원자금 예비창업자 사전보증 맞춤형 창업성장 원클릭보증 유망성장초기 유망성장도약 IBK혁신창업 IBK스텝업 IBK스타트업 중진공 기보 신보 무보 기업은행 지역신보" id="pref-startup" open>
                         <summary class="pf-pref-summary">
                             <div class="pf-pref-summary-main">
                                 <div class="pf-pref-summary-top">
                                     <span class="pf-pref-cat-pill">창업·연령</span>
-                                    <span class="pf-pref-card-title">창업기업</span>
+                                    <span class="pf-pref-card-title">예비창업 · 창업기업 (7년 이내)</span>
                                 </div>
                                 <p class="pf-pref-req">요건: 예비창업자 및 창업 후 7년 이내 기업 (신산업 분야는 10년 이내)</p>
                                 <div class="pf-pref-badges">
                                     <span class="pf-pref-badge">창업자금 기준금리 -0.3%p</span>
                                     <span class="pf-pref-badge">보증비율 90~100%</span>
+                                    <span class="pf-pref-badge">IBK 협약 창업 3종</span>
                                     <span class="pf-pref-badge is-gold">공공구매 8% 이상</span>
                                 </div>
                             </div>
@@ -273,10 +307,11 @@
                             <div class="pf-pref-box is-fin">
                                 <h4 class="pf-pref-box-title">💳 금융 우대지원</h4>
                                 <ul class="pf-pref-ul">
-                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> 창업기반지원자금(일반) (직접·대리대출 정책자금 기준금리 -0.3%p, 투자조건부는 창업기반지원자금 대출금리 -0.3%p, 한도 60억 / 운전자금 우대)</li>
-                                    <li><span class="pf-pref-org">[기술보증기금]</span> 예비창업자 사전보증, 맞춤형 창업성장 프로그램 (보증비율 90~100%, 보증료 감면)</li>
-                                    <li><span class="pf-pref-org">[신용보증기금]</span> 창업단계 프로그램: 예비창업·지역성장형·고용확산형·전문·기술형 창업보증 (창업 7년 이내(신산업 10년), 운전 최대 30억 원, 보증비율 90~100%, 보증료 0.2~0.7%p 차감)</li>
-                                    <li><span class="pf-pref-org">[한국무역보험공사]</span> 창업·수출초보기업 보험·보증료 할인 및 부보율 우대</li>
+                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> <a class="pf-inlink" href="?org=kosmes#kosmes-startup">창업기반지원자금</a> (직접·대리대출 정책자금 기준금리 <strong>-0.3%p</strong>, 투자조건부는 창업기반지원자금 금리 -0.3%p, 연 60억 이내 / 운전 연 5억 이내, 시설 10년·운전 5년)</li>
+                                    <li><span class="pf-pref-org">[기술보증기금]</span> <a class="pf-inlink" href="?org=kibo#kibo-pre">예비창업자 사전보증</a> (100% 전액보증·보증료 -0.4%p·등급별 3~10억), <a class="pf-inlink" href="?org=kibo#kibo-custom">맞춤형 창업성장 프로그램</a> (보증비율 90~100%·보증료 0.3~0.4%p 감면), <a class="pf-inlink" href="?org=kibo#kibo-oneclick">원클릭보증</a> (비대면 최대 3억·-0.3%p)</li>
+                                    <li><span class="pf-pref-org">[신용보증기금]</span> <a class="pf-inlink" href="?org=kodit#kodit-start">창업단계 프로그램</a>: 예비창업가 육성(10억·90~100%·-0.3~0.7%p)·유망성장초기(20억)·유망성장도약(30억)·지역성장형·고용확산형 및 금융회사 특별출연 협약보증 (신보 90~100%·-0.2~0.3%p, 은행 금리·보증료 지원)</li>
+                                    <li><span class="pf-pref-org">[IBK기업은행]</span> <a class="pf-inlink" href="?org=ibk#ibk-innov">IBK혁신창업대출 · IBK스텝업대출 · IBK스타트업대출</a> (신보·기보 보증서 담보 초기 혁신스타트업·벤처스타트업 전용 운전자금)</li>
+                                    <li><span class="pf-pref-org">[한국무역보험공사·지역신보]</span> 창업·수출초보기업 보험·보증료 할인 및 부보율 우대 / <a class="pf-inlink" href="?org=seoul#seoul-products">지역신보 창업기업·예비창업 특례보증</a></li>
                                 </ul>
                             </div>
                             <div class="pf-pref-box is-nonfin">
@@ -290,18 +325,57 @@
                         </div>
                     </details>
 
-                    <!-- 3. 재창업·중장년 기업 -->
-                    <details class="pf-pref-card" data-category="startup">
+                    <!-- 3. 중장년 · 기술경력 · 교수·연구원 창업 (기존 재창업·중장년에서 분리) -->
+                    <details class="pf-pref-card" data-category="startup cert" data-keywords="중장년 신중년 시니어 기술경력 마이스터 스핀오프 교수 연구원 이공계 TECH밸리 테크밸리 신중년행복드림보증 뿌리창업 기보 신보" id="pref-senior">
                         <summary class="pf-pref-summary">
                             <div class="pf-pref-summary-main">
                                 <div class="pf-pref-summary-top">
                                     <span class="pf-pref-cat-pill">창업·연령</span>
-                                    <span class="pf-pref-card-title">재창업 · 중장년 기술창업기업</span>
+                                    <span class="pf-pref-card-title">중장년 · 기술경력 · 교수·연구원 창업</span>
                                 </div>
-                                <p class="pf-pref-req">요건: 폐업 후 재창업 7년 이내 / 만 40세 이상 기술경력자</p>
+                                <p class="pf-pref-req">요건: 만 40세(또는 만 49세) 이상 기술경력자, 대·중견기업 5년 이상 경력·스핀오프, 대학·연구기관 이공계 교수·연구원</p>
+                                <div class="pf-pref-badges">
+                                    <span class="pf-pref-badge">신보 신중년 3억·95%</span>
+                                    <span class="pf-pref-badge">기보 마이스터 -0.7%p</span>
+                                    <span class="pf-pref-badge">TECH밸리 최대 50억·0.5%</span>
+                                    <span class="pf-pref-badge is-gold">기술평가료 면제</span>
+                                </div>
+                            </div>
+                            <span class="pf-pref-chevron" aria-hidden="true">▼</span>
+                        </summary>
+                        <div class="pf-pref-body">
+                            <div class="pf-pref-box is-fin">
+                                <h4 class="pf-pref-box-title">💳 금융 우대지원</h4>
+                                <ul class="pf-pref-ul">
+                                    <li><span class="pf-pref-org">[신용보증기금]</span> <a class="pf-inlink" href="?org=kodit#kodit-start">신중년행복드림보증</a> (창업 7년 이내·대표자 만 49세 이상 제조업·유망창업 등, 한도 <strong>3억 원</strong>, 보증비율 <strong>95%</strong>, 보증료 0.3%p 인하)</li>
+                                    <li><span class="pf-pref-org">[기술보증기금]</span> <a class="pf-inlink" href="?org=kibo#kibo-custom">맞춤형 창업성장 · 기술경력·뿌리창업 / 이공계챌린저</a> (만 40~59세·동업계 10년 이상 제조·뿌리 창업 또는 이공계 대표자, 보증비율 90~100%, 보증료 0.3~0.4%p 감면)</li>
+                                    <li><span class="pf-pref-org">[기술보증기금]</span> <a class="pf-inlink" href="?org=kibo#kibo-meister">마이스터 기술창업보증</a> (대·중견기업 5년 이상 기술경력자 또는 스핀오프 창업기업, 보증비율 90%(1년 이내 100%), <strong>보증료 0.7%p 감면</strong>, 보증연계투자 우선 추천)</li>
+                                    <li><span class="pf-pref-org">[기술보증기금]</span> <a class="pf-inlink" href="?org=kibo#kibo-techvalley">우수기술 사업화지원 (TECH밸리)</a> (대학·연구기관·대기업 연구소 출신 이공계 교수·석·박사 연구원 창업 7년 이내, 최대 <strong>50억 원</strong>, 보증비율 95~100%, <strong>고정보증료 0.5%</strong>, 기술평가료 면제)</li>
+                                </ul>
+                            </div>
+                            <div class="pf-pref-box is-nonfin">
+                                <h4 class="pf-pref-box-title">🏛️ 보육 · 인증 · 사업화 연계</h4>
+                                <ul class="pf-pref-ul">
+                                    <li><span class="pf-pref-org">[중기부·창업진흥원]</span> 중장년 기술창업센터 입주·보육 및 창업 패키지 연계</li>
+                                    <li><span class="pf-pref-org">[기술보증기금]</span> TECH밸리 선정 시 이노비즈 선정평가 우선진행, 보증연계투자 우선추천, 기술이전·전담코칭 지원</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- 4. 재창업 · 재도전 · 채무조정 기업 (기존 재창업·중장년에서 분리) -->
+                    <details class="pf-pref-card" data-category="startup crisis" data-keywords="재창업 재도전 실패기업 채무조정 신복위 신용회복 파산면책 회생 재도전특별자금 재기지원보증 브릿지보증 희망리턴패키지 중진공 소진공 기보 신보 지역신보" id="pref-restart">
+                        <summary class="pf-pref-summary">
+                            <div class="pf-pref-summary-main">
+                                <div class="pf-pref-summary-top">
+                                    <span class="pf-pref-cat-pill">창업·연령</span>
+                                    <span class="pf-pref-card-title">재창업 · 재도전 · 채무조정 기업</span>
+                                </div>
+                                <p class="pf-pref-req">요건: 폐업 후 재창업 준비 중 또는 재창업 7년 이내(신산업 10년), 성실경영 평가 통과 / 채무조정·회생·면책 기업인</p>
                                 <div class="pf-pref-badges">
                                     <span class="pf-pref-badge">심층평가 시 금리 -0.3%p</span>
-                                    <span class="pf-pref-badge">3회 제한 예외</span>
+                                    <span class="pf-pref-badge">채무조정 최대 75~90%</span>
+                                    <span class="pf-pref-badge">신보 고정 1.0%</span>
                                     <span class="pf-pref-badge is-gold">재도전성공패키지</span>
                                 </div>
                             </div>
@@ -311,28 +385,29 @@
                             <div class="pf-pref-box is-fin">
                                 <h4 class="pf-pref-box-title">💳 금융 우대지원</h4>
                                 <ul class="pf-pref-ul">
-                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> 재창업자금 (성실경영 심층평가 통과 시 금리 -0.3%p·운전자금 연 10억 원 이내, 한도 60억, 5년 내 3회 제한 예외)</li>
-                                    <li><span class="pf-pref-org">[소상공인시장진흥공단]</span> 재도전 특별자금 (초기 7천만원 / 성실상환 도약형 2억, 저금리 직접대출)</li>
-                                    <li><span class="pf-pref-org">[기술보증기금]</span> 재도전·재창업 재기지원보증, 중장년 기술경력자 창업보증</li>
-                                    <li><span class="pf-pref-org">[신용보증기금]</span> 신중년행복드림보증 (한도 3억, 보증비율 95%, 보증료 차감)</li>
+                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> <a class="pf-inlink" href="?org=kosmes#kosmes-restart">재창업자금</a> (성실경영 심층평가 통과 시 금리 <strong>-0.3%p</strong>·운전자금 연 10억 원 이내, 시설 10년·운전 6년, 5년 내 3회 제한 예외, 신복위 재창업지원·세금체납 압류유예 예외)</li>
+                                    <li><span class="pf-pref-org">[소상공인시장진흥공단]</span> <a class="pf-inlink" href="?org=semas#semas-direct">재도전특별자금</a> (일반형 7천만 원 · 희망형 1억 원 · 성실상환 도약형 <strong>2억 원</strong>, 5년(거치 2년), 직접대출)</li>
+                                    <li><span class="pf-pref-org">[기술보증기금]</span> <a class="pf-inlink" href="?org=kibo#kibo-retry">재도전·재창업 재기지원보증 · 채무조정완료자 보증</a> (단독채무 최대 <strong>75~90%</strong>·다중채무 최대 75% 채무조정 + 신규보증 동시 지원, 기술평가료 무료)</li>
+                                    <li><span class="pf-pref-org">[신용보증기금]</span> <a class="pf-inlink" href="?org=kodit#kodit-retry">재도전지원 · 재창업지원 · 재창업지원특례보증</a> (구상채무 변제·신규보증 동시 지원, 재창업지원특례보증 보증비율 90%·<strong>고정보증료율 1.0%</strong>, 컨설팅 지원)</li>
+                                    <li><span class="pf-pref-org">[지역신보]</span> <a class="pf-inlink" href="?org=seoul#shinbo-all">브릿지보증(폐업자 전용) · 재도전지원 특례보증</a> (전국 지역신보 운영, 지역별 공고 확인)</li>
                                 </ul>
                             </div>
                             <div class="pf-pref-box is-nonfin">
-                                <h4 class="pf-pref-box-title">🏛️ 재기 · 사업화 · 보육</h4>
+                                <h4 class="pf-pref-box-title">🏛️ 재기 · 사업화 · 교육</h4>
                                 <ul class="pf-pref-ul">
-                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> 재창업자금 지원기업 대상 이행보증 및 재기지원사업 연계</li>
-                                    <li><span class="pf-pref-org">[중기부·창업진흥원]</span> 재도전성공패키지(사업화 자금·멘토링) 및 중장년 기술창업센터 입주·보육</li>
+                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> 재창업자금 지원기업 이행보증 및 재기지원사업 연계 (재도전성공패키지·TIPS-R 선정 시 우선접수)</li>
+                                    <li><span class="pf-pref-org">[소진공·창업진흥원]</span> <a class="pf-inlink" href="government-support.html#hope">희망리턴패키지</a> 재창업교육·재기사업화 및 재도전성공패키지 사업화·멘토링 연계</li>
                                 </ul>
                             </div>
                         </div>
                     </details>
 
-                    <!-- 4. 여성기업 -->
-                    <details class="pf-pref-card" data-category="social">
+                    <!-- 5. 여성기업 -->
+                    <details class="pf-pref-card" data-category="social" data-keywords="여성 여성기업 여성기업확인서 경력단절여성 포용금융 글로벌 액셀러레이팅 공공구매 5% 중진공 기보 조달청" id="pref-women">
                         <summary class="pf-pref-summary">
                             <div class="pf-pref-summary-main">
                                 <div class="pf-pref-summary-top">
-                                    <span class="pf-pref-cat-pill">사회적 가치</span>
+                                    <span class="pf-pref-cat-pill">여성·장애인·사회적</span>
                                     <span class="pf-pref-card-title">여성기업</span>
                                 </div>
                                 <p class="pf-pref-req">요건: 여성이 소유하고 실질적으로 경영하는 기업 (여성기업확인서 발급)</p>
@@ -348,33 +423,34 @@
                             <div class="pf-pref-box is-fin">
                                 <h4 class="pf-pref-box-title">💳 금융 우대지원</h4>
                                 <ul class="pf-pref-ul">
-                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> 포용금융 <strong>금리 0.1%p 인하</strong>, 최대 대출한도 <strong>100억 확대</strong>(운전자금 연간 10억 우대), 우선도평가 기본인증</li>
+                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> 포용금융 <strong>금리 0.1%p 인하</strong>, 최대 대출한도 <strong>100억 확대</strong>(운전자금 연간 10억 우대), 우선도평가 기본인증 (<a class="pf-inlink" href="?org=kosmes#kosmes-overview">중진공 자금 보기</a>)</li>
+                                    <li><span class="pf-pref-org">[기술보증기금]</span> <a class="pf-inlink" href="?org=kibo#kibo-goodjob">일자리창출 지원 (굿잡보증)</a> (최근 1년 이내 경력단절여성 재고용 기업 등 보증비율 90~95%·보증료 0.3~0.4%p 감면)</li>
                                     <li><span class="pf-pref-org">[시중은행·보증기관]</span> 여성기업 전용 보증 및 대출 금리 우대 상품 연계</li>
                                 </ul>
                             </div>
                             <div class="pf-pref-box is-nonfin">
                                 <h4 class="pf-pref-box-title">🏛️ 공공조달 · 판로 · R&amp;D</h4>
                                 <ul class="pf-pref-ul">
-                                    <li><span class="pf-pref-org">[조달청·공공기관·한국여성경제인협회]</span> 공공기관 물품·용역 <strong>5%</strong>, 공사 <strong>3%</strong> 우선구매 의무, 입찰 실무교육·맞춤형 입찰정보 제공</li>
+                                    <li><span class="pf-pref-org">[조달청·공공기관·한국여성경제인협회]</span> 공공기관 물품·용역 <strong>5%</strong>, 공사 <strong>3%</strong> 우선구매 의무, 입찰 실무교육·맞춤형 입찰정보 제공 (<a class="pf-inlink" href="government-support.html#public-procurement">공공조달 우대 보기</a>)</li>
                                     <li><span class="pf-pref-org">[중기부·TIPA]</span> 딥테크 R&amp;D 우대 대상</li>
-                                    <li><span class="pf-pref-org">[한국여성경제인협회]</span> 여성창업 액셀러레이팅, 판로역량 강화, 맞춤형 인력 매칭, 펨테크 육성</li>
+                                    <li><span class="pf-pref-org">[여성기업종합지원센터]</span> <a class="pf-inlink" href="government-support.html#women-accel">여성기업 글로벌 액셀러레이팅</a>(창업 7년 미만, 사업화 최대 1,000만 원), 판로역량 강화, 맞춤형 인력 매칭, 펨테크 육성</li>
                                 </ul>
                             </div>
                         </div>
                     </details>
 
-                    <!-- 5. 장애인기업 -->
-                    <details class="pf-pref-card" data-category="social">
+                    <!-- 6. 장애인기업 -->
+                    <details class="pf-pref-card" data-category="social" data-keywords="장애인 장애인기업 장애인기업지원자금 국가유공자 2.0% 고정금리 수의계약 조달가점 5점 중진공 소진공 기보 지역신보" id="pref-disabled">
                         <summary class="pf-pref-summary">
                             <div class="pf-pref-summary-main">
                                 <div class="pf-pref-summary-top">
-                                    <span class="pf-pref-cat-pill">사회적 가치</span>
+                                    <span class="pf-pref-cat-pill">여성·장애인·사회적</span>
                                     <span class="pf-pref-card-title">장애인기업</span>
                                 </div>
-                                <p class="pf-pref-req">요건: 장애인이 소유·경영하는 기업 (중기업은 장애인 30% 이상 고용, 확인서 발급)</p>
+                                <p class="pf-pref-req">요건: 장애인이 소유·경영하는 기업 (중기업은 장애인 30% 이상 고용, 장애인기업확인서 발급)</p>
                                 <div class="pf-pref-badges">
-                                    <span class="pf-pref-badge">금리 0.1%p 인하</span>
-                                    <span class="pf-pref-badge">대출한도 최대 100억</span>
+                                    <span class="pf-pref-badge">소진공 고정 2.0%·1억</span>
+                                    <span class="pf-pref-badge">중진공 -0.1%p·100억</span>
                                     <span class="pf-pref-badge is-gold">5천만원 이하 1인 수의계약</span>
                                     <span class="pf-pref-badge is-gold">조달 가점 최대 5점</span>
                                 </div>
@@ -385,32 +461,35 @@
                             <div class="pf-pref-box is-fin">
                                 <h4 class="pf-pref-box-title">💳 금융 우대지원</h4>
                                 <ul class="pf-pref-ul">
+                                    <li><span class="pf-pref-org">[소상공인시장진흥공단]</span> <a class="pf-inlink" href="?org=semas#semas-proxy">장애인기업지원자금</a> (장애인복지카드·국가유공자 카드·장애인기업확인서 소지 소상공인, 한도 <strong>1억 원</strong>, 7년(거치 2년), <strong>고정금리 2.0%</strong>)</li>
                                     <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> 포용금융 <strong>금리 0.1%p 인하</strong>, 정책자금 <strong>최대 대출한도 100억</strong> 및 운전자금 연간 10억 우대</li>
-                                    <li><span class="pf-pref-org">[소상공인시장진흥공단]</span> 장애인기업지원자금 (특별경영안정자금 저금리·고정금리 융자)</li>
+                                    <li><span class="pf-pref-org">[지역신보]</span> <a class="pf-inlink" href="?org=seoul#seoul-products">장애인기업 특례보증</a> (서울·충북·광주·대구·경북 등 전국 지역신보 운영)</li>
+                                    <li><span class="pf-pref-org">[기술보증기금]</span> <a class="pf-inlink" href="?org=kibo#kibo-goodjob">일자리창출 지원 (굿잡보증)</a> (최근 1년 이내 장애인 고용 기업 등 보증비율 90~95%·보증료 0.3~0.4%p 감면)</li>
                                 </ul>
                             </div>
                             <div class="pf-pref-box is-nonfin">
                                 <h4 class="pf-pref-box-title">🏛️ 공공조달 · 수출 · 경영특화</h4>
                                 <ul class="pf-pref-ul">
-                                    <li><span class="pf-pref-org">[조달청·공공기관]</span> 구매총액 <strong>1% 이상</strong> 우선구매, <strong>5천만원 이하 1인 수의계약</strong>, 조달 적격심사 신인도 <strong>가점 최대 5점</strong>, MAS 등록 지원</li>
+                                    <li><span class="pf-pref-org">[조달청·공공기관]</span> 구매총액 <strong>1% 이상</strong> 우선구매, <strong>5천만원 이하 1인 수의계약</strong>, 조달 적격심사 신인도 <strong>가점 최대 5점</strong>, MAS 등록 지원 (<a class="pf-inlink" href="government-support.html#public-procurement">공공조달 우대 보기</a>)</li>
                                     <li><span class="pf-pref-org">[장애인기업종합지원센터]</span> 창업 사업화, 국내외 전시회·수출지원, 제품디자인·시제품, 1인 사업주 보조공학기기 및 업무지원인 서비스</li>
                                 </ul>
                             </div>
                         </div>
                     </details>
 
-                    <!-- 6. 사회적기업 -->
-                    <details class="pf-pref-card" data-category="social">
+                    <!-- 7. 사회적기업 · 소셜벤처 · 협동조합 -->
+                    <details class="pf-pref-card" data-category="social" data-keywords="사회적기업 사회적경제기업 소셜벤처 협동조합 마을기업 자활기업 사회연대경제 임팩트보증 100% 중진공 기보 소진공 지역신보" id="pref-social">
                         <summary class="pf-pref-summary">
                             <div class="pf-pref-summary-main">
                                 <div class="pf-pref-summary-top">
-                                    <span class="pf-pref-cat-pill">사회적 가치</span>
-                                    <span class="pf-pref-card-title">사회적기업 / 사회적경제기업</span>
+                                    <span class="pf-pref-cat-pill">여성·장애인·사회적</span>
+                                    <span class="pf-pref-card-title">사회적기업 · 소셜벤처 · 협동조합</span>
                                 </div>
-                                <p class="pf-pref-req">요건: 사회적기업 인증, 소셜벤처 판별기업, 협동조합 등</p>
+                                <p class="pf-pref-req">요건: (예비)사회적기업 인증, 소셜벤처(S-Venture) 판별기업, 협동조합·마을기업·자활기업</p>
                                 <div class="pf-pref-badges">
-                                    <span class="pf-pref-badge">금리 0.1%p 인하</span>
-                                    <span class="pf-pref-badge">대출한도 최대 100억</span>
+                                    <span class="pf-pref-badge">기보 100%·-0.5%p</span>
+                                    <span class="pf-pref-badge">중진공 -0.1%p·100억</span>
+                                    <span class="pf-pref-badge">소상공인 중진공 예외</span>
                                     <span class="pf-pref-badge is-gold">R&amp;D 가점 1점</span>
                                 </div>
                             </div>
@@ -420,8 +499,10 @@
                             <div class="pf-pref-box is-fin">
                                 <h4 class="pf-pref-box-title">💳 금융 우대지원</h4>
                                 <ul class="pf-pref-ul">
-                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> 포용금융 <strong>금리 0.1%p 인하</strong>, 최대 한도 <strong>100억</strong>, 신성장기반자금(업력 7년 이상) 운전자금 별도 지원, 우선도평가 기본인증</li>
-                                    <li><span class="pf-pref-org">[기술보증기금]</span> 소셜벤처 임팩트 보증 (소셜벤처 판별기업 대상)</li>
+                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> 포용금융 <strong>금리 0.1%p 인하</strong>, 최대 한도 <strong>100억</strong>, <a class="pf-inlink" href="?org=kosmes#kosmes-growth">신성장기반자금</a>(업력 7년 이상) 운전자금 별도 지원, <a class="pf-inlink" href="?org=kosmes#kosmes-smallbiz">소상공인 융자제한 적용 예외</a>(사회적경제기업·소셜벤처)</li>
+                                    <li><span class="pf-pref-org">[기술보증기금]</span> <a class="pf-inlink" href="?org=kibo#kibo-social">소셜벤처 임팩트 보증</a> (소셜벤처 판별기준 사회성·혁신성장성 각 70점 이상, 보증비율 <strong>100%</strong>, 보증료 <strong>0.5%p 감면</strong>)</li>
+                                    <li><span class="pf-pref-org">[소상공인시장진흥공단]</span> <a class="pf-inlink" href="?org=semas#semas-direct">혁신성장촉진자금(일반형)</a> (사회연대경제조직 포함, 운전 1억·시설 5억, 기준금리 + 0.4%p)</li>
+                                    <li><span class="pf-pref-org">[지역신보]</span> <a class="pf-inlink" href="?org=seoul#seoul-products">사회적경제기업 특례보증</a> (서울·충북·광주·대구·울산 등 전국 지역신보 운영)</li>
                                 </ul>
                             </div>
                             <div class="pf-pref-box is-nonfin">
@@ -429,24 +510,25 @@
                                 <ul class="pf-pref-ul">
                                     <li><span class="pf-pref-org">[중기부·TIPA]</span> 중소기업 기술개발(R&amp;D) <strong>가점 1점</strong> 및 딥테크 R&amp;D 우대</li>
                                     <li><span class="pf-pref-org">[산업부·KOTRA·사회적기업진흥원]</span> 소부장·그린·서비스 분야 수출지원사업 우대</li>
-                                    <li><span class="pf-pref-org">[조달청·공공기관]</span> 사회적기업 제품 우선구매 및 적격심사 신인도 가점</li>
+                                    <li><span class="pf-pref-org">[조달청·공공기관]</span> 사회적기업 제품 우선구매 및 적격심사 신인도 가점 (<a class="pf-inlink" href="government-support.html#public-procurement">공공조달 우대 보기</a>)</li>
                                 </ul>
                             </div>
                         </div>
                     </details>
 
-                    <!-- 7. 벤처기업 -->
-                    <details class="pf-pref-card" data-category="cert">
+                    <!-- 8. 벤처기업 -->
+                    <details class="pf-pref-card" data-category="cert" data-keywords="벤처 벤처기업 벤처확인서 벤처투자 연구개발 혁신성장 Kibo-Star 보증연계투자 IBK벤처기업대출 P-CBO 코스닥 법인세 50% 취득세 75% 기보 중진공 무보 기업은행" id="pref-venture">
                         <summary class="pf-pref-summary">
                             <div class="pf-pref-summary-main">
                                 <div class="pf-pref-summary-top">
-                                    <span class="pf-pref-cat-pill">혁신인증·연구소</span>
+                                    <span class="pf-pref-cat-pill">혁신인증·기술·IP</span>
                                     <span class="pf-pref-card-title">벤처기업</span>
                                 </div>
-                                <p class="pf-pref-req">요건: 벤처투자 · 연구개발 · 혁신성장 유형 중 1개 충족 (벤처기업확인서 발급)</p>
+                                <p class="pf-pref-req">요건: 벤처투자 · 연구개발 · 혁신성장 유형 중 1개 충족 (벤처기업확인서 발급 · <a class="pf-inlink" href="biz-cert.html#venture">인증 요건 보기</a>)</p>
                                 <div class="pf-pref-badges">
                                     <span class="pf-pref-badge">기보 한도 50~70억</span>
                                     <span class="pf-pref-badge">중진공 한도 100억</span>
+                                    <span class="pf-pref-badge">IBK 벤처기업대출</span>
                                     <span class="pf-pref-badge is-gold">법인세 5년 50% 감면</span>
                                     <span class="pf-pref-badge is-gold">취득세 75% 감면</span>
                                 </div>
@@ -457,10 +539,10 @@
                             <div class="pf-pref-box is-fin">
                                 <h4 class="pf-pref-box-title">💳 금융 · 상장 우대지원</h4>
                                 <ul class="pf-pref-ul">
-                                    <li><span class="pf-pref-org">[기술보증기금]</span> 보증한도 확대 (일반 30억 → <strong>50억</strong>, 이행·전자상거래 <strong>70억</strong>)</li>
-                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> 혁신성장지원자금 최대 한도 <strong>100억</strong> 우대, 정책자금 우선도평가 기본인증</li>
-                                    <li><span class="pf-pref-org">[한국무역보험공사]</span> 보험·보증료 할인 및 부보율 우대</li>
-                                    <li><span class="pf-pref-org">[한국거래소(KRX)]</span> 코스닥 상장 심사기준 완화 (자기자본 30억→15억, 이익·매출 기준 50% 완화)</li>
+                                    <li><span class="pf-pref-org">[기술보증기금]</span> 보증한도 확대 (일반 30억 → <strong>50억</strong>, 이행·전자상거래 <strong>70억</strong>), <a class="pf-inlink" href="?org=kibo#kibo-star">Kibo-Star 밸리</a> (최대 30~100억·95%·-0.5%p), <a class="pf-inlink" href="?org=kibo#kibo-gi">보증연계투자</a> (최대 30억), <a class="pf-inlink" href="?org=kibo#kibo-pcbo">유동화회사보증(P-CBO)</a></li>
+                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> <a class="pf-inlink" href="?org=kosmes#kosmes-growth">혁신성장지원자금</a> 최대 한도 <strong>100억</strong> 우대, <a class="pf-inlink" href="?org=kosmes#kosmes-startup">개발기술사업화자금</a> 자체기술(⑧유형) 대상, 정책자금 우선도평가 기본인증</li>
+                                    <li><span class="pf-pref-org">[IBK기업은행]</span> <a class="pf-inlink" href="?org=ibk#ibk-innov">IBK벤처기업대출 · IBK스타트업대출 · IBK벤처투자매칭대출</a> (운전·시설자금)</li>
+                                    <li><span class="pf-pref-org">[한국무역보험공사·KRX]</span> 무보 보험·보증료 할인 및 부보율 우대 / 코스닥 상장 심사기준 완화 (자기자본 30억→15억, 이익·매출 기준 50% 완화)</li>
                                 </ul>
                             </div>
                             <div class="pf-pref-box is-nonfin">
@@ -474,15 +556,15 @@
                         </div>
                     </details>
 
-                    <!-- 8. 이노비즈 -->
-                    <details class="pf-pref-card" data-category="cert">
+                    <!-- 9. 이노비즈 -->
+                    <details class="pf-pref-card" data-category="cert" data-keywords="이노비즈 INNO-BIZ 기술혁신형 채움금융 매출채권보험 팩토링 세무조사 유예 조달가점 기보 농협 무보 신보 중진공 한은" id="pref-innobiz">
                         <summary class="pf-pref-summary">
                             <div class="pf-pref-summary-main">
                                 <div class="pf-pref-summary-top">
-                                    <span class="pf-pref-cat-pill">혁신인증·연구소</span>
+                                    <span class="pf-pref-cat-pill">혁신인증·기술·IP</span>
                                     <span class="pf-pref-card-title">이노비즈 (INNO-BIZ · 기술혁신형)</span>
                                 </div>
-                                <p class="pf-pref-req">요건: 업력 3년 이상 기술혁신형 중소기업 (현장평가 700점·기술평가 B등급 이상)</p>
+                                <p class="pf-pref-req">요건: 업력 3년 이상 기술혁신형 중소기업 (현장평가 700점·기술평가 B등급 이상 · <a class="pf-inlink" href="biz-cert.html#innobiz">인증 요건 보기</a>)</p>
                                 <div class="pf-pref-badges">
                                     <span class="pf-pref-badge">기보 50억·-0.2%p</span>
                                     <span class="pf-pref-badge">무보 20% 할인·1.5배</span>
@@ -496,11 +578,11 @@
                             <div class="pf-pref-box is-fin">
                                 <h4 class="pf-pref-box-title">💳 금융 · 보험 우대지원</h4>
                                 <ul class="pf-pref-ul">
-                                    <li><span class="pf-pref-org">[기술보증기금]</span> 보증한도 <strong>50억(이행 70억)</strong>, 보증비율 최대 100%, 보증료 <strong>-0.2%p 감면</strong></li>
+                                    <li><span class="pf-pref-org">[기술보증기금]</span> 보증한도 <strong>50억(이행 70억)</strong>, 보증비율 최대 100%, 보증료 <strong>-0.2%p 감면</strong>, <a class="pf-inlink" href="?org=kibo#kibo-star">Kibo-Star 밸리</a>(최대 100억·-0.5%p)·<a class="pf-inlink" href="?org=kibo#kibo-factoring">중소기업 매출채권 팩토링</a>(최대 30억)</li>
                                     <li><span class="pf-pref-org">[NH농협은행]</span> 이노비즈 채움금융 대출금리 <strong>최대 1.65%p 우대</strong></li>
                                     <li><span class="pf-pref-org">[한국무역보험공사]</span> 무역보증보험료 <strong>20% 할인</strong> 및 이용한도 <strong>1.5배</strong></li>
-                                    <li><span class="pf-pref-org">[신용보증기금·서울보증보험]</span> 신보 매출채권보험 15% 할인 / 서울보증 한도 30억·이행요율 10% 할인</li>
-                                    <li><span class="pf-pref-org">[중진공·한국은행·KRX]</span> 중진공 우선도평가 및 한도 100억, 한은 혁신기업 자금, 코스닥 요건 완화</li>
+                                    <li><span class="pf-pref-org">[신용보증기금·서울보증보험]</span> 신보 매출채권보험 15% 할인·<a class="pf-inlink" href="?org=kodit#kodit-revive">밸류업·빌드업</a>(혁신형 대상) / 서울보증 한도 30억·이행요율 10% 할인</li>
+                                    <li><span class="pf-pref-org">[중진공·한국은행·KRX]</span> 중진공 우선도평가·한도 100억·<a class="pf-inlink" href="?org=kosmes#kosmes-startup">개발기술사업화자금</a> 자체기술(⑧유형), 한은 혁신기업 자금, 코스닥 요건 완화</li>
                                 </ul>
                             </div>
                             <div class="pf-pref-box is-nonfin">
@@ -514,15 +596,15 @@
                         </div>
                     </details>
 
-                    <!-- 9. 메인비즈 -->
-                    <details class="pf-pref-card" data-category="cert">
+                    <!-- 10. 메인비즈 -->
+                    <details class="pf-pref-card" data-category="cert" data-keywords="메인비즈 MAIN-BIZ 경영혁신형 세무조사 유예 조달가점 신보 기보 농협 서울보증 중진공 한은" id="pref-mainbiz">
                         <summary class="pf-pref-summary">
                             <div class="pf-pref-summary-main">
                                 <div class="pf-pref-summary-top">
-                                    <span class="pf-pref-cat-pill">혁신인증·연구소</span>
+                                    <span class="pf-pref-cat-pill">혁신인증·기술·IP</span>
                                     <span class="pf-pref-card-title">메인비즈 (MAIN-BIZ · 경영혁신형)</span>
                                 </div>
-                                <p class="pf-pref-req">요건: 업력 3년 이상 경영혁신형 중소기업 (현장평가 700점 이상 또는 PMS 3등급 이상)</p>
+                                <p class="pf-pref-req">요건: 업력 3년 이상 경영혁신형 중소기업 (현장평가 700점 이상 또는 PMS 3등급 이상 · <a class="pf-inlink" href="biz-cert.html#mainbiz">인증 요건 보기</a>)</p>
                                 <div class="pf-pref-badges">
                                     <span class="pf-pref-badge">신보 -0.1~0.2%p</span>
                                     <span class="pf-pref-badge">농협 최대 1.65%p 우대</span>
@@ -536,10 +618,10 @@
                             <div class="pf-pref-box is-fin">
                                 <h4 class="pf-pref-box-title">💳 금융 · 보험 우대지원</h4>
                                 <ul class="pf-pref-ul">
-                                    <li><span class="pf-pref-org">[신용보증기금]</span> 보증료율 <strong>0.1~0.2%p 차감</strong>, 보증비율 85~90% 우대, 매출채권보험 5~15% 할인, 컨설팅 비용 90~100% 지원</li>
+                                    <li><span class="pf-pref-org">[신용보증기금]</span> 보증료율 <strong>0.1~0.2%p 차감</strong>, 보증비율 85~90% 우대, 매출채권보험 5~15% 할인, 컨설팅 비용 90~100% 지원, <a class="pf-inlink" href="?org=kodit#kodit-revive">밸류업·빌드업</a>(혁신형 대상)</li>
                                     <li><span class="pf-pref-org">[기술보증기금]</span> 보증료율 0.1%p 우대</li>
                                     <li><span class="pf-pref-org">[NH농협은행·서울보증보험]</span> 농협 대출금리 <strong>최대 1.65%p 우대</strong> / 서울보증 한도 확대 및 요율 10% 할인</li>
-                                    <li><span class="pf-pref-org">[중진공·한국은행]</span> 정책자금 우선도평가 기본인증 및 한도 100억 우대, 한은 혁신기업 자금</li>
+                                    <li><span class="pf-pref-org">[중진공·한국은행]</span> 정책자금 우선도평가 기본인증·한도 100억·<a class="pf-inlink" href="?org=kosmes#kosmes-startup">개발기술사업화자금</a> 자체기술(⑧유형), 한은 혁신기업 자금</li>
                                 </ul>
                             </div>
                             <div class="pf-pref-box is-nonfin">
@@ -553,18 +635,18 @@
                         </div>
                     </details>
 
-                    <!-- 10. 기업부설연구소 / 연구개발전담부서 -->
-                    <details class="pf-pref-card" data-category="cert" id="pref-lab">
+                    <!-- 11. 기업부설연구소 / 연구개발전담부서 -->
+                    <details class="pf-pref-card" data-category="cert" data-keywords="연구소 기업부설연구소 연구개발전담부서 전담부서 KOITA R&D 개발기술사업화자금 R&D보증 연구인력 세액공제 중진공 기보 신보" id="pref-lab">
                         <summary class="pf-pref-summary">
                             <div class="pf-pref-summary-main">
                                 <div class="pf-pref-summary-top">
-                                    <span class="pf-pref-cat-pill">혁신인증·연구소</span>
+                                    <span class="pf-pref-cat-pill">혁신인증·기술·IP</span>
                                     <span class="pf-pref-card-title">기업부설연구소 / 연구개발전담부서</span>
                                 </div>
-                                <p class="pf-pref-req">요건: 「기초연구법」 제14조의2에 따라 인적·물적 요건을 갖추어 인정받은 조직</p>
+                                <p class="pf-pref-req">요건: 「기초연구법」 제14조의2에 따라 인적·물적 요건을 갖추어 인정받은 조직 (<a class="pf-inlink" href="biz-cert.html#lab">설립 요건 보기</a>)</p>
                                 <div class="pf-pref-badges">
                                     <span class="pf-pref-badge">개발기술사업화자금 연계</span>
-                                    <span class="pf-pref-badge">기보 R&amp;D보증</span>
+                                    <span class="pf-pref-badge">기보 R&amp;D보증 95~100%</span>
                                     <span class="pf-pref-badge is-gold">연구인력 연봉 40~50% 지원</span>
                                     <span class="pf-pref-badge is-gold">R&amp;D 세액공제</span>
                                 </div>
@@ -575,8 +657,9 @@
                             <div class="pf-pref-box is-fin">
                                 <h4 class="pf-pref-box-title">💳 금융 우대지원</h4>
                                 <ul class="pf-pref-ul">
-                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> 정책자금 우선도평가 기본인증, 개발기술사업화자금(직접대출 정책자금 기준금리(변동), 투자조건부는 개발기술사업화자금 대출금리 -0.3%p, 한도 30억) 연계</li>
-                                    <li><span class="pf-pref-org">[기술보증기금]</span> R&amp;D보증 및 성장보증 (AI·R&amp;D·IP 보유기업 대상 최대 300억)</li>
+                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> 정책자금 우선도평가 기본인증, <a class="pf-inlink" href="?org=kosmes#kosmes-startup">개발기술사업화자금</a> ④유형(직접대출 정책자금 기준금리(변동), 투자조건부는 개발기술사업화자금 금리 -0.3%p, 연 30억 / 혁신성장분야 연 60억), <a class="pf-inlink" href="?org=kosmes#kosmes-restart">재창업자금</a> 우선접수</li>
+                                    <li><span class="pf-pref-org">[기술보증기금]</span> <a class="pf-inlink" href="?org=kibo#kibo-rnd">R&amp;D보증</a> (개발단계 <strong>95~100%</strong>·사업화단계 85~95%, 보증료 <strong>-0.3%p</strong>) 및 성장보증</li>
+                                    <li><span class="pf-pref-org">[신용보증기금]</span> <a class="pf-inlink" href="?org=kodit#kodit-retry">재창업지원특례보증(기술혁신형)</a> 대상 (보증비율 90%·고정보증료 1.0%)</li>
                                 </ul>
                             </div>
                             <div class="pf-pref-box is-nonfin">
@@ -590,18 +673,137 @@
                         </div>
                     </details>
 
-                    <!-- 11. 수출실적 및 유망수출기업 -->
-                    <details class="pf-pref-card" data-category="extra">
+                    <!-- 12. 지식재산(IP) · 특허 · R&D 보유기업 (신규 세분) -->
+                    <details class="pf-pref-card" data-category="cert" data-keywords="특허 IP 지식재산 실용신안 저작권 상표권 디자인권 기술이전 임치 NET 신기술 R&D보증 IP평가보증 IP인수보증 개발기술사업화자금 기보 신보 중진공 수은 수출입은행" id="pref-ip">
                         <summary class="pf-pref-summary">
                             <div class="pf-pref-summary-main">
                                 <div class="pf-pref-summary-top">
-                                    <span class="pf-pref-cat-pill">시너지 우대</span>
-                                    <span class="pf-pref-card-title">수출실적 보유 · 유망수출기업</span>
+                                    <span class="pf-pref-cat-pill">혁신인증·기술·IP</span>
+                                    <span class="pf-pref-card-title">지식재산(IP) · 특허 · R&amp;D 보유기업</span>
                                 </div>
-                                <p class="pf-pref-req">요건: 직·간접 수출실적 보유 (1천불 이상 소상공인, 10만불·50만불 이상 중소기업, 글로벌강소기업 등)</p>
+                                <p class="pf-pref-req">요건: 특허·실용신안·저작권·디자인·상표권 등록, 정부 R&amp;D 성공·기술이전·임치·NET 신기술 인증 또는 IP 인수 추진 기업</p>
                                 <div class="pf-pref-badges">
-                                    <span class="pf-pref-badge">무보 보험료 최대 90% 할인</span>
-                                    <span class="pf-pref-badge">중진공 한도 60~100억</span>
+                                    <span class="pf-pref-badge">기보 IP보증 90~95%·-0.5%p</span>
+                                    <span class="pf-pref-badge">신보 IP보증 90~100%</span>
+                                    <span class="pf-pref-badge">중진공 개발기술 30~60억</span>
+                                    <span class="pf-pref-badge is-gold">특허청·과기부 평가료 지원</span>
+                                </div>
+                            </div>
+                            <span class="pf-pref-chevron" aria-hidden="true">▼</span>
+                        </summary>
+                        <div class="pf-pref-body">
+                            <div class="pf-pref-box is-fin">
+                                <h4 class="pf-pref-box-title">💳 금융 · 보증 우대지원</h4>
+                                <ul class="pf-pref-ul">
+                                    <li><span class="pf-pref-org">[기술보증기금]</span> <a class="pf-inlink" href="?org=kibo#kibo-ip-eval">지식재산(IP) 평가보증</a> (보증비율 <strong>90~95%</strong>, 보증료 <strong>0.3~0.5% 감면</strong>; 협약은행·특허청 300만 원, 과기부 SW IP평가료 500만 원 전액 지원)</li>
+                                    <li><span class="pf-pref-org">[기술보증기금]</span> <a class="pf-inlink" href="?org=kibo#kibo-ip-buy">지식재산(IP) 인수보증</a> (인수·기술완성화·양산 전 단계 지원, 보증비율 <strong>95%</strong>, 보증료 <strong>0.3% 감면</strong>) · <a class="pf-inlink" href="?org=kibo#kibo-rnd">R&amp;D보증</a> (개발 95~100%·사업화 85~95%·-0.3%p) · <a class="pf-inlink" href="?org=kibo#kibo-custom">맞춤형 창업성장</a> (IP별 추가한도)</li>
+                                    <li><span class="pf-pref-org">[신용보증기금]</span> <a class="pf-inlink" href="?org=kodit#kodit-grow">지식재산(IP) 보증</a> (우수 IP 활용 R&amp;D·기술거래·사업화 기업, 보증비율 <strong>90~100%</strong>, 보증료 <strong>0.2~0.5%p 차감</strong>)</li>
+                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> <a class="pf-inlink" href="?org=kosmes#kosmes-startup">개발기술사업화자금</a> (정부 R&amp;D 성공·특허/실용신안/저작권·NET·IP-R&amp;D·기술이전·임치·오픈이노베이션 등 9대 기술, 연 30억 / 혁신성장분야 연 60억)</li>
+                                    <li><span class="pf-pref-org">[한국수출입은행]</span> <a class="pf-inlink" href="?org=exim#exim-growth">수출성장자금</a> (우대지원산업 관련 IP 또는 IP 적용 물품 수출실적 보유 기업 지원)</li>
+                                </ul>
+                            </div>
+                            <div class="pf-pref-box is-nonfin">
+                                <h4 class="pf-pref-box-title">🏛️ 예비창업 · R&amp;D · 기술보호</h4>
+                                <ul class="pf-pref-ul">
+                                    <li><span class="pf-pref-org">[기술보증기금]</span> 최근 2년 이내 본인 명의 등록 특허권 사업화 예비창업자도 <a class="pf-inlink" href="?org=kibo#kibo-pre">예비창업자 사전보증</a> 대상 (100%·-0.4%p)</li>
+                                    <li><span class="pf-pref-org">[중기부·특허청]</span> <a class="pf-inlink" href="government-support.html#rnd">창업·R&amp;D 지원사업</a> 연계 및 해외지식재산센터(IP-DESK) 해외출원·분쟁 대응 지원 (<a class="pf-inlink" href="global-expansion.html#ip-help">지재권 상담 보기</a>)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- 13. AI · 4차산업 · 첨단신산업 · 혁신제품 (신규 세분) -->
+                    <details class="pf-pref-card" data-category="cert" data-keywords="AI 인공지능 4차산업 데이터 네트워크 시스템반도체 바이오헬스 미래차 첨단 신성장동력 SMART융합 AX스프린트 국가핵심기술 초격차 혁신제품 NET NEP 기보 신보 중진공 기업은행 지역신보 조달청" id="pref-ai">
+                        <summary class="pf-pref-summary">
+                            <div class="pf-pref-summary-main">
+                                <div class="pf-pref-summary-top">
+                                    <span class="pf-pref-cat-pill">혁신인증·기술·IP</span>
+                                    <span class="pf-pref-card-title">AI · 4차산업 · 첨단신산업 · 혁신제품</span>
+                                </div>
+                                <p class="pf-pref-req">요건: 데이터·AI·반도체·바이오·미래차 등 4차산업·첨단신산업·국가핵심기술·초격차 스타트업·조달청 혁신제품 지정 기업</p>
+                                <div class="pf-pref-badges">
+                                    <span class="pf-pref-badge">기보 4차산업 95%·-0.3%p</span>
+                                    <span class="pf-pref-badge">IBK AI 대전환 도약대출</span>
+                                    <span class="pf-pref-badge">중진공 국가핵심기술 기준금리</span>
+                                    <span class="pf-pref-badge is-gold">혁신제품 시범구매·수의계약</span>
+                                </div>
+                            </div>
+                            <span class="pf-pref-chevron" aria-hidden="true">▼</span>
+                        </summary>
+                        <div class="pf-pref-body">
+                            <div class="pf-pref-box is-fin">
+                                <h4 class="pf-pref-box-title">💳 금융 · 보증 우대지원</h4>
+                                <ul class="pf-pref-ul">
+                                    <li><span class="pf-pref-org">[기술보증기금]</span> <a class="pf-inlink" href="?org=kibo#kibo-4ir">4차산업혁명 지원 프로그램</a> (데이터·네트워크·AI·시스템반도체·바이오헬스·미래차 핵심기업 <strong>95%·-0.3%p</strong>·보증연계투자 우선추천, 일반기업 90%·-0.2%p) · <a class="pf-inlink" href="?org=kibo#kibo-custom">첨단·성장연계 창업</a> (첨단기술·제품 확인기업)</li>
+                                    <li><span class="pf-pref-org">[신용보증기금]</span> <a class="pf-inlink" href="?org=kodit#kodit-grow">신성장동력산업 영위기업 보증</a> (31개 분야 240개 품목, 90%·-0.1%p) · <a class="pf-inlink" href="?org=kodit#kodit-grow">SMART 융합보증</a> (융합설비·융합제품·ESS, 90%·-0.2%p) · 창업 신산업 <strong>업력 10년</strong> 확대</li>
+                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> <a class="pf-inlink" href="?org=kosmes#kosmes-growth">신성장기반(혁신성장지원)</a> (국가핵심기술 보유기업 기준금리 적용, AX 스프린트 운전자금 별도 지원, 초격차 스타트업 한도 100억), <a class="pf-inlink" href="?org=kosmes#kosmes-smallbiz">소상공인 예외</a>(혁신성장·초격차·신산업)</li>
+                                    <li><span class="pf-pref-org">[IBK기업은행]</span> <a class="pf-inlink" href="?org=ibk#ibk-innov">AI 대전환 도약대출</a> (AI 도입·활용·보유 기업 우대) · <a class="pf-inlink" href="?org=ibk#ibk-innov">IBK 첨단혁신 성장유망기업대출</a> (운전·시설자금)</li>
+                                    <li><span class="pf-pref-org">[지역신보]</span> <a class="pf-inlink" href="?org=seoul#seoul-products">미래성장산업 보증</a> (서울신보 등 지자체 특화 보증)</li>
+                                </ul>
+                            </div>
+                            <div class="pf-pref-box is-nonfin">
+                                <h4 class="pf-pref-box-title">🏛️ 공공조달 · R&amp;D · 사업화</h4>
+                                <ul class="pf-pref-ul">
+                                    <li><span class="pf-pref-org">[조달청]</span> 혁신제품 지정 시 공공기관 시범구매 및 수의계약 판로 연계 (<a class="pf-inlink" href="government-support.html#public-procurement">공공조달 우대 보기</a>)</li>
+                                    <li><span class="pf-pref-org">[산업부·중기부]</span> NET·NEP·혁신제품 R&amp;D 가점 및 초격차 스타트업·딥테크 TIPS 연계 (<a class="pf-inlink" href="government-support.html#rnd">창업·R&amp;D 보기</a>)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- 14. 투자유치 · 스케일업 · 상장준비(IPO) (신규 세분) -->
+                    <details class="pf-pref-card" data-category="cert" data-keywords="투자 투자유치 엔젤 VC 벤처투자 아기유니콘 예비유니콘 TIPS 스케일업 P-CBO 유동화회사보증 상장 IPO 혁신리딩기업 민간투자연계 매칭융자 투자조건부 성장공유형 기보 신보 중진공 소진공 기업은행" id="pref-invest">
+                        <summary class="pf-pref-summary">
+                            <div class="pf-pref-summary-main">
+                                <div class="pf-pref-summary-top">
+                                    <span class="pf-pref-cat-pill">혁신인증·기술·IP</span>
+                                    <span class="pf-pref-card-title">투자유치 · 스케일업 · 상장준비(IPO) 기업</span>
+                                </div>
+                                <p class="pf-pref-req">요건: 엔젤·VC 투자유치 기업, TIPS·아기/예비유니콘 선정, 회사채(P-CBO)·IPO 도약 단계 성장유망 기업</p>
+                                <div class="pf-pref-badges">
+                                    <span class="pf-pref-badge">기보 투자연계·보증연계투자</span>
+                                    <span class="pf-pref-badge">신보 혁신리딩 고정 0.5%</span>
+                                    <span class="pf-pref-badge">중진공 P-CBO 60~120억</span>
+                                    <span class="pf-pref-badge is-gold">소진공 매칭융자 5억</span>
+                                </div>
+                            </div>
+                            <span class="pf-pref-chevron" aria-hidden="true">▼</span>
+                        </summary>
+                        <div class="pf-pref-body">
+                            <div class="pf-pref-box is-fin">
+                                <h4 class="pf-pref-box-title">💳 금융 · 투자연계 우대지원</h4>
+                                <ul class="pf-pref-ul">
+                                    <li><span class="pf-pref-org">[기술보증기금]</span> <a class="pf-inlink" href="?org=kibo#kibo-ig">투자연계보증</a> (엔젤 3천만+ · 벤처투자 5억+ · VC투자매칭 20억+/아기유니콘/TIPS 성공), <a class="pf-inlink" href="?org=kibo#kibo-gi">보증연계투자</a> (기보 직접투자 최대 30억), <a class="pf-inlink" href="?org=kibo#kibo-star">Kibo-Star 밸리</a> (최대 100억·95%·-0.5%p), <a class="pf-inlink" href="?org=kibo#kibo-pcbo">유동화회사보증(P-CBO)</a></li>
+                                    <li><span class="pf-pref-org">[신용보증기금]</span> <a class="pf-inlink" href="?org=kodit#kodit-mature">혁신리딩기업</a> (글로벌 중견·IPO 가능 기업, <strong>고정 보증료율 0.5%</strong>·한도 우대·분할해지 유예) · <a class="pf-inlink" href="?org=kodit#kodit-mature">유동화회사보증</a> (중소기업 200억·중소기업 외 350억)</li>
+                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> <a class="pf-inlink" href="?org=kosmes#kosmes-growth">스케일업금융(P-CBO)</a> (신용 B+ 이상 외감기업 60~120억·5년 고정), <a class="pf-inlink" href="?org=kosmes#kosmes-startup">투자조건부 융자</a> (금리 <strong>-0.3%p</strong>)·성장공유형, 아기/예비유니콘 <strong>한도 100억</strong></li>
+                                    <li><span class="pf-pref-org">[소상공인시장진흥공단]</span> <a class="pf-inlink" href="?org=semas#semas-direct">민간투자연계형 매칭융자</a> (선투자 추천서 발급 소상공인, 한도 <strong>5억 원</strong>, 8년(거치 3년), 기준금리 + 0.4%p)</li>
+                                    <li><span class="pf-pref-org">[IBK기업은행]</span> <a class="pf-inlink" href="?org=ibk#ibk-innov">IBK벤처투자매칭대출</a> (투자유치 벤처기업 Death Valley 극복 운전·시설자금)</li>
+                                </ul>
+                            </div>
+                            <div class="pf-pref-box is-nonfin">
+                                <h4 class="pf-pref-box-title">🏛️ 상장 · 후속성장 연계</h4>
+                                <ul class="pf-pref-ul">
+                                    <li><span class="pf-pref-org">[중진공·기보]</span> VC 투자유치 추천 청년기업은 <a class="pf-inlink" href="?org=kosmes#kosmes-startup">청년전용창업자금</a> 업력 7년 미만까지 확대 / 기보 Kibo-Star·TECH밸리 상장지원 컨설팅 연계</li>
+                                    <li><span class="pf-pref-org">[중기부]</span> 투자유치 연계 <a class="pf-inlink" href="government-support.html#rnd">TIPS·딥테크 TIPS</a> R&amp;D 사업화 자금 연계</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- 15. 수출실적 보유 · 수출초보 · 유망수출기업 (수출·무역 독립 분류) -->
+                    <details class="pf-pref-card" data-category="export" data-keywords="수출 수출실적 수출초보 유망수출 글로벌강소 신시장진출지원자금 수출신용보증 단기수출보험 수출기업보증 수출중소기업 종합지원 수출촉진 수출성장 수출이행 수출기반 무역진흥자금 무역금융 내국신용장 구매확인서 간접수출 중진공 무보 기보 신보 수은 수출입은행 무역협회 소진공 기업은행 한은 지역신보" id="pref-export">
+                        <summary class="pf-pref-summary">
+                            <div class="pf-pref-summary-main">
+                                <div class="pf-pref-summary-top">
+                                    <span class="pf-pref-cat-pill">수출·무역</span>
+                                    <span class="pf-pref-card-title">수출실적 보유 · 수출초보 · 유망수출기업</span>
+                                </div>
+                                <p class="pf-pref-req">요건: 직·간접 수출실적 보유 또는 수출 예정 기업 (1천불 이상 소상공인, 10만불·100만불 이상 중소기업, 글로벌강소기업 등)</p>
+                                <div class="pf-pref-badges">
+                                    <span class="pf-pref-badge">중진공 10~60억·강소 100억</span>
+                                    <span class="pf-pref-badge">무보 최대 90% 할인</span>
+                                    <span class="pf-pref-badge">기보·신보 90~100% 보증</span>
+                                    <span class="pf-pref-badge">무협 2.5~3.0%·수은 최대 500억</span>
                                     <span class="pf-pref-badge is-gold">소진공 1천불 이상 10억</span>
                                 </div>
                             </div>
@@ -609,96 +811,176 @@
                         </summary>
                         <div class="pf-pref-body">
                             <div class="pf-pref-box is-fin">
-                                <h4 class="pf-pref-box-title">💳 금융 · 무역보험 우대지원</h4>
+                                <h4 class="pf-pref-box-title">💳 정책융자 · 무역보험 · 보증 우대지원</h4>
                                 <ul class="pf-pref-ul">
-                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> 내수기업 수출기업화(10억), 수출기업 글로벌화(-0.3%p, 30~60억), 수출 50만불·20%↑ 시 운전자금 10억 및 5년 내 횟수 1회 추가, 글로벌강소기업 1000+ <strong>한도 100억</strong></li>
-                                    <li><span class="pf-pref-org">[한국무역보험공사]</span> '수출성장 플래닛' 선정 시 수출신용보증 특별한도 <strong>최대 100억</strong>, 보증비율 <strong>100%</strong>, 보험·보증료 <strong>최대 90% 할인</strong></li>
-                                    <li><span class="pf-pref-org">[소진공·지역신보]</span> 수출 1천불 이상 소상공인 혁신성장촉진자금(최대 10억), 수출유망 특례보증(7천만원)</li>
+                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> <a class="pf-inlink" href="?org=kosmes#kosmes-export">신시장진출지원자금</a> (내수기업 수출기업화 연 10억 · 수출기업 글로벌화 연 30억·수출 고성장 연 60억, 글로벌강소기업 1000+ 한도 <strong>100억</strong>, <strong>소상공인 전체 신청 가능</strong>)</li>
+                                    <li><span class="pf-pref-org">[한국무역보험공사]</span> <a class="pf-inlink" href="?org=ksure#ksure-before">수출신용보증(선적전·다이렉트-선적전)</a> · <a class="pf-inlink" href="?org=ksure#ksure-after">단기수출보험·선적후/매입보증</a> · '수출성장 플래닛' 선정 시 특별한도 <strong>최대 100억</strong>, 보증비율 <strong>100%</strong>, 보험·보증료 <strong>최대 90% 할인</strong></li>
+                                    <li><span class="pf-pref-org">[기술보증기금]</span> <a class="pf-inlink" href="?org=kibo#kibo-export">수출기업보증</a> (수출예상·수출실적·수출주력·수출선정기업, 보증비율 <strong>90~95%</strong>, 보증료 <strong>0.2~0.4%p 감면</strong>, 심사 완화)</li>
+                                    <li><span class="pf-pref-org">[신용보증기금]</span> <a class="pf-inlink" href="?org=kodit#kodit-grow">수출중소기업 종합지원</a> (희망·진입·확장·주력·스타 단계별 보증비율 <strong>90~100%</strong>, 보증료 0.2~0.3%p 차감, 수출스타 <strong>0.5% 고정</strong>)</li>
+                                    <li><span class="pf-pref-org">[한국수출입은행]</span> <a class="pf-inlink" href="?org=exim#exim-promo">수출촉진</a>(소요 90%·시장개척 30억) · <a class="pf-inlink" href="?org=exim#exim-growth">수출성장</a>(실적 90~100%·중소 350~500억) · <a class="pf-inlink" href="?org=exim#exim-perform">수출이행</a>(계약액 90%) · <a class="pf-inlink" href="?org=exim#exim-base">수출기반자금</a></li>
+                                    <li><span class="pf-pref-org">[한국무역협회]</span> <a class="pf-inlink" href="?org=kita#kita-fund">무역진흥자금</a> (전년도 수출 2천만 불 이하 회비 완납 회원사, 최고 <strong>3억 원</strong>, <strong>연 2.5~3.0% 고정금리</strong>, 3년(거치 2년))</li>
+                                    <li><span class="pf-pref-org">[소진공·IBK·한은·지역신보]</span> 소진공 <a class="pf-inlink" href="?org=semas#semas-direct">혁신성장촉진자금(혁신형)</a>(연 1,000달러 이상, 운전 2억·시설 10억), IBK <a class="pf-inlink" href="?org=ibk#ibk-export">무역금융·소상공인 가치성장대출</a>, <a class="pf-inlink" href="?org=bok#bok-overview">한국은행 무역금융</a>(원자재·생산·포괄금융·내국신용장), 지역신보 <a class="pf-inlink" href="?org=seoul#shinbo-all">수출유망 특례보증</a></li>
                                 </ul>
                             </div>
                             <div class="pf-pref-box is-nonfin">
                                 <h4 class="pf-pref-box-title">🏛️ 수출 지원사업 시너지</h4>
                                 <ul class="pf-pref-ul">
-                                    <li><span class="pf-pref-org">[중기부·KOTRA·중진공]</span> 수출바우처, 해외규격인증, 해외지사화, 글로벌강소기업 1000+ 선정 및 전용 트랙 우대</li>
-                                    <li><span class="pf-pref-org">[KTNET]</span> 간접수출(구매확인서·내국신용장) 실적도 공식 수출실적으로 인정되어 동일 우대 적용</li>
+                                    <li><span class="pf-pref-org">[중기부·KOTRA·중진공]</span> <a class="pf-inlink" href="government-support.html#voucher">수출바우처</a>, 해외규격인증, 해외지사화, 글로벌강소기업 1000+ 선정 및 전용 트랙 우대</li>
+                                    <li><span class="pf-pref-org">[KTNET]</span> 간접수출(<a class="pf-inlink" href="?org=bok#bok-local">구매확인서·내국신용장</a>) 실적도 공식 수출실적으로 인정되어 동일 우대 적용</li>
                                 </ul>
                             </div>
                         </div>
                     </details>
 
-                    <!-- 12. 소부장·스마트공장·ESG·혁신제품 (2026-12-09 제조업 탭에도 표시) -->
-                    <details class="pf-pref-card" data-category="extra mfg" id="pref-smart">
+                    <!-- 16. 농수산·식품 & 콘텐츠·서비스 수출기업 (신규 세분) -->
+                    <details class="pf-pref-card" data-category="export" data-keywords="농식품 농수산 농산물 수산물 식품 K-푸드 K푸드 aT 농식품 글로벌육성지원 농수산물패키지 문화콘텐츠 콘텐츠 한류 신한류 서비스 지식서비스 SW ICT 보건의료 관광 판권수출 무보 기보 신보 수은 중진공" id="pref-agri-content">
                         <summary class="pf-pref-summary">
                             <div class="pf-pref-summary-main">
                                 <div class="pf-pref-summary-top">
-                                    <span class="pf-pref-cat-pill">시너지 우대</span>
-                                    <span class="pf-pref-card-title">소부장 · 스마트공장 · ESG · 혁신제품</span>
+                                    <span class="pf-pref-cat-pill">수출·무역</span>
+                                    <span class="pf-pref-card-title">농수산·식품 &amp; 콘텐츠·서비스 수출기업</span>
                                 </div>
-                                <p class="pf-pref-req">요건: 스마트공장 도입, 혁신제품 지정, NET·NEP·녹색인증, 소부장 전문·강소기업, ESG 우수기업</p>
+                                <p class="pf-pref-req">요건: 농수산·가공식품 수출·저장·가공 사업자 / 문화콘텐츠 제작·해외진출 및 보건의료·SW·ICT·지식서비스 기업</p>
                                 <div class="pf-pref-badges">
-                                    <span class="pf-pref-badge">스마트화 자금 100억</span>
-                                    <span class="pf-pref-badge">정책자금 한도 100억</span>
-                                    <span class="pf-pref-badge is-gold">R&amp;D·수출 우대</span>
+                                    <span class="pf-pref-badge">aT 운영 200억·시설 30억</span>
+                                    <span class="pf-pref-badge">aT 고정 2.0~3.0%</span>
+                                    <span class="pf-pref-badge">기보 콘텐츠 최대 50억</span>
+                                    <span class="pf-pref-badge is-gold">신보 신한류·서비스 90%</span>
                                 </div>
                             </div>
                             <span class="pf-pref-chevron" aria-hidden="true">▼</span>
                         </summary>
                         <div class="pf-pref-body">
                             <div class="pf-pref-box is-fin">
-                                <h4 class="pf-pref-box-title">💳 금융 우대지원</h4>
+                                <h4 class="pf-pref-box-title">💳 농식품 · 콘텐츠 · 서비스 전용 금융</h4>
                                 <ul class="pf-pref-ul">
-                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> 제조현장스마트화자금(정책자금 기준금리(변동), <strong>한도 100억</strong>), 녹색전환·Net-Zero 유망기업 자금</li>
-                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> 소부장 강소100·초격차 스타트업·아기/예비유니콘·농어촌ESG 인증기업 <strong>대출한도 100억</strong> 우대</li>
-                                    <li><span class="pf-pref-org">[기술보증기금]</span> <a class="pf-inlink" href="?org=kibo#kibo-smart">스마트제조서비스보증</a>: 스마트공장 보급사업 참여·구축확인 <strong>도입기업</strong>은 보증비율 <strong>90~100%</strong>·보증료 0.3~0.5%p 감면(또는 고정보증료 0.5~0.7%, 구축단계별 차등), <strong>공급기업</strong>은 보증비율 90%·보증료 0.3%p 감면</li>
-                                    <li><span class="pf-pref-org">[기술보증기금]</span> <a class="pf-inlink" href="?org=kibo#kibo-green">녹색 보증(탄소가치평가보증)</a>: 온실가스 감축량을 화폐가치로 평가해 운전자금 추가 한도, 부분보증 비율 <strong>90~95%</strong>, 보증료 <strong>0.2~0.4%p</strong> 감면 / 택소노미평가보증: K-택소노미 녹색경제활동 중소·중견기업</li>
-                                    <li><span class="pf-pref-org">[소상공인시장진흥공단]</span> <a class="pf-inlink" href="?org=semas#semas-direct">혁신성장촉진자금(혁신형)</a>: 스마트공장을 도입한 소상공인도 대상, 운전 2억 원·시설 10억 원</li>
+                                    <li><span class="pf-pref-org">[aT 한국농수산식품유통공사]</span> <a class="pf-inlink" href="?org=at#at-ops">농식품 글로벌육성지원 자금(운영)</a> (업체당 <strong>200억 원 이내</strong>, 총사업액 90%·1년, <strong>고정 농업경영체 2.0%·일반 3.0%</strong>) · <a class="pf-inlink" href="?org=at#at-facility">시설자금</a> (<strong>30억 원 이내</strong>, 10년(거치 3년), 고정 2.0~3.0%)</li>
+                                    <li><span class="pf-pref-org">[한국무역보험공사]</span> <a class="pf-inlink" href="trade-insurance.html#ksure-agri">단기수출보험(농수산물패키지)</a> 및 <a class="pf-inlink" href="trade-insurance.html#ksure-service">서비스종합보험</a> (농식품·서비스 수출 특화 보험, aT 농식품글로벌성장패키지 보험료 지원 연계)</li>
+                                    <li><span class="pf-pref-org">[기술보증기금]</span> <a class="pf-inlink" href="?org=kibo#kibo-content">문화콘텐츠산업 보증</a> (계약 전 기획: 고부가서비스프로젝트보증 <strong>최대 10억</strong> / 계약 후 제작: 문화산업완성보증 <strong>최대 50억</strong>·제작비 70%) · <a class="pf-inlink" href="?org=kibo#kibo-custom">지식문화창업</a> (90~100%·-0.3~0.4%p)</li>
+                                    <li><span class="pf-pref-org">[신용보증기금]</span> <a class="pf-inlink" href="?org=kodit#kodit-grow">신한류 해외진출 지원</a> (해외진출 문화콘텐츠 제작사, 90%·<strong>-0.2~0.4%p</strong>) · <a class="pf-inlink" href="?org=kodit#kodit-grow">유망·특화·가젤·BEST 서비스기업 보증</a> (90%·-0.1~0.5%p)</li>
+                                    <li><span class="pf-pref-org">[수출입은행·중진공]</span> 수은 <a class="pf-inlink" href="?org=exim#exim-promo">수출촉진자금</a>(보건의료·콘텐츠·SW/ICT·관광 우대지원산업)·<a class="pf-inlink" href="?org=exim#exim-perform">수출이행자금</a>(런닝로열티 판권수출 순제작비 50%) / 중진공 <a class="pf-inlink" href="?org=kosmes#kosmes-growth">신성장기반자금</a> 지식서비스산업 운전자금 별도 지원</li>
                                 </ul>
                             </div>
                             <div class="pf-pref-box is-nonfin">
-                                <h4 class="pf-pref-box-title">🏛️ 공공조달 · R&amp;D · 수출</h4>
+                                <h4 class="pf-pref-box-title">🏛️ 업종별 수출 지원 연계</h4>
                                 <ul class="pf-pref-ul">
-                                    <li><span class="pf-pref-org">[조달청]</span> 혁신제품 지정 시 공공기관 시범구매 및 수의계약 판로 연계</li>
-                                    <li><span class="pf-pref-org">[중기부]</span> <a class="pf-inlink" href="government-support.html#innovation-voucher">중소기업 혁신바우처</a>: 제조업이 주업종인 중소기업 대상 컨설팅·기술지원·마케팅 바우처(최대 5,000만 원; 일반바우처는 3년 평균 매출 140억 원 이하 소기업)</li>
-                                    <li><span class="pf-pref-org">[산업부·중기부]</span> NET·NEP·녹색인증·뿌리기술·ESG 우수기업 R&amp;D 가점(1점) 및 소부장·그린 수출지원 우대</li>
+                                    <li><span class="pf-pref-org">[aT·KOTRA]</span> 농식품 수출바우처·해외인증·물류 연계 (<a class="pf-inlink" href="global-expansion.html#others">분야별 지원 보기</a>)</li>
+                                    <li><span class="pf-pref-org">[문체부·기보]</span> 콘텐츠기업보증 및 문체부 이자지원사업 연계 지원</li>
                                 </ul>
                             </div>
                         </div>
                     </details>
 
-                    <!-- 13. 고용·상생 우수기업 및 비수도권·인구감소지역 -->
-                    <details class="pf-pref-card" data-category="extra" id="pref-local">
+                    <!-- 17. ESG · 탄소중립 · 녹색금융 우수기업 (지역과 완전 분리!) -->
+                    <details class="pf-pref-card" data-category="esg" data-pref-tab="esg" data-keywords="ESG 탄소 탄소중립 녹색 녹색금융 그린 친환경 넷제로 Net-Zero K-택소노미 택소노미 탄소가치평가보증 신재생에너지 환경 ISO14001 녹색인증 녹색제품 중진공 기보 수은 신보 기업은행 지역신보" id="pref-esg">
                         <summary class="pf-pref-summary">
                             <div class="pf-pref-summary-main">
                                 <div class="pf-pref-summary-top">
-                                    <span class="pf-pref-cat-pill">시너지 우대</span>
-                                    <span class="pf-pref-card-title">고용·상생 우수기업 &amp; 지방·인구감소지역</span>
+                                    <span class="pf-pref-cat-pill">ESG·친환경·안전</span>
+                                    <span class="pf-pref-card-title">ESG · 탄소중립 · 녹색금융 우수기업</span>
                                 </div>
-                                <p class="pf-pref-req">요건: 일자리 으뜸·인재육성형·성과공유·납품대금 연동제 동행기업 / 비수도권(서울·경기·인천 외) 및 89개 인구감소지역 소재</p>
+                                <p class="pf-pref-req">요건: 탄소감축·친환경 설비/소재 전환, K-택소노미 녹색경제활동, 녹색기술인증·ESG 실천·농어촌ESG 인증 기업</p>
                                 <div class="pf-pref-badges">
-                                    <span class="pf-pref-badge">지방 한도 70억</span>
-                                    <span class="pf-pref-badge">지역 보증·이차보전</span>
-                                    <span class="pf-pref-badge is-gold">혁신바우처·TIPS 우대</span>
-                                    <span class="pf-pref-badge is-gold">R&amp;D·수출 가점</span>
+                                    <span class="pf-pref-badge">중진공 Net-Zero 60억·ESG 100억</span>
+                                    <span class="pf-pref-badge">기보 탄소가치·택소노미 95%</span>
+                                    <span class="pf-pref-badge">IBK ESG 시설자금</span>
+                                    <span class="pf-pref-badge is-gold">혁신바우처 탄소중립·녹색조달</span>
                                 </div>
                             </div>
                             <span class="pf-pref-chevron" aria-hidden="true">▼</span>
                         </summary>
                         <div class="pf-pref-body">
                             <div class="pf-pref-box is-fin">
-                                <h4 class="pf-pref-box-title">💳 금융 우대지원</h4>
+                                <h4 class="pf-pref-box-title">💳 ESG · 녹색금융 우대지원</h4>
                                 <ul class="pf-pref-ul">
-                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> 비수도권(지방) 소재 기업 일반 대출한도 확대(<strong>60억 → 70억</strong>)</li>
-                                    <li><span class="pf-pref-org">[신용보증기금·기술보증기금]</span> 신보 지역성장형 창업보증(지역정착·지역확장·지역활력: 보증비율 <strong>90~95%</strong>, 보증료 <strong>0.2~0.3%p 인하</strong>) 및 비수도권·인구감소지역 보증·지자체 이차보전 연계 우대</li>
-                                    <li><span class="pf-pref-org">[지역신용보증재단·지자체]</span> 관할 지역신보 지자체 협약보증·이차보전(이자 지원) 및 수출유망 특례보증 (지역별 공고 확인)</li>
-                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> 일자리 으뜸·인재육성형·성과공유·납품대금 연동제 동행·일·생활 균형 우수기업 <strong>한도 100억</strong> 우대</li>
-                                    <li><span class="pf-pref-org">[기술보증기금]</span> 일자리창출 지원(굿잡보증) 보증료·보증비율 우대</li>
+                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> <a class="pf-inlink" href="?org=kosmes#kosmes-growth">신성장기반(Net-Zero 유망기업 지원)</a> (그린기술·친환경 소재 전환·저탄소/환경설비·탄소중립 스마트공장·혁신바우처 탄소중립 컨설팅 선정, 연 <strong>60억 원 이내</strong>, 시설 10년·운전 5년) · 농어촌ESG 인증기업 <strong>한도 100억</strong> 우대</li>
+                                    <li><span class="pf-pref-org">[기술보증기금]</span> <a class="pf-inlink" href="?org=kibo#kibo-carbon">탄소가치평가보증</a> (온실가스 감축량 화폐가치만큼 운전자금 추가 한도, 부분보증 <strong>90~95%</strong>, 보증료 <strong>0.2~0.4%p 감면</strong>, 협약은행 2년간 0.5%p 지원)</li>
+                                    <li><span class="pf-pref-org">[기술보증기금]</span> <a class="pf-inlink" href="?org=kibo#kibo-taxonomy">택소노미평가보증</a> (K-택소노미 6대 환경목표 녹색경제활동 중소·중견기업, 보증비율 <strong>최대 95%</strong>, 보증료 <strong>0.2~0.4%p 감면</strong>, 협약은행 2년간 0.7%p 지원)</li>
+                                    <li><span class="pf-pref-org">[한국수출입은행·신보]</span> 수은 <a class="pf-inlink" href="?org=exim#exim-promo">수출촉진자금</a> 친환경에너지 신사업(신재생에너지·탄소저감·에너지효율향상·친환경산업) 우대지원산업 / 신보 <a class="pf-inlink" href="?org=kodit#kodit-revive">밸류업·빌드업</a>(녹색성장산업 포함)</li>
+                                    <li><span class="pf-pref-org">[IBK기업은행·지역신보]</span> IBK <a class="pf-inlink" href="?org=ibk#ibk-innov">ESG경영 성공지원 시설자금 대출</a>(E·S·G 우수기업 운전·시설자금) / <a class="pf-inlink" href="?org=seoul#seoul-products">서울신보·전남신보 등 ESG 실천기업 특례보증</a></li>
                                 </ul>
                             </div>
                             <div class="pf-pref-box is-nonfin">
-                                <h4 class="pf-pref-box-title">🏛️ 지역·인력·수출·세제 우대</h4>
+                                <h4 class="pf-pref-box-title">🏛️ 바우처 · 인증 · 공공조달 · 수출</h4>
+                                <ul class="pf-pref-ul">
+                                    <li><span class="pf-pref-org">[중기부]</span> <a class="pf-inlink" href="government-support.html#innovation-voucher">중소기업 혁신바우처(탄소중립 바우처)</a> (매출 140억 초과~1,800억 이하 제조 중소기업까지 신청 가능, 최대 5,000만 원)</li>
+                                    <li><span class="pf-pref-org">[인증·조달·수출]</span> <a class="pf-inlink" href="government-support.html#iso-certification">ISO 14001 환경경영시스템</a>, 녹색인증 R&amp;D 가점(1점), <a class="pf-inlink" href="government-support.html#public-procurement">공공녹색구매 우선구매</a>, <a class="pf-inlink" href="esg-guide.html">수출 ESG 대응 가이드</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- 18. 산업안전 · 중대재해예방 · 모범경영 기업 (ESG 세분) -->
+                    <details class="pf-pref-card" data-category="esg" data-keywords="산업안전 안전 중대재해 중대재해예방 ISO45001 모범납세자 풍수해보험 착한가격업소 착한임대인 클린플러스보증 기업은행 중기부 기보 지역신보" id="pref-safety">
+                        <summary class="pf-pref-summary">
+                            <div class="pf-pref-summary-main">
+                                <div class="pf-pref-summary-top">
+                                    <span class="pf-pref-cat-pill">ESG·친환경·안전</span>
+                                    <span class="pf-pref-card-title">산업안전 · 중대재해예방 · 모범경영 기업</span>
+                                </div>
+                                <p class="pf-pref-req">요건: 산업재해예방·안전설비 투자 기업, ISO 45001·중대재해예방 추진 제조기업, 모범납세자·풍수해보험 가입·투명결제 기업</p>
+                                <div class="pf-pref-badges">
+                                    <span class="pf-pref-badge">IBK 산업안전 활성화 대출</span>
+                                    <span class="pf-pref-badge">기보 클린플러스 95%·-0.5%p</span>
+                                    <span class="pf-pref-badge is-gold">중대재해예방 바우처 5천만</span>
+                                    <span class="pf-pref-badge is-gold">모범납세·풍수해보험 우대</span>
+                                </div>
+                            </div>
+                            <span class="pf-pref-chevron" aria-hidden="true">▼</span>
+                        </summary>
+                        <div class="pf-pref-body">
+                            <div class="pf-pref-box is-fin">
+                                <h4 class="pf-pref-box-title">💳 금융 · 보증 우대지원</h4>
+                                <ul class="pf-pref-ul">
+                                    <li><span class="pf-pref-org">[IBK기업은행]</span> <a class="pf-inlink" href="?org=ibk#ibk-innov">IBK산업안전 활성화 지원대출</a> (산업재해예방을 위한 안전분야 신규투자 및 환경개선 촉진, 산업안전 관리 우수기업 운전·시설자금 우대)</li>
+                                    <li><span class="pf-pref-org">[기술보증기금]</span> <a class="pf-inlink" href="?org=kibo#kibo-clean">클린플러스보증</a> (결제 목적 회전성 운전자금 투명 집행 플랫폼 연계, 최초 취급일부터 5년간 보증비율 <strong>95%</strong>, 보증료 <strong>0.5%p 감면</strong>)</li>
+                                    <li><span class="pf-pref-org">[지역신보]</span> <a class="pf-inlink" href="?org=seoul#shinbo-all">모범납세자 우대보증 · 풍수해보험 가입기업 우대보증 · 착한가격업소·착한임대인 특례보증</a> (충북신보 등 지역별 공고 확인)</li>
+                                </ul>
+                            </div>
+                            <div class="pf-pref-box is-nonfin">
+                                <h4 class="pf-pref-box-title">🏛️ 바우처 · 안전 인증 연계</h4>
+                                <ul class="pf-pref-ul">
+                                    <li><span class="pf-pref-org">[중기부]</span> <a class="pf-inlink" href="government-support.html#innovation-voucher">중소기업 혁신바우처(중대재해예방 바우처)</a> (매출 140억 초과~1,800억 이하 제조 중소기업 신청 가능, 최대 5,000만 원)</li>
+                                    <li><span class="pf-pref-org">[인증 연계]</span> <a class="pf-inlink" href="government-support.html#iso-certification">ISO 45001 안전보건경영시스템</a> 인증 및 <a class="pf-inlink" href="esg-guide.html">ESG 공급망 안전·노동 대응</a> 연계</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- 19. 비수도권 · 지방 · 인구감소지역 소재 기업 (ESG·고용과 완전 분리!) -->
+                    <details class="pf-pref-card" data-category="local" data-pref-tab="local" data-keywords="지역 지방 비수도권 인구감소지역 지방소멸 초광역권 로컬크리에이터 지역성장형 지역정착 지역확장 지역활력 레전드50 TIPS 세무조사 3년 유예 중진공 신보 기보 소진공 중기부 국세청" id="pref-local">
+                        <summary class="pf-pref-summary">
+                            <div class="pf-pref-summary-main">
+                                <div class="pf-pref-summary-top">
+                                    <span class="pf-pref-cat-pill">지역·지방</span>
+                                    <span class="pf-pref-card-title">비수도권 · 지방 · 인구감소지역 소재 기업</span>
+                                </div>
+                                <p class="pf-pref-req">요건: 비수도권(서울·경기·인천 외 지방) 및 89개 인구감소지역·초광역권 소재 기업, 로컬크리에이터</p>
+                                <div class="pf-pref-badges">
+                                    <span class="pf-pref-badge">중진공 지방 한도 70억</span>
+                                    <span class="pf-pref-badge">신보 지역성장형 90~95%</span>
+                                    <span class="pf-pref-badge is-gold">혁신바우처·TIPS 1억 완화</span>
+                                    <span class="pf-pref-badge is-gold">세무조사 3년 유예</span>
+                                </div>
+                            </div>
+                            <span class="pf-pref-chevron" aria-hidden="true">▼</span>
+                        </summary>
+                        <div class="pf-pref-body">
+                            <div class="pf-pref-box is-fin">
+                                <h4 class="pf-pref-box-title">💳 비수도권 · 지방 금융 우대지원</h4>
+                                <ul class="pf-pref-ul">
+                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> 비수도권(지방) 소재 기업 정책자금 일반 대출한도 확대(<strong>60억 → 70억</strong>) · 지역주력산업 중점지원 · <a class="pf-inlink" href="?org=kosmes#kosmes-urgent">고용/산업위기지역·중소기업 특별지원지역·정의로운전환 특별지구</a> 긴급경영안정자금</li>
+                                    <li><span class="pf-pref-org">[신용보증기금]</span> <a class="pf-inlink" href="?org=kodit#kodit-start">지역성장형 창업보증 3종</a>: 지역정착(1년 이내·5억·95%·-0.3%p), 지역확장(1~3년·20억·95%·-0.3%p), 지역활력(3~7년·30억·90%·-0.2%p)</li>
+                                    <li><span class="pf-pref-org">[기술보증기금]</span> <a class="pf-inlink" href="?org=kibo#kibo-star">Kibo-Star 밸리 보증</a> (초광역권 선도기업 포함, 최대 30~100억·보증비율 95%·보증료 -0.5%p)</li>
+                                    <li><span class="pf-pref-org">[소상공인시장진흥공단]</span> <a class="pf-inlink" href="?org=semas#semas-direct">혁신성장촉진자금(혁신형)</a> (로컬크리에이터 포함, 운전 2억·시설 10억)</li>
+                                    <li><span class="pf-pref-org">[지역신보]</span> <a class="pf-inlink" href="?org=seoul#shinbo-jeonnam">지방소멸 위기 대응 특별보증</a> 등 비수도권·인구감소지역 전용 특례보증 연계</li>
+                                </ul>
+                            </div>
+                            <div class="pf-pref-box is-nonfin">
+                                <h4 class="pf-pref-box-title">🏛️ 지역 · 바우처 · R&amp;D · 세제 우대</h4>
                                 <ul class="pf-pref-ul">
                                     <li><span class="pf-pref-org">[행정안전부·중기부]</span> 89개 인구감소지역 및 비수도권 소재 기업 수출지원사업·R&amp;D·연구인력 채용지원 시 우대 가점</li>
-                                    <li><span class="pf-pref-org">[중기부]</span> 중소기업 혁신바우처 <strong>비수도권·인구감소지역 보조율 추가 우대</strong>(공고 확인), TIPS 일반트랙 선투자 요건 완화(수도권 2억 → <strong>비수도권 1억 이상</strong>)</li>
+                                    <li><span class="pf-pref-org">[중기부]</span> <a class="pf-inlink" href="government-support.html#innovation-voucher">중소기업 혁신바우처</a> <strong>비수도권·인구감소지역 보조율 추가 우대</strong>(공고 확인), TIPS 일반트랙 선투자 요건 완화(수도권 2억 → <strong>비수도권 1억 이상</strong>)</li>
                                     <li><span class="pf-pref-org">[중기부]</span> 지역특화산업육성 및 지역특화 프로젝트(레전드 50+) 연계 지원 (수출바우처·혁신바우처 별도 트랙 우대)</li>
                                     <li><span class="pf-pref-org">[국세청]</span> 이노비즈·메인비즈 인증 지방 소재 기업 정기 세무조사 유예 기간 우대(수도권 2년 → <strong>지방 3년</strong>)</li>
                                 </ul>
@@ -706,12 +988,128 @@
                         </div>
                     </details>
 
-                    <!-- 14. 제조업 · 수출 제조기업 (2026-11-25 작가님 제공 원문, 공고 대조 전) -->
-                    <details class="pf-pref-card" data-category="mfg" id="pref-mfg" data-pref-tab="mfg">
+                    <!-- 20. 지자체 협약 · 이차보전 · 전국 17개 지역신보 (지역 세분) -->
+                    <details class="pf-pref-card" data-category="local smallbiz" data-keywords="지역신보 지역신용보증재단 지자체 이차보전 이자지원 시군 특례보증 협약보증 서울 인천 경기 대전 세종 충북 충남 광주 전북 전남 제주 부산 대구 울산 경북 경남 강원 보증드림 온택트 기업마당" id="pref-regional-shinbo">
                         <summary class="pf-pref-summary">
                             <div class="pf-pref-summary-main">
                                 <div class="pf-pref-summary-top">
-                                    <span class="pf-pref-cat-pill">제조업</span>
+                                    <span class="pf-pref-cat-pill">지역·지방</span>
+                                    <span class="pf-pref-card-title">지자체 협약 · 이차보전 · 전국 17개 지역신보</span>
+                                </div>
+                                <p class="pf-pref-req">요건: 사업장 소재 관할 시·도(수도권·비수도권 전역) 소기업·소상공인 및 지자체 육성자금 대상 중소기업</p>
+                                <div class="pf-pref-badges">
+                                    <span class="pf-pref-badge">전국 17개 시·도 지역신보</span>
+                                    <span class="pf-pref-badge">지자체 이차보전(이자 지원)</span>
+                                    <span class="pf-pref-badge">비대면 보증드림·온택트</span>
+                                    <span class="pf-pref-badge is-gold">기업마당 지자체 공고</span>
+                                </div>
+                            </div>
+                            <span class="pf-pref-chevron" aria-hidden="true">▼</span>
+                        </summary>
+                        <div class="pf-pref-body">
+                            <div class="pf-pref-box is-fin">
+                                <h4 class="pf-pref-box-title">💳 권역별 지역신보 · 지자체 금융</h4>
+                                <ul class="pf-pref-ul">
+                                    <li><span class="pf-pref-org">[수도권 3개 재단]</span> <a class="pf-inlink" href="?org=seoul#shinbo-seoul">서울</a>·<a class="pf-inlink" href="?org=seoul#shinbo-incheon">인천</a>·<a class="pf-inlink" href="?org=seoul#shinbo-gyeonggi">경기</a> 신용보증재단 (모바일 앱 자동심사, 창업·일자리·미래성장·장애인·ESG 특례보증)</li>
+                                    <li><span class="pf-pref-org">[충청권 4개 재단]</span> <a class="pf-inlink" href="?org=seoul#shinbo-daejeon">대전</a>·<a class="pf-inlink" href="?org=seoul#shinbo-sejong">세종</a>(이차보전 연계)·<a class="pf-inlink" href="?org=seoul#shinbo-chungbuk">충북</a>(시군 청년·스타트업·원도심 특례)·<a class="pf-inlink" href="?org=seoul#shinbo-chungnam">충남</a></li>
+                                    <li><span class="pf-pref-org">[호남·제주권 4개 재단]</span> <a class="pf-inlink" href="?org=seoul#shinbo-gwangju">광주</a>(희망통장·은행 특별출연)·<a class="pf-inlink" href="?org=seoul#shinbo-jeonbuk">전북</a>(희망더드림)·<a class="pf-inlink" href="?org=seoul#shinbo-jeonnam">전남</a>(지방소멸 대응·시설개선·ESG)·<a class="pf-inlink" href="?org=seoul#shinbo-jeju">제주</a>(희망온·희망드림)</li>
+                                    <li><span class="pf-pref-org">[영남·강원권 6개 재단]</span> <a class="pf-inlink" href="?org=seoul#shinbo-busan">부산</a>(3無 희망잇기·임차·창업)·<a class="pf-inlink" href="?org=seoul#shinbo-daegu">대구</a>(시설경쟁력·특화혁신)·<a class="pf-inlink" href="?org=seoul#shinbo-ulsan">울산</a>·<a class="pf-inlink" href="?org=seoul#shinbo-gyeongbuk">경북</a>(버팀금융 이차보전·시군 특례)·<a class="pf-inlink" href="?org=seoul#shinbo-gyeongnam">경남</a>·<a class="pf-inlink" href="?org=seoul#shinbo-gangwon">강원</a></li>
+                                </ul>
+                            </div>
+                            <div class="pf-pref-box is-nonfin">
+                                <h4 class="pf-pref-box-title">🏛️ 지자체 육성자금 · 지역기관 연계</h4>
+                                <ul class="pf-pref-ul">
+                                    <li><span class="pf-pref-org">[기업마당·지자체]</span> 시·도 중소기업 육성자금 및 이차보전(금리 일부 지원) 수시 공고 조회 (<a class="pf-inlink" href="#part1">탐색 채널 보기</a>)</li>
+                                    <li><span class="pf-pref-org">[경제진흥원·TP]</span> 관할 지자체 수출·자금 지원기관 확인 (<a class="pf-inlink" href="regional-agency.html">지자체 수출지원기관 안내</a>)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- 21. 고용창출 · 일자리 우수 · 청년고용 기업 (지역에서 완전 분리!) -->
+                    <details class="pf-pref-card" data-category="job" data-keywords="고용 일자리 신규고용 채용 일자리으뜸 인재육성형 일생활균형 굿잡보증 고용촉진 고용안전 고용창출 특례보증 GWP BWP 좋은일자리 최고일자리 청년고용연계자금 주52시간제 중진공 기보 신보 소진공 무보 지역신보" id="pref-job">
+                        <summary class="pf-pref-summary">
+                            <div class="pf-pref-summary-main">
+                                <div class="pf-pref-summary-top">
+                                    <span class="pf-pref-cat-pill">고용·상생</span>
+                                    <span class="pf-pref-card-title">고용창출 · 일자리 우수 · 청년고용 기업</span>
+                                </div>
+                                <p class="pf-pref-req">요건: 최근 6개월~1년 내 신규·정규직·청년 고용, 일자리 으뜸·인재육성형·일·생활 균형·좋은일자리(GWP/BWP) 우수기업</p>
+                                <div class="pf-pref-badges">
+                                    <span class="pf-pref-badge">중진공 한도 100억</span>
+                                    <span class="pf-pref-badge">기보 굿잡 최대 5억 가산</span>
+                                    <span class="pf-pref-badge">신보 고정 0.7%·GWP/BWP</span>
+                                    <span class="pf-pref-badge is-gold">무보 한도 2배·50% 할인</span>
+                                </div>
+                            </div>
+                            <span class="pf-pref-chevron" aria-hidden="true">▼</span>
+                        </summary>
+                        <div class="pf-pref-body">
+                            <div class="pf-pref-box is-fin">
+                                <h4 class="pf-pref-box-title">💳 고용 · 일자리 금융 우대지원</h4>
+                                <ul class="pf-pref-ul">
+                                    <li><span class="pf-pref-org">[기술보증기금]</span> <a class="pf-inlink" href="?org=kibo#kibo-goodjob">일자리창출 지원 (굿잡보증)</a> (보증비율 <strong>90~95%</strong>, 보증료 <strong>0.3~0.4%p 감면</strong>, 최근 6개월 내 정규직 신규고용 시 <strong>1인당 3~5천만 원·최대 5억 한도가산</strong>)</li>
+                                    <li><span class="pf-pref-org">[신용보증기금]</span> <a class="pf-inlink" href="?org=kodit#kodit-start">고용확산형 창업보증</a>(고용촉진 20억·95%·-0.3%p / 고용안전 30억·90%·-0.2%p) · <a class="pf-inlink" href="?org=kodit#kodit-grow">고용창출 특례보증</a>(6개월 내 신규고용, <strong>보증료 0.7% 고정</strong>) · <a class="pf-inlink" href="?org=kodit#kodit-mature">고용의 질 우수기업</a>(GWP -0.4%p·BWP -0.5%p)</li>
+                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> 일자리 으뜸·인재육성형·일·생활 균형 우수기업 <strong>한도 100억</strong> 우대 · <a class="pf-inlink" href="?org=kosmes#kosmes-transition">사업전환융자</a> 최근 1년 10인 이상 고용창출 시 운전자금 연 10억</li>
+                                    <li><span class="pf-pref-org">[소상공인시장진흥공단]</span> <a class="pf-inlink" href="?org=semas#semas-proxy">청년고용연계자금</a> (상시근로자 과반 만 39세 이하 또는 최근 1년 내 청년 1명 이상 고용 유지, 7천만 원·기준금리 + 0.0%p)</li>
+                                    <li><span class="pf-pref-org">[무보·지역신보]</span> 무보 일자리 창출 우수기업 단기수출보험 한도 <strong>최대 2배</strong>·보험료 <strong>최대 50% 할인</strong> / 지역신보 <a class="pf-inlink" href="?org=seoul#seoul-products">일자리 창출</a>·주 52시간제 준수 우대보증</li>
+                                </ul>
+                            </div>
+                            <div class="pf-pref-box is-nonfin">
+                                <h4 class="pf-pref-box-title">🏛️ 재도약 · 채용 · 가점 우대</h4>
+                                <ul class="pf-pref-ul">
+                                    <li><span class="pf-pref-org">[신용보증기금]</span> 고용창출기업은 경영애로 시 <a class="pf-inlink" href="?org=kodit#kodit-revive">밸류업·빌드업 프로그램</a>(신규보증 최대 50억) 지원 대상 포함</li>
+                                    <li><span class="pf-pref-org">[중기부·고용부]</span> 일자리 우수·청년고용 기업 정부 R&amp;D·수출지원사업 가점 및 고용장려금 연계</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- 22. 상생협력 · 협동화 · 대기업 동반진출 기업 (신규 세분) -->
+                    <details class="pf-pref-card" data-category="job" data-keywords="상생 상생협력 협동화 협업 동반진출 대기업 협력사 성과공유 납품대금 연동제 동행기업 상생금융 상생성장지원자금 매출채권 팩토링 중진공 기보 신보 수은 수출입은행 소진공" id="pref-winwin">
+                        <summary class="pf-pref-summary">
+                            <div class="pf-pref-summary-main">
+                                <div class="pf-pref-summary-top">
+                                    <span class="pf-pref-cat-pill">고용·상생</span>
+                                    <span class="pf-pref-card-title">상생협력 · 협동화 · 대기업 동반진출 기업</span>
+                                </div>
+                                <p class="pf-pref-req">요건: 중소기업 협동화·협업사업 승인, 대기업·공공기관 협력사 해외 동반진출, 성과공유·납품대금 연동제 동행·온라인 상생협약 기업</p>
+                                <div class="pf-pref-badges">
+                                    <span class="pf-pref-badge">중진공 협동화 100억·기준금리</span>
+                                    <span class="pf-pref-badge">기보·신보 동반진출 200억</span>
+                                    <span class="pf-pref-badge">수은 상생금융 프로그램</span>
+                                    <span class="pf-pref-badge is-gold">기보 팩토링 상환청구권 없음</span>
+                                </div>
+                            </div>
+                            <span class="pf-pref-chevron" aria-hidden="true">▼</span>
+                        </summary>
+                        <div class="pf-pref-body">
+                            <div class="pf-pref-box is-fin">
+                                <h4 class="pf-pref-box-title">💳 상생 · 협동화 · 협력사 금융</h4>
+                                <ul class="pf-pref-ul">
+                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> <a class="pf-inlink" href="?org=kosmes#kosmes-growth">혁신성장지원(협동화)</a> (3개 이상 협동화·2개 이상 협업계획 승인, 업력 제한·부채비율 초과 예외, <strong>연 100억·운전 15억</strong>, 정책자금 기준금리(변동)) · 성과공유·납품대금 연동제 동행기업 <strong>한도 100억</strong></li>
+                                    <li><span class="pf-pref-org">[기술보증기금·신용보증기금]</span> 대기업 협력사 <strong>해외동반진출 특례보증</strong> (해외투자·사업자금 <strong>최대 200억 원</strong> 보증)</li>
+                                    <li><span class="pf-pref-org">[한국수출입은행]</span> <a class="pf-inlink" href="?org=exim#exim-perform">수출이행자금(상생금융 프로그램)</a> (상생협력약정을 맺은 대기업·중견기업·공공기관 및 협력 중소·중견기업 대상)</li>
+                                    <li><span class="pf-pref-org">[소상공인시장진흥공단]</span> <a class="pf-inlink" href="?org=semas#semas-direct">상생성장지원자금</a> (TOPS 선정·소진공 상생협약 온라인 플랫폼 입점·브랜드 소상공인 점프업, 운전 7천만~2억·시설 5~10억)</li>
+                                    <li><span class="pf-pref-org">[기술보증기금·중진공]</span> 기보 <a class="pf-inlink" href="?org=kibo#kibo-factoring">중소기업 매출채권 팩토링</a>(상환청구권 없음·최대 30억) · 중진공 <a class="pf-inlink" href="?org=kosmes#kosmes-overview">벨류체인안정화자금</a>(매출채권 현금화·발주서 기반 생산자금)</li>
+                                </ul>
+                            </div>
+                            <div class="pf-pref-box is-nonfin">
+                                <h4 class="pf-pref-box-title">🏛️ 협동화 예외 · 조달 · 판로</h4>
+                                <ul class="pf-pref-ul">
+                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> 협동화 자금은 소상공인·협동조합 융자제한 적용 제외 및 토지구입비·부지조성공사 시설자금 지원</li>
+                                    <li><span class="pf-pref-org">[중기부·대중소기업농어업협력재단]</span> 납품대금 연동제 동행기업·성과공유기업 정책자금·수출지원 가점 및 상생형 스마트공장 연계</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- 23. 제조업 · 수출 제조기업 (2026-11-25 작가님 제공 원문, 공고 대조 전) -->
+                    <details class="pf-pref-card" data-category="mfg export" data-keywords="제조 제조업 공장 생산 수출제조 수출패키지 우대금융 수입보험 글로벌공급망 소부장 뿌리 방산 밸류업 빌드업 히든챔피언 소공인특화자금 무보 기보 신보 수은 중진공 소진공 KOTRA" id="pref-mfg" data-pref-tab="mfg">
+                        <summary class="pf-pref-summary">
+                            <div class="pf-pref-summary-main">
+                                <div class="pf-pref-summary-top">
+                                    <span class="pf-pref-cat-pill">제조업·소부장</span>
                                     <span class="pf-pref-card-title">제조업 · 수출 제조기업</span>
                                 </div>
                                 <p class="pf-pref-req">요건: 제조업 영위 기업 (무보·기보·신보·수출입은행·중진공·소진공·KOTRA 등에서 다각도로 운영)</p>
@@ -755,8 +1153,8 @@
                                 <h4 class="pf-pref-box-title">💳 중소벤처기업진흥공단 · 소상공인시장진흥공단</h4>
                                 <ul class="pf-pref-ul">
                                     <li><span class="pf-pref-org">[중진공]</span> 제조업 중점지원 및 융자제한 예외: 소재·부품·장비(소부장), 뿌리산업·뿌리기술, 지역주력산업, 초격차·신산업을 중점지원분야로 운영. <strong>소부장 강소기업 100·스타트업 100</strong> 등은 자산·자본 규모에 따른 우량기업 융자제한 예외 적용</li>
-                                    <li><span class="pf-pref-org">[중진공]</span> 신시장진출지원자금: 내수기업 수출기업화(운전자금 <strong>연 10억 원</strong> 이내), 수출기업 글로벌화(직접대출 <strong>연 30억 원</strong> 이내, 운전자금은 연 10억 원 이내, 수출 고성장기업은 연 60억 원 이내) 저금리 지원</li>
-                                    <li><span class="pf-pref-org">[소진공]</span> 소공인특화자금: 제조업을 영위하는 상시근로자 10인 미만 소공인, 운전 1억 원·시설 5억 원 (<a href="policy-finance.html?org=semas#semas-proxy">소진공 대리대출 표 보기</a>)</li>
+                                    <li><span class="pf-pref-org">[중진공]</span> <a class="pf-inlink" href="?org=kosmes#kosmes-export">신시장진출지원자금</a>: 내수기업 수출기업화(운전자금 <strong>연 10억 원</strong> 이내), 수출기업 글로벌화(직접대출 <strong>연 30억 원</strong> 이내, 운전자금은 연 10억 원 이내, 수출 고성장기업은 연 60억 원 이내) 저금리 지원</li>
+                                    <li><span class="pf-pref-org">[소진공]</span> <a class="pf-inlink" href="?org=semas#semas-proxy">소공인특화자금</a>: 제조업을 영위하는 상시근로자 10인 미만 소공인, 운전 1억 원·시설 5억 원</li>
                                     <li><span class="pf-pref-org">[소진공]</span> 소상공인 범위: 일반 업종은 상시근로자 5인 미만이지만 <strong>제조업은 10인 미만</strong>까지 소상공인 정책자금 대상 (<a class="pf-inlink" href="?org=semas#panel-semas">소진공 탭 보기</a>)</li>
                                 </ul>
                             </div>
@@ -774,12 +1172,12 @@
                         </div>
                     </details>
 
-                    <!-- 15. 제조 창업 · 청년 · 중장년 제조기업 (2026-12-09, 사이트 기관 탭 내용 기준) -->
-                    <details class="pf-pref-card" data-category="mfg" id="pref-mfg-start">
+                    <!-- 24. 제조 창업 · 청년 · 중장년 제조기업 -->
+                    <details class="pf-pref-card" data-category="mfg startup" data-keywords="제조창업 제조업 창업 청년 중장년 뿌리산업 뿌리창업 지식기반제조 청년전용창업자금 2억 청년희망드림 신중년행복드림 중진공 신보 기보" id="pref-mfg-start">
                         <summary class="pf-pref-summary">
                             <div class="pf-pref-summary-main">
                                 <div class="pf-pref-summary-top">
-                                    <span class="pf-pref-cat-pill">제조업</span>
+                                    <span class="pf-pref-cat-pill">제조업·소부장</span>
                                     <span class="pf-pref-card-title">제조 창업기업 · 청년 · 중장년 제조기업</span>
                                 </div>
                                 <p class="pf-pref-req">요건: 창업 7년 이내 제조기업 (청년 대표 만 39세 이하, 중장년 대표 만 40~59세·만 49세 이상 등 상품별 상이)</p>
@@ -804,7 +1202,172 @@
                             </div>
                         </div>
                     </details>
+
+                    <!-- 25. 소부장 · 스마트공장 · 국내복귀(유턴) 제조기업 (ESG는 #pref-esg로 분리) -->
+                    <details class="pf-pref-card" data-category="mfg" data-keywords="소부장 소재 부품 장비 스마트공장 스마트제조 자동화 ICT 국내복귀 유턴 뿌리기술 제조현장스마트화 스마트제조서비스보증 혁신바우처 중진공 기보 신보 소진공 무보" id="pref-smart">
+                        <summary class="pf-pref-summary">
+                            <div class="pf-pref-summary-main">
+                                <div class="pf-pref-summary-top">
+                                    <span class="pf-pref-cat-pill">제조업·소부장</span>
+                                    <span class="pf-pref-card-title">소부장 · 스마트공장 · 국내복귀(유턴) 제조기업</span>
+                                </div>
+                                <p class="pf-pref-req">요건: 스마트공장 도입·공급기업, 소재·부품·장비(소부장) 전문·강소기업, 뿌리기술, 산업부 선정 국내복귀(유턴) 기업</p>
+                                <div class="pf-pref-badges">
+                                    <span class="pf-pref-badge">중진공 스마트화 100억</span>
+                                    <span class="pf-pref-badge">기보·신보 스마트공장 90~100%</span>
+                                    <span class="pf-pref-badge">신보 소부장·국내복귀 우대</span>
+                                    <span class="pf-pref-badge is-gold">혁신바우처 최대 5천만</span>
+                                </div>
+                            </div>
+                            <span class="pf-pref-chevron" aria-hidden="true">▼</span>
+                        </summary>
+                        <div class="pf-pref-body">
+                            <div class="pf-pref-box is-fin">
+                                <h4 class="pf-pref-box-title">💳 금융 · 보증 우대지원</h4>
+                                <ul class="pf-pref-ul">
+                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> <a class="pf-inlink" href="?org=kosmes#kosmes-growth">제조현장스마트화자금</a> (정책자금 기준금리(변동), <strong>연 100억·운전 10억</strong>, 국내복귀기업 부채비율 초과 예외) · 소부장 강소100·스타트업100 <strong>한도 100억</strong> 및 신성장기반 운전자금 별도 지원</li>
+                                    <li><span class="pf-pref-org">[기술보증기금]</span> <a class="pf-inlink" href="?org=kibo#kibo-smart">스마트제조서비스보증</a>: 스마트공장 보급사업 참여·구축확인 <strong>도입기업</strong>은 보증비율 <strong>90~100%</strong>·보증료 0.3~0.5%p 감면(또는 고정 0.5~0.7%), <strong>공급기업</strong>은 보증비율 90%·보증료 0.3%p 감면</li>
+                                    <li><span class="pf-pref-org">[신용보증기금]</span> <a class="pf-inlink" href="?org=kodit#kodit-grow">스마트공장 특화지원</a> (90~95%·<strong>-0.2~0.6%p</strong>) · <a class="pf-inlink" href="?org=kodit#kodit-grow">소재·부품·장비 경쟁력 강화</a> (90~100%·<strong>-0.2~0.5%p</strong>) · <a class="pf-inlink" href="?org=kodit#kodit-grow">국내복귀기업 보증</a> (90%·-0.2%p)</li>
+                                    <li><span class="pf-pref-org">[소상공인시장진흥공단]</span> <a class="pf-inlink" href="?org=semas#semas-direct">혁신성장촉진자금(혁신형)</a>: 스마트공장을 도입한 소상공인도 대상, 운전 2억 원·시설 10억 원</li>
+                                    <li><span class="pf-pref-org">[한국무역보험공사]</span> <a class="pf-inlink" href="trade-insurance.html#import-gsc">수입보험(글로벌공급망)</a> (소부장·뿌리·방산 제조기업 원부자재 수입자금 최대 90% 보상)</li>
+                                </ul>
+                            </div>
+                            <div class="pf-pref-box is-nonfin">
+                                <h4 class="pf-pref-box-title">🏛️ 바우처 · R&amp;D · 공급망 연계</h4>
+                                <ul class="pf-pref-ul">
+                                    <li><span class="pf-pref-org">[중기부]</span> <a class="pf-inlink" href="government-support.html#innovation-voucher">중소기업 혁신바우처</a>: 제조업이 주업종인 중소기업 대상 컨설팅·기술지원·마케팅 바우처(최대 5,000만 원; 일반바우처는 3년 평균 매출 140억 원 이하 소기업)</li>
+                                    <li><span class="pf-pref-org">[산업부·KOTRA]</span> 뿌리기술·소부장 R&amp;D 가점 및 소부장 공급망 안정 종합 지원 연계</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- 26. 소상공인 · 소공인 · 골목상권 · 온라인플랫폼·프랜차이즈 (신규 카테고리) -->
+                    <details class="pf-pref-card" data-category="smallbiz" data-keywords="소상공인 소공인 골목상권 전통시장 프랜차이즈 가맹점 백년가게 백년소상공인 강한소상공인 로컬크리에이터 온라인플랫폼 TOPS 스마트기술 마일스톤 소상공인유예 혁신성장촉진자금 상생성장지원자금 소공인특화자금 일반경영안정자금 온택트 비즈플러스 소진공 중진공 기업은행 지역신보" id="pref-smallbiz">
+                        <summary class="pf-pref-summary">
+                            <div class="pf-pref-summary-main">
+                                <div class="pf-pref-summary-top">
+                                    <span class="pf-pref-cat-pill">소상공인·소공인</span>
+                                    <span class="pf-pref-card-title">소상공인 · 소공인 · 골목상권 · 플랫폼·프랜차이즈</span>
+                                </div>
+                                <p class="pf-pref-req">요건: 상시근로자 5인 미만(제조·건설·운수·광업 10인 미만) 소상공인·소공인, 강한소상공인·백년가게·전통시장·온라인 플랫폼 입점·가맹점</p>
+                                <div class="pf-pref-badges">
+                                    <span class="pf-pref-badge">소진공 혁신형 2억·시설 10억</span>
+                                    <span class="pf-pref-badge">소공인특화 운전 1억·시설 5억</span>
+                                    <span class="pf-pref-badge">중진공 소상공인 예외 허용</span>
+                                    <span class="pf-pref-badge is-gold">IBK 골목상권·프랜차이즈</span>
+                                </div>
+                            </div>
+                            <span class="pf-pref-chevron" aria-hidden="true">▼</span>
+                        </summary>
+                        <div class="pf-pref-body">
+                            <div class="pf-pref-box is-fin">
+                                <h4 class="pf-pref-box-title">💳 소상공인 · 소공인 정책자금 및 대출</h4>
+                                <ul class="pf-pref-ul">
+                                    <li><span class="pf-pref-org">[소상공인시장진흥공단]</span> <a class="pf-inlink" href="?org=semas#semas-direct">혁신성장촉진자금</a> (혁신형: 수출 1,000달러+·2년 연속 매출 10%↑·스마트공장·강한소상공인·로컬크리에이터·졸업후보 운전 <strong>2억·시설 10억</strong> / 일반형: 스마트기술·백년소상공인·신사업창업사관학교 운전 1억·시설 5억)</li>
+                                    <li><span class="pf-pref-org">[소상공인시장진흥공단]</span> <a class="pf-inlink" href="?org=semas#semas-direct">상생성장지원자금</a> (TOPS 1·2단계·상생협약 온라인 플랫폼 입점·브랜드 점프업, 운전 7천만~2억·시설 5~10억) · <a class="pf-inlink" href="?org=semas#semas-proxy">소공인특화자금</a> (제조 10인 미만 운전 1억·시설 5억) · <a class="pf-inlink" href="?org=semas#semas-proxy">일반경영안정자금</a> (7천만 원)</li>
+                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> <a class="pf-inlink" href="?org=kosmes#kosmes-smallbiz">소상공인도 이용 가능한 중진공 자금</a> (<a class="pf-inlink" href="?org=kosmes#kosmes-export">신시장진출지원자금</a>은 <strong>전체 소상공인 가능</strong>; 제조업·초격차·신산업·사회적경제·유예기업·마일스톤자금은 일반 중진공 자금도 예외 허용)</li>
+                                    <li><span class="pf-pref-org">[IBK기업은행]</span> <a class="pf-inlink" href="?org=ibk#ibk-export">IBK소상공인 가치성장대출</a>(수출혁신·기술 소상공인) · <a class="pf-inlink" href="?org=ibk#ibk-smallbiz">IBK소상공인 경영안정대출 · 골목상권 활성화 보증부대출 · 프랜차이즈 BaaS 가맹점 성공지원대출</a></li>
+                                    <li><span class="pf-pref-org">[지역신보]</span> <a class="pf-inlink" href="?org=seoul#shinbo-all">온택트 비대면 특례보증 · 비즈플러스 카드보증 · 전통시장·골목상권·프랜차이즈·백년가게 협약보증 · 소상공인 성장촉진 보증대출</a></li>
+                                </ul>
+                            </div>
+                            <div class="pf-pref-box is-nonfin">
+                                <h4 class="pf-pref-box-title">🏛️ 온라인 판로 · 수출 연계</h4>
+                                <ul class="pf-pref-ul">
+                                    <li><span class="pf-pref-org">[소진공]</span> <a class="pf-inlink" href="overseas-platform.html">해외 온라인 플랫폼 판로지원</a> (입점·활용·물류 지원) 및 <a class="pf-inlink" href="global-expansion.html#smb-export-lecture">소상공인 첫수출 6가지 전략</a></li>
+                                    <li><span class="pf-pref-org">[소진공·서민금융진흥원]</span> 소상공인 정책자금 자가진단(<a class="pf-inlink" href="#part1">ols.semas.or.kr</a>) 및 서민금융 잇다 연계</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- 27. 경영애로 · 재해피해 · 구조개선 · 저신용(대환) (신규 카테고리) -->
+                    <details class="pf-pref-card" data-category="crisis smallbiz" data-keywords="경영애로 긴급 긴급경영안정자금 재해피해 호우피해 미정산 티몬 위메프 홈플러스 구조개선 자율구조개선 밸류업 빌드업 저신용 신용취약 대환대출 전환보증 회생지원 햇살론 희망Dream KOFR 유동성 중진공 소진공 신보 기업은행 지역신보" id="pref-crisis">
+                        <summary class="pf-pref-summary">
+                            <div class="pf-pref-summary-main">
+                                <div class="pf-pref-summary-top">
+                                    <span class="pf-pref-cat-pill">경영애로·관세·전환</span>
+                                    <span class="pf-pref-card-title">경영애로 · 재해피해 · 구조개선 · 저신용(대환)</span>
+                                </div>
+                                <p class="pf-pref-req">요건: 자연·사회재난 피해, 매출 10%↓·환율·거래처 도산·미정산 등 일시적 경영애로, 부실징후·워크아웃·회생, 중·저신용(NCB 839 이하)</p>
+                                <div class="pf-pref-badges">
+                                    <span class="pf-pref-badge">재해 고정 1.9~2.0%</span>
+                                    <span class="pf-pref-badge">신보 밸류업·빌드업 50억</span>
+                                    <span class="pf-pref-badge">중진공 자율구조개선 2.5%</span>
+                                    <span class="pf-pref-badge is-gold">소진공 대환 4.5%·신용취약</span>
+                                </div>
+                            </div>
+                            <span class="pf-pref-chevron" aria-hidden="true">▼</span>
+                        </summary>
+                        <div class="pf-pref-body">
+                            <div class="pf-pref-box is-fin">
+                                <h4 class="pf-pref-box-title">💳 위기극복 · 구조개선 · 대환 금융</h4>
+                                <ul class="pf-pref-ul">
+                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> <a class="pf-inlink" href="?org=kosmes#kosmes-urgent">긴급경영안정자금</a> (재해피해 <strong>고정 1.9%</strong>·최대 10억 / 일시적 경영애로·환율·미정산·원자재급등 등 10억, 부채비율 초과 예외)</li>
+                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> <a class="pf-inlink" href="?org=kosmes#kosmes-restructure">구조개선전용자금</a> (부실징후·워크아웃·회생·캠코 협업, 3년 10억) · <a class="pf-inlink" href="?org=kosmes#kosmes-preemptive">선제적 자율구조개선 프로그램</a> (신규 시설 60억·운전 15억 <strong>고정 2.5%</strong>, 만기연장·금리조정·협약은행 공동 지원)</li>
+                                    <li><span class="pf-pref-org">[소상공인시장진흥공단]</span> <a class="pf-inlink" href="?org=semas#semas-proxy">긴급경영안정자금</a>(재해피해 <strong>고정 2.0%</strong>·1억 / 일시적 경영애로 7천만), <a class="pf-inlink" href="?org=semas#semas-direct">일시적경영애로자금</a>(7천만 / 홈플러스 피해 기준금리 -0.5%p·1억), <a class="pf-inlink" href="?org=semas#semas-direct">신용취약소상공인자금</a>(NCB 839 이하·3천만), <a class="pf-inlink" href="?org=semas#semas-proxy">대환대출</a>(<strong>고정 4.5%</strong>·5천만·10년)</li>
+                                    <li><span class="pf-pref-org">[신용보증기금]</span> <a class="pf-inlink" href="?org=kodit#kodit-revive">밸류업(복합위기) · 빌드업(일시애로) 프로그램</a> (신규보증 <strong>최대 50억</strong>, 감액 없는 만기연장·보증 재조정, 컨설팅 지원)</li>
+                                    <li><span class="pf-pref-org">[IBK·지역신보]</span> IBK <a class="pf-inlink" href="?org=ibk#ibk-smallbiz">소상공인 희망Dream대출 · KOFR 단기 유동성 지원자금</a> / 지역신보 <a class="pf-inlink" href="?org=seoul#shinbo-all">재해특례보증 · 전환보증(상환구조 변경) · 회생지원보증 · 햇살론</a></li>
+                                </ul>
+                            </div>
+                            <div class="pf-pref-box is-nonfin">
+                                <h4 class="pf-pref-box-title">🏛️ 진로제시 · 서민금융 연계</h4>
+                                <ul class="pf-pref-ul">
+                                    <li><span class="pf-pref-org">[중진공·캠코]</span> 진로제시컨설팅(자부담 10%+부가세), 캠코 Sales &amp; LeaseBack·패키지형 회생기업 금융지원 연계</li>
+                                    <li><span class="pf-pref-org">[서민금융진흥원]</span> 저신용·저소득 사업자 햇살론·미소금융 비교 (<a class="pf-inlink" href="#part1">서민금융 잇다 보기</a>)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- 28. 통상·관세피해 · 업종(사업)전환 · M&A 기업 (신규 세분) -->
+                    <details class="pf-pref-card" data-category="crisis export" data-keywords="통상 관세 관세피해 보호무역 FTA 무역조정 통상변화대응 철강 사업전환 업종전환 업종추가 사업재편 기활법 M&A 기업인수보증 수출기업인수 2.0% 고정금리 중진공 기업은행 기보 수은 수출입은행" id="pref-trade-shift">
+                        <summary class="pf-pref-summary">
+                            <div class="pf-pref-summary-main">
+                                <div class="pf-pref-summary-top">
+                                    <span class="pf-pref-cat-pill">경영애로·관세·전환</span>
+                                    <span class="pf-pref-card-title">통상·관세피해 · 업종(사업)전환 · M&amp;A 기업</span>
+                                </div>
+                                <p class="pf-pref-req">요건: FTA·관세 등 통상환경 변화 피해(우려) 기업, 업종전환·업종추가(업력 3년+·5인+) 추진 기업, 기업인수·합병(M&amp;A) 추진 기업</p>
+                                <div class="pf-pref-badges">
+                                    <span class="pf-pref-badge">중진공 통상변화 고정 2.0%</span>
+                                    <span class="pf-pref-badge">중진공 사업전환 최대 100억</span>
+                                    <span class="pf-pref-badge">IBK 관세피해·철강수출</span>
+                                    <span class="pf-pref-badge is-gold">기보·수은 M&amp;A 지원</span>
+                                </div>
+                            </div>
+                            <span class="pf-pref-chevron" aria-hidden="true">▼</span>
+                        </summary>
+                        <div class="pf-pref-body">
+                            <div class="pf-pref-box is-fin">
+                                <h4 class="pf-pref-box-title">💳 통상피해 · 사업전환 · M&amp;A 금융</h4>
+                                <ul class="pf-pref-ul">
+                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> <a class="pf-inlink" href="?org=kosmes#kosmes-trade">통상변화대응지원사업</a> (FTA·통상조약 영향·우려로 매출·생산량 5% 이상 감소(우려) 기업, <strong>연 2.0% 고정금리</strong>, 시설 10년·운전 6년, 지정 후 3년간 융자·혁신지원 연계)</li>
+                                    <li><span class="pf-pref-org">[중소벤처기업진흥공단]</span> <a class="pf-inlink" href="?org=kosmes#kosmes-transition">사업전환지원사업</a> (업종전환·업종추가 승인기업 및 사업재편 승인기업, <strong>최대 100억 원 이내</strong>, 운전 연 5~10억, 시설 10년·운전 6년, 정책자금 기준금리(변동))</li>
+                                    <li><span class="pf-pref-org">[IBK기업은행]</span> <a class="pf-inlink" href="?org=ibk#ibk-export">IBK관세피해기업 지원대출</a> (급격한 통상환경 변화 애로 기업 운전·시설자금) · <a class="pf-inlink" href="?org=ibk#ibk-export">IBK-포스코 철강산업 수출공급 활성화 지원대출</a> (고관세 철강 수출기업 무보 보증서 기반)</li>
+                                    <li><span class="pf-pref-org">[중진공]</span> <a class="pf-inlink" href="?org=kosmes#kosmes-urgent">긴급경영안정자금</a> (보호무역 피해·한중 FTA 지원업종·중동전쟁·우크라이나 사태·산업구조조정 업종(조선·자동차·해운·철강·석유화학) 피해 우량기업 예외 포함)</li>
+                                    <li><span class="pf-pref-org">[기술보증기금·수출입은행]</span> 기보 <a class="pf-inlink" href="?org=kibo#kibo-ma">기업인수보증(M&amp;A)</a> (인수·기술개발·설비·사업화 일괄 보증) / 수은 <a class="pf-inlink" href="?org=exim#exim-promo">수출촉진자금</a> (수출기업 인수 실소요자금 50% 이내·10년)</li>
+                                </ul>
+                            </div>
+                            <div class="pf-pref-box is-nonfin">
+                                <h4 class="pf-pref-box-title">🏛️ 컨설팅 · 전환 연계 지원</h4>
+                                <ul class="pf-pref-ul">
+                                    <li><span class="pf-pref-org">[중진공·산업부]</span> 통상변화대응지원기업 지정 시 기술·경영 혁신 컨설팅 및 사업전환 R&amp;D 연계</li>
+                                    <li><span class="pf-pref-org">[수출 다변화]</span> 관세·통상 리스크 대응을 위한 <a class="pf-inlink" href="global-expansion.html#customs">통관·FTA·Trade NAVI</a> 및 <a class="pf-inlink" href="trade-insurance.html">무역보험·환변동보험</a> 연계</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </details>
                 </div><!-- /.pf-pref-list -->
+
+                <!-- 검색 결과 없음 안내 -->
+                <div class="pf-pref-empty" id="pfPrefEmpty" hidden>
+                    <p class="pf-pref-empty-msg">조건에 맞는 우대조건 카드를 찾지 못했습니다.</p>
+                    <div class="pf-pref-empty-actions">
+                        <button type="button" class="pf-pref-empty-btn" id="pfPrefShowAllBtn" hidden></button>
+                        <button type="button" class="pf-pref-empty-btn is-reset" id="pfPrefResetBtn">검색·필터 초기화</button>
+                    </div>
+                </div>
 
                 <!-- 하단: 확인서 발급 및 자가진단 바로가기 -->
                 <div class="pf-pref-links-wrap">
@@ -819,6 +1382,11 @@
                             <span class="pf-pref-link-cat">기술혁신 인증</span>
                             <span class="pf-pref-link-name">이노비즈넷 (INNO-BIZ)</span>
                             <span class="pf-pref-link-url">innobiz.net ↗</span>
+                        </a>
+                        <a href="https://www.rnd.or.kr/" target="_blank" rel="noopener noreferrer" class="pf-pref-link-item">
+                            <span class="pf-pref-link-cat">연구소·전담부서</span>
+                            <span class="pf-pref-link-name">기업부설연구소 신고관리시스템</span>
+                            <span class="pf-pref-link-url">rnd.or.kr ↗</span>
                         </a>
                         <a href="https://www.smpp.go.kr" target="_blank" rel="noopener noreferrer" class="pf-pref-link-item">
                             <span class="pf-pref-link-cat">여성·장애인·공공구매</span>
@@ -835,14 +1403,19 @@
                             <span class="pf-pref-link-name">중진공 정책자금 내비게이션</span>
                             <span class="pf-pref-link-url">kosmes.or.kr ↗</span>
                         </a>
+                        <a href="https://ols.semas.or.kr" target="_blank" rel="noopener noreferrer" class="pf-pref-link-item">
+                            <span class="pf-pref-link-cat">소상공인 자가진단</span>
+                            <span class="pf-pref-link-name">소상공인 정책자금 (소진공)</span>
+                            <span class="pf-pref-link-url">ols.semas.or.kr ↗</span>
+                        </a>
                         <a href="https://www.kibo.or.kr/member/newLoginView.do?auty=LOGIN&amp;referer=%2Fdbranch%2Fslfc%2FesgSlfChkOnload.do%3Fauty%3D2" target="_blank" rel="noopener noreferrer" class="pf-pref-link-item">
-                            <span class="pf-pref-link-cat">정책자금 자가진단</span>
+                            <span class="pf-pref-link-cat">ESG 자가진단</span>
                             <span class="pf-pref-link-name">기보 ESG 자가진단</span>
                             <span class="pf-pref-link-url">kibo.or.kr (로그인 필요) ↗</span>
                         </a>
                         <a href="https://www.bizinfo.go.kr" target="_blank" rel="noopener noreferrer" class="pf-pref-link-item">
                             <span class="pf-pref-link-cat">통합 공고 조회</span>
-                            <span class="pf-pref-link-name">기업마당 (맞춤형 지원사업)</span>
+                            <span class="pf-pref-link-name">기업마당 (지자체·중앙 공고)</span>
                             <span class="pf-pref-link-url">bizinfo.go.kr ↗</span>
                         </a>
                     </div>
@@ -1408,7 +1981,7 @@
         </div>
     </footer>
 
-    <script src="policy-finance.js?v=7"></script>
+    <script src="policy-finance.js?v=8"></script>
     <script src="back-nav.js?v=6"></script>
     <script src="js/site-search.js?v=26"></script>
 </body>
