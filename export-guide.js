@@ -1958,8 +1958,8 @@
             sc.appendChild(document.createTextNode('1단계 역량 진단 ‘아직’: ' +
                 (a.sc.length ? a.sc.map(function (n) { return N[n]; }).join(', ') : '없음(모두 예)') + ' '));
         } else {
-            // 2026-12-15 작가님(순서 통일): 셀프체크는 가이드 시작 전이 아니라 결과 화면에서 다음 순서로 권한다
-            sc.appendChild(document.createTextNode('다음 순서: 수출역량 셀프체크(10문항, 1~2분)로 준비 상태를 짚어 보세요. 체크한 뒤 가이드를 다시 하면 추천에 함께 반영됩니다. '));
+            // 2026-12-15 작가님(이용 순서 ① 셀프체크 → ② 수출 가이드 → ③ 90일 실행계획): 셀프체크는 선택이며 가이드 앞 단계
+            sc.appendChild(document.createTextNode('수출역량 셀프체크(선택, 10문항)를 하지 않으셨습니다. 셀프체크는 수출 가이드 앞 단계로, 체크한 뒤 가이드를 다시 하면 추천에 함께 반영됩니다. '));
         }
         var scA = el('a', 'eg-more-link', Array.isArray(a.sc) ? '다시 체크' : '셀프체크 하기');
         scA.href = R.url + '#self-check';
