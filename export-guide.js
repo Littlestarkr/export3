@@ -1578,6 +1578,7 @@
         h.appendChild(el('span', 'eg-svc-badge is-' + k, svcName(k)));
         h.appendChild(document.createTextNode(' 추천 ' + d.items.length + '건'));
         v.appendChild(h);
+        if (k === 'fin' && urlPreset === 'fund') v.appendChild(el('p', 'eg-note eg-cat-note', '정책자금 페이지에서 오셔서 정책자금·수출금융 추천을 먼저 보여 드립니다. 무역보험·글로벌 진출·정부사업 추천은 ‘결과로 돌아가기’에서 함께 보실 수 있습니다.'));
         v.appendChild(el('p', 'eg-note eg-cat-note', '먼저 볼 곳 → 핵심 → 추가 검토 → 참고 순(중요도 순)입니다. 항목을 누르면 추천 사유와 설명이 펼쳐집니다. 신청 자격·한도·일정은 각 기관 공고를 꼭 확인하세요.'));
         var ol = el('ol', 'eg-cat-list');
         d.items.forEach(function (it, i) {
@@ -2563,6 +2564,9 @@
     /* ---------- 결과 화면 ---------- */
     function finish() {
         var rec = renderResult(false);
+        // 2026-12-15 작가님: 정책자금 페이지 '우리 회사 맞춤 자금 찾기'(preset=fund)로 왔으면 '정책자금' 분야를 먼저 연다.
+        // 분야 화면은 history 항목을 하나 쌓으므로 '결과로 돌아가기'·뒤로가기로 전체 결과를 본다.
+        if (urlPreset === 'fund' && catData && catData.fin && catData.fin.items.length) openCat('fin', true);
         ga('guide_complete', {
             stage: a.q1, revenue: a.q1r || '', deal: dealObj() ? a.q1c : '', size: arr(a.q2).join(','), item: items().join(','),
             forms: arr(a.q4).join(','), issues: arr(a.q6).join(','), pays: arr(a.q7).join(','), need: needList(a).join(',')
