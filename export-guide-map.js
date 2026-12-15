@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 97;
+    var MAP_VERSION = 98;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -415,7 +415,7 @@
         cert:    '해외인증·규제를 모른다',
         hs:      'HS코드·관세·통관·FTA를 모른다',
         support: '받을 수 있는 정부지원사업을 모른다',
-        fraud:   '계좌변경·무역사기가 걱정된다',
+        fraud:   '무역사기가 걱정된다',
         market:  '어느 나라로 갈지 모르겠다',
         tclaim:  '무역클레임(품질·수량·납기 분쟁)이 걱정된다',
         logistics: '물류·배송이 어렵거나 비용이 부담된다',
