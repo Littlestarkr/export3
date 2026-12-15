@@ -27,7 +27,7 @@
     <link rel="stylesheet" href="css/site-search.css?v=7">
     <link rel="stylesheet" href="policy-finance.css?v=42">
     <link rel="stylesheet" href="cert-guide.css?v=2">
-    <link rel="stylesheet" href="css/support-calendar.css?v=5">
+    <link rel="stylesheet" href="css/support-calendar.css?v=6">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -160,28 +160,30 @@
         </div>
     </header>
 
-    <!-- 상단 소개 -->
-    <section class="pf-hero sc-hero" id="main-content" tabindex="-1">
-        <div class="container">
-            <span class="section-subtitle">Export Support Calendar</span>
-            <h2>수출지원사업 캘린더</h2>
-            <p>연초 예산 오픈부터 하반기 대형 전시·상담회, 연말 정산 및 차년도 선오픈까지<br class="pf-br"> 1~12월 공고 시기와 수출바우처·부서별 준비 사항을 한눈에 확인하세요.</p>
-            <div class="pf-hero-btns">
-                <a href="#months" class="btn btn-primary" id="scNowBtn" data-back-return><i class="fa-regular fa-calendar" aria-hidden="true"></i> <span id="scNowLabel">이번 달 주목할 사업 바로 보기</span></a>
-                <a href="#months" class="btn btn-outline" id="scNextBtn" data-back-return>다음 달 미리 보기</a>
-                <a href="#pinned" class="btn btn-outline" data-back-return>상시·수시·긴급 사업</a>
-                <a href="#prep-checklist" class="btn btn-outline" data-back-return>부서별 준비 체크리스트</a>
+    <div class="sc-first-screen">
+        <!-- 상단 소개 -->
+        <section class="pf-hero sc-hero" id="main-content" tabindex="-1">
+            <div class="container">
+                <span class="section-subtitle">Export Support Calendar</span>
+                <h2>수출지원사업 캘린더</h2>
+                <p>연초 예산 오픈부터 하반기 대형 전시·상담회, 연말 정산 및 차년도 선오픈까지<br class="pf-br"> 1~12월 공고 시기와 수출바우처·부서별 준비 사항을 한눈에 확인하세요.</p>
+                <div class="pf-hero-btns">
+                    <a href="#months" class="btn btn-primary" id="scNowBtn" data-back-return><i class="fa-regular fa-calendar" aria-hidden="true"></i> <span id="scNowLabel">이번 달 주목할 사업 바로 보기</span></a>
+                    <a href="#months" class="btn btn-outline" id="scNextBtn" data-back-return>다음 달 미리 보기</a>
+                    <a href="#pinned" class="btn btn-outline" data-back-return>상시·수시·긴급 사업</a>
+                    <a href="#prep-checklist" class="btn btn-outline" data-back-return>부서별 준비 체크리스트</a>
+                </div>
+                <p class="pf-asof"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> 데이터 기준일: <time id="scAsof" datetime="">불러오는 중</time> · 통상 공고 시기 기준이며, 실제 공고일·예산 소진 여부는 각 기관 공고가 우선합니다.</p>
             </div>
-            <p class="pf-asof"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> 데이터 기준일: <time id="scAsof" datetime="">불러오는 중</time> · 통상 공고 시기 기준이며, 실제 공고일·예산 소진 여부는 각 기관 공고가 우선합니다.</p>
-        </div>
-    </section>
+        </section>
 
-    <div class="container">
-        <aside class="cg-warn" aria-label="이용 전 꼭 읽어 주세요">
-            <p class="cg-warn-title"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 이용 전 꼭 읽어 주세요</p>
-            <p id="scNotice">본 캘린더는 매년 반복되는 주요 수출지원사업의 통상 공고 시기와 보유 자료를 바탕으로 정리한 참고 초안입니다. 기관별 세부 일정·지원한도·기업부담금·중복수혜 제한은 2027년 각 기관 공식 공고(기업마당, 수출바우처 포털, KOTRA, 중진공, aT, K-SURE 등)에서 반드시 최종 확인하시기 바랍니다.</p>
-            <p>사업명·금액·기간·연락처는 <strong>지난 공고를 바탕으로 정리한 참고 정보</strong>이며 해마다 바뀝니다. 신청 전 <strong>해당 연도 공고문</strong>으로 꼭 확인하십시오.</p>
-        </aside>
+        <div class="container sc-warn-wrap">
+            <aside class="cg-warn" aria-label="이용 전 꼭 읽어 주세요">
+                <p class="cg-warn-title"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 이용 전 꼭 읽어 주세요</p>
+                <p id="scNotice">본 캘린더는 매년 반복되는 주요 수출지원사업의 통상 공고 시기와 보유 자료를 바탕으로 정리한 참고 초안입니다. 기관별 세부 일정·지원한도·기업부담금·중복수혜 제한은 2027년 각 기관 공식 공고(기업마당, 수출바우처 포털, KOTRA, 중진공, aT, K-SURE 등)에서 반드시 최종 확인하시기 바랍니다.</p>
+                <p>사업명·금액·기간·연락처는 <strong>지난 공고를 바탕으로 정리한 참고 정보</strong>이며 해마다 바뀝니다. 신청 전 <strong>해당 연도 공고문</strong>으로 꼭 확인하십시오.</p>
+            </aside>
+        </div>
     </div>
 
     <!-- 불러오기 실패 안내 -->

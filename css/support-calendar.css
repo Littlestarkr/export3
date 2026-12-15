@@ -4,6 +4,29 @@
     overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 .sc-hero .pf-hero-btns .btn i { margin-right: 4px; }
+/* PC 첫 화면 세로 균형 조정 (2026-12-15): 히어로+안내 상자가 첫 화면을 깔끔하게 채워 ALWAYS OPEN(#pinned)이 다음 화면부터 나오게 (모바일 미적용) */
+@media screen and (min-width: 769px) {
+    .sc-first-screen {
+        min-height: 100vh;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+    }
+    .sc-first-screen .sc-hero {
+        flex: 1 0 auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: clamp(120px, 14vh, 168px) 0 clamp(60px, 8vh, 96px);
+    }
+    .sc-first-screen .sc-warn-wrap {
+        width: 100%;
+        padding: clamp(24px, 3.2vh, 44px) 20px clamp(44px, 5.5vh, 68px);
+    }
+    .sc-first-screen .sc-warn-wrap .cg-warn {
+        margin: 0 auto;
+    }
+}
 .sc-section { padding: 60px 0; }
 .sc-section .section-header { margin-bottom: 34px; }
 #pinned, #months, .sc-month { scroll-margin-top: 90px; }
