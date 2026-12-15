@@ -401,7 +401,8 @@
         rebalance();
 
         // 수출캘린더: 공고가 다가오는 지원사업 과제는 그 구간 이전으로 당긴다(당기기만 하고 뒤로 미루지 않음)
-        ['support', 'fund', 'mall'].forEach(function (id) {
+        // (배포 전 점검 스크립트가 build()만 떼어 실행하므로 calHits가 없을 때는 건너뛴다)
+        if (typeof calHits === 'function') ['support', 'fund', 'mall'].forEach(function (id) {
             if (!list[id]) return;
             var hits = calHits(id, today(), a);
             if (!hits.length || hits[0].w >= list[id].w) return;
