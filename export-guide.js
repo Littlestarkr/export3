@@ -38,6 +38,13 @@
     var TOP_SUM_MAX = 6; // 핵심 요약 보기에서 보여 줄 '먼저 볼 곳' 카드 수
     var viewMode = 'summary'; // 'summary' (핵심 요약) | 'full' (전체 상세)
     var curCtx = null;   // 최근 추천 계산 컨텍스트(지역신보 맞춤 매칭용)
+    var PRESET_ISSUES = { fund: ['fund'] };
+    var urlPreset = (function () {
+        try {
+            var p = new URLSearchParams(window.location.search).get('preset') || '';
+            return PRESET_ISSUES[p] ? p : '';
+        } catch (e) { return ''; }
+    })();
 
     // 로드맵 1단계 수출 역량 진단 체크리스트(2026-12-10) 결과: 이 기기 localStorage 'rmSelfCheck'. a.sc = '아직' 번호 배열, a.scT = 체크한 날
     function scStored() {
@@ -221,6 +228,8 @@
             try { w = sessionStorage.getItem('xpWant') === '1'; } catch (e) {}
             wantNote.hidden = !w;
         }
+        var presetNote = $('egPresetNote');
+        if (presetNote) presetNote.hidden = !urlPreset;
         var hist = arr(lsGet(HIST_KEY));
         var box = $('egHistory');
         var list = $('egHistoryList');
@@ -265,6 +274,15 @@
         $('egScNote').hidden = true;
         if ($('egScInvite')) $('egScInvite').hidden = false;
     });
+    if ($('egPresetClear')) $('egPresetClear').addEventListener('click', function () {
+        urlPreset = '';
+        if ($('egPresetNote')) $('egPresetNote').hidden = true;
+        try {
+            var u = new URL(window.location.href);
+            u.searchParams.delete('preset');
+            history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+        } catch (e) {}
+    });
     $('egClearHist').addEventListener('click', function () {
         try { localStorage.removeItem(HIST_KEY); localStorage.removeItem(LAST_REPORT_KEY); } catch (e) {}
         renderStart();
@@ -291,6 +309,9 @@
         var q = qs[step];
         // 기본값(작가님 2026-11-22: Q7은 외상거래 미리 선택). 처음 볼 때만 넣고, 사용자가 바꾼 값(빈 선택 포함)은 그대로 둔다.
         if (q.def && a[q.id] === undefined) a[q.id] = q.def.slice();
+        if (q.id === 'q6' && urlPreset && PRESET_ISSUES[urlPreset] && a.q6 === undefined) {
+            a.q6 = PRESET_ISSUES[urlPreset].slice();
+        }
         // 진행 표시는 본 질문(보충 질문 sub 제외)만 센다: 시작 화면의 '현황 N가지'와 같은 숫자
         var total = mainCount();
         var num = qs.slice(0, step + 1).filter(function (x) { return !x.sub; }).length;
@@ -342,7 +363,14 @@
         }
         var more = [];
         if (q.id === 'q6') {
-            var order = M.issueOrder[a.q1] || M.issueOrder.s0;
+            var order = (M.issueOrder[a.q1] || M.issueOrder.s0).slice();
+            if (urlPreset && PRESET_ISSUES[urlPreset]) {
+                PRESET_ISSUES[urlPreset].forEach(function (k) {
+                    var idx = order.indexOf(k);
+                    if (idx >= 0) order.splice(idx, 1);
+                    order.unshift(k);
+                });
+            }
             var first = order.map(function (k) { return { v: k, label: M.issues[k] }; });
             more = opts.filter(function (o) { return order.indexOf(o.v) < 0 && o.v !== 'etc'; });
             // 2026-11-24 작가님: '기타'가 첫 목록 끝에 있으면 거기서 끝나는 줄 알게 된다 →
@@ -3743,7 +3771,7 @@
         ga('guide_to_contact', { method: 'print_pdf' });
     });
     $('egRestart').addEventListener('click', function () {
-        a = {}; step = 0; moreViewed = false; saved = null; lastReport = null; viewMode = 'summary'; nowClear();
+        a = {}; step = 0; moreViewed = false; saved = null; lastReport = null; viewMode = 'summary'; urlPreset = ''; nowClear();
         if ($('egClientName')) $('egClientName').value = '';
         if ($('egClientMemo')) $('egClientMemo').value = '';
         try { if (window.location.search) history.replaceState(history.state, '', window.location.pathname + (window.location.hash || '')); } catch (e) {}
