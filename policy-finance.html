@@ -25,7 +25,7 @@
     <link rel="manifest" href="manifest.webmanifest?v=2">
     <link rel="stylesheet" href="styles.css?v=87">
     <link rel="stylesheet" href="css/site-search.css?v=7">
-    <link rel="stylesheet" href="policy-finance.css?v=44">
+    <link rel="stylesheet" href="policy-finance.css?v=45">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -194,33 +194,8 @@
                     <h3 class="pf-pref-title">기업 금융 우대조건 및 지원제도 매칭</h3>
                     <p class="pf-pref-desc">
                         정책자금 신청 전 우리 회사가 보유한(또는 취득 가능한) 우대조건을 세분된 분야별로 확인하세요.
-                        금리 인하·보증료 감면·한도 확대는 물론 공공조달·세제·R&amp;D 혜택까지 11개 기관 자금을 한곳에서 검색·비교할 수 있습니다.
+                        금리 인하·보증료 감면·한도 확대는 물론 공공조달·세제·R&amp;D 혜택까지 11개 기관 자금을 한눈에 비교할 수 있습니다.
                     </p>
-                </div>
-
-                <!-- 우대조건·자금 빠른 검색 -->
-                <div class="pf-pref-search-wrap">
-                    <div class="pf-pref-search-box">
-                        <i class="fa-solid fa-magnifying-glass pf-pref-search-ico" aria-hidden="true"></i>
-                        <input type="search" id="pfPrefSearch" class="pf-pref-search-input"
-                            placeholder="우대조건·자금명·기관명 검색 (예: ESG, 지방, 특허)"
-                            aria-label="우대조건 및 자금 검색" autocomplete="off">
-                        <button type="button" id="pfPrefSearchClear" class="pf-pref-search-clear" aria-label="검색어 지우기" hidden>&times;</button>
-                    </div>
-                    <div class="pf-pref-quick-tags" aria-label="자주 찾는 우대조건 키워드">
-                        <span class="pf-pref-quick-label">추천 검색</span>
-                        <button type="button" class="pf-pref-qtag" data-q="ESG">ESG·탄소</button>
-                        <button type="button" class="pf-pref-qtag" data-q="비수도권">비수도권·지방</button>
-                        <button type="button" class="pf-pref-qtag" data-q="청년">청년</button>
-                        <button type="button" class="pf-pref-qtag" data-q="수출">수출</button>
-                        <button type="button" class="pf-pref-qtag" data-q="소상공인">소상공인</button>
-                        <button type="button" class="pf-pref-qtag" data-q="특허">특허·IP</button>
-                        <button type="button" class="pf-pref-qtag" data-q="AI">AI·첨단</button>
-                        <button type="button" class="pf-pref-qtag" data-q="관세">관세·경영애로</button>
-                        <button type="button" class="pf-pref-qtag" data-q="농식품">농식품·콘텐츠</button>
-                        <button type="button" class="pf-pref-qtag" data-q="고용">고용·상생</button>
-                    </div>
-                    <div class="pf-pref-search-status" id="pfPrefStatus" aria-live="polite" hidden></div>
                 </div>
 
                 <!-- 카테고리 탭 & 전체 펼치기 버튼 (10개 세분 카테고리 + 전체 보기) -->
@@ -1360,15 +1335,6 @@
                     </details>
                 </div><!-- /.pf-pref-list -->
 
-                <!-- 검색 결과 없음 안내 -->
-                <div class="pf-pref-empty" id="pfPrefEmpty" hidden>
-                    <p class="pf-pref-empty-msg">조건에 맞는 우대조건 카드를 찾지 못했습니다.</p>
-                    <div class="pf-pref-empty-actions">
-                        <button type="button" class="pf-pref-empty-btn" id="pfPrefShowAllBtn" hidden></button>
-                        <button type="button" class="pf-pref-empty-btn is-reset" id="pfPrefResetBtn">검색·필터 초기화</button>
-                    </div>
-                </div>
-
                 <!-- 하단: 확인서 발급 및 자가진단 바로가기 -->
                 <div class="pf-pref-links-wrap">
                     <h4 class="pf-pref-links-title">📌 우대조건 증빙 발급처 &amp; 정책자금 자가진단</h4>
@@ -1981,7 +1947,7 @@
         </div>
     </footer>
 
-    <script src="policy-finance.js?v=8"></script>
+    <script src="policy-finance.js?v=9"></script>
     <script src="back-nav.js?v=6"></script>
     <script src="js/site-search.js?v=26"></script>
 </body>
