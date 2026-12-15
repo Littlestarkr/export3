@@ -16,7 +16,7 @@
 
     var DATA_URL = BASE + 'data/site-search.json?v=43';
     // 내용 일치 색인(2026-12-15): 정책자금 금융 우대조건 카드·무역보험 종목 카드·Q&A의 본문 줄. .github/scripts/build_search_content.mjs가 만든다
-    var CONTENT_URL = BASE + 'data/site-search-content.json?v=2';
+    var CONTENT_URL = BASE + 'data/site-search-content.json?v=3';
     var CONTENT_FIRST = 5;   // '내용 일치'에서 처음 보여 줄 수
     var SHOW_FIRST = 8;      // 처음 보여 줄 결과 수
     var MIN_LEN = 2;         // 검색을 시작할 최소 글자 수(띄어쓰기 제외)
@@ -465,12 +465,13 @@
     }
 
     // 낱말이 어느 카드에도 없으면 끝 글자(조사·어미)를 2글자까지 떼어 본다(제목 검색과 같은 규칙)
-    function contentToken(tok) {
+    // 제목 결과에 이미 나온 카드(skipUrls)는 보지 않는다 — 그 카드에만 있는 낱말 때문에 내용 일치가 0건이 되지 않게(2026-12-15)
+    function contentToken(tok, skipUrls) {
         var latin = /^[a-z0-9&+\/]+$/.test(tok);
         var minLen = (latin || tok.length <= 3) ? tok.length : Math.max(3, tok.length - 2);
         for (var len = tok.length; len >= minLen; len--) {
             var t = tok.slice(0, len);
-            if (cItems.some(function (ci) { return cardHit(t, ci); })) return t;
+            if (cItems.some(function (ci) { return !skipUrls[ci.raw.url] && cardHit(t, ci); })) return t;
         }
         return null;
     }
@@ -483,7 +484,7 @@
         var whole = compact(q);
         if (!toks.length && whole) toks = [whole];
         var eff = [];
-        toks.forEach(function (t) { var e = contentToken(t); if (e && eff.indexOf(e) === -1) eff.push(e); });
+        toks.forEach(function (t) { var e = contentToken(t, skipUrls); if (e && eff.indexOf(e) === -1) eff.push(e); });
         // 낱말 하나뿐인데 어디에도 없으면 결과 없음. 여러 낱말이면 맞는 낱말만으로 찾는다
         if (!eff.length) return [];
         var out = [];
@@ -763,7 +764,7 @@
     // 화면을 떠날 때 남은 검색을 보낸다
     window.addEventListener('pagehide', function () { flush(''); });
 
-    // 내용 일치 카드가 지금 보고 있는 페이지에 있으면(정책자금·무역보험 페이지에서 검색) 모달을 닫고 그 카드로 간다.
+    // 내용 일치 카드가 지금 보고 있는 페이지에 있으면(정책자금·무역보험·글로벌 진출·정부사업 매칭 페이지에서 검색) 모달을 닫고 그 카드로 간다.
     // 주소 #pref-…·#qna-…가 이미 같으면 hashchange가 일어나지 않으므로 직접 알린다(policy-finance.js·아래 Q&A 펼치기가 받는다).
     box.addEventListener('click', function (e) {
         var a = e.target.closest && e.target.closest('a.ss-citem');
@@ -794,7 +795,7 @@
     });
 })();
 
-// 주소가 접힌 질문(<details class="qa-item" id="…">, 무역보험 Q&A 등)을 가리키면 펼친다(2026-12-15).
+// 주소가 접힌 질문(<details class="qa-item" id="…">, 무역보험 Q&A 등)·첫수출 전략(<details class="sl-item">)을 가리키면 펼친다(2026-12-15).
 // 통합 검색 '내용 일치'에서 질문을 누르면 그 질문의 답이 바로 보이게 한다.
 (function () {
     'use strict';
@@ -804,7 +805,8 @@
         var id;
         try { id = decodeURIComponent(h.slice(1)); } catch (err) { return; }
         var t = document.getElementById(id);
-        if (!t || t.tagName !== 'DETAILS' || !t.classList.contains('qa-item')) return;
+        // qa-item: 무역보험 Q&A·공공 B2B 플랫폼 가이드, sl-item: 소상공인 첫수출 전략(글로벌 진출)
+        if (!t || t.tagName !== 'DETAILS' || !(t.classList.contains('qa-item') || t.classList.contains('sl-item'))) return;
         t.open = true;
         if (e) {
             // 페이지가 길어 부드러운 스크롤은 몇 초씩 걸리므로 바로 옮긴다(검색 모달을 닫으며 생긴 이동도 바로잡는다)
