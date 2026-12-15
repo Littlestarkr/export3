@@ -238,6 +238,25 @@
     border-radius: 0 0 12px 12px;
 }
 .ss-more:hover { background: #e4f0eb; }
+/* 내용 일치(2026-12-15): 제목 결과 아래, 카드 본문에 검색어가 있는 곳 */
+.ss-content { border-top: 2px solid #dce7e3; }
+.ss-content-head {
+    margin: 0;
+    padding: 10px 16px 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--teal-accent, #17665e);
+    background: #f5f8f7;
+}
+.ss-content-sub { display: block; margin-top: 2px; font-weight: 400; font-size: 0.78rem; color: #698087; }
+.ss-snip {
+    display: block;
+    margin-top: 3px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #50646c;
+}
+.ss-mark { background: #fbeec4; color: inherit; padding: 0 1px; border-radius: 2px; }
 .ss-empty { padding: 16px 18px; font-size: 0.9rem; color: #50646c; }
 .ss-empty p { margin: 0; font-size: 0.9rem; line-height: 1.6; }
 .ss-empty-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }

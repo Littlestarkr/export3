@@ -15,6 +15,9 @@
     var IS_HOME = /(?:^|\/)(?:index\.html)?$/.test(location.pathname);
 
     var DATA_URL = BASE + 'data/site-search.json?v=43';
+    // 내용 일치 색인(2026-12-15): 정책자금 금융 우대조건 카드의 본문 줄. .github/scripts/build_search_content.mjs가 만든다
+    var CONTENT_URL = BASE + 'data/site-search-content.json?v=1';
+    var CONTENT_FIRST = 5;   // '내용 일치'에서 처음 보여 줄 수
     var SHOW_FIRST = 8;      // 처음 보여 줄 결과 수
     var MIN_LEN = 2;         // 검색을 시작할 최소 글자 수(띄어쓰기 제외)
     // 검색어 익명 집계 주소(export-guide.js의 GUIDE_URL과 같은 웹 앱). 비우면 집계하지 않는다.
@@ -428,6 +431,156 @@
         return li;
     }
 
+    // ── 내용 일치(2026-12-15) ─────────────────────────────────────────────
+    // 제목·키워드 색인(위 search)은 그대로 두고, 카드 본문에 검색어가 있는 곳을 따로 찾아 제목 결과 아래에 보여 준다.
+    var cItems = null;
+    var cLoading = null;
+    function loadContent() {
+        if (cItems) return Promise.resolve(cItems);
+        if (cLoading) return cLoading;
+        cLoading = fetch(CONTENT_URL, { cache: 'no-cache' })
+            .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+            .then(function (d) {
+                cItems = (d && Array.isArray(d.items) ? d.items : []).filter(function (it) {
+                    return it && it.title && safeUrl(it.url) && !/^https:/i.test(it.url);
+                }).map(function (it) {
+                    var lines = Array.isArray(it.lines) ? it.lines.map(String) : [];
+                    return {
+                        raw: it,
+                        t: compact(it.title), tl: lower(it.title),
+                        k: compact(it.keywords), kl: lower(it.keywords),
+                        lines: lines.map(function (l) { return { raw: l, c: compact(l), l: lower(l) }; })
+                    };
+                });
+                return cItems;
+            })
+            .catch(function () { cLoading = null; return []; });
+        return cLoading;
+    }
+
+    function cardHit(t, ci) {
+        // 분류 이름(예: '여성·장애인·사회적')은 여러 카드가 함께 쓰므로 맞춰 보지 않는다
+        if (fieldHit(t, ci.t, ci.tl) || fieldHit(t, ci.k, ci.kl)) return true;
+        return ci.lines.some(function (ln) { return fieldHit(t, ln.c, ln.l); });
+    }
+
+    // 낱말이 어느 카드에도 없으면 끝 글자(조사·어미)를 2글자까지 떼어 본다(제목 검색과 같은 규칙)
+    function contentToken(tok) {
+        var latin = /^[a-z0-9&+\/]+$/.test(tok);
+        var minLen = (latin || tok.length <= 3) ? tok.length : Math.max(3, tok.length - 2);
+        for (var len = tok.length; len >= minLen; len--) {
+            var t = tok.slice(0, len);
+            if (cItems.some(function (ci) { return cardHit(t, ci); })) return t;
+        }
+        return null;
+    }
+
+    function searchContent(q, skipUrls) {
+        if (!cItems || !cItems.length) return [];
+        var toks = lower(q).split(/\s+/).map(compact).filter(function (t) {
+            return t && STOP.indexOf(t) === -1;
+        });
+        var whole = compact(q);
+        if (!toks.length && whole) toks = [whole];
+        var eff = [];
+        toks.forEach(function (t) { var e = contentToken(t); if (e && eff.indexOf(e) === -1) eff.push(e); });
+        // 낱말 하나뿐인데 어디에도 없으면 결과 없음. 여러 낱말이면 맞는 낱말만으로 찾는다
+        if (!eff.length) return [];
+        var out = [];
+        cItems.forEach(function (ci, idx) {
+            if (skipUrls[ci.raw.url]) return;
+            if (!eff.every(function (t) { return cardHit(t, ci); })) return;
+            var score = 0;
+            var best = null, bestN = 0;
+            eff.forEach(function (t) {
+                if (fieldHit(t, ci.t, ci.tl)) score += 5;
+                if (fieldHit(t, ci.k, ci.kl)) score += 3;
+            });
+            ci.lines.forEach(function (ln) {
+                var n = eff.filter(function (t) { return fieldHit(t, ln.c, ln.l); }).length;
+                if (n) score += Math.min(n, 3);
+                if (n > bestN) { bestN = n; best = ln.raw; }
+            });
+            out.push({ raw: ci.raw, score: score, idx: idx, line: best || (ci.lines[0] && ci.lines[0].raw) || '', toks: eff });
+        });
+        return out.sort(function (a, b) { return (b.score - a.score) || (a.idx - b.idx); });
+    }
+
+    // 본문 줄을 검색어 근처로 줄이고, 검색어(그대로 들어 있는 경우)를 <mark>로 표시한다
+    function snippet(line, toks) {
+        var low = lower(line);
+        var at = -1, len = 0;
+        toks.forEach(function (t) {
+            var i = low.indexOf(t);
+            if (i !== -1 && (at === -1 || i < at)) { at = i; len = t.length; }
+        });
+        var MAX = 110;
+        var start = 0, text = line;
+        if (line.length > MAX) {
+            start = at > 40 ? at - 30 : 0;
+            text = (start ? '…' : '') + line.slice(start, start + MAX) + (start + MAX < line.length ? '…' : '');
+        }
+        var frag = el('span', 'ss-snip');
+        var tl = lower(text);
+        var marks = [];
+        toks.forEach(function (t) {
+            if (!t) return;
+            var i = tl.indexOf(t);
+            while (i !== -1) { marks.push([i, i + t.length]); i = tl.indexOf(t, i + t.length); }
+        });
+        marks.sort(function (a, b) { return a[0] - b[0]; });
+        var pos = 0;
+        marks.forEach(function (m) {
+            if (m[0] < pos) return;
+            if (m[0] > pos) frag.appendChild(document.createTextNode(text.slice(pos, m[0])));
+            frag.appendChild(el('mark', 'ss-mark', text.slice(m[0], m[1])));
+            pos = m[1];
+        });
+        if (pos < text.length) frag.appendChild(document.createTextNode(text.slice(pos)));
+        return frag;
+    }
+
+    function renderContentItem(r) {
+        var li = el('li', 'ss-li');
+        var a = el('a', 'ss-item ss-citem');
+        a.href = hrefOf(r.raw.url);
+        a.setAttribute('data-title', r.raw.title);
+        var top = el('span', 'ss-top');
+        top.appendChild(el('span', 'ss-page', r.raw.page || ''));
+        top.appendChild(el('span', 'ss-title', r.raw.title));
+        a.appendChild(top);
+        if (r.line) a.appendChild(snippet(r.line, r.toks));
+        li.appendChild(a);
+        return li;
+    }
+
+    function renderContent(q, clist) {
+        var sec = el('div', 'ss-content');
+        var h = el('p', 'ss-content-head');
+        var ic = el('i', 'fa-solid fa-align-left');
+        ic.setAttribute('aria-hidden', 'true');
+        h.appendChild(ic);
+        h.appendChild(document.createTextNode(' 내용 일치 ' + clist.length + '건'));
+        h.appendChild(el('span', 'ss-content-sub', '카드 안 본문에 ‘' + q + '’이(가) 들어 있는 곳'));
+        sec.appendChild(h);
+        var ul = el('ul', 'ss-list');
+        clist.slice(0, CONTENT_FIRST).forEach(function (r) { ul.appendChild(renderContentItem(r)); });
+        sec.appendChild(ul);
+        if (clist.length > CONTENT_FIRST) {
+            var more = el('button', 'ss-more', '내용 일치 ' + (clist.length - CONTENT_FIRST) + '건 더 보기');
+            more.type = 'button';
+            more.addEventListener('click', function () {
+                clist.slice(CONTENT_FIRST).forEach(function (r) { ul.appendChild(renderContentItem(r)); });
+                more.remove();
+                var first = ul.children[CONTENT_FIRST];
+                if (first) first.querySelector('a').focus();
+                updateHint();
+            });
+            sec.appendChild(more);
+        }
+        return sec;
+    }
+
     function clearBox() {
         while (box.firstChild) box.removeChild(box.firstChild);
     }
@@ -461,9 +614,16 @@
     box.addEventListener('scroll', updateHint, { passive: true });
     window.addEventListener('resize', updateHint);
 
-    function render(q, list) {
+    function render(q, list, clist) {
         clearBox();
         box.hidden = false;
+        clist = clist || [];
+        if (!list.length && clist.length) {
+            status.textContent = '‘' + q + '’ 제목 일치 결과는 없고, 내용 일치 ' + clist.length + '건';
+            box.appendChild(renderContent(q, clist));
+            addHint();
+            return;
+        }
         if (!list.length) {
             status.textContent = '‘' + q + '’에 맞는 페이지를 찾지 못했습니다.';
             var empty = el('div', 'ss-empty');
@@ -479,7 +639,7 @@
             box.appendChild(empty);
             return;
         }
-        status.textContent = '‘' + q + '’ 관련 ' + list.length + '건';
+        status.textContent = '‘' + q + '’ 관련 ' + list.length + '건' + (clist.length ? ' · 내용 일치 ' + clist.length + '건' : '');
         var ul = el('ul', 'ss-list');
         list.slice(0, SHOW_FIRST).forEach(function (r) { ul.appendChild(renderItem(r)); });
         box.appendChild(ul);
@@ -495,6 +655,7 @@
             });
             box.appendChild(more);
         }
+        if (clist.length) box.appendChild(renderContent(q, clist));
         addHint();
     }
 
@@ -537,10 +698,12 @@
             status.textContent = q ? '두 글자 이상 입력해 주세요.' : '';
             return;
         }
-        load().then(function () {
+        Promise.all([load(), loadContent()]).then(function () {
             if (input.value.trim().replace(/\s+/g, ' ') !== q) return; // 그사이 바뀐 입력은 무시
             var list = search(q);
-            render(q, list);
+            var skip = {};
+            list.forEach(function (r) { skip[r.url] = true; });
+            render(q, list, searchContent(q, skip));
             queueLog(q, list.length);
             fromChip = false;
         }).catch(function () {
@@ -599,6 +762,19 @@
     });
     // 화면을 떠날 때 남은 검색을 보낸다
     window.addEventListener('pagehide', function () { flush(''); });
+
+    // 내용 일치 카드가 지금 보고 있는 페이지에 있으면(정책자금 페이지에서 검색) 모달을 닫고 그 카드로 간다.
+    // 주소 #pref-…가 이미 같으면 hashchange가 일어나지 않으므로 직접 알린다(policy-finance.js가 카드를 펼친다).
+    box.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a.ss-citem');
+        if (!a || a.pathname !== location.pathname || !a.hash) return;
+        closeModal(false);
+        if (a.hash === location.hash) {
+            e.preventDefault();
+            try { window.dispatchEvent(new HashChangeEvent('hashchange')); }
+            catch (err) { var ev = document.createEvent('Event'); ev.initEvent('hashchange', false, false); window.dispatchEvent(ev); }
+        }
+    });
 
     // 같은 페이지 안 항목(#contact 등)은 모달을 닫고 고정 헤더 높이만큼 띄워 부드럽게 이동
     box.addEventListener('click', function (e) {

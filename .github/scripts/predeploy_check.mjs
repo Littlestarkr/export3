@@ -108,6 +108,26 @@ for (const rel of ['data/site-search.json', 'manifest.webmanifest']) {
   }
 }
 
+// 2-1. 통합 검색 '내용 일치' 색인(자동 생성, build_search_content.mjs) 검증
+{
+  const rel = 'data/site-search-content.json';
+  const full = path.join(root, rel);
+  if (!fs.existsSync(full)) {
+    fail(`[필수 JSON 없음] ${rel} (node .github/scripts/build_search_content.mjs 로 만든다)`);
+  } else {
+    try {
+      const obj = JSON.parse(fs.readFileSync(full, 'utf8'));
+      if (!Array.isArray(obj.items) || obj.items.length < 10) fail(`[내용 색인 이상] ${rel} items 개수가 너무 적습니다.`);
+      else obj.items.forEach((it, idx) => {
+        if (!it.title || !it.url || !Array.isArray(it.lines)) fail(`[내용 색인 필드 누락] ${rel} #${idx + 1}`);
+        checkLocalRef(`site-search-content.json#${idx + 1}`, it.url);
+      });
+    } catch (e) {
+      fail(`[JSON 파싱 오류] ${rel}: ${e.message}`);
+    }
+  }
+}
+
 // 3. HTML 내부 링크·정적 자원 점검
 for (const [rel, text] of htmlContent.entries()) {
   // HTML 주석과 <script>/<style> 블록 안의 예시 문자열은 제외
