@@ -235,3 +235,9 @@
     .cg-go { width: 100%; }
     .cg-portal .cg-go { align-self: stretch; }
 }
+
+/* 통합 검색 '내용 일치'로 카드·상자를 바로 열 때 고정 헤더에 가리지 않게(2026-12-15; 해외인증·무역클레임·ESG 가이드) */
+.cg-step[id], .cg-item[id], .tc-sit[id], .tc-step[id], .esg-scope-box[id], .esg-priority-sec[id] { scroll-margin-top: 90px; }
+@media (max-width: 768px) {
+    .cg-step[id], .cg-item[id], .tc-sit[id], .tc-step[id], .esg-scope-box[id], .esg-priority-sec[id] { scroll-margin-top: 12px; }
+}

@@ -11,6 +11,7 @@
 // 사용: node .github/scripts/build_search_content.mjs [저장소 루트]
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 
 const root = path.resolve(process.argv[2] || '.');
 const OUT = path.join(root, 'data', 'site-search-content.json');
@@ -22,7 +23,16 @@ const SOURCES = [
   { file: 'global-expansion.html', page: '글로벌 진출', kind: 'ti', newer: true,
     details: { cls: 'sl-item', title: 'sl-step-title', badge: 'sl-badge', page: '소상공인 첫수출 전략' } },
   { file: 'government-support.html', page: '정부사업 매칭', kind: 'ti', newer: true,
-    wholeSections: ['iso-certification', 'public-procurement'] }
+    wholeSections: ['iso-certification', 'public-procurement'] },
+  // ESG·해외인증·무역클레임(2026-12-15): id가 붙은 블록을 하나씩. 안에 든 다른 블록(예: #why 안 #csddd)은 바깥 항목에서 뺀다
+  { file: 'esg-guide.html', page: 'ESG 대응', kind: 'ids',
+    ids: ['situation', 'why', 'csddd', 'cbam', 'scope', 'regions', 'report', 'programs', 'sites', 'action-plan'] },
+  { file: 'cert-guide.html', page: '해외인증 가이드', kind: 'ids',
+    ids: ['roadmap', 'step1', 'step2', 'step3', 'step4', 'items', 'item-industrial', 'item-food', 'item-cosmetic', 'item-medical', 'verify'] },
+  { file: 'trade-claim.html', page: '무역클레임', kind: 'ids',
+    ids: ['matrix', 'sit-new', 'sit-mediate', 'sit-quality', 'sit-unpaid', 'sit-writeoff', 'prepare', 'steps', 'step1', 'step2', 'step3', 'step4'] },
+  // 수출 도구함: 단가 계산기 설명, 영문 메일 틀 5종(제목·용도만, 본문 제외), 용어사전(용어 하나가 한 항목)
+  { file: 'export-tools.html', page: '수출 도구함', kind: 'tools', js: 'export-tools.js' }
 ];
 
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', middot: '·', times: '×', rarr: '→', larr: '←', hellip: '…', ndash: '–', mdash: '—' };
@@ -167,10 +177,76 @@ function tradeInsurance(html, src, items) {
   }
 }
 
+// id가 붙은 요소의 전체 HTML(같은 이름 태그가 안에 겹쳐 있어도 짝을 맞춘다)
+function elementById(html, id) {
+  const m = html.match(new RegExp('<([a-z0-9]+)\\b[^>]*\\sid="' + id + '"[^>]*>'));
+  if (!m) return null;
+  const tag = m[1];
+  const re = new RegExp('<' + tag + '\\b[^>]*>|<\\/' + tag + '>', 'g');
+  re.lastIndex = m.index + m[0].length;
+  let depth = 1, mm;
+  while ((mm = re.exec(html))) {
+    depth += mm[0][1] === '/' ? -1 : 1;
+    if (!depth) return { start: m.index, end: re.lastIndex, outer: html.slice(m.index, re.lastIndex), inner: html.slice(m.index + m[0].length, mm.index) };
+  }
+  return null;
+}
+function idBlocks(html, src, items) {
+  const found = src.ids.map((id) => ({ id, el: elementById(html, id) })).filter((b) => b.el);
+  for (const b of found) {
+    let inner = b.el.inner;
+    // 안에 든 다른 블록은 그 블록 항목으로 가므로 뺀다
+    for (const c of found) {
+      if (c !== b && c.el.start > b.el.start && c.el.end <= b.el.end) inner = inner.replace(c.el.outer, '');
+    }
+    const hm = inner.match(/<(h[2-6])\b[^>]*>([\s\S]*?)<\/\1>/);
+    const title = hm ? text(hm[2].replace(/<small[\s\S]*?<\/small>/, '')) : b.id;
+    const rest = hm ? inner.replace(hm[0], '') : inner;
+    const lines = blockLines(rest);
+    if (lines.length < 2) continue;
+    items.push({ title, page: src.page, cat: '', url: src.file + '#' + b.id, keywords: '', lines });
+  }
+}
+// 용어 카드 id(export-tools.js 의 glSlug와 같은 규칙)
+function glSlug(en) {
+  return String(en || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+// export-tools.js 안의 데이터 배열(var NAME = [ … ];)을 읽는다. 문자열·덧셈만 있는 우리 저장소 코드
+function jsArray(js, name) {
+  const start = js.indexOf('var ' + name + ' = [');
+  if (start < 0) throw new Error(name + ' 배열을 찾지 못했습니다');
+  const end = js.indexOf('\n    ];', start);
+  return vm.runInNewContext(js.slice(start + ('var ' + name + ' = ').length, end + 6), {});
+}
+function exportTools(html, src, items) {
+  const calc = elementById(html, 'panel-calc');
+  if (calc) {
+    // 설명·안내 문구만(입력칸 값·빠른 선택 단추·저장 목록 상자 제외)
+    const lines = blockLines(calc.inner.replace(/<div class="lh-box"[\s\S]*?<\/ul>/, '').replace(/<button[\s\S]*?<\/button>/g, ''))
+      .filter((l) => l.length >= 6);
+    items.push({ title: '수출 단가 계산기 (Incoterms 2020 기준)', page: src.page + ' · 단가 계산기', cat: '', url: src.file + '?tab=calc', keywords: '', lines });
+  }
+  const js = fs.readFileSync(path.join(root, src.js), 'utf8');
+  for (const t of jsArray(js, 'MAIL_TEMPLATES')) {
+    // 제목·용도 중심: 본문(body)·국문 해석은 넣지 않는다
+    const subj = String(t.subject || '').replace(/\{[a-z]+\}/g, '…');
+    items.push({ title: '영문 메일: ' + t.title, page: src.page + ' · 영문 바이어 메일', cat: '', url: src.file + '?tab=mail#mail-' + t.id, keywords: '',
+      lines: [t.label, '영문 제목 예: ' + subj, t.tip ? '활용 팁: ' + t.tip : ''].filter(Boolean) });
+  }
+  for (const g of jsArray(js, 'GLOSSARY')) {
+    const slug = glSlug(g.en);
+    if (!slug) continue;
+    items.push({ title: g.term, page: src.page + ' · 수출 용어사전', cat: g.cat || '', url: src.file + '?tab=glossary#gl-' + slug, keywords: g.kw || '',
+      lines: [g.en, g.def, g.tip ? '실무 팁: ' + g.tip : '', g.diff ? '헷갈리기 쉬운 차이: ' + g.diff : ''].filter(Boolean) });
+  }
+}
+
 const items = [];
 for (const src of SOURCES) {
   const html = fs.readFileSync(path.join(root, src.file), 'utf8');
   if (src.kind === 'ti') { tradeInsurance(html, src, items); continue; }
+  if (src.kind === 'ids') { idBlocks(html, src, items); continue; }
+  if (src.kind === 'tools') { exportTools(html, src, items); continue; }
   for (const m of html.matchAll(src.cardRe)) {
     const card = m[0];
     const open = card.slice(0, card.indexOf('>') + 1);
@@ -204,7 +280,7 @@ if (items.length < 10) {
 
 const out = {
   meta: {
-    note: '자동 생성 파일(손으로 고치지 않는다). .github/scripts/build_search_content.mjs 가 정책자금 금융 우대조건 카드와 무역보험 종목 카드·Q&A에서 만든다. 통합 검색의 \'내용 일치\' 결과에 쓴다.',
+    note: '자동 생성 파일(손으로 고치지 않는다). .github/scripts/build_search_content.mjs 가 정책자금 금융 우대조건 카드, 무역보험·글로벌 진출·정부사업 매칭·ESG·해외인증·무역클레임 페이지의 카드·섹션, 수출 도구함(단가 계산기 설명·영문 메일 틀·용어사전)에서 만든다. 통합 검색의 \'내용 일치\' 결과에 쓴다.',
     sources: SOURCES.map((s) => s.file)
   },
   items

@@ -1000,3 +1000,11 @@
 .et-res-carry { margin: 10px 0 0; font-size: .8rem; line-height: 1.55; color: rgba(255, 255, 255, .82); }
 .et-res-carry i { color: #f7d78c; margin-right: 4px; }
 .et-res-carry strong { color: #fff; }
+
+/* 통합 검색 '내용 일치'에서 연 용어 카드(2026-12-15): 찾은 카드를 표시(탭 줄 아래로 옮기는 건 export-tools.js) */
+.et-gloss-card.is-hit { border-color: #d8b45c; box-shadow: 0 0 0 3px rgba(216, 180, 92, 0.35); }
+/* 주소의 #카드로 브라우저가 직접 옮길 때도 위에 붙는 탭 줄(.et-tabs-bar) 아래에 오게 */
+.et-gloss-card[id] { scroll-margin-top: 170px; }
+@media (max-width: 768px) {
+    .et-gloss-card[id] { scroll-margin-top: 156px; }
+}
