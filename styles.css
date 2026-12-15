@@ -1905,8 +1905,8 @@ textarea:focus-visible,
 
 /* 첫 화면(히어로) PC·모바일 균형 조정 (2026-12-15):
    - PC: 첫 화면에 OUR SERVICES가 어정쩡하게 걸리지 않도록 100svh 확보 + 답답하지 않은 세로 여백
-   - 모바일: 첫 화면은 제목·부제·버튼 2개(.hero-main)까지만 깔끔하게 채우고,
-     '가이드 결과로~' 및 '정보와 수출기업을 잇는 다리'(.hero-sub)는 바로 아래 스크롤 영역으로 배치 */
+   - 모바일: 첫 화면은 제목·부제·버튼 2개·'가이드 결과로~' 안내(.hero-main)까지 깔끔하게 담고,
+     '정보와 수출기업을 잇는 다리'(.hero-sub)는 바로 아래 스크롤 영역으로 배치 */
 @media (min-width: 769px) {
     .hero .hero-next {
         margin-top: clamp(18px, 2.6vh, 26px);
@@ -1930,40 +1930,44 @@ textarea:focus-visible,
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        padding: 36px 0 48px;
+        padding: 28px 0 36px;
     }
     .hero h2 {
-        font-size: clamp(1.85rem, 6.2vw, 2.15rem) !important;
-        line-height: 1.28;
+        font-size: clamp(1.8rem, 6vw, 2.1rem) !important;
+        line-height: 1.26;
         margin-top: 0;
-        margin-bottom: 16px;
+        margin-bottom: 12px;
     }
     .hero .hero-lead {
-        font-size: clamp(0.95rem, 3.9vw, 1.08rem);
-        line-height: 1.55;
-        margin-bottom: 32px;
+        font-size: clamp(0.95rem, 3.8vw, 1.06rem);
+        line-height: 1.5;
+        margin-bottom: 24px;
     }
     .hero-btns {
         width: 100%;
+        gap: 10px;
+    }
+    .hero .hero-next {
+        margin-top: 16px;
+        font-size: 0.9rem;
+        line-height: 1.58;
     }
     .hero-sub {
         width: 100%;
-        padding: 32px 0 44px;
-        border-top: 1px solid rgba(169, 229, 213, 0.24);
-    }
-    .hero .hero-next {
-        margin-top: 0;
+        padding: 32px 0 42px;
+        border-top: 1px solid rgba(169, 229, 213, 0.28);
     }
     .hero .hero-bridge {
-        margin-top: 22px;
-        padding-top: 20px;
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
     }
 }
 
 @media (max-width: 768px) and (max-height: 520px) {
     .hero-main {
         min-height: 0;
-        padding: 32px 0 36px;
+        padding: 28px 0 32px;
     }
 }
 
