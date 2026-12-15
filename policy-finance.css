@@ -2755,3 +2755,6 @@ button.pf-hero-rate { font-family: inherit; line-height: inherit; cursor: pointe
     }
 }
 
+
+/* 통합 검색 '내용 일치'로 연 Q&A 질문이 고정 헤더에 가리지 않게(2026-12-15) */
+.qa-item[id] { scroll-margin-top: 80px; }

@@ -15,8 +15,8 @@
     var IS_HOME = /(?:^|\/)(?:index\.html)?$/.test(location.pathname);
 
     var DATA_URL = BASE + 'data/site-search.json?v=43';
-    // 내용 일치 색인(2026-12-15): 정책자금 금융 우대조건 카드의 본문 줄. .github/scripts/build_search_content.mjs가 만든다
-    var CONTENT_URL = BASE + 'data/site-search-content.json?v=1';
+    // 내용 일치 색인(2026-12-15): 정책자금 금융 우대조건 카드·무역보험 종목 카드·Q&A의 본문 줄. .github/scripts/build_search_content.mjs가 만든다
+    var CONTENT_URL = BASE + 'data/site-search-content.json?v=2';
     var CONTENT_FIRST = 5;   // '내용 일치'에서 처음 보여 줄 수
     var SHOW_FIRST = 8;      // 처음 보여 줄 결과 수
     var MIN_LEN = 2;         // 검색을 시작할 최소 글자 수(띄어쓰기 제외)
@@ -763,8 +763,8 @@
     // 화면을 떠날 때 남은 검색을 보낸다
     window.addEventListener('pagehide', function () { flush(''); });
 
-    // 내용 일치 카드가 지금 보고 있는 페이지에 있으면(정책자금 페이지에서 검색) 모달을 닫고 그 카드로 간다.
-    // 주소 #pref-…가 이미 같으면 hashchange가 일어나지 않으므로 직접 알린다(policy-finance.js가 카드를 펼친다).
+    // 내용 일치 카드가 지금 보고 있는 페이지에 있으면(정책자금·무역보험 페이지에서 검색) 모달을 닫고 그 카드로 간다.
+    // 주소 #pref-…·#qna-…가 이미 같으면 hashchange가 일어나지 않으므로 직접 알린다(policy-finance.js·아래 Q&A 펼치기가 받는다).
     box.addEventListener('click', function (e) {
         var a = e.target.closest && e.target.closest('a.ss-citem');
         if (!a || a.pathname !== location.pathname || !a.hash) return;
@@ -792,4 +792,30 @@
             window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
         }, 0);
     });
+})();
+
+// 주소가 접힌 질문(<details class="qa-item" id="…">, 무역보험 Q&A 등)을 가리키면 펼친다(2026-12-15).
+// 통합 검색 '내용 일치'에서 질문을 누르면 그 질문의 답이 바로 보이게 한다.
+(function () {
+    'use strict';
+    function openFromHash(e) {
+        var h = location.hash;
+        if (h.length < 2) return;
+        var id;
+        try { id = decodeURIComponent(h.slice(1)); } catch (err) { return; }
+        var t = document.getElementById(id);
+        if (!t || t.tagName !== 'DETAILS' || !t.classList.contains('qa-item')) return;
+        t.open = true;
+        if (e) {
+            // 페이지가 길어 부드러운 스크롤은 몇 초씩 걸리므로 바로 옮긴다(검색 모달을 닫으며 생긴 이동도 바로잡는다)
+            setTimeout(function () {
+                var de = document.documentElement;
+                de.style.scrollBehavior = 'auto';
+                t.scrollIntoView({ block: 'start' });
+                de.style.scrollBehavior = '';
+            }, 0);
+        }
+    }
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
 })();
