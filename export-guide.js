@@ -35,6 +35,7 @@
     var saved = null;    // { id } 저장 성공 시
     var lastSummary = '';
     var lastReport = null;
+    var TOP_SUM_MAX = 6; // 핵심 요약 보기에서 보여 줄 '먼저 볼 곳' 카드 수
     var viewMode = 'summary'; // 'summary' (핵심 요약) | 'full' (전체 상세)
     var curCtx = null;   // 최근 추천 계산 컨텍스트(지역신보 맞춤 매칭용)
 
@@ -46,7 +47,9 @@
             var o = JSON.parse(localStorage.getItem(SC.key) || 'null');
             if (!o || !o.ans) return null;
             var no = arr(o.no).map(Number).filter(function (n) { return n >= 1 && n <= 10; });
-            return { no: no, t: String(o.t || '').slice(0, 10) };
+            var na = 0;   // '해당 없음'(2026-12-15) 개수: 90일 계획 요약의 '예 N / 해당 M문항'에 쓴다
+            for (var i = 1; i <= 10; i++) if (o.ans[i] === 'x') na++;
+            return { no: no, na: na, t: String(o.t || '').slice(0, 10) };
         } catch (e) { return null; }
     }
     function scNo() { return Array.isArray(a.sc) ? a.sc : []; }
@@ -269,7 +272,7 @@
     $('egBegin').addEventListener('click', function () {
         a = {}; step = 0; moreViewed = false; saved = null; viewMode = 'summary'; nowClear();
         var scs = scStored();
-        if (scs) { a.sc = scs.no; a.scT = scs.t; }
+        if (scs) { a.sc = scs.no; a.scT = scs.t; if (scs.na) a.scNa = scs.na; }
         if ($('egClientName')) $('egClientName').value = '';
         if ($('egClientMemo')) $('egClientMemo').value = '';
         if (!started) { started = true; ga('guide_start'); }
@@ -1955,9 +1958,10 @@
             sc.appendChild(document.createTextNode('1단계 역량 진단 ‘아직’: ' +
                 (a.sc.length ? a.sc.map(function (n) { return N[n]; }).join(', ') : '없음(모두 예)') + ' '));
         } else {
-            sc.appendChild(document.createTextNode('1단계 역량 진단 체크(10문항)를 하면 추천에 함께 반영됩니다. '));
+            // 2026-12-15 작가님(순서 통일): 셀프체크는 가이드 시작 전이 아니라 결과 화면에서 다음 순서로 권한다
+            sc.appendChild(document.createTextNode('다음 순서: 수출역량 셀프체크(10문항, 1~2분)로 준비 상태를 짚어 보세요. 체크한 뒤 가이드를 다시 하면 추천에 함께 반영됩니다. '));
         }
-        var scA = el('a', 'eg-more-link', Array.isArray(a.sc) ? '다시 체크' : '체크하기');
+        var scA = el('a', 'eg-more-link', Array.isArray(a.sc) ? '다시 체크' : '셀프체크 하기');
         scA.href = R.url + '#self-check';
         scA.dataset.egLink = 'roadmap-selfcheck';
         sc.appendChild(scA);
@@ -3163,7 +3167,7 @@
         rec.top.forEach(function (r, i) {
             var tName = linkTitle(r.id);
             var tDesc = linkDesc(r.id);
-            var card = el('article', 'eg-card' + (r.featured ? ' is-featured' : ''));
+            var card = el('article', 'eg-card' + (r.featured ? ' is-featured' : '') + (i >= TOP_SUM_MAX ? ' eg-sum-hide' : ''));
             card.appendChild(el('span', 'eg-card-n', String(i + 1)));
             var body = el('div', 'eg-card-body');
             var h = el('h4', 'eg-card-t');
@@ -3187,6 +3191,11 @@
             top.appendChild(card);
             topData.push({ id: r.id, cat: svcCat(r.id), badge: badge, title: tName, why: r.why || '', desc: tDesc, url: absUrl(linkUrl(r.id)) });
         });
+        // 핵심 요약 보기: 먼저 볼 곳은 앞의 TOP_SUM_MAX곳만, 나머지는 분야별 추천·전체 상세 보기에서(2026-12-15 작가님)
+        if (rec.top.length > TOP_SUM_MAX) {
+            var topMore = el('p', 'eg-top-more', '먼저 볼 곳 ' + (rec.top.length - TOP_SUM_MAX) + '곳이 더 있습니다. 위 ‘분야별 추천’이나 ‘전체 상세 보기’에서 볼 수 있습니다.');
+            top.appendChild(topMore);
+        }
 
         // 정책금융·지원사업: 3단계 강약(핵심 펼침 / 추가 검토 접힘 / 특수·향후 참고 접힘)
         var tiers = rec.progTiers || { core: rec.progs, sub: [], ref: [] };
@@ -3244,6 +3253,7 @@
             var parts = [];
             if (dealFundOn()) parts.push('기관별 맞춤 자금 순서');
             if (rItemGuide) parts.push('품목별 규제·실무 체크');
+            if (rLocalBenefit) parts.push('비수도권 지역우대 혜택');
             if (hiddenProgsCnt) parts.push('추가·참고 제도 ' + hiddenProgsCnt + '건');
             if (extraCntSum) parts.push('관련 기관·포털 ' + extraCntSum + '건');
             expTxt.textContent = parts.length

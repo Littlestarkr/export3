@@ -53,6 +53,10 @@ ul.xp-list { list-style: none; margin: 0; padding: 0 16px 8px; }
 .xp-badge.is-custom { background: #e8eefc; color: #17665e; }
 .xp-links { margin: 6px 0 0 30px; font-size: 0.88rem; line-height: 1.7; }
 .xp-links a { color: #17665e; }
+/* 수출캘린더 공고 예정(2026-12-15) */
+.xp-cal { margin: 6px 0 0 30px; padding: 6px 10px; border-left: 3px solid #d8b45c; background: #fffaf0; font-size: 0.86rem; line-height: 1.6; color: #3d4a47; }
+.xp-cal-k { display: inline-block; padding: 0 6px; border-radius: 4px; background: #f7d78c; color: #102d3e; font-weight: 700; font-size: 0.8rem; }
+.xp-cal a { color: #17665e; white-space: nowrap; }
 .xp-task-sub { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 0 30px; }
 .xp-due { font-size: 0.82rem; color: #556; }
 .xp-due input, .xp-due select, .xp-memo { font: inherit; font-size: 0.85rem; padding: 4px 8px; border: 1px solid #ccd3de; border-radius: 5px; }

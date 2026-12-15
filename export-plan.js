@@ -61,6 +61,47 @@
         return '';
     }
 
+    /* ---------- 수출캘린더 연결(2026-12-15 작가님) ----------
+       data/support-calendar.json(수출캘린더와 같은 데이터)의 '통상 공고 시기(months)'를 계획 시작일과 맞춰,
+       공고가 90일 안에 다가오는 지원사업 관련 과제(support·fund·mall)를 그 구간 이전으로 당기고 과제 아래에 공고 예정 사업을 보여 준다.
+       시기는 통상 시기(예정)이므로 화면에 '공고 확인'을 함께 적는다. 데이터를 못 불러오면 예전 그대로 둔다. */
+    var CAL = null;
+    var CAL_URL = 'data/support-calendar.json?v=7';
+    var CAL_TASK = {
+        support: function (p) { return !(p.categories.length === 1 && p.categories[0] === '금융·무역보험'); },
+        fund: function (p) { return p.categories.indexOf('금융·무역보험') >= 0 && !/보험/.test(p.title); },
+        mall: function (p) { return /쇼핑몰|온라인|플랫폼|이커머스/.test(p.title + ' ' + (p.tags || []).join(' ')); }
+    };
+    function calHits(id, startStr, a) {
+        if (!CAL || !CAL_TASK[id]) return [];
+        var s = parseDay(startStr) || parseDay(today());
+        var agri = arr(a && a.q3).indexOf('agri') >= 0;
+        var out = [];
+        CAL.forEach(function (p) {
+            if (!p || p.isActive === false || p.status === 'closed' || p.scheduleType === 'always') return;
+            if (!Array.isArray(p.months) || !p.months.length || !Array.isArray(p.categories)) return;
+            if (!agri && p.categories.indexOf('농식품(K-푸드)') >= 0) return;   // 농식품 전용 사업은 농식품 품목일 때만
+            if (/서울/.test(p.title + ' ' + (p.agency || '')) && arr(a && a.q2reg).indexOf('seoul') < 0) return;   // 서울 전용(SBA 등)은 서울 소재일 때만
+            if (!CAL_TASK[id](p)) return;
+            var best = null;
+            p.months.forEach(function (m) {
+                m = Number(m);
+                if (!(m >= 1 && m <= 12)) return;
+                var day;
+                if (m - 1 === s.getMonth()) day = 1;   // 시작한 달이 공고 달이면 바로 첫 구간
+                else {
+                    var y = s.getFullYear() + (m - 1 < s.getMonth() ? 1 : 0);
+                    day = Math.floor((new Date(y, m - 1, 1) - s) / 86400000) + 1;
+                }
+                if (day > 90) return;
+                if (!best || day < best.day) best = { day: day, m: m };
+            });
+            if (best) out.push({ w: dueOf(best.day), m: best.m, day: best.day, t: p.title });
+        });
+        out.sort(function (x, y) { return x.day - y.day; });
+        return out;
+    }
+
     /* ---------- 과제 만들기 ---------- */
     function frameKey(a) {
         if (a.q1 === 's0' && (a.q1b === 'nego' || a.q1b === 'order')) return 's0d';
@@ -358,6 +399,16 @@
         }
 
         rebalance();
+
+        // 수출캘린더: 공고가 다가오는 지원사업 과제는 그 구간 이전으로 당긴다(당기기만 하고 뒤로 미루지 않음)
+        ['support', 'fund', 'mall'].forEach(function (id) {
+            if (!list[id]) return;
+            var hits = calHits(id, today(), a);
+            if (!hits.length || hits[0].w >= list[id].w) return;
+            list[id].w = hits[0].w;
+            add(id, hits[0].w, '수출캘린더 ' + hits[0].m + '월 공고 예정');
+        });
+        enforcePrereq();
 
         // 정렬: 구간 → 긴급 최우선 → 맨 앞 고정 → 단계 → 목록 순서
         return Object.keys(list).map(function (id) { return { id: id, w: list[id].w, f: list[id].f, top: list[id].top }; })
@@ -679,7 +730,8 @@
         if (!Array.isArray(a.sc)) return null;
         var N = (M && M.selfCheck && M.selfCheck.names) || {};
         var no = a.sc.filter(function (n) { return n >= 1 && n <= 10; });
-        return { yes: 10 - no.length, t: String(a.scT || '').slice(0, 10), not: no.map(function (n) { return N[n] || (n + '번'); }) };
+        var na = Math.max(0, Math.min(10 - no.length, Number(a.scNa) || 0));   // '해당 없음'(2026-12-15)
+        return { yes: 10 - no.length - na, total: 10 - na, na: na, t: String(a.scT || '').slice(0, 10), not: no.map(function (n) { return N[n] || (n + '번'); }) };
     }
     function showReady(h) {
         pending = h;
@@ -693,7 +745,7 @@
         var sc = scInfo(a), scBox = $('xpReadySc');
         scBox.textContent = '';
         if (sc) {
-            scBox.appendChild(el('p', 'xp-ready-big', '‘예’ ' + sc.yes + ' / 전체 10문항'));
+            scBox.appendChild(el('p', 'xp-ready-big', '‘예’ ' + sc.yes + (sc.na ? ' / 해당 ' + sc.total + '문항(해당 없음 ' + sc.na + ')' : ' / 전체 10문항')));
             scBox.appendChild(el('p', 'xp-ready-sub', (sc.t ? '체크한 날 ' + sc.t + ' · ' : '') + (sc.not.length ? '‘아직’: ' + sc.not.join(', ') : '모두 ‘예’')));
             if (sc.not.length) scBox.appendChild(el('p', 'xp-ready-note', '‘아직’ 항목은 선후 관계에 맞춰 1~30일·31~60일·61~90일 구간에 고르게 배치합니다.'));
         } else {
@@ -891,6 +943,22 @@
                 links.appendChild(x);
             });
             if (links.childNodes.length) li.appendChild(links);
+            // 수출캘린더: 계획 시작일부터 90일 안에 통상 공고 시기가 오는 사업(시작일을 바꾸면 함께 바뀐다)
+            var hits = calHits(t.id, plan.start, plan.a);
+            if (hits.length) {
+                var m0 = hits[0].m;
+                var same = hits.filter(function (x) { return x.m === m0; });
+                var cal = el('p', 'xp-cal');
+                cal.appendChild(el('span', 'xp-cal-k', '수출캘린더'));
+                cal.appendChild(document.createTextNode(' ' + m0 + '월 공고 예정: ' + same.slice(0, 2).map(function (x) { return x.t; }).join(', ') +
+                    (same.length > 2 ? ' 외 ' + (same.length - 2) + '건' : '') +
+                    (hits.length > same.length ? ' · 90일 안 모두 ' + hits.length + '건' : '') + ' (통상 시기, 공고 확인) '));
+                var go = el('a', '', '캘린더 보기');
+                go.href = 'support-calendar.html#m-' + m0;
+                go.dataset.xp = 'task-cal-' + t.id;
+                cal.appendChild(go);
+                li.appendChild(cal);
+            }
         }
         var row = el('div', 'xp-task-sub');
         var due = el('select');
@@ -1384,6 +1452,18 @@
     }
 
     /* ---------- 시작 ---------- */
+    // 수출캘린더 데이터는 따로 불러오고, 다 불러오면 보고 있는 계획·요약 카드를 다시 그린다
+    if (window.fetch) {
+        fetch(CAL_URL, { cache: 'no-cache' })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) {
+                if (!d || !Array.isArray(d.programs)) return;
+                CAL = d.programs;
+                if (pending && !$('xpReady').hidden) showReady(pending);
+                if (plan && !$('xpMain').hidden) render();
+            })
+            .catch(function () {});
+    }
     plan = load();
     if (plan) { plan = clean(plan); if (plan.fz) freeze(plan); store(); }   // 예전 계획에는 목록용 번호(pid)를 붙여 둔다
     bind();
