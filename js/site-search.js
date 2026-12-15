@@ -16,7 +16,7 @@
 
     var DATA_URL = BASE + 'data/site-search.json?v=43';
     // 내용 일치 색인(2026-12-15): 정책자금 금융 우대조건 카드·무역보험 종목 카드·Q&A의 본문 줄. .github/scripts/build_search_content.mjs가 만든다
-    var CONTENT_URL = BASE + 'data/site-search-content.json?v=3';
+    var CONTENT_URL = BASE + 'data/site-search-content.json?v=4';
     var CONTENT_FIRST = 5;   // '내용 일치'에서 처음 보여 줄 수
     var SHOW_FIRST = 8;      // 처음 보여 줄 결과 수
     var MIN_LEN = 2;         // 검색을 시작할 최소 글자 수(띄어쓰기 제외)
@@ -764,7 +764,7 @@
     // 화면을 떠날 때 남은 검색을 보낸다
     window.addEventListener('pagehide', function () { flush(''); });
 
-    // 내용 일치 카드가 지금 보고 있는 페이지에 있으면(정책자금·무역보험·글로벌 진출·정부사업 매칭 페이지에서 검색) 모달을 닫고 그 카드로 간다.
+    // 내용 일치 카드가 지금 보고 있는 페이지에 있으면(정책자금·무역보험·글로벌 진출·정부사업 매칭·ESG·해외인증·무역클레임·수출 도구함 페이지에서 검색) 모달을 닫고 그 카드로 간다.
     // 주소 #pref-…·#qna-…가 이미 같으면 hashchange가 일어나지 않으므로 직접 알린다(policy-finance.js·아래 Q&A 펼치기가 받는다).
     box.addEventListener('click', function (e) {
         var a = e.target.closest && e.target.closest('a.ss-citem');

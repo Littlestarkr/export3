@@ -59,6 +59,16 @@ const DYNAMIC_HASHES = {
   'export-docs.html': new Set(['offer', 'pi', 'contract', 'ci', 'advice', 'popi']),
   'export-guide.html': new Set(['result', 'start']),
 };
+// 수출 도구함의 용어 카드(#gl-<영문 이름>)·메일 틀(#mail-<id>)은 export-tools.js가 그린다(통합 검색 '내용 일치', 2026-12-15).
+// build_search_content.mjs·export-tools.js 의 glSlug와 같은 규칙으로 허용 목록에 더한다.
+{
+  const js = fs.readFileSync(path.join(root, 'export-tools.js'), 'utf8');
+  const part = (name) => { const a = js.indexOf('var ' + name + ' = ['); return a < 0 ? '' : js.slice(a, js.indexOf('\n    ];', a)); };
+  for (const m of part('MAIL_TEMPLATES').matchAll(/\bid: '([a-z0-9-]+)'/g)) DYNAMIC_HASHES['export-tools.html'].add('mail-' + m[1]);
+  for (const m of part('GLOSSARY').matchAll(/\ben: '([^']*)'/g)) {
+    DYNAMIC_HASHES['export-tools.html'].add('gl-' + m[1].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''));
+  }
+}
 
 function checkLocalRef(sourceLabel, rawUrl, currentHtml = '') {
   const url = String(rawUrl || '').trim();

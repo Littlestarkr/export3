@@ -46,7 +46,62 @@
     window.addEventListener('hashchange', function () {
         var h = (location.hash || '').replace(/^#/, '').toLowerCase();
         if (panels[h]) activateTab(h, false);
+        else openDeepHash(true);
     });
+
+    // 통합 검색 '내용 일치'에서 온 주소(2026-12-15): #gl-<영문 용어> = 용어 카드, #mail-<틀 id> = 메일 틀.
+    // 용어 카드 id는 영문 이름(en)에서 만든다(.github/scripts/build_search_content.mjs 의 glSlug와 같은 규칙).
+    function glSlug(en) {
+        return String(en || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    }
+    function scrollToEl(el) {
+        if (!el) return;
+        // 브라우저가 페이지를 다 불러온 뒤 주소의 #카드로 한 번 더 옮기므로(탭 줄에 가려짐) 조금 뒤에 다시 맞춘다
+        [0, 400].forEach(function (ms) { setTimeout(go, ms); });
+        if (document.readyState !== 'complete') window.addEventListener('load', function () { setTimeout(go, 0); }, { once: true });
+        function go() {
+            var de = document.documentElement;
+            de.style.scrollBehavior = 'auto';
+            el.scrollIntoView({ block: 'start' });
+            // 위에 붙어 있는 탭 줄(.et-tabs-bar, sticky)에 가리지 않게 그 아래로 내린다
+            var bar = document.querySelector('.et-tabs-bar');
+            var gap = bar ? bar.getBoundingClientRect().bottom + 12 - el.getBoundingClientRect().top : 0;
+            if (gap > 0) window.scrollBy(0, -gap);
+            de.style.scrollBehavior = '';
+        }
+    }
+    function openDeepHash(fromEvent) {
+        var h = (location.hash || '').replace(/^#/, '').toLowerCase();
+        var m = h.match(/^gl-([a-z0-9-]+)$/);
+        if (m && typeof GLOSSARY !== 'undefined') {
+            activateTab('glossary', false);
+            var card = document.getElementById(h);
+            if (!card) {
+                // 분류·검색어로 가려져 있으면 전체로 되돌린다
+                activeCat = '전체';
+                if ($('glossSearch')) $('glossSearch').value = '';
+                renderGlossCats();
+                renderGlossary();
+                card = document.getElementById(h);
+            }
+            if (card) {
+                Array.prototype.forEach.call(document.querySelectorAll('.et-gloss-card.is-hit'), function (c) { c.classList.remove('is-hit'); });
+                card.classList.add('is-hit');
+                scrollToEl(card);
+            }
+            return;
+        }
+        m = h.match(/^mail-([a-z0-9-]+)$/);
+        if (m && typeof MAIL_TEMPLATES !== 'undefined') {
+            var tpl = MAIL_TEMPLATES.filter(function (t) { return t.id === m[1]; })[0];
+            if (!tpl) return;
+            activateTab('mail', false);
+            activeMailId = tpl.id;
+            renderMailPicker();
+            renderMail();
+            scrollToEl($('mailPicker'));
+        }
+    }
 
     function copyText(text, toastEl, msg) {
         var done = function () {
@@ -1114,6 +1169,7 @@
         filtered.forEach(function (item) {
             var card = document.createElement('article');
             card.className = 'et-gloss-card';
+            if (item.en) card.id = 'gl-' + glSlug(item.en);
 
             var top = document.createElement('div');
             top.className = 'et-gloss-top';
@@ -1187,4 +1243,5 @@
     renderGlossCats();
     renderGlossary();
     initTabFromUrl();
+    openDeepHash(false);
 })();
