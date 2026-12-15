@@ -110,6 +110,9 @@
             if (id === 'insure') return;   // 아래 결제 조건으로 따로 정한다
             add(id, w);
         });
+        // 2026-12-15 평가서: 전략물자·수출통제 점검은 기계·소재·전기전자 품목일 때만 기본으로 넣는다(그 밖은 역량 진단 5번 '아직'·'기타' 글로만)
+        var ctrlItems = ['machinery', 'materials', 'electronics', 'industrial'];
+        if (list.control && !arr(a.q3).some(function (v) { return ctrlItems.indexOf(v) >= 0; })) delete list.control;
         if (key === 's0d') add('account', 1);   // 협상·계약 단계의 외화 계좌·소통 창구는 31~60일 실행 준비에 배치
 
         // 2) 거래 형태 및 다중 시장·채널 우선순위
@@ -137,16 +140,18 @@
         }
 
         // 3) 진행 거래(협상·샘플/새 주문) 및 외상·추심 결제 정합성 (전 실적 구간 공통 적용)
-        var unpaid = exportForms.length > 0 && pays.some(function (p) { return p === 'collection' || p === 'deferred' || p === 'other' || p === 'unknown'; });
-        var hasCreditPay = exportForms.length > 0 && pays.some(function (p) { return p === 'collection' || p === 'deferred'; });
+        // 2026-12-15 평가서: 단기수출보험·외상 과제는 바이어(기업)와 거래하는 형태(B2B·중계·기타)일 때만. B2C 온라인 판매만이면 넣지 않는다
+        var buyerForms = forms.filter(function (f) { return f === 'b2b' || f === 'relay' || f === 'other'; });
+        var unpaid = buyerForms.length > 0 && pays.some(function (p) { return p === 'collection' || p === 'deferred' || p === 'other' || p === 'unknown'; });
+        var hasCreditPay = buyerForms.length > 0 && pays.some(function (p) { return p === 'collection' || p === 'deferred'; });
         var isActiveDeal = (a.q1b === 'nego' || a.q1b === 'order');
         var isNego = (a.q1b === 'nego');
         if (isActiveDeal) {
             if (hasB2b || !hasB2c) add('verify', 0, '진행 거래 바이어 사전 검증', false, true);
             if (isNego && (hasB2b || !hasB2c)) add('sample', 0, '협상·샘플 진행 중', false, true);
             if (isNego) add('nego', 1, '협상·샘플 진행 중');
-            if (exportForms.length) {
-                add('price', 0, '진행 거래 견적 기준 확정', false, true);
+            if (exportForms.length) add('price', 0, '진행 거래 견적 기준 확정', false, true);
+            if (buyerForms.length) {
                 add('insure', 0, unpaid ? '외상거래·선적 전 보험 조기 확인' : '계약·선적 전 보험 조기 확인', false, true);
             }
             add('pay', 1, '협상·결제조건 사전 확정');
@@ -154,12 +159,14 @@
         } else if (unpaid) {
             add('insure', stageWin[5] != null ? Math.min(stageWin[5], 1) : 1, '결제 방식: 선수금·신용장 외 결제', false, true);
             if (hasCreditPay) add('fx', 1, '외상거래 환리스크 대비');
-        } else if (stageWin[6] != null && exportForms.length) {
+        } else if (stageWin[6] != null && buyerForms.length) {
             add('insure', stageWin[6]);
         }
 
         // 4) 회사 규모
-        if (sizes.indexOf('smallbiz') >= 0 || sizes.indexOf('small') >= 0) add('smb', 0, '소상공인·소기업', true, true);
+        // 2026-12-15 평가서: 첫수출 전략은 소상공인용 내용이라 소상공인, 또는 B2C 온라인 판매를 하는 소기업에만 넣는다
+        if (sizes.indexOf('smallbiz') >= 0) add('smb', 0, '소상공인', true, true);
+        else if (sizes.indexOf('small') >= 0 && hasB2c) add('smb', 0, '소기업 · B2C 온라인 판매', true, true);
 
         // 5) 1단계 역량 진단: '아직' 항목을 무조건 1~30일에 몰지 않고 성격에 맞는 구간에 배치
         var earlySc = ['intro', 'price', 'hs', 'cert', 'market'];
@@ -169,6 +176,7 @@
             a.sc.forEach(function (n) {
                 var id = X.scTask[n];
                 if (!id) return;
+                if (id === 'insure' && !buyerForms.length && forms.length) return;   // B2C·로컬만: 바이어 한도·단기수출보험 과제는 맞지 않는다
                 if (id === 'market' && list.focus) { add('focus', 0, '역량 진단 ‘아직’'); return; }
                 if (list[id]) { add(id, list[id].w, '역량 진단 ‘아직’'); return; }
                 var sw = earlySc.indexOf(id) >= 0 ? (key === 's0d' && id === 'intro' ? 1 : 0)
@@ -233,6 +241,8 @@
             ['b2b', 'mail'],
             ['platform', 'mall'],
             ['mall', 'perf'],
+            ['hs', 'cert'],      // 2026-12-15 평가서: HS코드 → 인증 확인 → 견적 순서
+            ['cert', 'price'],
             ['price', 'match'],
             ['match', 'shipdocs']
         ];
@@ -334,6 +344,18 @@
             });
             delete list[cand2[0]];
         }
+        // 3차 정리(2026-12-15 평가서): p2만으로 상한을 못 맞추면, 고른 사유가 없는 일반 과제를 뒤 단계부터 뺀다(긴급·맨 앞 고정은 남김)
+        while (Object.keys(list).length > cap) {
+            var perW3 = countsW();
+            var cand3 = Object.keys(list).filter(function (id) {
+                return !list[id].f.length && !list[id].top && !X.tasks[id].urgent && perW3[list[id].w] > 3;
+            });
+            if (!cand3.length) break;
+            cand3.sort(function (x, y) {
+                return (X.tasks[y].p - X.tasks[x].p) || (perW3[list[y].w] - perW3[list[x].w]) || (X.tasks[y].s - X.tasks[x].s) || (order.indexOf(y) - order.indexOf(x));
+            });
+            delete list[cand3[0]];
+        }
 
         rebalance();
 
@@ -350,6 +372,16 @@
         if (id === 'market' && M && M.links) {
             var mk = arr(a.q5).filter(function (m) { return m !== 'undecided'; });
             if (mk.length) ['tribig-mkt', 'dream-nation'].forEach(function (k) { if (M.links[k]) links.push([M.links[k].t, M.links[k].u]); });
+        }
+        // 2026-12-15 평가서: 재발주 과제의 채널 링크는 고른 거래 형태에 맞춰 보여 준다(B2C를 안 골랐으면 'B2C 역직구', B2B를 안 골랐으면 '바이어 발굴' 숨김)
+        if (id === 'reorder' && arr(a.q4).length) {
+            var f4 = arr(a.q4);
+            var b2cOn = f4.indexOf('b2c') >= 0, b2bOn = f4.some(function (f) { return f === 'b2b' || f === 'relay' || f === 'other'; });
+            links = links.filter(function (l) {
+                if (l[1] === 'global-expansion.html#b2c') return b2cOn;
+                if (l[1] === 'global-expansion.html#buyer') return b2bOn || !b2cOn;
+                return true;
+            });
         }
         var seen = {};
         return links.filter(function (l) { if (seen[l[1]]) return false; seen[l[1]] = 1; return true; });

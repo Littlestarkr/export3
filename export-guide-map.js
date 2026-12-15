@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 96;
+    var MAP_VERSION = 97;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -423,6 +423,8 @@
         mall:    '해외 온라인 쇼핑몰(아마존·쇼피 등) 입점이 어렵다',
         ip:      '해외 상표권·특허(IP) 보호가 필요하다',
         promo:   '해외 마케팅·영문 홍보물(카탈로그·홈페이지)이 없다',
+        // 2026-12-15 평가서: 규칙(export-guide.js I.indirect·90일 계획 local 과제)·시트(L.q6)는 남아 있는데 보기가 빠져 있어 되살렸다
+        indirect: '구매확인서·부가세 영세율·수출실적 인정이 어렵다',
         esg:     'ESG 대응',
         etc:     '기타(찾는 서비스 직접 적기)'
     };
@@ -1222,7 +1224,7 @@
         { id: 'ksure-dplus', pri: 2, match: function (c) {
             // 다이렉트-중소Plus+는 중소기업 전용(K-SURE ON 비대면) — 수출실적 0·첫 계약 전에도 검토 가능
             var hasLc = c.pays && c.pays.indexOf('lc') >= 0;
-            var hit = c.unpaidRisk || c.hasAny(['collect']) || (c.directExport && (c.st === 0 || hasLc));
+            var hit = c.unpaidRisk || c.hasAny(['collect']) || (c.buyerExport && (c.st === 0 || hasLc));
             if (!(c.sme && hit)) return '';
             var base;
             if (c.unpaidRisk) {
@@ -1238,7 +1240,7 @@
         }},
         { id: 'ksure-group', pri: 2, match: function (c) {
             var hasLc = c.pays && c.pays.indexOf('lc') >= 0;
-            var hit = c.unpaidRisk || c.hasAny(['collect']) || (c.directExport && (c.st === 0 || hasLc));
+            var hit = c.unpaidRisk || c.hasAny(['collect']) || (c.buyerExport && (c.st === 0 || hasLc));
             if (!(c.sme && c.st <= 3 && hit)) return '';
             var regTxt = c.region ? c.region.short + ' 지자체·유관기관' : '지자체·유관기관';
             return regTxt + '이 보험료를 대신 지원하는 단체보험 대상이라서(수출실적 없어도 검토 가능 · 수입자 신용조사 생략 · 연초 예산 조기 소진 주의' + (c.dealFund ? ' · 첫 계약 전 가입 검토' : '') + ')';
@@ -1252,7 +1254,7 @@
             if (c.hasAny(['collect']) && c.smeOrMid) {
                 return "'대금을 못 받을까 걱정된다'를 골라서(외상·추심·신용장 수출대금 미회수 보장" + (c.dealFund ? ' · 첫 계약 확정·선적 전 가입 검토' : '') + ')';
             }
-            if (c.directExport && c.smeOrMid && (c.st === 0 || hasLc)) {
+            if (c.buyerExport && c.smeOrMid && (c.st === 0 || hasLc)) {
                 return (c.st === 0
                     ? '수출실적이 아직 없어도 첫 계약·선적 전부터 대금 미회수(외상·분할결제·신용장 등)에 대비해 검토할 수 있는 무보 단기수출보험이라서'
                     : '신용장(L/C) 거래의 개설은행 신용위험 등에 대비할 수 있는 무보 단기수출보험이라서');
@@ -1270,8 +1272,8 @@
         }},
         { id: 'credit', pri: 2, match: function (c) {
             if (c.hasAny(['importer'])) return "'수입자 신용조사가 필요하다'를 골라서(계약·선적 전 해외 바이어 신용도·재무상태 사전 확인)";
-            if (c.dealFund && c.directExport) return '수출실적이 없어도 계약·협상 바이어의 신용도·재무상태를 미리 확인할 수 있는 무보 서비스라서';
-            if (c.st === 0 && c.directExport) return '수출실적이 아직 없어도 첫 바이어와 거래하기 전에 상대방 신용도를 미리 확인할 수 있는 무보 서비스라서';
+            if (c.dealFund && c.buyerExport) return '수출실적이 없어도 계약·협상 바이어의 신용도·재무상태를 미리 확인할 수 있는 무보 서비스라서';
+            if (c.st === 0 && c.buyerExport) return '수출실적이 아직 없어도 첫 바이어와 거래하기 전에 상대방 신용도를 미리 확인할 수 있는 무보 서비스라서';
             if (c.hasAny(['collect', 'fraud']) || c.unpaidRisk || c.b2b || c.forms.indexOf('relay') >= 0) {
                 return '외상·추심·B2B 수출 거래 전 해외 바이어의 신용도와 대금 결제 능력을 미리 확인할 수 있는 무보 서비스라서';
             }
@@ -1279,7 +1281,7 @@
         }},
         { id: 'ksight', pri: 2, match: function (c) {
             if (c.dealFund) return '수출실적이 없어도 바이어·거래처 정보를 조회할 수 있는 무보 K-SIGHT·트라이빅이라서';
-            if ((c.st === 0 && c.directExport) || c.hasAny(['buyer', 'importer'])) {
+            if ((c.st === 0 && c.buyerExport) || c.hasAny(['buyer', 'importer'])) {
                 return '수출실적이 없어도 해외 바이어·거래처 신용·무역정보를 조회할 수 있는 무보 K-SIGHT·트라이빅이라서';
             }
             return '';
@@ -1951,7 +1953,10 @@
                 { name: 'KTNET uTradeHub', url: 'https://www.utradehub.or.kr', ext: true, desc: '간접수출 시 구매확인서·내국신용장 발급 및 간접수출실적증명 처리' },
                 { name: 'Trade NAVI', url: 'https://www.kita.net/tradeNavi/tariffRegulation/main.do', ext: true, desc: '국가·품목별 관세율, FTA 원산지 결정기준 및 비관세장벽 통합 조회' }
             ],
-            crossRule: { issues: ['fund', 'collect', 'factoring'], tip: '기계·장비 등 고액·장기 제작 건은 선적전 수출신용보증과 단계별 대금결제 조건을 함께 설계하세요.' }
+            // 2026-12-15 평가서: 기계·소재 문구를 나누고(아래 machinery·materials), 수출실적 0 + 계약 구간(수출신용보증 제외)에서는 tipDeal을 쓴다
+            crossRule: { issues: ['fund', 'collect', 'factoring'],
+                tip: '기계·장비 등 고액·장기 제작 건은 선적전 수출신용보증과 단계별 대금결제 조건을 함께 설계하세요.',
+                tipDeal: '기계·장비 등 고액·장기 제작 건은 선금·중도금 등 단계별 대금결제 조건을 먼저 정하고, 단기수출보험을 함께 검토하세요.' }
         },
         service: {
             priorityTip: '무형 서비스는 일반 통관(수출신고필증)이 없으므로 용역 계약서와 외화입금증명 등 무체물 수출실적 인정 절차를 챙겨야 합니다.',
@@ -1980,7 +1985,14 @@
     ITEM_GUIDES.fashion = ITEM_GUIDES.consumer;
     ITEM_GUIDES.living = ITEM_GUIDES.consumer;
     ITEM_GUIDES.machinery = ITEM_GUIDES.industrial;
-    ITEM_GUIDES.materials = ITEM_GUIDES.industrial;
+    // 소재·부품은 기계 문구('고액·장기 제작')가 맞지 않아 교차 조건 문구만 따로 둔다(2026-12-15 평가서). 나머지는 같다
+    ITEM_GUIDES.materials = {
+        priorityTip: ITEM_GUIDES.industrial.priorityTip,
+        programs: ITEM_GUIDES.industrial.programs,
+        crossRule: { issues: ['fund', 'collect', 'factoring'],
+            tip: '소재·부품 공급 계약은 결제 조건과 선적 전 자금·보증을 함께 설계하세요.',
+            tipDeal: '소재·부품 공급 계약은 결제 조건(선금 비율 등)을 먼저 정하고, 단기수출보험을 함께 검토하세요.' }
+    };
 
     // 품목·목표 시장이 함께 맞을 때 '품목별 핵심 체크·추천 기관' 맨 위에 붙이는 협력사(2026-12-02 작가님).
     // items·markets는 각각 하나라도 고르면 해당(둘 다 맞아야 표시). 중국은 Q5 '중국·일본'(cnjp) 보기로 판단한다.
@@ -2017,8 +2029,9 @@
             4: [['cert', 3]],
             5: [['lawsearch', 2], ['fraud', 2]],
             6: [['export-mail', 2]],
-            7: [['trade-stats', 2]],
-            8: [['pref-cond', 2]],
+            // 2026-12-15 평가서: 7번(시장)은 유망시장·해외시장조사, 8번(자금)은 정책자금 안내도 함께 올린다
+            7: [['trade-stats', 2], ['k-market', 2]],
+            8: [['policy-fund', 2], ['pref-cond', 2]],
             9: [['credit', 2], ['fx', 2], ['$ins', 2]],
             10: [['pref-cond', 3], ['voucher', 2]]
         }

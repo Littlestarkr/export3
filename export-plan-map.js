@@ -52,7 +52,7 @@
         claim:     { s: 6, p: 2, t: '클레임 예방 기준 정리 및 발생 시 사진·서류 기반 사실 확인 절차 준비', l: [['무역클레임 대응 가이드', 'trade-claim.html']] },
         local:     { s: 6, p: 1, t: '로컬 수출이면 구매확인서·내국신용장 발급받아 실적·영세율 챙기기', l: [['구매확인서·내국신용장', 'policy-finance.html?org=bok#bok-local']] },
         keep:      { s: 6, p: 1, t: '수출신고필증·입금 증빙 보관 및 영세율·관세환급·수출실적 정산 점검', l: [['로드맵 6단계', 'export-roadmap.html#step6'], ['통관·FTA', 'global-expansion.html#customs']] },
-        reorder:   { s: 6, p: 1, t: '초도 거래·진행 결과 점검 및 후속 발주(2차 오더)·채널 확장 준비', l: [['로드맵 6단계', 'export-roadmap.html#step6'], ['바이어 발굴', 'global-expansion.html#buyer'], ['B2C 역직구', 'global-expansion.html#b2c']] },
+        reorder:   { s: 6, p: 1, t: '거래 진행 결과 점검 및 후속 발주(재주문)·채널 확장 준비', l: [['로드맵 6단계', 'export-roadmap.html#step6'], ['바이어 발굴', 'global-expansion.html#buyer'], ['B2C 역직구', 'global-expansion.html#b2c']] },
         overdue_chk: { s: 6, p: 1, urgent: true, t: '[긴급] 미수채권 현황·만기일 확인 및 무역보험 가입·사고 통지 기한 점검', l: [['보상절차·사고통지', 'trade-insurance.html#claim'], ['단기수출보험 Q&A', 'trade-insurance.html#qna-f']] },
         overdue_doc: { s: 6, p: 1, urgent: true, t: '[긴급] 계약서·인보이스·선적서류(B/L)·독촉 기록 등 채권 증빙 확보', l: [['무역클레임·증빙 가이드', 'trade-claim.html'], ['수출서류 점검', 'export-docs.html#flow']] },
         overdue:     { s: 6, p: 1, urgent: true, t: '[긴급] K-SURE 해외채권 회수지원(추심) 상담·신청 및 추가 선적·거래조건 재검토', l: [['해외채권 회수지원', 'trade-insurance.html#recovery'], ['회수불능 확인', 'trade-claim.html#step4']] },
