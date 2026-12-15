@@ -2,6 +2,8 @@
 // 통합 검색 '내용 일치' 색인 만들기 (2026-12-15)
 // 정책자금 페이지의 금융 우대조건 카드(<details class="pf-pref-card" id="pref-…">)를 카드 단위로 읽어
 // 제목·분류·요건·배지·본문 줄을 data/site-search-content.json 에 적는다(외부 패키지 불필요, Node 20+).
+// 무역보험 페이지(2026-12-15 추가)는 서비스별 안내의 종목 카드(<article class="pf-fund" id="…">)와
+// Q&A 질문(<details class="qa-item" id="qna-…">)을 하나씩 읽는다.
 // 카드 문구를 고친 뒤 이 스크립트를 돌리면 색인이 따라온다. 배포(.github/workflows/pages.yml) 때도 자동으로 다시 만든다.
 // 사용: node .github/scripts/build_search_content.mjs [저장소 루트]
 import fs from 'node:fs';
@@ -12,7 +14,8 @@ const OUT = path.join(root, 'data', 'site-search-content.json');
 
 // 색인할 곳. 나중에 다른 카드 묶음을 넣으려면 여기에 한 줄을 더한다.
 const SOURCES = [
-  { file: 'policy-finance.html', page: '정책자금 · 금융 우대조건', cardRe: /<details\s+class="pf-pref-card"[^>]*>[\s\S]*?<\/details>/g }
+  { file: 'policy-finance.html', page: '정책자금 · 금융 우대조건', cardRe: /<details\s+class="pf-pref-card"[^>]*>[\s\S]*?<\/details>/g },
+  { file: 'trade-insurance.html', page: '무역보험', kind: 'ti' }
 ];
 
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', middot: '·', times: '×', rarr: '→', larr: '←', hellip: '…', ndash: '–', mdash: '—' };
@@ -38,9 +41,68 @@ function first(html, cls) {
   return m ? text(m[2]) : '';
 }
 
+// 블록 단위로 줄을 나눈다(표는 한 행을 한 줄로, 칸은 ' · '로). 원문 링크 줄·바로가기 단추는 뺀다.
+function blockLines(html) {
+  const s = String(html || '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<p[^>]*class="pf-source"[^>]*>[\s\S]*?<\/p>/g, '')
+    .replace(/<(p|div|a)[^>]*class="pf-kon[^"]*"[^>]*>[\s\S]*?<\/\1>/g, '')
+    .replace(/<\/(td|th)>/gi, ' · ')
+    .replace(/<\/?(p|li|tr|div|h[1-6]|ul|ol|table|thead|tbody|summary|details|dt|dd|br|article|section|figure|figcaption|blockquote|nav)\b[^>]*>/gi, '\n');
+  const out = [];
+  for (let line of s.split('\n')) {
+    line = text(line).replace(/(\s*·\s*)+$/, '').replace(/^(\s*·\s*)+/, '').trim();
+    if (line.length >= 2 && !out.includes(line)) out.push(line);
+  }
+  return out;
+}
+
+// 무역보험 페이지: 서비스별 안내(#services) 안의 섹션(<section class="pf-grp">)마다
+// 종목 카드(article.pf-fund)를 한 항목으로, Q&A(#qna)는 질문 하나를 한 항목으로 만든다.
+// 카드에 id가 없으면 섹션 주소로, 섹션의 첫 카드 id가 '<섹션>-f'면 섹션 주소로 보낸다(제목 색인과 주소를 맞춰 중복을 뺀다).
+function tradeInsurance(html, src, items) {
+  for (const sm of html.matchAll(/<section class="pf-grp" id="([a-z0-9-]+)">([\s\S]*?)<\/section>/g)) {
+    const sid = sm[1], body = sm[2];
+    const gtitle = text((body.match(/<h5[^>]*class="pf-grp-title"[^>]*>([\s\S]*?)(<small|<\/h5>)/) || [])[1] || '') || sid;
+    const page = src.page + ' · ' + gtitle;
+    if (sid === 'qna') {
+      for (const am of body.matchAll(/<article class="pf-fund" id="([a-z0-9-]+)">([\s\S]*?)<\/article>/g)) {
+        const head = text((am[2].match(/<h6[^>]*>([\s\S]*?)<\/h6>/) || [])[1] || '');
+        for (const dm of am[2].matchAll(/<details class="qa-item" id="([a-z0-9-]+)">([\s\S]*?)<\/details>/g)) {
+          const q = first(dm[2], 'qa-qt');
+          const a = (dm[2].match(/<div class="qa-a">([\s\S]*)<\/div>/) || [])[1] || '';
+          if (q) items.push({ title: q, page: src.page + ' · ' + (head || 'Q&A'), cat: '', url: src.file + '#' + dm[1], keywords: '', lines: blockLines(a) });
+        }
+      }
+      continue;
+    }
+    const arts = [...body.matchAll(/<article class="pf-fund"( id="([a-z0-9-]+)")?>([\s\S]*?)<\/article>/g)];
+    if (!arts.length) {
+      // 링크 카드만 있는 섹션(환율 정보·국가등급 등)은 섹션 전체를 한 항목으로. '바로가기' 한 줄뿐이면 뺀다(제목 색인에 있음)
+      const rest = body.replace(/<h5[^>]*class="pf-grp-title"[^>]*>[\s\S]*?<\/h5>/, '');
+      if (blockLines(rest).length < 2) continue;
+      items.push({ title: gtitle, page: src.page, cat: '', url: src.file + '#' + sid, keywords: '', lines: blockLines(rest) });
+      continue;
+    }
+    arts.forEach((am, i) => {
+      const aid = am[2] || '';
+      const head = text((am[3].match(/<h6[^>]*>([\s\S]*?)<\/h6>/) || [])[1] || '');
+      const title = head || gtitle;
+      const rest = am[3].replace(/<div class="pf-fund-head">[\s\S]*?<\/div>/, '');
+      const url = (!aid || (i === 0 && aid === sid + '-f')) ? sid : aid;
+      // 같은 주소(id 없는 활용사례 카드 등)는 한 항목으로 합친다
+      const prev = items.find((it) => it.url === src.file + '#' + url);
+      const lines = blockLines(rest);
+      if (prev) { prev.lines.push(title, ...lines.filter((l) => !prev.lines.includes(l))); return; }
+      items.push({ title: (url === sid && !aid) ? gtitle : title, page, cat: '', url: src.file + '#' + url, keywords: '', lines: (url === sid && !aid) ? [title, ...lines] : lines });
+    });
+  }
+}
+
 const items = [];
 for (const src of SOURCES) {
   const html = fs.readFileSync(path.join(root, src.file), 'utf8');
+  if (src.kind === 'ti') { tradeInsurance(html, src, items); continue; }
   for (const m of html.matchAll(src.cardRe)) {
     const card = m[0];
     const open = card.slice(0, card.indexOf('>') + 1);
@@ -74,7 +136,7 @@ if (items.length < 10) {
 
 const out = {
   meta: {
-    note: '자동 생성 파일(손으로 고치지 않는다). .github/scripts/build_search_content.mjs 가 정책자금 금융 우대조건 카드에서 만든다. 통합 검색의 \'내용 일치\' 결과에 쓴다.',
+    note: '자동 생성 파일(손으로 고치지 않는다). .github/scripts/build_search_content.mjs 가 정책자금 금융 우대조건 카드와 무역보험 종목 카드·Q&A에서 만든다. 통합 검색의 \'내용 일치\' 결과에 쓴다.',
     sources: SOURCES.map((s) => s.file)
   },
   items
