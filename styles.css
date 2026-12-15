@@ -1786,6 +1786,9 @@ textarea:focus-visible,
 .hero .hero-next { max-width: 640px; margin: 16px auto 0; font-size: 0.98rem; line-height: 1.65; color: #c7e6df; word-break: keep-all; }
 .hero .hero-next a { color: var(--gold-bright); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .hero .hero-next a:hover, .hero .hero-next a:focus-visible { color: #fff; }
+/* 이용 순서 한 줄(2026-12-15 작가님: 셀프체크 → 수출 가이드 → 90일 실행계획). 단계 안에서는 줄을 바꾸지 않는다 */
+.hero .hero-next .hn-step { white-space: nowrap; }
+.hero .hero-next .hn-arrow { color: var(--gold-bright); margin: 0 2px; }
 @media (max-width: 768px) {
     .hero .hero-next { font-size: 0.92rem; line-height: 1.6; padding: 0 4px; }
 }
