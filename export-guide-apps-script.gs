@@ -476,14 +476,32 @@ function shortWhy_(w) {
   if (!t) return '';
   var mPref = t.match(/우대\s*조건\s*\(?\s*['‘]([^'’]+)['’]\s*\)?/);
   if (mPref) return mPref[1] + ' 우대';
-  t = t.replace(/\s*\([^)]*\)/g, '').trim();
+  // 괄호 안 보충 설명은 안쪽 괄호부터 통째로 지운다(괄호가 겹쳐도 조각이 남지 않게, 2026-12-15)
+  var prev;
+  do { prev = t; t = t.replace(/\s*\([^()]*\)/g, ''); } while (t !== prev);
+  var openAt = t.indexOf('(');
+  if (openAt >= 0) t = t.slice(0, openAt);
+  t = t.replace(/\)/g, '').replace(/\s+/g, ' ').trim();
   t = t.replace(/(?:을|를)\s*골라서$/g, '').replace(/(?:이)?라서$/g, '').replace(/\s*추천$/g, '').trim();
-  if (t.length > 34) {
-    var sp = t.slice(0, 34).lastIndexOf(' ');
-    t = (sp > 18 ? t.slice(0, sp) : t.slice(0, 34)).replace(/[,·:\-\s]+$/, '') + '…';
+  t = t.replace(/^사업장 소재지로 /, '사업장 소재지 ');
+  // 문장 중간에서 자르지 않는다. 아주 긴 경우만 낱말 묶음(· , —) 경계에서 줄인다.
+  var LIM = 80;
+  if (t.length > LIM) {
+    var head = t.slice(0, LIM);
+    var cut = Math.max(head.lastIndexOf(' · '), head.lastIndexOf(', '), head.lastIndexOf(' — '));
+    t = cut > 30 ? t.slice(0, cut).trim() + ' 등' : head.slice(0, head.lastIndexOf(' ')).replace(/[,·:\-\s]+$/, '') + '…';
   }
   return t;
 }
+
+// 원문 대조 전 수치(사이트에서 '공고 확인'으로 두는 것)는 보고서에서도 지우지 않고 '공고 확인' 표시를 붙인다(2026-12-15 작가님)
+var UNVERIFIED_ = [/60억\s*(?:→|->)\s*70억/, /한도\s*(?:확대\s*)?70억/, /TIPS\s*선투자[^.]{0,12}1억/, /선투자\s*완화\s*\(?\s*1억/];
+function needChk_() {
+  var t = Array.prototype.slice.call(arguments).join(' ');
+  return UNVERIFIED_.some(function (r) { return r.test(t); });
+}
+function chkHtml_() { return needChk_.apply(null, arguments) ? ' <span class="badge chk">공고 확인</span>' : ''; }
+function chkTxt_() { return needChk_.apply(null, arguments) ? ' [공고 확인]' : ''; }
 
 function tagTier_(list, tier) {
   return (list || []).map(function (it) {
@@ -662,7 +680,7 @@ function buildSelfCheckSummary_(sc) {
   return sc.tally ? (sc.tally + ' (점수·등급 없는 간편 역량 점검)') : '';
 }
 
-// 4. HappyOh 의견 자동 생성 (기업 속성·수출 단계·셀프체크·결제·채널 조합 + 시트 컨설턴트 메모)
+// 4. 오주현 경영지도사 의견 자동 생성 (기업 속성·수출 단계·셀프체크·결제·채널 조합 + 시트 컨설턴트 메모)
 function buildHappyOhOpinion_(sc, rep, pl, prof) {
   var attrBits = [];
   if (prof.region) attrBits.push(prof.region + ' 소재');
@@ -754,7 +772,7 @@ function buildReportTxt_(rep, p, nowStr, sc, pl) {
   if (p && (p.phone || p.email)) {
     L.push('• 연락처: ' + (p.phone || '-') + '  |  이메일: ' + (p.email || '-'));
   }
-  L.push('• 작성: 리틀스타 · HappyOh Consulting (오주현 경영지도사)');
+  L.push('• 작성: 리틀스타 · 오주현 경영지도사 / Happy Oh Consulting');
 
   if (rep && rep.urgent && rep.urgentMsg) {
     L.push('');
@@ -836,7 +854,7 @@ function buildReportTxt_(rep, p, nowStr, sc, pl) {
       L.push('[2-1. 지금 먼저 볼 전략·로드맵·채널 안내]');
       cls.strategy.forEach(function (it) {
         var w = shortWhy_(it.why);
-        L.push('• ' + (it.badge ? '[' + it.badge + '] ' : '') + it.title + (w ? ' [근거: ' + w + ']' : '') + (it.desc ? ' — ' + shortDesc_(it.desc, 190) : ''));
+        L.push('• ' + (it.badge ? '[' + it.badge + '] ' : '') + it.title + (w ? ' [근거: ' + w + ']' : '') + (it.desc ? ' — ' + shortDesc_(it.desc, 190) : '') + chkTxt_(it.title, it.why, it.desc));
         if (it.url) L.push('  바로가기: ' + it.url);
       });
     }
@@ -849,7 +867,7 @@ function buildReportTxt_(rep, p, nowStr, sc, pl) {
         cls.finance.forEach(function (it) {
           var tLbl = it._tier === 'sub' ? '[추가 검토] ' : '[우선 추천] ';
           var w = shortWhy_(it.why);
-          L.push('  - ' + tLbl + it.title + (w ? ' [근거: ' + w + ']' : '') + (it.desc ? ' (' + shortDesc_(it.desc, 145) + ')' : '') + (it.url ? ' | ' + it.url : ''));
+          L.push('  - ' + tLbl + it.title + (w ? ' [근거: ' + w + ']' : '') + (it.desc ? ' (' + shortDesc_(it.desc, 145) + ')' : '') + chkTxt_(it.title, it.why, it.desc) + (it.url ? ' | ' + it.url : ''));
         });
       }
       if (cls.support.length) {
@@ -857,7 +875,7 @@ function buildReportTxt_(rep, p, nowStr, sc, pl) {
         cls.support.forEach(function (it) {
           var tLbl = it._tier === 'sub' ? '[추가 검토] ' : '[우선 추천] ';
           var w = shortWhy_(it.why);
-          L.push('  - ' + tLbl + it.title + (w ? ' [근거: ' + w + ']' : '') + (it.desc ? ' (' + shortDesc_(it.desc, 145) + ')' : '') + (it.url ? ' | ' + it.url : ''));
+          L.push('  - ' + tLbl + it.title + (w ? ' [근거: ' + w + ']' : '') + (it.desc ? ' (' + shortDesc_(it.desc, 145) + ')' : '') + chkTxt_(it.title, it.why, it.desc) + (it.url ? ' | ' + it.url : ''));
         });
       }
     }
@@ -866,7 +884,7 @@ function buildReportTxt_(rep, p, nowStr, sc, pl) {
       L.push('');
       L.push('[' + (rep.localBenefit.title || '비수도권 지역우대 혜택') + ']');
       rep.localBenefit.items.slice(0, 4).forEach(function (it) {
-        L.push('• ' + it.name + (it.url ? ' | ' + it.url : ''));
+        L.push('• ' + it.name + chkTxt_(it.name, it.desc) + (it.url ? ' | ' + it.url : ''));
       });
     }
 
@@ -877,7 +895,7 @@ function buildReportTxt_(rep, p, nowStr, sc, pl) {
         L.push('• 무역보험·신용조사: ' + cls.insurance.map(function (it) { return it.title; }).join(', '));
         cls.insurance.forEach(function (it) {
           var w = shortWhy_(it.why);
-          if (it.url) L.push('  - ' + (it._tier === 'sub' ? '[추가 검토] ' : '[우선 추천] ') + it.title + (w ? ' [근거: ' + w + ']' : '') + ': ' + it.url);
+          if (it.url) L.push('  - ' + (it._tier === 'sub' ? '[추가 검토] ' : '[우선 추천] ') + it.title + (w ? ' [근거: ' + w + ']' : '') + chkTxt_(it.title, it.why, it.desc) + ': ' + it.url);
         });
       }
       cls.checkpoints.forEach(function (cp) {
@@ -925,16 +943,17 @@ function buildReportTxt_(rep, p, nowStr, sc, pl) {
           if (t.doneAt && t.status === 'done') line += ' (완료 ' + t.doneAt + ')';
           L.push(line);
           if (t.memo) L.push('     메모: ' + t.memo);
+          if (t.cal) L.push('     수출캘린더 ' + t.cal + (t.calUrl && /#m-\d+$/.test(t.calUrl) ? ' | ' + t.calUrl : ''));
         });
       }
     });
   }
 
-  // 4. HappyOh 의견 (자동 진단 의견 vs 담당 경영지도사 검토 의견)
+  // 4. 오주현 경영지도사 의견 (자동 진단 의견 vs 담당 경영지도사 검토 의견)
   var hasExpertTxt = !!opinion.consultantMemo;
   L.push('');
   L.push(sub);
-  L.push('4. HappyOh 의견');
+  L.push('4. 오주현 경영지도사 의견');
   L.push(sub);
   L.push('[자동 진단 의견 — 리틀스타 시스템 생성]');
   L.push('• 전체 요약 의견: ' + opinion.summary);
@@ -971,7 +990,7 @@ function buildReportTxt_(rep, p, nowStr, sc, pl) {
   L.push('');
   L.push(hr);
   L.push('[면책 안내] 본 보고서는 입력하신 조건을 규칙에 맞춰 정리한 1차 진단·실행 안내이며, 지원사업의 한도·비율·모집 일정 및 법령·규정은 기관 공고에 따라 바뀔 수 있으므로 최신 공고를 반드시 확인하세요.');
-  L.push('오주현 경영지도사 / HappyOh Consulting · 리틀스타 ' + SITE_ORIGIN_);
+  L.push('오주현 경영지도사 / Happy Oh Consulting · 리틀스타 ' + SITE_ORIGIN_);
   L.push(hr);
   return L.join('\n');
 }
@@ -1051,6 +1070,7 @@ function buildReportHtml_(rep, p, nowStr, sc, pl) {
   h.push('.badge{display:inline-block;background:#102d3e;color:#fff;font-size:7.2pt;font-weight:700;padding:1px 5px;border-radius:3px;vertical-align:middle;white-space:nowrap;}');
   h.push('.badge.urgent{background:#c0392b;}');
   h.push('.badge.sub{background:#64748b;}');
+  h.push('.badge.chk{background:#b08425;margin-left:4px;}');
   h.push('.badge.ok{background:#17665e;}');
   h.push('.fit{display:inline-block;font-size:7pt;font-weight:700;padding:0 4px;border-radius:3px;vertical-align:middle;white-space:nowrap;}');
   h.push('.fit.high{background:#e4f0eb;color:#155b60;border:1px solid #b7d7d4;}');
@@ -1074,15 +1094,16 @@ function buildReportHtml_(rep, p, nowStr, sc, pl) {
   h.push('.task-list li:last-child{border-bottom:none;}');
   h.push('.task-empty{color:#64748b;font-style:italic;}');
   h.push('.task-memo{color:#155b60;font-size:8.1pt;margin-left:16px;margin-top:1px;}');
+  h.push('.task-cal{color:#8a6a1c;font-size:8.1pt;margin-left:16px;margin-top:1px;}');
   h.push('.foot{margin-top:14px;padding-top:8px;border-top:1px solid #cbd5e1;font-size:7.7pt;color:#64748b;line-height:1.5;page-break-inside:avoid;}');
   h.push('</style></head><body>');
 
   // 헤더
-  h.push('<div class="hdr"><div class="hdr-kicker">LITTLESTAR · HAPPYOH CONSULTING REPORT</div>');
+  h.push('<div class="hdr"><div class="hdr-kicker">LITTLESTAR · HAPPY OH CONSULTING REPORT</div>');
   h.push('<h1>' + esc_(bundleTitle_(sc, rep, pl, p)) + '</h1>');
   var metaLine1 = '<strong>상호명:</strong> ' + esc_(coName) + ' (담당자: ' + esc_(userName) + ')' +
                   ' &nbsp;|&nbsp; <strong>진단일시:</strong> ' + esc_(diagDate) +
-                  ' &nbsp;|&nbsp; <strong>작성:</strong> 리틀스타 · HappyOh Consulting (오주현 경영지도사)';
+                  ' &nbsp;|&nbsp; <strong>작성:</strong> 리틀스타 · 오주현 경영지도사 / Happy Oh Consulting';
   var metaLine2Parts = [];
   if (rep && rep.id) metaLine2Parts.push('가이드 접수번호: ' + esc_(rep.id));
   if (pl && pl.no) metaLine2Parts.push('계획번호: ' + esc_(pl.no));
@@ -1180,7 +1201,7 @@ function buildReportHtml_(rep, p, nowStr, sc, pl) {
       cls.strategy.forEach(function (it) {
         var wStr = shortWhy_(it.why);
         h.push('<div class="g-item"><div class="g-title">' + badgeHtml(it.badge) + linkHtml(it.title, it.url) + (wStr ? ' <span class="why-tag">근거: ' + esc_(wStr) + '</span>' : '') + '</div>');
-        if (it.desc) h.push('<div class="g-desc">' + esc_(shortDesc_(it.desc, 190)) + '</div>');
+        if (it.desc) h.push('<div class="g-desc">' + esc_(shortDesc_(it.desc, 190)) + chkHtml_(it.title, it.why, it.desc) + '</div>');
         h.push('</div>');
       });
     }
@@ -1192,7 +1213,7 @@ function buildReportHtml_(rep, p, nowStr, sc, pl) {
         h.push('<tr><th>정책자금·보증</th><td>');
         cls.finance.forEach(function (it) {
           var fw = fitTagHtml(it);
-          h.push('<div class="line-item">• ' + fw.fit + linkHtml(it.title, it.url) + fw.why + (it.desc ? ' — <span style="color:#475569;">' + esc_(shortDesc_(it.desc, 145)) + '</span>' : '') + '</div>');
+          h.push('<div class="line-item">• ' + fw.fit + linkHtml(it.title, it.url) + fw.why + (it.desc ? ' — <span style="color:#475569;">' + esc_(shortDesc_(it.desc, 145)) + '</span>' : '') + chkHtml_(it.title, it.why, it.desc) + '</div>');
         });
         h.push('</td></tr>');
       }
@@ -1200,7 +1221,7 @@ function buildReportHtml_(rep, p, nowStr, sc, pl) {
         h.push('<tr><th>판로·마케팅·특화 지원사업</th><td>');
         cls.support.forEach(function (it) {
           var fw = fitTagHtml(it);
-          h.push('<div class="line-item">• ' + fw.fit + linkHtml(it.title, it.url) + fw.why + (it.desc ? ' — <span style="color:#475569;">' + esc_(shortDesc_(it.desc, 145)) + '</span>' : '') + '</div>');
+          h.push('<div class="line-item">• ' + fw.fit + linkHtml(it.title, it.url) + fw.why + (it.desc ? ' — <span style="color:#475569;">' + esc_(shortDesc_(it.desc, 145)) + '</span>' : '') + chkHtml_(it.title, it.why, it.desc) + '</div>');
         });
         h.push('</td></tr>');
       }
@@ -1210,7 +1231,7 @@ function buildReportHtml_(rep, p, nowStr, sc, pl) {
     if (rep.localBenefit && (rep.localBenefit.items || []).length) {
       h.push('<div class="box teal"><strong>[' + esc_(rep.localBenefit.title || '비수도권 지역우대 혜택') + ']</strong>');
       rep.localBenefit.items.slice(0, 4).forEach(function (it) {
-        h.push('<div class="line-item">• ' + linkHtml(it.name, it.url) + '</div>');
+        h.push('<div class="line-item">• ' + linkHtml(it.name, it.url) + chkHtml_(it.name, it.desc) + '</div>');
       });
       h.push('</div>');
     }
@@ -1222,7 +1243,7 @@ function buildReportHtml_(rep, p, nowStr, sc, pl) {
         h.push('<tr><th>무역보험·신용조사</th><td>');
         cls.insurance.forEach(function (it) {
           var fw = fitTagHtml(it);
-          h.push('<div class="line-item">• ' + fw.fit + linkHtml(it.title, it.url) + fw.why + (it.desc ? ' — <span style="color:#475569;">' + esc_(shortDesc_(it.desc, 145)) + '</span>' : '') + '</div>');
+          h.push('<div class="line-item">• ' + fw.fit + linkHtml(it.title, it.url) + fw.why + (it.desc ? ' — <span style="color:#475569;">' + esc_(shortDesc_(it.desc, 145)) + '</span>' : '') + chkHtml_(it.title, it.why, it.desc) + '</div>');
         });
         h.push('</td></tr>');
       }
@@ -1281,16 +1302,16 @@ function buildReportHtml_(rep, p, nowStr, sc, pl) {
           var urgTag = isUrg ? '<span class="badge urgent">긴급</span> ' : '';
           var customTag = t.custom ? '<span class="badge">직접 추가</span> ' : '';
           var doneAt = (t.doneAt && t.status === 'done') ? ' <span style="color:#64748b;font-size:8pt;">(완료 ' + esc_(t.doneAt) + ')</span>' : '';
-          h.push('<li>' + mark + urgTag + customTag + esc_(cleanTitle) + doneAt + (t.memo ? '<div class="task-memo">메모: ' + esc_(t.memo) + '</div>' : '') + '</li>');
+          h.push('<li>' + mark + urgTag + customTag + esc_(cleanTitle) + doneAt + (t.memo ? '<div class="task-memo">메모: ' + esc_(t.memo) + '</div>' : '') + (t.cal ? '<div class="task-cal">수출캘린더 ' + esc_(t.cal) + (t.calUrl && /#m-\d+$/.test(t.calUrl) ? ' ' + linkHtml('캘린더 보기', t.calUrl, 'cta-link') : '') + '</div>' : '') + '</li>');
         });
       }
       h.push('</ul></div>');
     });
   }
 
-  // 4. HappyOh 의견 (자동 진단 의견 vs 담당 경영지도사 검토 의견 2단 분리)
+  // 4. 오주현 경영지도사 의견 (자동 진단 의견 vs 담당 경영지도사 검토 의견 2단 분리)
   var hasExpertHtml = !!opinion.consultantMemo;
-  h.push('<h2 class="sec"><span class="sec-num">4</span>HappyOh 의견</h2>');
+  h.push('<h2 class="sec"><span class="sec-num">4</span>오주현 경영지도사 의견</h2>');
   h.push('<div class="box gold">');
   h.push('<div style="margin-bottom:8px;"><strong>■ 자동 진단 의견</strong><span class="op-tag sys">리틀스타 시스템 생성</span><div style="margin-top:4px;">' + esc_(opinion.summary) + '</div>' +
          '<div style="margin-top:5px;color:#475569;font-size:8.2pt;"><strong>• 일정 수동 조정 팁:</strong> ' + esc_(opinion.tip) + '</div></div>');
@@ -1333,7 +1354,7 @@ function buildReportHtml_(rep, p, nowStr, sc, pl) {
     });
   }
 
-  h.push('<div class="foot">※ 본 보고서는 입력하신 조건을 규칙에 맞춰 정리한 1차 진단·실행 안내이며, 개별 법률·세무·금융 자문이 아닙니다. 지원사업의 한도·비율·모집 일정 및 법령·규정은 기관 공고에 따라 바뀔 수 있으므로 신청 전 반드시 최신 공고를 확인하세요.<br><strong>리틀스타 · HappyOh Consulting (오주현 경영지도사)</strong> &nbsp;|&nbsp; <a class="cta-link" href="' + esc_(SITE_ORIGIN_) + '">www.littlestar.co.kr</a> &nbsp;|&nbsp; 카카오톡 오픈채팅 <a class="cta-link" href="' + esc_(KAKAO_URL_) + '">바로 문의하기</a></div>');
+  h.push('<div class="foot">※ 본 보고서는 입력하신 조건을 규칙에 맞춰 정리한 1차 진단·실행 안내이며, 개별 법률·세무·금융 자문이 아닙니다. 지원사업의 한도·비율·모집 일정 및 법령·규정은 기관 공고에 따라 바뀔 수 있으므로 신청 전 반드시 최신 공고를 확인하세요.<br><strong>리틀스타 · 오주현 경영지도사 / Happy Oh Consulting</strong> &nbsp;|&nbsp; <a class="cta-link" href="' + esc_(SITE_ORIGIN_) + '">www.littlestar.co.kr</a> &nbsp;|&nbsp; 카카오톡 오픈채팅 <a class="cta-link" href="' + esc_(KAKAO_URL_) + '">바로 문의하기</a></div>');
   h.push('</body></html>');
   return h.join('');
 }
@@ -1477,7 +1498,7 @@ function saveConsult_(p) {
                     : '') +
                   linksText +
                   '\n급한 문의는 카카오톡 오픈채팅(' + KAKAO_URL_ + ')으로 남겨 주세요.\n\n' +
-                  '오주현 경영지도사 / HappyOh Consulting\n리틀스타 ' + SITE_ORIGIN_
+                  '오주현 경영지도사 / Happy Oh Consulting\n리틀스타 ' + SITE_ORIGIN_
           };
           if (attachments.length) applicantMail.attachments = attachments;
           MailApp.sendEmail(applicantMail);
