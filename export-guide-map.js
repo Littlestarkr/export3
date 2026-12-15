@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 98;
+    var MAP_VERSION = 99;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -1519,7 +1519,9 @@
             if (c.st > 3 || !c.smeOrMid) return '';
             var importOnly = c.forms.length === 1 && c.forms[0] === 'import' && !c.hasAny(['buyer', 'market', 'support', 'mall', 'need:market', 'need:fund']);
             if (importOnly) return '';
-            var isB2c = c.b2c || c.hasAny(['mall']);
+            // B2C 문구는 거래 형태로 'B2C 온라인 판매'를 고른 경우만. 쇼핑몰 애로만 고른 B2B 기업은 B2B 문구로(2026-12-15 작가님)
+            var isB2c = c.b2c;
+            var isB2b = c.forms.indexOf('b2b') >= 0;
             if (c.hasAny(['buyer']) && isB2c) {
                 return "수출실적 10만 달러 미만 + '바이어를 못 찾겠다'·B2C 추진 기업이라서(KOTRA 수출전문위원 1:1 멘토링·해외무역관 바이어 매칭·해외 마케팅 우대)";
             }
@@ -1528,6 +1530,11 @@
             }
             if (isB2c) {
                 return '수출실적 10만 달러 미만 B2C 추진 기업이라서(KOTRA 수출전문위원 1:1 멘토링·수출전략보고서·해외 마케팅 사업 우대)';
+            }
+            if (c.hasAny(['mall'])) {
+                return isB2b
+                    ? '수출실적 10만 달러 미만 일반수출·B2B 기업이라서(KOTRA 수출전문위원 1:1 멘토링·해외무역관 바이어 매칭·수출전략보고서)'
+                    : "수출실적 10만 달러 미만 + '해외 온라인 쇼핑몰 입점이 어렵다'를 골라서(KOTRA 수출전문위원 1:1 멘토링·해외 마케팅 사업 우대)";
             }
             if (c.hasAny(['market', 'support', 'need:market', 'need:fund', 'form:local'])) {
                 return c.whyTags(['market', 'support', 'need:market', 'need:fund', 'form:local']) + '(수출실적 10만 달러 미만 대상 · 수출전문위원 1:1 멘토링·바이어 매칭·유관기관 연계)';

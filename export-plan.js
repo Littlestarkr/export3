@@ -102,6 +102,21 @@
         return out;
     }
 
+    // 과제 아래 '수출캘린더 ○월 공고 예정' 한 줄(계획 화면과 보고서가 같은 문구를 쓴다, 2026-12-15)
+    function calLine(id) {
+        if (!plan) return null;
+        var hits = calHits(id, plan.start, plan.a);
+        if (!hits.length) return null;
+        var m0 = hits[0].m;
+        var same = hits.filter(function (x) { return x.m === m0; });
+        return {
+            text: m0 + '월 공고 예정: ' + same.slice(0, 2).map(function (x) { return x.t; }).join(', ') +
+                (same.length > 2 ? ' 외 ' + (same.length - 2) + '건' : '') +
+                (hits.length > same.length ? ' · 90일 안 모두 ' + hits.length + '건' : '') + ' (통상 시기, 공고 확인)',
+            url: 'support-calendar.html#m-' + m0
+        };
+    }
+
     /* ---------- 과제 만들기 ---------- */
     function frameKey(a) {
         if (a.q1 === 's0' && (a.q1b === 'nego' || a.q1b === 'order')) return 's0d';
@@ -945,17 +960,13 @@
             });
             if (links.childNodes.length) li.appendChild(links);
             // 수출캘린더: 계획 시작일부터 90일 안에 통상 공고 시기가 오는 사업(시작일을 바꾸면 함께 바뀐다)
-            var hits = calHits(t.id, plan.start, plan.a);
-            if (hits.length) {
-                var m0 = hits[0].m;
-                var same = hits.filter(function (x) { return x.m === m0; });
+            var cl = calLine(t.id);
+            if (cl) {
                 var cal = el('p', 'xp-cal');
                 cal.appendChild(el('span', 'xp-cal-k', '수출캘린더'));
-                cal.appendChild(document.createTextNode(' ' + m0 + '월 공고 예정: ' + same.slice(0, 2).map(function (x) { return x.t; }).join(', ') +
-                    (same.length > 2 ? ' 외 ' + (same.length - 2) + '건' : '') +
-                    (hits.length > same.length ? ' · 90일 안 모두 ' + hits.length + '건' : '') + ' (통상 시기, 공고 확인) '));
+                cal.appendChild(document.createTextNode(' ' + cl.text + ' '));
                 var go = el('a', '', '캘린더 보기');
-                go.href = 'support-calendar.html#m-' + m0;
+                go.href = cl.url;
                 go.dataset.xp = 'task-cal-' + t.id;
                 cal.appendChild(go);
                 li.appendChild(cal);
@@ -1096,7 +1107,9 @@
                         memo: s.m || '',
                         custom: !!t.custom,
                         urgent: !!(X.tasks[t.id] && X.tasks[t.id].urgent),
-                        doneAt: s.d || ''
+                        doneAt: s.d || '',
+                        cal: t.custom ? '' : ((calLine(t.id) || {}).text || ''),
+                        calUrl: t.custom ? '' : ('https://www.littlestar.co.kr/' + ((calLine(t.id) || {}).url || ''))
                     };
                 })
             });
