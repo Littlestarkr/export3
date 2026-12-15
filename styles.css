@@ -1971,3 +1971,32 @@ textarea:focus-visible,
     }
 }
 
+/* 감사와 응원의 한마디(#voices) PC 한 화면 채움 (2026-12-15):
+   - PC: 4개 카드(박필찬·강지나 포함)로 한 화면을 균형 있게 채움
+   - 모바일: 기존 2개 카드 그대로 유지(.voice-card-pc 숨김) */
+@media screen and (min-width: 769px) {
+    .voices-section {
+        min-height: calc(100vh - 61px);
+        min-height: calc(100svh - 61px);
+        display: flex;
+        align-items: center;
+        padding: clamp(68px, 8vh, 96px) 0;
+    }
+    .voices-section > .container {
+        width: 100%;
+    }
+    .voices-section .section-header {
+        margin-bottom: clamp(32px, 4.2vh, 48px);
+    }
+    .voices-section .voice-grid {
+        gap: 22px;
+        margin-bottom: clamp(24px, 3vh, 32px);
+    }
+}
+
+@media (max-width: 768px) {
+    .voice-card.voice-card-pc {
+        display: none;
+    }
+}
+

@@ -591,7 +591,7 @@ function togglePrivacy() {
     var btn = document.getElementById('voiceToggle');
     var grid = document.getElementById('voiceGrid');
     if (!btn || !grid) return;
-    var extra = grid.querySelectorAll('.voice-card').length - 3;
+    var extra = grid.querySelectorAll('.voice-card:not(.voice-card-pc)').length - 3;
     if (extra <= 0) { btn.hidden = true; return; }
     grid.classList.add('is-collapsible');
     btn.hidden = false;
