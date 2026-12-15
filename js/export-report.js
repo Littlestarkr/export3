@@ -134,7 +134,9 @@
             var o = JSON.parse(raw);
             if (!o || !o.ans) return null;
             var items = [], yesCnt = 0;
+            var naCnt = 0;
             for (var i = 1; i <= 10; i++) {
+                if (o.ans[i] === 'x') { naCnt++; continue; }   // '해당 없음'은 항목에서 뺀다(2026-12-15)
                 var val = o.ans[i] === 'y' ? 'y' : 'n';
                 if (val === 'y') yesCnt++;
                 items.push({ n: i, name: SC_NAMES[i], val: val });
@@ -143,8 +145,8 @@
                 v: '1',
                 t: String(o.t || '').slice(0, 10),
                 yesCount: yesCnt,
-                total: 10,
-                tally: '‘예’ ' + yesCnt + ' / 전체 10문항',
+                total: 10 - naCnt,
+                tally: naCnt ? ('‘예’ ' + yesCnt + ' / 해당 ' + (10 - naCnt) + '문항(해당 없음 ' + naCnt + ')') : ('‘예’ ' + yesCnt + ' / 전체 10문항'),
                 no: Array.isArray(o.no) ? o.no.slice() : [],
                 items: items
             };
@@ -429,10 +431,10 @@
         var noItems = items.filter(function (it) { return it.val !== 'y'; });
         var yesItems = items.filter(function (it) { return it.val === 'y'; });
         if (items.length && noItems.length === items.length) {
-            return '10개 항목 모두 ‘아직’ 단계로, 초기 기초 세팅부터 차근히 밟아갈 시점입니다.';
+            return (items.length === 10 ? '10개' : '해당 ' + items.length + '개') + ' 항목 모두 ‘아직’ 단계로, 초기 기초 세팅부터 차근히 밟아갈 시점입니다.';
         }
         if (items.length && noItems.length === 0) {
-            return '10개 항목 모두 ‘예’로 기초 준비가 갖춰진 상태이며, 본격적인 바이어·거래 실행과 고도화에 집중하실 수 있습니다.';
+            return (items.length === 10 ? '10개' : '해당 ' + items.length + '개') + ' 항목 모두 ‘예’로 기초 준비가 갖춰진 상태이며, 본격적인 바이어·거래 실행과 고도화에 집중하실 수 있습니다.';
         }
         if (items.length) {
             var noNames = noItems.map(function (it) { return it.name; }).slice(0, 5).join(', ') +
@@ -463,8 +465,8 @@
             stateDesc = '수출 준비 단계에서 ';
             if (sc && sc.items && sc.items.length) {
                 var noCnt = sc.items.filter(function (it) { return it.val !== 'y'; }).length;
-                if (noCnt === sc.items.length) stateDesc += '체크리스트 10개 항목을 모두 ‘아직’으로 점검하신 상태입니다.';
-                else if (noCnt === 0) stateDesc += '체크리스트 10개 항목을 모두 ‘예’로 점검하신 상태입니다.';
+                if (noCnt === sc.items.length) stateDesc += '체크리스트 ' + (sc.items.length === 10 ? '10개 항목을' : '해당 ' + sc.items.length + '개 항목을') + ' 모두 ‘아직’으로 점검하신 상태입니다.';
+                else if (noCnt === 0) stateDesc += '체크리스트 ' + (sc.items.length === 10 ? '10개 항목을' : '해당 ' + sc.items.length + '개 항목을') + ' 모두 ‘예’로 점검하신 상태입니다.';
                 else stateDesc += '체크리스트 10개 중 ' + noCnt + '개 항목이 보완 필요한 상태입니다.';
             } else {
                 stateDesc += '기초 준비와 맞춤 지원사업 매칭을 함께 세팅할 시점입니다.';

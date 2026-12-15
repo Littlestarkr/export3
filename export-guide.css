@@ -1111,6 +1111,8 @@ body.eg-asking .pf-floatnav { display: none; }
     .eg-view-bar, .eg-expand-banner, .eg-consultant-box, .eg-res-head { display: none !important; }
     #egResult.is-summary .eg-detail-only { display: block !important; }
     #egResult.is-summary .eg-detail-only[hidden] { display: none !important; }
+    #egResult.is-summary .eg-sum-hide { display: flex !important; }
+    .eg-top-more { display: none !important; }
     .eg-print-header { display: block !important; }
     .eg-step-sec:not(.eg-df) { border: 0; padding: 0; background: #fff; box-shadow: none; }
     .eg-fold:not([open]) > :not(summary) { display: block; }
@@ -1191,6 +1193,10 @@ body.eg-res-open .eg-faq-section { display: none; }
 
 #egResult.is-summary .eg-detail-only { display: none !important; }
 #egResult:not(.is-summary) .eg-expand-banner { display: none !important; }
+/* 핵심 요약 보기: 먼저 볼 곳은 앞 6곳만(2026-12-15) */
+#egResult.is-summary .eg-sum-hide { display: none !important; }
+#egResult:not(.is-summary) .eg-top-more { display: none; }
+.eg-top-more { margin: 4px 0 0; padding: 10px 14px; border: 1px dashed #dce7e3; border-radius: 8px; background: #f5f8f7; color: #17665e; font-size: 0.92rem; }
 
 /* 이번 주 먼저 할 일 3가지 체크리스트 */
 .eg-todo {

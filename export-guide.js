@@ -35,6 +35,7 @@
     var saved = null;    // { id } 저장 성공 시
     var lastSummary = '';
     var lastReport = null;
+    var TOP_SUM_MAX = 6; // 핵심 요약 보기에서 보여 줄 '먼저 볼 곳' 카드 수
     var viewMode = 'summary'; // 'summary' (핵심 요약) | 'full' (전체 상세)
     var curCtx = null;   // 최근 추천 계산 컨텍스트(지역신보 맞춤 매칭용)
 
@@ -46,7 +47,9 @@
             var o = JSON.parse(localStorage.getItem(SC.key) || 'null');
             if (!o || !o.ans) return null;
             var no = arr(o.no).map(Number).filter(function (n) { return n >= 1 && n <= 10; });
-            return { no: no, t: String(o.t || '').slice(0, 10) };
+            var na = 0;   // '해당 없음'(2026-12-15) 개수: 90일 계획 요약의 '예 N / 해당 M문항'에 쓴다
+            for (var i = 1; i <= 10; i++) if (o.ans[i] === 'x') na++;
+            return { no: no, na: na, t: String(o.t || '').slice(0, 10) };
         } catch (e) { return null; }
     }
     function scNo() { return Array.isArray(a.sc) ? a.sc : []; }
@@ -269,7 +272,7 @@
     $('egBegin').addEventListener('click', function () {
         a = {}; step = 0; moreViewed = false; saved = null; viewMode = 'summary'; nowClear();
         var scs = scStored();
-        if (scs) { a.sc = scs.no; a.scT = scs.t; }
+        if (scs) { a.sc = scs.no; a.scT = scs.t; if (scs.na) a.scNa = scs.na; }
         if ($('egClientName')) $('egClientName').value = '';
         if ($('egClientMemo')) $('egClientMemo').value = '';
         if (!started) { started = true; ga('guide_start'); }
@@ -734,6 +737,9 @@
         var issues = arr(a.q6), forms = arr(a.q4), pays = arr(a.q7), mk = arr(a.q5);
         var pureB2b = forms.indexOf('b2b') >= 0 && forms.indexOf('b2c') < 0;
         var directExport = forms.some(function (f) { return f !== 'local' && f !== 'import'; });
+        // 2026-12-15 평가서: 바이어(기업)와 외상·추심으로 거래하는 형태(B2B·중계무역·기타)일 때만 단기수출보험·국외기업 신용조사를 권한다.
+        // B2C 온라인 판매만이면 소비자·플랫폼 정산이라 '바이어 한도'가 맞지 않는다(대금 걱정을 직접 고른 경우는 그대로 추천).
+        var buyerExport = forms.some(function (f) { return f === 'b2b' || f === 'relay' || f === 'other'; });
 
         // 1) 수출실적 단계 기본 추천(●)
         var kDomOk = st <= 3 && !has2('large') && !(forms.length === 1 && forms[0] === 'import' && issues.indexOf('buyer') < 0 && issues.indexOf('market') < 0 && issues.indexOf('support') < 0 && issues.indexOf('mall') < 0);
@@ -749,11 +755,11 @@
         if (st === 0 && (a.q1b === 'nego' || a.q1b === 'order')) {
             add('doc-builder', 2, '첫 거래를 진행 중이라서');
             add('fraud', 2, '첫 거래를 진행 중이라서');
-            if (directExport) {
+            if (buyerExport) {
                 add(ins, 4, '수출실적이 없어도 첫 계약·선적 전부터 대금 미회수에 대비할 수 있는 단기수출보험이라서');
                 add('credit', 3, '첫 바이어와 계약·선적 전에 상대방 신용도를 미리 확인할 수 있는 무보 국외기업 신용조사라서');
             }
-        } else if (st === 0 && directExport) {
+        } else if (st === 0 && buyerExport) {
             add(ins, 3, '수출실적이 아직 없어도 첫 수출 전부터 미리 알아두면 좋은 단기수출보험이라서');
             add('credit', 2, '첫 바이어 발굴·거래 전에 상대방 신용도를 미리 확인할 수 있는 무보 국외기업 신용조사라서');
         }
@@ -951,10 +957,10 @@
             if (p === 'prepay') { add('fraud', 1, w); add('doc-builder', 1, w); }
             if (p === 'lc') {
                 add('export-docs', 1, w); add('doc-builder', 1, w);
-                if (directExport) { add(ins, 2, w + '(신용장 개설은행 위험·대금 미회수 대비)'); add('credit', 1, w); }
+                if (buyerExport) { add(ins, 2, w + '(신용장 개설은행 위험·대금 미회수 대비)'); add('credit', 1, w); }
             }
-            if (p === 'collection' || p === 'deferred') { add(ins, 2, w); if (hasItem('service')) add('ksure-service', 2, w); add('credit', 2, w); add('claim', 2, w); }
-            if (p === 'unknown' && directExport) { add(ins, 2, w + '(외상·분할결제 요구 시 대금 미회수 대비)'); add('credit', 2, w + '(거래 전 바이어 신용 사전 확인)'); }
+            if ((p === 'collection' || p === 'deferred') && buyerExport) { add(ins, 2, w); if (hasItem('service')) add('ksure-service', 2, w); add('credit', 2, w); add('claim', 2, w); }
+            if (p === 'unknown' && buyerExport) { add(ins, 2, w + '(외상·분할결제 요구 시 대금 미회수 대비)'); add('credit', 2, w + '(거래 전 바이어 신용 사전 확인)'); }
             if (p === 'other') consultTop = true;
         });
 
@@ -1037,9 +1043,10 @@
             b2c: forms.indexOf('b2c') >= 0,
             pureB2b: pureB2b,
             directExport: directExport,
+            buyerExport: buyerExport,
             // 2026-11-26 작가님: 거래 형태가 로컬 수출(·수입)뿐이거나 결제가 선수금·신용장뿐인 경우 외에는
             // 대금 미회수 위험을 담보하는 무보 보험(중소중견Plus+ 등)을 추천한다. 값은 이유 문구용 결제 방식 이름
-            unpaidRisk: (directExport
+            unpaidRisk: (buyerExport
                 ? pays.filter(function (p) { return p !== 'prepay' && p !== 'lc'; }).map(function (p) { return "'" + label('q7', p) + "'"; }).join('·')
                 : ''),
             wantsFund: issues.indexOf('fund') >= 0 || issues.indexOf('factoring') >= 0 || needs.indexOf('fund') >= 0,
@@ -1104,10 +1111,15 @@
             var wSmb = has2('smallbiz')
                 ? '소상공인을 위한 첫수출 전략과 기관별 지원사업(6가지)을 먼저 보도록(필수 추천)'
                 : '소기업의 첫 수출에 맞는 전략과 기관별 지원사업(6가지)을 먼저 보도록(필수 추천)';
-            add('smb-strategy', 12, wSmb);
-            priMap['smb-strategy'] = 1;
-            featuredMap['smb-strategy'] = true;
-            pinned.push('smb-strategy');
+            // 2026-12-15 평가서: '지금 필수' 고정은 소상공인, 또는 B2C 온라인 판매를 하는 소기업만. 그 밖의 소기업은 일반 추천으로 둔다
+            if (has2('smallbiz') || ctx.b2c) {
+                add('smb-strategy', 12, wSmb);
+                priMap['smb-strategy'] = 1;
+                featuredMap['smb-strategy'] = true;
+                pinned.push('smb-strategy');
+            } else {
+                add('smb-strategy', 3, '소기업이라서(첫수출 전략·기관별 지원사업 참고)');
+            }
             // 2026-12-07 작가님: 소상공인·소기업은 관할 지역신용보증재단(해당 지역 우대·특례보증 포함)을 앞쪽에서 우선 추천
             var rgPin = regionObj();
             var sizePin = has2('smallbiz') ? '소상공인' : '소기업';
@@ -1291,7 +1303,7 @@
             if (r.pri === 1) return 96;
             if (id === 'kita-fund') return ctx.st === 0 ? 72 : 82;
             var hasLc = ctx.pays && ctx.pays.indexOf('lc') >= 0;
-            var wantsIns = !!(ctx.unpaidRisk || ctx.issues.indexOf('collect') >= 0 || ctx.issues.indexOf('importer') >= 0 || (ctx.directExport && (ctx.st === 0 || hasLc)));
+            var wantsIns = !!(ctx.unpaidRisk || ctx.issues.indexOf('collect') >= 0 || ctx.issues.indexOf('importer') >= 0 || (ctx.buyerExport && (ctx.st === 0 || hasLc)));
             if (id === 'ksure-dplus') return (wantsIns && ctx.sme && (ctx.st <= 3 || ctx.rev <= 2)) ? 92 : (wantsIns && ctx.sme ? 86 : 70);
             if (id === 'ksure-group') return (wantsIns && ctx.sme && ctx.st <= 3) ? 90 : 72;
             if (id === 'ksure-agri') return (ctx.agri && wantsIns) ? 91 : 86;
@@ -1331,7 +1343,7 @@
             if (id === 'kibo-rnd') return (ctx.lab || ctx.venture || ctx.innobiz) ? 81 : 68;
             if (id === 'rnd') return (ctx.venture || ctx.lab || ctx.rev === 3) ? 78 : 66;
             if (id === 'guarantee') return (ctx.rev === 4 && ctx.wantsFund) ? 81 : 69;
-            if (id === 'credit') return (ctx.issues.indexOf('importer') >= 0 || ctx.dealFund || (ctx.st === 0 && ctx.directExport) || wantsIns) ? 91 : 80;
+            if (id === 'credit') return (ctx.issues.indexOf('importer') >= 0 || ctx.dealFund || (ctx.st === 0 && ctx.buyerExport) || wantsIns) ? 91 : 80;
             if (id === 'ksight') return (ctx.dealFund || (ctx.st === 0 && ctx.directExport)) ? 82 : 65;
             if (id === 'pref-local') return ctx.wantsFund ? 78 : 74;
             if (id === 'pref-youth') return ctx.wantsFund ? 80 : 74;
@@ -1946,9 +1958,10 @@
             sc.appendChild(document.createTextNode('1단계 역량 진단 ‘아직’: ' +
                 (a.sc.length ? a.sc.map(function (n) { return N[n]; }).join(', ') : '없음(모두 예)') + ' '));
         } else {
-            sc.appendChild(document.createTextNode('1단계 역량 진단 체크(10문항)를 하면 추천에 함께 반영됩니다. '));
+            // 2026-12-15 작가님(순서 통일): 셀프체크는 가이드 시작 전이 아니라 결과 화면에서 다음 순서로 권한다
+            sc.appendChild(document.createTextNode('다음 순서: 수출역량 셀프체크(10문항, 1~2분)로 준비 상태를 짚어 보세요. 체크한 뒤 가이드를 다시 하면 추천에 함께 반영됩니다. '));
         }
-        var scA = el('a', 'eg-more-link', Array.isArray(a.sc) ? '다시 체크' : '체크하기');
+        var scA = el('a', 'eg-more-link', Array.isArray(a.sc) ? '다시 체크' : '셀프체크 하기');
         scA.href = R.url + '#self-check';
         scA.dataset.egLink = 'roadmap-selfcheck';
         sc.appendChild(scA);
@@ -2396,7 +2409,8 @@
                 if (cr.issues && cr.issues.some(function (k) { return iss.indexOf(k) >= 0; })) hit = true;
             }
             if (hit && cr.alert && alerts.indexOf(cr.alert) < 0) alerts.push(cr.alert);
-            if (hit && cr.tip && tips.indexOf(cr.tip) < 0) tips.push(cr.tip);
+            var crTip = cr ? ((dealFundOn() && cr.tipDeal) ? cr.tipDeal : cr.tip) : '';
+            if (hit && crTip && tips.indexOf(crTip) < 0) tips.push(crTip);
             var pinNames = (hit && cr.pinTop) ? cr.pinTop : [];
             if (hit && cr.extraPrograms) {
                 cr.extraPrograms.forEach(function (ep) { addProg(ep, pinNames.indexOf(ep.name) >= 0); });
@@ -3153,7 +3167,7 @@
         rec.top.forEach(function (r, i) {
             var tName = linkTitle(r.id);
             var tDesc = linkDesc(r.id);
-            var card = el('article', 'eg-card' + (r.featured ? ' is-featured' : ''));
+            var card = el('article', 'eg-card' + (r.featured ? ' is-featured' : '') + (i >= TOP_SUM_MAX ? ' eg-sum-hide' : ''));
             card.appendChild(el('span', 'eg-card-n', String(i + 1)));
             var body = el('div', 'eg-card-body');
             var h = el('h4', 'eg-card-t');
@@ -3177,6 +3191,11 @@
             top.appendChild(card);
             topData.push({ id: r.id, cat: svcCat(r.id), badge: badge, title: tName, why: r.why || '', desc: tDesc, url: absUrl(linkUrl(r.id)) });
         });
+        // 핵심 요약 보기: 먼저 볼 곳은 앞의 TOP_SUM_MAX곳만, 나머지는 분야별 추천·전체 상세 보기에서(2026-12-15 작가님)
+        if (rec.top.length > TOP_SUM_MAX) {
+            var topMore = el('p', 'eg-top-more', '먼저 볼 곳 ' + (rec.top.length - TOP_SUM_MAX) + '곳이 더 있습니다. 위 ‘분야별 추천’이나 ‘전체 상세 보기’에서 볼 수 있습니다.');
+            top.appendChild(topMore);
+        }
 
         // 정책금융·지원사업: 3단계 강약(핵심 펼침 / 추가 검토 접힘 / 특수·향후 참고 접힘)
         var tiers = rec.progTiers || { core: rec.progs, sub: [], ref: [] };
@@ -3234,6 +3253,7 @@
             var parts = [];
             if (dealFundOn()) parts.push('기관별 맞춤 자금 순서');
             if (rItemGuide) parts.push('품목별 규제·실무 체크');
+            if (rLocalBenefit) parts.push('비수도권 지역우대 혜택');
             if (hiddenProgsCnt) parts.push('추가·참고 제도 ' + hiddenProgsCnt + '건');
             if (extraCntSum) parts.push('관련 기관·포털 ' + extraCntSum + '건');
             expTxt.textContent = parts.length

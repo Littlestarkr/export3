@@ -40,9 +40,9 @@
             ]
         },
         4: {
-            text: '선적 전 필수 인증·라벨·위생 요건을 먼저 확인해야 안전합니다. 해외인증 길잡이와 수출 가이드에서 품목·시장별 체크포인트를 살펴보세요.',
+            text: '선적 전 필수 인증·라벨·위생 요건을 먼저 확인해야 안전합니다. 해외인증 조회 가이드와 수출 가이드에서 품목·시장별 체크포인트를 살펴보세요.',
             links: [
-                { t: '해외인증 길잡이', u: 'cert-guide.html' },
+                { t: '해외인증 조회 가이드', u: 'cert-guide.html' },
                 { t: '수출 가이드', u: 'export-guide.html' }
             ]
         },
@@ -59,6 +59,7 @@
             text: '거창한 전담 조직보다 역할 분담과 기본 소통 창구부터 갖추면 충분합니다. 영문 바이어 메일 도구를 써 보시고, 외환·절차 세팅은 1:1 상담에서 정리해 보세요.',
             links: [
                 { t: '영문 바이어 메일', u: 'export-tools.html#mail' },
+                { t: '외화 계좌 등 준비 순서', u: '#must' },
                 { t: '1:1 상담', u: 'index.html#contact', consult: true }
             ]
         },
@@ -131,14 +132,19 @@
         for (var i = 1; i <= 10; i++) {
             var c = form.querySelector('input[name="sc' + i + '"]:checked');
             if (!c) { missing.push(i); continue; }
-            ans[i] = c.value;
+            ans[i] = c.value;   // y 예 · n 아직 · x 해당 없음(4·8·9번, 2026-12-15 작가님)
             if (c.value === 'n') no.push(i);
         }
         return { ans: ans, no: no, missing: missing };
     }
     // 셀프체크 결과 취합(2026-12-10 작가님): '예'로 답한 수 / 전체 문항 수. 등급·가중치 없음
     function yesCount(r) { var n = 0; for (var i = 1; i <= 10; i++) if (r.ans[i] === 'y') n++; return n; }
-    function tally(r) { return '‘예’ ' + yesCount(r) + ' / 전체 10문항'; }
+    function naList(r) { var a = []; for (var i = 1; i <= 10; i++) if (r.ans[i] === 'x') a.push(i); return a; }
+    // '해당 없음'이 없으면 예전 표기 그대로('‘예’ N / 전체 10문항'), 있으면 분모를 해당 문항 수로
+    function tally(r) {
+        var na = naList(r).length;
+        return na ? ('‘예’ ' + yesCount(r) + ' / 해당 ' + (10 - na) + '문항(해당 없음 ' + na + ')') : ('‘예’ ' + yesCount(r) + ' / 전체 10문항');
+    }
     function summary(r, focusItem) {
         var yes = [];
         for (var i = 1; i <= 10; i++) if (r.ans[i] === 'y') yes.push(i + '번');
@@ -147,6 +153,8 @@
             '- 예(준비됨): ' + (yes.length ? yes.join(', ') : '없음'),
             '- 아직(확인 필요): ' + (r.no.length ? r.no.map(function (n) { return n + '번(' + NAMES[n] + ')'; }).join(', ') : '없음(모두 예)')
         ];
+        var na = naList(r);
+        if (na.length) L.push('- 해당 없음: ' + na.map(function (n) { return n + '번(' + NAMES[n] + ')'; }).join(', '));
         if (focusItem && NAMES[focusItem]) {
             L.push('- 우선 문의 항목: ' + focusItem + '번(' + NAMES[focusItem] + ')');
         }
@@ -157,6 +165,7 @@
         if (!r || !r.ans) return null;
         var items = [];
         for (var i = 1; i <= 10; i++) {
+            if (r.ans[i] === 'x') continue;   // '해당 없음'은 보고서 항목에서 뺀다(예·아직만 셈)
             var val = r.ans[i] === 'y' ? 'y' : 'n';
             items.push({
                 n: i,
@@ -170,9 +179,10 @@
             t: r.t || today(),
             at: r.at || '',
             yesCount: yesCount(r),
-            total: 10,
+            total: 10 - naList(r).length,
             tally: tally(r),
             no: Array.isArray(r.no) ? r.no.slice() : [],
+            na: naList(r),
             focus: (focusItem && NAMES[focusItem]) ? { n: focusItem, name: NAMES[focusItem] } : null,
             items: items,
             summary: summary(r, focusItem)
@@ -259,7 +269,7 @@
         $('rmScTally').textContent = tally(r);
         $('rmScSum').textContent = r.no.length
             ? '‘아직’ ' + r.no.length + '개 항목만 골라 관련 도구·가이드·1:1 상담을 정리했습니다.'
-            : '10개 문항 모두 ‘예’입니다.';
+            : (naList(r).length ? '해당 문항 모두 ‘예’입니다.' : '10개 문항 모두 ‘예’입니다.');
         var used = {};
         r.no.forEach(function (n) { if (GROUP[n]) used[GROUP[n]] = 1; });
         renderItems(r.no);
@@ -268,7 +278,7 @@
         return Object.keys(used).join('');
     }
     function save(r) {
-        if (!SAVE_URL || !$('rmScConsent').checked) return;
+        if (!SAVE_URL || !$('rmScConsent').checked) return;   // 저장은 동의한 경우에만(결과 보기는 동의와 무관)
         var prev = 0;
         try { prev = Number(localStorage.getItem(SC_LAST) || 0); } catch (e) {}
         if (prev && Date.now() - prev < 60000) { msg.textContent = '방금 저장한 결과가 있어 이번 결과는 저장하지 않았습니다.'; return; }
@@ -276,7 +286,8 @@
         body.set('action', 'selfcheck');
         body.set('website', $('rmScHp').value || '');
         var s = '';
-        for (var i = 1; i <= 10; i++) s += r.ans[i] || '-';
+        // 시트 SelfCheck 탭 응답 칸: y/n, '해당 없음'은 '-'(10문항 모두 답해야 하므로 '-'는 해당 없음뿐; Apps Script 변경 없음)
+        for (var i = 1; i <= 10; i++) s += (r.ans[i] === 'y' || r.ans[i] === 'n') ? r.ans[i] : '-';
         body.set('sc', s);
         msg.textContent = '저장하는 중입니다…';
         fetch(SAVE_URL, { method: 'POST', body: body })
@@ -298,16 +309,12 @@
                 var li = form.querySelector('li[data-sc="' + n + '"]');
                 if (li) li.classList.add('is-missing');
             });
-            msg.textContent = r.missing.join(', ') + '번 항목에 ‘예’ 또는 ‘아직’을 골라 주세요.';
+            msg.textContent = r.missing.join(', ') + '번 항목에 답을 골라 주세요.';
             var first = form.querySelector('input[name="sc' + r.missing[0] + '"]');
             if (first) first.focus();
             return;
         }
-        if (!$('rmScConsent').checked) {   // 2026-12-10 작가님: 동의해야 다음으로 넘어가고, 넘어가면 자동 저장
-            msg.textContent = '저장 동의에 체크해 주세요.';
-            $('rmScConsent').focus();
-            return;
-        }
+        // 2026-12-15 작가님: 결과는 동의 없이 보이고, 저장 동의(선택)를 체크한 경우에만 시트에 저장(save)
         msg.textContent = '';
         last = { v: 1, id: Date.now().toString(36), t: today(), at: nowText(), ans: r.ans, no: r.no };
         try { localStorage.setItem(SC_KEY, JSON.stringify(last)); } catch (err) {}
@@ -357,7 +364,8 @@
     function fill(o) {
         form.reset();
         for (var i = 1; i <= 10; i++) {
-            var inp = o.ans[i] && form.querySelector('input[name="sc' + i + '"][value="' + (o.ans[i] === 'y' ? 'y' : 'n') + '"]');
+            var v = o.ans[i] === 'y' ? 'y' : (o.ans[i] === 'x' ? 'x' : 'n');
+            var inp = o.ans[i] && form.querySelector('input[name="sc' + i + '"][value="' + v + '"]');
             if (inp) inp.checked = true;
         }
         last = o;
