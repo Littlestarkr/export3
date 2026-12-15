@@ -1789,6 +1789,8 @@ textarea:focus-visible,
 /* 이용 순서 한 줄(2026-12-15 작가님: 셀프체크 → 수출 가이드 → 90일 실행계획). 단계 안에서는 줄을 바꾸지 않는다 */
 .hero .hero-next .hn-step { white-space: nowrap; }
 .hero .hero-next .hn-arrow { color: var(--gold-bright); margin: 0 2px; }
+.hero .hero-next.hero-next-old { margin-top: 6px; font-size: 0.9rem; opacity: 0.92; }
+@media (max-width: 768px) { .hero .hero-next.hero-next-old { margin-top: 6px; font-size: 0.82rem; } }
 @media (max-width: 768px) {
     .hero .hero-next { font-size: 0.92rem; line-height: 1.6; padding: 0 4px; }
 }
