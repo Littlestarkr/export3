@@ -397,3 +397,5 @@
     background: #155b60; color: #fff; font-weight: 600; text-decoration: none;
 }
 .sc-share-all:hover, .sc-share-all:focus-visible { background: #102d3e; color: #fff; }
+.sc-share-sec { margin-top: 28px; }
+.sc-share-lead { margin: 0 0 14px; color: #4a5d63; font-size: 0.93rem; }

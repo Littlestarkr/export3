@@ -306,7 +306,6 @@
         return false;
     }
     function match(p) {
-        if (!inShare(p)) return false;
         if (!anyIn(state.sel.type, [p.scheduleType])) return false;
         if (!anyIn(state.sel.cat, arr(p.categories))) return false;
         if (!anyIn(state.sel.agency, [p.agencyGroup || p.agency])) return false;
@@ -467,7 +466,7 @@
         btn.addEventListener('click', function () {
             var url = shareUrl(nx);
             var cnt = data.list.filter(function (p) { return p._months.indexOf(NOW) >= 0 || p._months.indexOf(nx) >= 0; }).length;
-            var msg = NOW + '월·' + nx + '월 일정(' + cnt + '건)만 보이는 링크를 복사했습니다. 카카오톡·문자에 붙여 넣어 보내세요.';
+            var msg = NOW + '월·' + nx + '월 일정(' + cnt + '건)과 상시·수시 사업이 보이는 링크를 복사했습니다. 카카오톡·문자에 붙여 넣어 보내세요.';
             copyText(url).then(function () {
                 showShareMsg(msg, url);
             }, function () {
@@ -483,7 +482,7 @@
         $('pinned').hidden = true;
         $('scMonthNav').hidden = true;
         var bar = $('scShareBar');
-        bar.appendChild(el('p', null, '공유받은 링크로 ' + names + ' 일정만 보고 있습니다. 상시·수시 사업과 다른 달은 전체 캘린더에서 볼 수 있습니다.'));
+        bar.appendChild(el('p', null, '공유받은 링크로 ' + names + ' 일정과 상시·수시 사업을 보고 있습니다. 다른 달은 전체 캘린더에서 볼 수 있습니다.'));
         var a = el('a', 'sc-share-all', '전체 캘린더 보기');
         a.href = location.pathname.split('/').pop() || 'support-calendar.html';
         a.insertBefore(icon('fa-regular fa-calendar'), a.firstChild);
@@ -559,9 +558,19 @@
         $('scReset').hidden = !filtering;
         // 월이 있는 사업은 월별 타임라인에. 긴급 사업은 상단 배너에 나오면 월별에서는 뺀다.
         var monthly = list.filter(function (p) {
-            // 공유 보기에서는 위 상시·긴급 칸을 숨기므로 긴급 사업도 월별에 넣는다
-            return p._months.length && (SHARE || !(p.scheduleType === 'urgent' && p.isPinned !== false));
+            // 공유 보기에서는 위 상시·긴급 칸을 숨기므로 긴급 사업도 월별에 넣는다(대신 그 달 사업만)
+            if (SHARE) return p._months.length && inShare(p);
+            return p._months.length && !(p.scheduleType === 'urgent' && p.isPinned !== false);
         });
+        // 공유 보기: 그 달 일정 뒤에 상시, 그 뒤에 수시(긴급 포함) 사업을 붙인다(위 달에 이미 나온 사업은 뺀다)
+        var shareAlways = [], shareRolling = [];
+        if (SHARE) {
+            list.forEach(function (p) {
+                if (monthly.indexOf(p) >= 0) return;
+                if (p.scheduleType === 'always') shareAlways.push(p);
+                else if (p.scheduleType === 'rolling' || p.scheduleType === 'urgent') shareRolling.push(p);
+            });
+        }
         // 전체 결과 0건 안내(PRD 4.3)
         $('scNone').hidden = list.length > 0;
         if (!list.length) {
@@ -575,9 +584,9 @@
                 }
             }, 60);
         }
-        $('scCount').textContent = filtering
+        $('scCount').textContent = (filtering && !SHARE)
             ? '조건에 맞는 사업 ' + list.length + '건 (전체 ' + data.list.length + '건)'
-            : (SHARE ? SHARE.map(function (x) { return x + '월'; }).join('·') + ' 일정 ' + list.length + '건' : '전체 ' + data.list.length + '건');
+            : (SHARE ? SHARE.map(function (x) { return x + '월'; }).join('·') + ' 일정 ' + monthly.length + '건 · 상시 ' + shareAlways.length + '건 · 수시 ' + shareRolling.length + '건' : '전체 ' + data.list.length + '건');
 
         // Section A: 긴급 + 상시(고정). 월이 비어 있는 사업도 여기서 보여 줘 빠지지 않게 한다.
         var urgentBox = $('scUrgent');
@@ -667,9 +676,40 @@
         }
         // 공유 보기(예: 12월·1월)는 해가 바뀌어도 고른 순서대로 보이게 다시 놓는다
         if (SHARE) SHARE.forEach(function (x) { var sx = $('m-' + x); if (sx) box.appendChild(sx); });
+        if (SHARE) renderShareExtra(shareAlways, shareRolling, filtering);
         if (filtering && list.length && !monthly.length) {
             box.appendChild(el('p', 'sc-empty', '조건에 맞는 월별 정기 사업은 없습니다. 위의 상시·긴급 사업을 확인하세요.'));
         }
+    }
+
+    function renderShareExtra(always, rolling, filtering) {
+        var wrap = $('scShareExtra');
+        wrap.textContent = '';
+        [
+            { id: 'share-always', title: '상시 사업', lead: '연중 언제든 신청할 수 있는 사업입니다.', items: always },
+            { id: 'share-rolling', title: '수시 사업', lead: '공고가 수시로 나오거나 예산 소진 때까지 받는 사업입니다(긴급·한시 포함).', items: rolling }
+        ].forEach(function (g) {
+            if (filtering && !g.items.length) return;
+            var sec = el('section', 'sc-month sc-share-sec' + (!g.items.length ? ' is-empty' : ''));
+            sec.id = g.id;
+            sec.setAttribute('tabindex', '-1');
+            var h = el('h4', 'sc-month-title');
+            h.appendChild(el('span', 'sc-month-num', g.title));
+            h.appendChild(el('span', 'sc-month-cnt', g.items.length + '건'));
+            sec.appendChild(h);
+            sec.appendChild(el('p', 'sc-share-lead', g.lead));
+            if (g.items.length) {
+                var grid = el('div', 'sc-grid');
+                g.items.forEach(function (p) {
+                    grid.appendChild(buildCard(p, {}));
+                });
+                sec.appendChild(grid);
+            } else {
+                sec.appendChild(el('p', 'sc-empty', '해당 사업이 없습니다.'));
+            }
+            wrap.appendChild(sec);
+        });
+        wrap.hidden = !wrap.children.length;
     }
 
     // GA: 신청처·상담·전화 클릭 (사업 id·종류만)
