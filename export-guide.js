@@ -3176,6 +3176,51 @@
         }
     }
 
+    // 결과 맨 위 '임박한 수출지원사업'(2026-12-16 작가님): 답과 상관없이 모든 사용자에게
+    // 이번 달+다음 달(한국 시간) 수출캘린더 공유 보기(support-calendar.html?view=M-N)로 연결한다.
+    // 건수·사업명은 수출캘린더와 같은 JSON에서 읽고, 못 읽으면 링크만 보여 준다.
+    var CAL_SOON_URL = 'data/support-calendar.json?v=8';
+    var calSoonData = null, calSoonLoading = false;
+    function kstMonthNow() {
+        try {
+            var n = parseInt(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', month: 'numeric' }).format(new Date()), 10);
+            if (n >= 1 && n <= 12) return n;
+        } catch (e) {}
+        return new Date().getMonth() + 1;
+    }
+    function renderCalSoon() {
+        var a = $('egCalBanner');
+        if (!a) return;
+        var m1 = kstMonthNow(), m2 = m1 === 12 ? 1 : m1 + 1;
+        a.href = 'support-calendar.html?view=' + m1 + '-' + m2;
+        $('egCalSoonTitle').textContent = '임박한 수출지원사업 · ' + m1 + '월·' + m2 + '월 일정';
+        var names = $('egCalSoonNames');
+        if (!calSoonData) {
+            if (!calSoonLoading && window.fetch) {
+                calSoonLoading = true;
+                fetch(CAL_SOON_URL).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+                    .then(function (d) { calSoonData = d; renderCalSoon(); })
+                    .catch(function () {});
+            }
+            return;
+        }
+        var list = (calSoonData && calSoonData.programs) || [];
+        var picked = [], seen = {};
+        [m1, m2].forEach(function (m) {
+            list.forEach(function (p) {
+                if (!p || p.isActive === false || seen[p.id]) return;
+                var ms = (p.months || []).map(function (x) { return parseInt(x, 10); });
+                if (ms.indexOf(m) < 0) return;
+                seen[p.id] = true;
+                picked.push(String(p.title || ''));
+            });
+        });
+        if (!picked.length) { names.hidden = true; return; }
+        $('egCalSoonText').textContent = m1 + '월·' + m2 + '월에 공고·접수 예정인 지원사업 ' + picked.length + '건을 모았습니다. 상시·수시 사업도 함께 볼 수 있습니다.';
+        names.textContent = picked.slice(0, 3).join(' · ') + (picked.length > 3 ? ' 외 ' + (picked.length - 3) + '건' : '');
+        names.hidden = false;
+    }
+
     function renderResult(fromHistory, restoring) {
         closeCat(true);
         show(vRes);
@@ -3183,6 +3228,7 @@
         var rec = recommend();
         var oneLineTxt = oneLine();
         $('egSummary').textContent = oneLineTxt;
+        renderCalSoon();
 
         var rRoadmap = renderRoadmap();
         renderSvcCount(rec);
