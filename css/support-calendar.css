@@ -370,3 +370,30 @@
     .sc-faq-item summary { padding: 15px 16px; }
     .sc-faq-a { padding: 0 16px 16px; }
 }
+
+/* 이번 달+다음 달 링크 복사 · 공유 보기 (2026-12-16) */
+.sc-share-btn { cursor: pointer; font: inherit; }
+.sc-share-msg {
+    max-width: 640px; margin: 14px auto 0; padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(247, 215, 140, 0.55);
+    border-radius: 10px; color: #fff; font-size: 0.92rem; line-height: 1.55; text-align: left;
+    word-break: keep-all; overflow-wrap: break-word;
+}
+.sc-share-msg p { margin: 0; }
+.sc-share-url {
+    display: block; width: 100%; box-sizing: border-box; margin-top: 8px; padding: 8px 10px;
+    border: 1px solid #dce7e3; border-radius: 6px; background: #fff; color: #102d3e;
+    font-size: 0.88rem;
+}
+.sc-share-bar {
+    margin: 0 auto 6px; max-width: 760px; padding: 14px 16px;
+    background: #fff9e8; border: 1px solid #f7d78c; border-radius: 10px;
+    color: #102d3e; font-size: 0.95rem; line-height: 1.6;
+    word-break: keep-all; overflow-wrap: break-word;
+}
+.sc-share-bar p { margin: 0 0 8px; }
+.sc-share-all {
+    display: inline-block; padding: 6px 14px; border-radius: 999px;
+    background: #155b60; color: #fff; font-weight: 600; text-decoration: none;
+}
+.sc-share-all:hover, .sc-share-all:focus-visible { background: #102d3e; color: #fff; }

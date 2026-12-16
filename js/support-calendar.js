@@ -33,6 +33,26 @@
     var data = null;
     var consultUrl = CONSULT_DEFAULT;
     var NOW = kstMonth();
+    // 공유 보기: ?view=12-1 처럼 달을 적은 주소로 열면 그 달들만 보여 준다(링크 복사 버튼이 만든다, 2026-12-16)
+    var SHARE = shareMonths();
+
+    function shareMonths() {
+        try {
+            var v = new URLSearchParams(location.search).get('view') || '';
+            if (!/^\d{1,2}(-\d{1,2}){0,2}$/.test(v)) return null;
+            var out = [];
+            v.split('-').forEach(function (x) {
+                var n = parseInt(x, 10);
+                if (n >= 1 && n <= 12 && out.indexOf(n) < 0) out.push(n);
+            });
+            return out.length ? out : null;
+        } catch (e) { return null; }
+    }
+    function inShare(p) {
+        if (!SHARE) return true;
+        for (var i = 0; i < SHARE.length; i++) if (p._months.indexOf(SHARE[i]) >= 0) return true;
+        return false;
+    }
 
     function kstMonth() {
         try {
@@ -160,6 +180,7 @@
         buildChips();
         buildMonthNav();
         bindFilter();
+        bindShare(nx);
 
         $('scState').hidden = true;
         $('scApp').hidden = false;
@@ -169,7 +190,13 @@
         // #now 는 이번 달로(수출 가이드 결과 화면의 캘린더 배너가 쓴다)
         var m = /^#m-(\d{1,2})$/.exec(location.hash);
         var target = m ? parseInt(m[1], 10) : (location.hash === '#now' ? NOW : 0);
-        if (target) {
+        if (SHARE && !location.hash) {
+            // 공유 링크로 열면 첫 화면 소개를 건너뛰고 그 달들로 바로 내려간다
+            var toMonths = function () { scrollToEl($('months'), true); };
+            setTimeout(toMonths, 50);
+            if (document.readyState === 'complete') setTimeout(toMonths, 120);
+            else window.addEventListener('load', function () { setTimeout(toMonths, 120); });
+        } else if (target) {
             // 글꼴·아이콘이 늦게 들어와 높이가 바뀌므로, 다 불러온 뒤 한 번 더 맞춘다
             setTimeout(function () { goMonth(target, true); }, 50);
             var again = function () { setTimeout(function () { goMonth(target, true); }, 120); };
@@ -279,6 +306,7 @@
         return false;
     }
     function match(p) {
+        if (!inShare(p)) return false;
         if (!anyIn(state.sel.type, [p.scheduleType])) return false;
         if (!anyIn(state.sel.cat, arr(p.categories))) return false;
         if (!anyIn(state.sel.agency, [p.agencyGroup || p.agency])) return false;
@@ -396,6 +424,75 @@
     }
 
     // ── 월 바로가기 ──
+    // ── 이번 달+다음 달 링크 복사 / 공유 보기 ──
+    function shareUrl(nx) {
+        return location.origin + location.pathname + '?view=' + NOW + '-' + nx;
+    }
+    function showShareMsg(text, url) {
+        var box = $('scShareMsg');
+        box.textContent = '';
+        box.appendChild(el('p', null, text));
+        if (url) {
+            // 복사가 막힌 브라우저: 주소를 골라 둔 칸을 보여 직접 복사하게 한다
+            var inp = el('input', 'sc-share-url');
+            inp.type = 'text';
+            inp.readOnly = true;
+            inp.value = url;
+            inp.setAttribute('aria-label', '공유 링크 주소');
+            box.appendChild(inp);
+            setTimeout(function () { try { inp.focus(); inp.select(); } catch (e) {} }, 30);
+        }
+        box.hidden = false;
+    }
+    function copyText(t) {
+        if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+        return new Promise(function (ok, no) {
+            var ta = document.createElement('textarea');
+            ta.value = t;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '-1000px';
+            document.body.appendChild(ta);
+            ta.select();
+            var done = false;
+            try { done = document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            if (done) ok(); else no();
+        });
+    }
+    function bindShare(nx) {
+        var btn = $('scShareBtn');
+        $('scShareLabel').textContent = '이번 달+다음 달(' + NOW + '·' + nx + '월) 링크 복사하기';
+        btn.hidden = false;
+        btn.addEventListener('click', function () {
+            var url = shareUrl(nx);
+            var cnt = data.list.filter(function (p) { return p._months.indexOf(NOW) >= 0 || p._months.indexOf(nx) >= 0; }).length;
+            var msg = NOW + '월·' + nx + '월 일정(' + cnt + '건)만 보이는 링크를 복사했습니다. 카카오톡·문자에 붙여 넣어 보내세요.';
+            copyText(url).then(function () {
+                showShareMsg(msg, url);
+            }, function () {
+                showShareMsg('자동 복사가 되지 않았습니다. 아래 주소를 길게 눌러(또는 Ctrl+C) 복사해 주세요.', url);
+            });
+            track('calendar_share_copy', { months: NOW + '-' + nx });
+        });
+
+        if (!SHARE) return;
+        var names = SHARE.map(function (m) { return m + '월'; }).join('·');
+        $('scMonthsTitle').textContent = names + ' 공고 캘린더';
+        $('scMonthsLead').hidden = true;
+        $('pinned').hidden = true;
+        $('scMonthNav').hidden = true;
+        var bar = $('scShareBar');
+        bar.appendChild(el('p', null, '공유받은 링크로 ' + names + ' 일정만 보고 있습니다. 상시·수시 사업과 다른 달은 전체 캘린더에서 볼 수 있습니다.'));
+        var a = el('a', 'sc-share-all', '전체 캘린더 보기');
+        a.href = location.pathname.split('/').pop() || 'support-calendar.html';
+        a.insertBefore(icon('fa-regular fa-calendar'), a.firstChild);
+        a.insertBefore(document.createTextNode(' '), a.childNodes[1]);
+        bar.appendChild(a);
+        bar.hidden = false;
+        document.title = names + ' 수출지원사업 일정 | ' + document.title;
+    }
+
     function buildMonthNav() {
         var nav = $('scMonthNav');
         var ul = el('ol', 'sc-mn-list');
@@ -462,7 +559,8 @@
         $('scReset').hidden = !filtering;
         // 월이 있는 사업은 월별 타임라인에. 긴급 사업은 상단 배너에 나오면 월별에서는 뺀다.
         var monthly = list.filter(function (p) {
-            return p._months.length && !(p.scheduleType === 'urgent' && p.isPinned !== false);
+            // 공유 보기에서는 위 상시·긴급 칸을 숨기므로 긴급 사업도 월별에 넣는다
+            return p._months.length && (SHARE || !(p.scheduleType === 'urgent' && p.isPinned !== false));
         });
         // 전체 결과 0건 안내(PRD 4.3)
         $('scNone').hidden = list.length > 0;
@@ -479,7 +577,7 @@
         }
         $('scCount').textContent = filtering
             ? '조건에 맞는 사업 ' + list.length + '건 (전체 ' + data.list.length + '건)'
-            : '전체 ' + data.list.length + '건';
+            : (SHARE ? SHARE.map(function (x) { return x + '월'; }).join('·') + ' 일정 ' + list.length + '건' : '전체 ' + data.list.length + '건');
 
         // Section A: 긴급 + 상시(고정). 월이 비어 있는 사업도 여기서 보여 줘 빠지지 않게 한다.
         var urgentBox = $('scUrgent');
@@ -564,8 +662,11 @@
             }
             // 검색·필터 결과가 0건인 달은 숨긴다(PRD 4.3). 조건 없이 볼 때는 빈 달도 액션 가이드와 함께 보여 준다.
             if (filtering && !items.length) sec.hidden = true;
+            if (SHARE && SHARE.indexOf(m) < 0) sec.hidden = true;
             box.appendChild(sec);
         }
+        // 공유 보기(예: 12월·1월)는 해가 바뀌어도 고른 순서대로 보이게 다시 놓는다
+        if (SHARE) SHARE.forEach(function (x) { var sx = $('m-' + x); if (sx) box.appendChild(sx); });
         if (filtering && list.length && !monthly.length) {
             box.appendChild(el('p', 'sc-empty', '조건에 맞는 월별 정기 사업은 없습니다. 위의 상시·긴급 사업을 확인하세요.'));
         }
