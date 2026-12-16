@@ -441,11 +441,26 @@
 .sc-card.is-deadline-soon {
     border-color: #e6be98; border-top: 3px solid #d97706;
 }
+/* 정부지원사업 세부내용 바로가기 링크 (.sc-guide-link) */
+.sc-guide-link {
+    display: flex; align-items: center; gap: 8px;
+    margin: 0 0 10px; padding: 9px 12px; border-radius: 8px;
+    background: #f4f8f7; border: 1px solid #c5dcd4;
+    color: var(--primary-color); font-size: 0.86rem; font-weight: 700; line-height: 1.4;
+    text-decoration: none; transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.sc-guide-link:hover, .sc-guide-link:focus-visible {
+    background: var(--primary-color); border-color: var(--primary-color); color: #fff;
+}
+.sc-guide-link > i:first-child { color: var(--secondary-color); flex-shrink: 0; }
+.sc-guide-link:hover > i:first-child, .sc-guide-link:focus-visible > i:first-child { color: #f6e3a8; }
+.sc-guide-link-txt { flex: 1 1 auto; min-width: 0; word-break: keep-all; }
+.sc-guide-link-arr { font-size: 0.78rem; flex-shrink: 0; opacity: 0.82; }
 @media (max-width: 768px) {
     .sc-share-bar { padding: 12px 13px; }
     .sc-share-urgent { scroll-margin-top: 120px; }
     .sc-sj-btn { min-height: 38px; padding: 5px 11px; font-size: 0.84rem; }
 }
 @media print {
-    .sc-share-jump { display: none !important; }
+    .sc-share-jump, .sc-guide-link { display: none !important; }
 }

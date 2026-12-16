@@ -5,7 +5,7 @@
 (function () {
     'use strict';
 
-    var DATA_URL = 'data/support-calendar.json?v=8';
+    var DATA_URL = 'data/support-calendar.json?v=9';
     var CONSULT_DEFAULT = 'index.html#contact';
     var PINNED_LIMIT = 4;
 
@@ -426,6 +426,17 @@
             tip.appendChild(tk);
             tip.appendChild(document.createTextNode(p.tip));
             card.appendChild(tip);
+        }
+
+        var gu = safeLocal(p.guideUrl);
+        if (gu) {
+            var gl = el('a', 'sc-guide-link');
+            gl.href = gu;
+            gl.appendChild(icon('fa-solid fa-book-open'));
+            gl.appendChild(el('span', 'sc-guide-link-txt', p.guideLabel || '정부지원사업 세부내용 보기'));
+            gl.appendChild(icon('fa-solid fa-arrow-right sc-guide-link-arr'));
+            gl.setAttribute('data-sc', 'guide');
+            card.appendChild(gl);
         }
 
         var body = urgent ? el('div', 'sc-detail sc-detail-open') : el('div', 'sc-detail');
