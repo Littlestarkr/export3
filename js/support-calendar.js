@@ -33,6 +33,7 @@
     var data = null;
     var consultUrl = CONSULT_DEFAULT;
     var NOW = kstMonth();
+    var TODAY_UTC = kstTodayUtc();
     // 공유 보기: ?view=12-1 처럼 달을 적은 주소로 열면 그 달들만 보여 준다(링크 복사 버튼이 만든다, 2026-12-16)
     var SHARE = shareMonths();
 
@@ -61,6 +62,45 @@
             if (n >= 1 && n <= 12) return n;
         } catch (e) {}
         return new Date().getMonth() + 1;
+    }
+    function kstTodayUtc() {
+        try {
+            var ps = new Intl.DateTimeFormat('en-US', {
+                timeZone: 'Asia/Seoul', year: 'numeric', month: 'numeric', day: 'numeric'
+            }).formatToParts(new Date());
+            var y = 0, m = 0, d = 0;
+            ps.forEach(function (x) {
+                if (x.type === 'year') y = parseInt(x.value, 10);
+                else if (x.type === 'month') m = parseInt(x.value, 10);
+                else if (x.type === 'day') d = parseInt(x.value, 10);
+            });
+            if (y && m && d) return Date.UTC(y, m - 1, d);
+        } catch (e) {}
+        var now = new Date();
+        return Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    }
+    // 명시된 마감일(JSON deadline 또는 '~2026.12.20(토) 마감' 형식) 중 오늘~21일 이내만 반환한다
+    function parseDeadline(p) {
+        if (!p || p.status === 'closed' || p.scheduleType === 'always') return null;
+        var m = null;
+        if (p.deadline) {
+            m = /^(20\d{2})-(\d{2})-(\d{2})$/.exec(String(p.deadline).trim());
+        }
+        if (!m) {
+            m = /~\s*(20\d{2})\.(\d{1,2})\.(\d{1,2})(?:\([^)]*\))?\s*마감/.exec(String(p.periodLabel || ''));
+        }
+        if (!m) return null;
+        var y = parseInt(m[1], 10), mo = parseInt(m[2], 10), da = parseInt(m[3], 10);
+        if (mo < 1 || mo > 12 || da < 1 || da > 31) return null;
+        var days = Math.round((Date.UTC(y, mo - 1, da) - TODAY_UTC) / 86400000);
+        if (days < 0 || days > 21) return null;
+        return { year: y, month: mo, day: da, days: days };
+    }
+    function deadlineFor(p, month) {
+        var dl = p && p._deadline;
+        if (!dl) return null;
+        if (month && dl.month !== month) return null;
+        return dl;
     }
     function nextMonth(m) { return m === 12 ? 1 : m + 1; }
 
@@ -154,6 +194,7 @@
         data.list.forEach(function (p, i) {
             p._id = String(p.id || ('p' + i)).replace(/[^a-z0-9\-_]/gi, '');
             p._months = arr(p.months).map(function (m) { return parseInt(m, 10); }).filter(function (m) { return m >= 1 && m <= 12; });
+            p._deadline = parseDeadline(p);
             p._text = [p.title, p.agency, p.agencyGroup, p.summary, p.target, p.tip, p.periodLabel,
                 arr(p.categories).join(' '), arr(p.stages).join(' '), arr(p.tags).join(' '),
                 TYPE_LABEL[p.scheduleType] || ''].join(' ').toLowerCase();
@@ -191,11 +232,18 @@
         var m = /^#m-(\d{1,2})$/.exec(location.hash);
         var target = m ? parseInt(m[1], 10) : (location.hash === '#now' ? NOW : 0);
         if (SHARE && !location.hash) {
-            // 공유 링크로 열면 첫 화면 소개를 건너뛰고 그 달들로 바로 내려간다
-            var toMonths = function () { scrollToEl($('months'), true); };
+            // 공유 보기(?view=…)로 열면 첫 화면 소개를 건너뛰고 해당 달 영역으로 바로 내려간다
+            var autoScroll = true;
+            var stopAuto = function () { autoScroll = false; };
+            ['wheel', 'touchstart', 'mousedown', 'keydown'].forEach(function (ev) {
+                window.addEventListener(ev, stopAuto, { passive: true, once: true });
+            });
+            var toMonths = function () { if (autoScroll) scrollToEl($('months'), true); };
             setTimeout(toMonths, 50);
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(toMonths);
             if (document.readyState === 'complete') setTimeout(toMonths, 120);
             else window.addEventListener('load', function () { setTimeout(toMonths, 120); });
+            setTimeout(stopAuto, 1500);
         } else if (target) {
             // 글꼴·아이콘이 늦게 들어와 높이가 바뀌므로, 다 불러온 뒤 한 번 더 맞춘다
             setTimeout(function () { goMonth(target, true); }, 50);
@@ -252,8 +300,8 @@
             syncChips();
             render();
         });
-        // 넓은 화면은 처음부터 펼친다
-        if (window.matchMedia && window.matchMedia('(min-width: 1025px)').matches) setChips(true);
+        // 넓은 화면은 처음부터 펼친다(공유 보기는 임박 일정이 바로 보이도록 접어 둔다)
+        if (!SHARE && window.matchMedia && window.matchMedia('(min-width: 1025px)').matches) setChips(true);
     }
 
     function syncChips() {
@@ -342,10 +390,16 @@
     function buildCard(p, opts) {
         opts = opts || {};
         var urgent = p.scheduleType === 'urgent';
-        var card = el('article', 'sc-card' + (urgent ? ' sc-card-urgent' : '') + (opts.now ? ' is-now' : ''));
+        var dlInfo = urgent ? null : deadlineFor(p, opts.month);
+        var dlCls = dlInfo ? (dlInfo.days <= 7 ? ' is-deadline-hot' : ' is-deadline-soon') : '';
+        var card = el('article', 'sc-card' + (urgent ? ' sc-card-urgent' : '') + (opts.now ? ' is-now' : '') + dlCls);
         if (opts.anchor) card.id = opts.anchor;
 
         var badges = el('div', 'sc-badges');
+        if (dlInfo) {
+            var dlTxt = dlInfo.days === 0 ? '오늘 마감 D-Day' : (dlInfo.days <= 7 ? '마감 임박 D-' + dlInfo.days : '마감 D-' + dlInfo.days);
+            badges.appendChild(badge('sc-b-deadline ' + (dlInfo.days <= 7 ? 'is-hot' : 'is-soon'), dlTxt));
+        }
         badges.appendChild(badge('sc-b-type sc-t-' + (p.scheduleType || 'etc'), (urgent ? '⚠ ' : '') + (TYPE_LABEL[p.scheduleType] || p.scheduleType || '일정')));
         if (p.status) badges.appendChild(badge('sc-b-status sc-s-' + p.status, STATUS_LABEL[p.status] || p.status));
         if (p.agencyGroup || p.agency) badges.appendChild(badge('sc-b-agency', p.agencyGroup || p.agency));
@@ -500,13 +554,39 @@
         $('scMonthsLead').hidden = true;
         $('pinned').hidden = true;
         $('scMonthNav').hidden = true;
+
+        var pinnedBtn = $('scPinnedBtn');
+        if (pinnedBtn) {
+            pinnedBtn.href = '#share-always';
+            pinnedBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                jumpShareSection(['share-always', 'share-rolling', 'scShareUrgent']);
+            });
+        }
+
         var bar = $('scShareBar');
-        bar.appendChild(el('p', null, '공유받은 링크로 ' + names + ' 일정과 상시·수시 사업을 보고 있습니다. 다른 달은 전체 캘린더에서 볼 수 있습니다.'));
+        bar.textContent = '';
+        var topRow = el('div', 'sc-share-top');
+        topRow.appendChild(el('p', null, names + ' 임박 일정과 상시·수시 사업만 모아 보고 있습니다. 다른 달 일정은 전체 캘린더에서 확인할 수 있습니다.'));
         var a = el('a', 'sc-share-all', '전체 캘린더 보기');
         a.href = location.pathname.split('/').pop() || 'support-calendar.html';
         a.insertBefore(icon('fa-regular fa-calendar'), a.firstChild);
         a.insertBefore(document.createTextNode(' '), a.childNodes[1]);
-        bar.appendChild(a);
+        topRow.appendChild(a);
+        bar.appendChild(topRow);
+
+        var jump = el('div', 'sc-share-jump');
+        jump.id = 'scShareJump';
+        jump.setAttribute('role', 'navigation');
+        jump.setAttribute('aria-label', '임박 일정 빠른 이동');
+        jump.addEventListener('click', function (e) {
+            var b = e.target.closest('.sc-sj-btn');
+            if (!b || b.disabled) return;
+            if (b.dataset.month) goMonth(parseInt(b.dataset.month, 10));
+            else if (b.dataset.target) jumpToSection(b.dataset.target);
+        });
+        bar.appendChild(jump);
         bar.hidden = false;
         document.title = names + ' 수출지원사업 일정 | ' + document.title;
     }
@@ -553,7 +633,7 @@
         if (!t) return;
         var prevY = window.scrollY;
         // 필터 때문에 숨은 달이면 조건을 풀고 이동한다
-        if (t.hidden) { resetAll(); t = $('m-' + m); if (!t) return; }
+        if (t.hidden) { resetAll(); t = $('m-' + m); if (!t || t.hidden) return; }
         // 펼친 필터 칩이 화면을 가리지 않게, 달로 이동할 때는 접는다(고른 조건은 그대로, 버튼에 개수 표시)
         if (!$('scChips').hidden) setChips(false);
         if (!instant && typeof window.pfPushBackReturn === 'function') {
@@ -563,6 +643,38 @@
         }
         scrollToEl(t, instant);
         track('calendar_month_jump', { month: m });
+    }
+    function jumpToSection(id, instant) {
+        var t = $(id);
+        if (!t) return false;
+        var prevY = window.scrollY;
+        if (t.hidden) {
+            resetAll();
+            t = $(id);
+            if (!t || t.hidden) return false;
+        }
+        if (!$('scChips').hidden) setChips(false);
+        if (!instant && typeof window.pfPushBackReturn === 'function') {
+            window.pfPushBackReturn('#' + id, prevY);
+        } else {
+            try { history.replaceState(history.state, '', '#' + id); } catch (e) {}
+        }
+        scrollToEl(t, instant);
+        return true;
+    }
+    function jumpShareSection(ids) {
+        for (var i = 0; i < ids.length; i++) {
+            var elTarget = $(ids[i]);
+            if (elTarget && !elTarget.hidden) return jumpToSection(ids[i]);
+        }
+        if (state.q || activeCount() > 0) {
+            resetAll();
+            for (var j = 0; j < ids.length; j++) {
+                var retry = $(ids[j]);
+                if (retry && !retry.hidden) return jumpToSection(ids[j]);
+            }
+        }
+        return false;
     }
 
     // ── 그리기 ──
@@ -575,24 +687,48 @@
         $('scFcount').hidden = !n;
         $('scFcount').textContent = n ? String(n) : '';
         $('scReset').hidden = !filtering;
+
+        // 공유 보기: 긴급 사업은 맨 위(#scShareUrgent)에, 해당 달 일정은 월별에, 상시·수시는 아래에 배치한다
+        var shareUrgent = [];
+        if (SHARE) {
+            shareUrgent = list.filter(function (p) { return p.scheduleType === 'urgent'; });
+        }
         // 월이 있는 사업은 월별 타임라인에. 긴급 사업은 상단 배너에 나오면 월별에서는 뺀다.
         var monthly = list.filter(function (p) {
-            // 공유 보기에서는 위 상시·긴급 칸을 숨기므로 긴급 사업도 월별에 넣는다(대신 그 달 사업만)
-            if (SHARE) return p._months.length && inShare(p);
+            if (SHARE) return p.scheduleType !== 'urgent' && p._months.length && inShare(p);
             return p._months.length && !(p.scheduleType === 'urgent' && p.isPinned !== false);
         });
-        // 공유 보기: 그 달 일정 뒤에 상시, 그 뒤에 수시(긴급 포함) 사업을 붙인다(위 달에 이미 나온 사업은 뺀다)
+        // 공유 보기: 해당 달 일정 뒤에 상시, 그 뒤에 수시 사업을 붙인다(긴급·월별에 이미 나온 사업은 제외)
         var shareAlways = [], shareRolling = [];
         if (SHARE) {
             list.forEach(function (p) {
-                if (monthly.indexOf(p) >= 0) return;
+                if (p.scheduleType === 'urgent' || monthly.indexOf(p) >= 0) return;
                 if (p.scheduleType === 'always') shareAlways.push(p);
-                else if (p.scheduleType === 'rolling' || p.scheduleType === 'urgent') shareRolling.push(p);
+                else if (p.scheduleType === 'rolling') shareRolling.push(p);
             });
         }
+
+        // 공유 보기 상단 긴급 배너(#scShareUrgent)
+        var shareUrgentBox = $('scShareUrgent');
+        if (shareUrgentBox) {
+            shareUrgentBox.textContent = '';
+            if (SHARE && shareUrgent.length) {
+                shareUrgent.forEach(function (p) {
+                    shareUrgentBox.appendChild(buildCard(p, { anchor: 'su-' + p._id }));
+                });
+                shareUrgentBox.hidden = false;
+            } else {
+                shareUrgentBox.hidden = true;
+            }
+        }
+
+        var visibleTotal = SHARE
+            ? (shareUrgent.length + monthly.length + shareAlways.length + shareRolling.length)
+            : list.length;
+
         // 전체 결과 0건 안내(PRD 4.3)
-        $('scNone').hidden = list.length > 0;
-        if (!list.length) {
+        $('scNone').hidden = visibleTotal > 0;
+        if (!visibleTotal) {
             // 결과가 없어 페이지가 짧아지면 막대가 화면 밖으로 밀려날 수 있어, 안내가 보이도록 막대로 옮긴다
             setTimeout(function () {
                 var bar = $('scFilter');
@@ -603,9 +739,16 @@
                 }
             }, 60);
         }
+        var shareCountParts = [];
+        if (SHARE) {
+            if (shareUrgent.length) shareCountParts.push('긴급 ' + shareUrgent.length + '건');
+            shareCountParts.push(SHARE.map(function (x) { return x + '월'; }).join('·') + ' 일정 ' + monthly.length + '건');
+            shareCountParts.push('상시 ' + shareAlways.length + '건');
+            shareCountParts.push('수시 ' + shareRolling.length + '건');
+        }
         $('scCount').textContent = (filtering && !SHARE)
             ? '조건에 맞는 사업 ' + list.length + '건 (전체 ' + data.list.length + '건)'
-            : (SHARE ? SHARE.map(function (x) { return x + '월'; }).join('·') + ' 일정 ' + monthly.length + '건 · 상시 ' + shareAlways.length + '건 · 수시 ' + shareRolling.length + '건' : '전체 ' + data.list.length + '건');
+            : (SHARE ? shareCountParts.join(' · ') : '전체 ' + data.list.length + '건');
 
         // Section A: 긴급 + 상시(고정). 월이 비어 있는 사업도 여기서 보여 줘 빠지지 않게 한다.
         var urgentBox = $('scUrgent');
@@ -640,8 +783,20 @@
         box.textContent = '';
         var guides = data.monthGuides || {};
         var tasksMap = data.monthTasks || {};
+        var monthCounts = {};
         for (var m = 1; m <= 12; m++) {
             var items = monthly.filter(function (p) { return p._months.indexOf(m) >= 0; });
+            monthCounts[m] = items.length;
+            if (SHARE && items.length > 1) {
+                // 공유 보기(임박 알림)에서는 해당 달 마감일이 명시된 임박 사업을 앞으로 올린다(나머지 순서 유지)
+                items = items.map(function (p, idx) { return { p: p, i: idx, dl: deadlineFor(p, m) }; })
+                    .sort(function (a, b) {
+                        var ad = a.dl ? a.dl.days : 9999;
+                        var bd = b.dl ? b.dl.days : 9999;
+                        return ad !== bd ? ad - bd : a.i - b.i;
+                    })
+                    .map(function (x) { return x.p; });
+            }
             var nb = document.querySelector('.sc-mn[data-month="' + m + '"]');
             if (nb) {
                 nb.querySelector('.sc-mn-n').textContent = String(items.length);
@@ -681,7 +836,7 @@
             }
             if (items.length) {
                 var grid = el('div', 'sc-grid');
-                items.forEach(function (p) { grid.appendChild(buildCard(p, { now: m === NOW })); });
+                items.forEach(function (p) { grid.appendChild(buildCard(p, { now: m === NOW, month: m })); });
                 sec.appendChild(grid);
             } else {
                 sec.appendChild(el('p', 'sc-empty', mTasks.length
@@ -695,10 +850,47 @@
         }
         // 공유 보기(예: 12월·1월)는 해가 바뀌어도 고른 순서대로 보이게 다시 놓는다
         if (SHARE) SHARE.forEach(function (x) { var sx = $('m-' + x); if (sx) box.appendChild(sx); });
-        if (SHARE) renderShareExtra(shareAlways, shareRolling, filtering);
-        if (filtering && list.length && !monthly.length) {
-            box.appendChild(el('p', 'sc-empty', '조건에 맞는 월별 정기 사업은 없습니다. 위의 상시·긴급 사업을 확인하세요.'));
+        if (SHARE) {
+            renderShareExtra(shareAlways, shareRolling, filtering);
+            renderShareJump(shareUrgent, monthCounts, shareAlways, shareRolling, filtering);
         }
+        if (filtering && visibleTotal && !monthly.length) {
+            var emptyMonthlyMsg = '조건에 맞는 월별 정기 사업은 없습니다. 위의 상시·긴급 사업을 확인하세요.';
+            if (SHARE) {
+                var shareNames = SHARE.map(function (x) { return x + '월'; }).join('·');
+                var hasExtra = shareAlways.length || shareRolling.length;
+                if (shareUrgent.length && hasExtra) emptyMonthlyMsg = '조건에 맞는 ' + shareNames + ' 일정은 없습니다. 위의 긴급 사업과 아래의 상시·수시 사업을 확인하세요.';
+                else if (shareUrgent.length) emptyMonthlyMsg = '조건에 맞는 ' + shareNames + ' 일정은 없습니다. 위의 긴급 사업을 확인하세요.';
+                else emptyMonthlyMsg = '조건에 맞는 ' + shareNames + ' 일정은 없습니다. 아래의 상시·수시 사업을 확인하세요.';
+            }
+            box.appendChild(el('p', 'sc-empty', emptyMonthlyMsg));
+        }
+    }
+
+    function renderShareJump(urgent, monthCounts, always, rolling, filtering) {
+        var jump = $('scShareJump');
+        if (!jump) return;
+        jump.textContent = '';
+        var hasAnyUrgent = data.list.some(function (p) { return p.scheduleType === 'urgent'; });
+        function addBtn(label, cnt, opts) {
+            var b = el('button', 'sc-sj-btn' + (opts.cls ? ' ' + opts.cls : '') + (!cnt ? ' is-zero' : ''));
+            b.type = 'button';
+            if (opts.month) b.dataset.month = String(opts.month);
+            if (opts.target) b.dataset.target = opts.target;
+            b.disabled = (filtering && !cnt) || (opts.target === 'scShareUrgent' && !cnt);
+            b.appendChild(el('span', 'sc-sj-label', label));
+            b.appendChild(el('span', 'sc-sj-cnt', String(cnt)));
+            b.setAttribute('aria-label', label + ' ' + cnt + '건으로 이동');
+            jump.appendChild(b);
+        }
+        if (hasAnyUrgent && (!filtering || urgent.length)) {
+            addBtn('⚠ 긴급', urgent.length, { target: 'scShareUrgent', cls: 'is-urgent' });
+        }
+        SHARE.forEach(function (m) {
+            addBtn(m + '월', monthCounts[m] || 0, { month: m, cls: m === NOW ? 'is-now' : '' });
+        });
+        addBtn('상시', always.length, { target: 'share-always' });
+        addBtn('수시', rolling.length, { target: 'share-rolling' });
     }
 
     function renderShareExtra(always, rolling, filtering) {
@@ -706,7 +898,7 @@
         wrap.textContent = '';
         [
             { id: 'share-always', title: '상시 사업', lead: '연중 언제든 신청할 수 있는 사업입니다.', items: always },
-            { id: 'share-rolling', title: '수시 사업', lead: '공고가 수시로 나오거나 예산 소진 때까지 받는 사업입니다(긴급·한시 포함).', items: rolling }
+            { id: 'share-rolling', title: '수시 사업', lead: '공고가 수시로 나오거나 예산 소진 때까지 받는 사업입니다.', items: rolling }
         ].forEach(function (g) {
             if (filtering && !g.items.length) return;
             var sec = el('section', 'sc-month sc-share-sec' + (!g.items.length ? ' is-empty' : ''));
