@@ -248,3 +248,5 @@ There is no linter or test suite configured for this repo.
 
 **수출캘린더 공유 보기(?view=) 임박 알림 개선 (2026-12-16 작가님).** ① 공유 보기에서 히어로 `상시·수시·긴급 사업` 버튼(`#scPinnedBtn`)이 숨은 `#pinned` 대신 `#share-always`→`#share-rolling`→`#scShareUrgent` 순으로 이동, ② 긴급·한시(`urgent`) 사업은 맨 아래 수시 대신 월별 캘린더 바로 위 `#scShareUrgent`에 상단 고정 노출, ③ `#scShareBar` 안내 문구를 수출 가이드·카톡 공유 공용 중립 문구로 정리하고 `⚠ 긴급·12월·1월·상시·수시` 빠른 점프 버튼(`#scShareJump`) 추가, ④ 공유 보기 진입 시 PC에서도 필터 칩을 기본 접힘으로 시작해 본문이 바로 보이게 개선, ⑤ 명시 마감일(`~YYYY.MM.DD 마감` 또는 JSON `deadline`)이 오늘(KST)~21일 이내인 카드에 `오늘 마감 D-Day`·`마감 임박 D-N`·`마감 D-N` 배지(`.sc-b-deadline`)와 테두리 강조를 표시하고, 공유 보기에서는 해당 달 임박 카드를 앞쪽에 배치. `js/support-calendar.js?v=14`·`css/support-calendar.css?v=10`.
 
+
+**정책우선도 평가 안내 (2026-12-16 작가님).** `policy-finance.html` 중진공 탭 '정책자금 한눈에 보기' 바로 뒤에 '정책우선도 평가란?'(`#kosmes-priority`, 바로가기 줄 맨 앞)이 있다: 신청 후 심사 전 선별 단계라는 설명, 알려진 평가 항목 9가지(직접 수출실적 강조), 수출기업이 짚어 볼 점, 참고용 안내. 소진공 탭 수출 안내 바로 뒤에는 신용취약소상공인자금 우선도 평가(2026년 4월 접수분부터, 보도 기준) 한 줄이 있다. 항목은 세미나 자료·언론 보도 기준이고 공고 원문 대조 전이라 '공고 확인'(`.pf-pref-chk`·`.pf-pref-chk-tag`)을 붙였다. 원문과 대조하면 표시를 고친다.
