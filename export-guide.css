@@ -594,6 +594,11 @@ body.eg-asking .pf-floatnav { display: none; }
 .eg-cal-txt small { font-size: 0.86rem; opacity: 0.9; line-height: 1.5; }
 .eg-cal-go { flex: 0 0 auto; font-weight: 700; color: #d8b45c; white-space: nowrap; }
 @media print { .eg-cal-banner { display: none; } }
+/* 결과 맨 위 '임박한 수출지원사업'(2026-12-16): 모든 사용자, 이번 달+다음 달 일정 링크 */
+.eg-cal-banner.eg-cal-soon { margin: 4px 0 14px; }
+.eg-cal-badge { display: inline-block; margin-right: 2px; padding: 1px 8px; border-radius: 999px; background: #c0392b; color: #fff; font-size: 0.78rem; font-weight: 700; vertical-align: 2px; }
+.eg-cal-names { color: #a9e5d5; opacity: 1 !important; word-break: keep-all; }
+@media (max-width: 480px) { .eg-cal-soon { flex-wrap: wrap; gap: 8px; } .eg-cal-soon .eg-cal-ic { display: none; } .eg-cal-soon .eg-cal-go { margin-left: auto; } }
 
 /* Q1 보조 '진행 거래'의 꼬리 질문(계약금액, 2026-11-24): 위 보기와 구분되게 위쪽 선 */
 .eg-follow { margin-top: 16px; padding-top: 14px; border-top: 1px dashed #dce7e3; }

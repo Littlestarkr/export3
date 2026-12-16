@@ -27,7 +27,7 @@
     <link rel="stylesheet" href="styles.css?v=87">
     <link rel="stylesheet" href="css/site-search.css?v=8">
     <link rel="stylesheet" href="policy-finance.css?v=43">
-    <link rel="stylesheet" href="export-guide.css?v=49">
+    <link rel="stylesheet" href="export-guide.css?v=50">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -278,6 +278,13 @@
                         </div>
                     </div>
 
+                    <!-- 임박한 수출지원사업(2026-12-16 작가님): 답과 상관없이 모든 사용자에게 결과 맨 위에 이번 달+다음 달 수출캘린더 일정 연결. 주소·건수·사업명은 export-guide.js renderCalSoon() -->
+                    <a class="eg-cal-banner eg-cal-soon" href="support-calendar.html#now" id="egCalBanner" data-eg-link="support-calendar-soon">
+                        <span class="eg-cal-ic" aria-hidden="true"><i class="fa-regular fa-calendar-days"></i></span>
+                        <span class="eg-cal-txt"><strong><span class="eg-cal-badge">임박</span> <span id="egCalSoonTitle">이번 달·다음 달 수출지원사업 일정</span></strong><small id="egCalSoonText">공고 시기를 놓치지 않도록 이번 달과 다음 달 지원사업 일정을 먼저 확인하세요.</small><small class="eg-cal-names" id="egCalSoonNames" hidden></small></span>
+                        <span class="eg-cal-go" aria-hidden="true">일정 보기 <i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+
                     <p class="eg-summary" id="egSummary"></p>
                     <p class="eg-save" id="egSaveMsg" role="status" aria-live="polite"></p>
                     <p class="eg-roadmap" id="egRoadmap"></p>
@@ -406,12 +413,6 @@
                     </div>
 
                     <p class="eg-foot-links eg-detail-only"><strong>최신 공고·사례</strong><span id="egFootLinks"></span></p>
-
-                    <a class="eg-cal-banner" href="support-calendar.html#now" id="egCalBanner" data-eg-link="support-calendar">
-                        <span class="eg-cal-ic" aria-hidden="true"><i class="fa-regular fa-calendar-days"></i></span>
-                        <span class="eg-cal-txt"><strong>정부 수출지원사업 연간 캘린더</strong><small>매년 열리는 지원사업의 통상 공고 시기와 사전 준비 팁을 이번 달부터 확인하세요.</small></span>
-                        <span class="eg-cal-go" aria-hidden="true">보기 <i class="fa-solid fa-arrow-right"></i></span>
-                    </a>
 
                     <div class="eg-consult" id="egConsult">
                         <h4 id="egConsultTitle">이 내용으로 상담받기</h4>
@@ -657,7 +658,7 @@
 
     <script src="export-guide-map.js?v=118"></script>
     <script src="js/export-report.js?v=7"></script>
-    <script src="export-guide.js?v=109"></script>
+    <script src="export-guide.js?v=110"></script>
     <script src="back-nav.js?v=7"></script>
     <script src="js/site-search.js?v=31"></script>
 </body>
