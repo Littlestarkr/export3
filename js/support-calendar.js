@@ -5,7 +5,7 @@
 (function () {
     'use strict';
 
-    var DATA_URL = 'data/support-calendar.json?v=9';
+    var DATA_URL = 'data/support-calendar.json?v=10';
     var CONSULT_DEFAULT = 'index.html#contact';
     var PINNED_LIMIT = 4;
 
@@ -17,25 +17,57 @@
     // 필터 칩 순서(여기 없는 새 값은 뒤에 붙는다)
     var ORDER = {
         type: ['regular', 'always', 'rolling', 'urgent'],
+        year: [],
         cat: ['바우처·마케팅', '금융·무역보험', '인증·지재권·규제', '전시·상담회', '물류·통관·FTA', '농식품(K-푸드)', '스타트업·조달'],
         agency: ['K-SURE', 'KOTRA', '중기부·중진공', 'aT', '기타 유관기관'],
         stage: ['내수·무실적 가능', '수출 초보·유망', '성장·중견']
     };
     var GROUPS = [
         { key: 'type', label: '일정 유형' },
+        { key: 'year', label: '연도' },
         { key: 'cat', label: '지원 분야' },
         { key: 'agency', label: '주관기관' },
         { key: 'stage', label: '수출 단계' }
     ];
 
     var $ = function (id) { return document.getElementById(id); };
-    var state = { q: '', sel: { type: {}, cat: {}, agency: {}, stage: {} }, pinnedOpen: false };
+    var state = { q: '', sel: { type: {}, year: {}, cat: {}, agency: {}, stage: {} }, pinnedOpen: false };
     var data = null;
     var consultUrl = CONSULT_DEFAULT;
     var NOW = kstMonth();
     var TODAY_UTC = kstTodayUtc();
+    var NOW_YEAR = new Date(TODAY_UTC).getUTCFullYear();
     // 공유 보기: ?view=12-1 처럼 달을 적은 주소로 열면 그 달들만 보여 준다(링크 복사 버튼이 만든다, 2026-12-16)
     var SHARE = shareMonths();
+
+    function normYear(v) {
+        var s = String(v == null ? '' : v).trim();
+        return /^20\d{2}$/.test(s) ? s : 'annual';
+    }
+    function yearLabel(y) {
+        return y === 'annual' ? '매년 통상' : (y + '년');
+    }
+    function yearHeading(y, month) {
+        if (y === 'annual') return '매년 통상 공고';
+        if (month === 12 && parseInt(y, 10) > NOW_YEAR) {
+            return y + '년 사업 (’' + String(NOW_YEAR).slice(-2) + '.12월 선오픈)';
+        }
+        return y + '년 사업';
+    }
+    function sortYears(keys) {
+        return keys.slice().sort(function (a, b) {
+            if (a === b) return 0;
+            if (a === 'annual') return 1;
+            if (b === 'annual') return -1;
+            return parseInt(a, 10) - parseInt(b, 10);
+        });
+    }
+    function yearFor(p, month) {
+        if (month && p._monthYears && p._monthYears[String(month)]) {
+            return p._monthYears[String(month)];
+        }
+        return p._baseYear || 'annual';
+    }
 
     function shareMonths() {
         try {
@@ -51,7 +83,9 @@
     }
     function inShare(p) {
         if (!SHARE) return true;
-        for (var i = 0; i < SHARE.length; i++) if (p._months.indexOf(SHARE[i]) >= 0) return true;
+        for (var i = 0; i < SHARE.length; i++) {
+            if (p._months.indexOf(SHARE[i]) >= 0 && anyIn(state.sel.year, [yearFor(p, SHARE[i])])) return true;
+        }
         return false;
     }
 
@@ -195,8 +229,23 @@
             p._id = String(p.id || ('p' + i)).replace(/[^a-z0-9\-_]/gi, '');
             p._months = arr(p.months).map(function (m) { return parseInt(m, 10); }).filter(function (m) { return m >= 1 && m <= 12; });
             p._deadline = parseDeadline(p);
+            p._baseYear = normYear(p.year);
+            p._monthYears = {};
+            if (p.monthYears && typeof p.monthYears === 'object') {
+                Object.keys(p.monthYears).forEach(function (k) {
+                    p._monthYears[String(k)] = normYear(p.monthYears[k]);
+                });
+            }
+            var ySeen = {};
+            if (p._months.length) {
+                p._months.forEach(function (m) { ySeen[yearFor(p, m)] = true; });
+            } else {
+                ySeen[p._baseYear] = true;
+            }
+            p._years = sortYears(Object.keys(ySeen));
             p._text = [p.title, p.agency, p.agencyGroup, p.summary, p.target, p.tip, p.periodLabel,
                 arr(p.categories).join(' '), arr(p.stages).join(' '), arr(p.tags).join(' '),
+                p._years.map(yearLabel).join(' '),
                 TYPE_LABEL[p.scheduleType] || ''].join(' ').toLowerCase();
         });
 
@@ -268,10 +317,11 @@
     function valuesOf(key) {
         var seen = {};
         data.list.forEach(function (p) {
-            var vs = key === 'type' ? [p.scheduleType] : key === 'cat' ? arr(p.categories)
+            var vs = key === 'type' ? [p.scheduleType] : key === 'year' ? p._years : key === 'cat' ? arr(p.categories)
                 : key === 'agency' ? [p.agencyGroup || p.agency] : arr(p.stages);
             vs.forEach(function (v) { if (v) seen[v] = true; });
         });
+        if (key === 'year') return sortYears(Object.keys(seen));
         var out = ORDER[key].filter(function (v) { return seen[v]; });
         Object.keys(seen).forEach(function (v) { if (out.indexOf(v) < 0) out.push(v); });
         return out;
@@ -292,7 +342,8 @@
             all.dataset.value = '';
             wrap.appendChild(all);
             valuesOf(g.key).forEach(function (v) {
-                var b = el('button', 'sc-chip', g.key === 'type' ? (TYPE_CHIP[v] || TYPE_LABEL[v] || v) : v);
+                var lbl = g.key === 'type' ? (TYPE_CHIP[v] || TYPE_LABEL[v] || v) : (g.key === 'year' ? yearLabel(v) : v);
+                var b = el('button', 'sc-chip', lbl);
                 b.type = 'button';
                 b.setAttribute('aria-pressed', 'false');
                 b.dataset.group = g.key;
@@ -386,6 +437,7 @@
     }
     function match(p) {
         if (!anyIn(state.sel.type, [p.scheduleType])) return false;
+        if (!anyIn(state.sel.year, p._years)) return false;
         if (!anyIn(state.sel.cat, arr(p.categories))) return false;
         if (!anyIn(state.sel.agency, [p.agencyGroup || p.agency])) return false;
         if (!anyIn(state.sel.stage, arr(p.stages))) return false;
@@ -411,6 +463,12 @@
         if (dlInfo) {
             var dlTxt = dlInfo.days === 0 ? '오늘 마감 D-Day' : (dlInfo.days <= 7 ? '마감 임박 D-' + dlInfo.days : '마감 D-' + dlInfo.days);
             badges.appendChild(badge('sc-b-deadline ' + (dlInfo.days <= 7 ? 'is-hot' : 'is-soon'), dlTxt));
+        }
+        var yr = yearFor(p, opts.month);
+        if (yr !== 'annual') {
+            var yn = parseInt(yr, 10);
+            var yCls = yn > NOW_YEAR ? 'is-next' : (yn === NOW_YEAR ? 'is-cur' : 'is-past');
+            badges.appendChild(badge('sc-b-year ' + yCls, yr + '년'));
         }
         badges.appendChild(badge('sc-b-type sc-t-' + (p.scheduleType || 'etc'), (urgent ? '⚠ ' : '') + (TYPE_LABEL[p.scheduleType] || p.scheduleType || '일정')));
         if (p.status) badges.appendChild(badge('sc-b-status sc-s-' + p.status, STATUS_LABEL[p.status] || p.status));
@@ -808,7 +866,9 @@
         var tasksMap = data.monthTasks || {};
         var monthCounts = {};
         for (var m = 1; m <= 12; m++) {
-            var items = monthly.filter(function (p) { return p._months.indexOf(m) >= 0; });
+            var items = monthly.filter(function (p) {
+                return p._months.indexOf(m) >= 0 && anyIn(state.sel.year, [yearFor(p, m)]);
+            });
             monthCounts[m] = items.length;
             if (SHARE && items.length > 1) {
                 // 공유 보기(임박 알림)에서는 해당 달 마감일이 명시된 임박 사업을 앞으로 올린다(나머지 순서 유지)
@@ -858,9 +918,26 @@
                 sec.appendChild(gWrap);
             }
             if (items.length) {
-                var grid = el('div', 'sc-grid');
-                items.forEach(function (p) { grid.appendChild(buildCard(p, { now: m === NOW, month: m })); });
-                sec.appendChild(grid);
+                var byYear = {};
+                items.forEach(function (p) {
+                    var yk = yearFor(p, m);
+                    if (!byYear[yk]) byYear[yk] = [];
+                    byYear[yk].push(p);
+                });
+                sortYears(Object.keys(byYear)).forEach(function (yk) {
+                    var grp = el('div', 'sc-year-group');
+                    grp.dataset.year = yk;
+                    var yh = el('h5', 'sc-year-head');
+                    var yCls = yk === 'annual' ? 'is-annual'
+                        : (parseInt(yk, 10) > NOW_YEAR ? 'is-next' : (parseInt(yk, 10) === NOW_YEAR ? 'is-cur' : 'is-past'));
+                    yh.appendChild(el('span', 'sc-year-pill ' + yCls, yearHeading(yk, m)));
+                    yh.appendChild(el('span', 'sc-year-cnt', byYear[yk].length + '건'));
+                    grp.appendChild(yh);
+                    var grid = el('div', 'sc-grid');
+                    byYear[yk].forEach(function (p) { grid.appendChild(buildCard(p, { now: m === NOW, month: m })); });
+                    grp.appendChild(grid);
+                    sec.appendChild(grp);
+                });
             } else {
                 sec.appendChild(el('p', 'sc-empty', mTasks.length
                     ? '이 달에 새로 열리는 정기 공고는 없습니다. 위의 월별 실무 체크포인트와 상시·수시 사업을 함께 점검하세요.'
