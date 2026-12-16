@@ -207,6 +207,14 @@
         var nx = nextMonth(NOW);
         $('scNextBtn').textContent = '다음 달(' + nx + '월) 미리 보기';
         $('scNextBtn').addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); goMonth(nx); });
+        var allBtn = $('scAllBtn');
+        if (allBtn) {
+            if (SHARE) {
+                allBtn.href = (location.pathname.split('/').pop() || 'support-calendar.html') + '#months';
+            } else {
+                allBtn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); jumpToSection('months'); });
+            }
+        }
 
         // 고정 헤더 높이(메뉴가 두 줄이 되는 화면 포함)에 맞춰 검색·필터 막대가 붙을 위치를 정한다
         var setTop = function () {
@@ -228,7 +236,7 @@
         render();
 
         // 주소에 #m-11 처럼 달이 있으면 그 달로
-        // #now 는 이번 달로(수출 가이드 결과 화면의 캘린더 배너가 쓴다)
+        // #now 는 이번 달로(수출 가이드 결과 화면의 캘린더 배너가 쓴다), #months 는 1~12월 전체 캘린더로
         var m = /^#m-(\d{1,2})$/.exec(location.hash);
         var target = m ? parseInt(m[1], 10) : (location.hash === '#now' ? NOW : 0);
         if (SHARE && !location.hash) {
@@ -249,6 +257,10 @@
             setTimeout(function () { goMonth(target, true); }, 50);
             var again = function () { setTimeout(function () { goMonth(target, true); }, 120); };
             if (document.readyState === 'complete') again(); else window.addEventListener('load', again);
+        } else if (location.hash === '#months') {
+            setTimeout(function () { jumpToSection('months', true); }, 50);
+            var againM = function () { setTimeout(function () { jumpToSection('months', true); }, 120); };
+            if (document.readyState === 'complete') againM(); else window.addEventListener('load', againM);
         }
     }
 
