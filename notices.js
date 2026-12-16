@@ -24,6 +24,7 @@
     }
     function state(msg) {
         var list = $('ntList');
+        list.setAttribute('aria-busy', 'false');
         list.textContent = '';
         list.appendChild(el('p', 'nt-state', msg));
         $('ntMore').style.display = 'none';
@@ -54,6 +55,7 @@
             var hay = [it.title, it.body, it.cat, it.date].join(' ').toLowerCase();
             return terms.every(function (t) { return hay.indexOf(t) >= 0; });
         });
+        list.setAttribute('aria-busy', 'false');
         list.textContent = '';
         if (!rows.length) { state(terms.length ? '\u2018' + q.trim() + '\u2019 검색 결과가 없습니다.' : '등록된 핫이슈가 없습니다.'); return; }
         rows.slice(0, shown).forEach(function (it) {
