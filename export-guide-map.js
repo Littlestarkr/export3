@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 99;
+    var MAP_VERSION = 100;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -987,7 +987,7 @@
                 ? "'연체된 수출대금(미수금) 회수가 필요하다'를 골라서(최우선 추천 · 무역보험 미가입 미수채권 무료 컨설팅·성공불 추심대행)" : '';
         }},
         { id: 'semas-disabled', pri: 1, match: function (c) {
-            return (c.disabled && !c.has2('medium') && !c.has2('mid') && !c.has2('large'))
+            return (c.disabled && !c.nonSmallSize)
                 ? c.disLabel + '이라서(최우선 추천 · 장애인기업 대상 저금리 고정금리)' : '';
         }},
         { id: 'kosmes-youth', pri: 1, match: function (c) {
@@ -1449,13 +1449,14 @@
             return '';
         }},
         { id: 'op-semas', pri: 2, match: function (c) {
+            if (c.nonSmallSize) return '';
             if (c.hasAny(['promo'])) {
                 if (c.smallbiz) return "소상공인 + '해외 마케팅·영문 홍보물이 없다'를 골라서(소진공 해외 온라인 플랫폼 콘텐츠 제작·직접/간접 홍보 마케팅 지원 · 공고 확인)";
                 if (!c.pureB2b && c.sme) return "'해외 마케팅·영문 홍보물이 없다'를 골라서(소진공 해외 온라인 플랫폼 콘텐츠 제작·홍보 마케팅 지원 · 소상공인 대상, 공고 확인)";
             }
             if (c.pureB2b || !c.hasAny(['mall'])) return '';
             if (c.smallbiz) return "소상공인 + '해외 온라인 쇼핑몰 입점이 어렵다'를 골라서(소진공 해외 온라인 플랫폼 입점·활용·물류 지원 · 공고 확인)";
-            if (c.b2c) return "B2C + '해외 온라인 쇼핑몰 입점이 어렵다'를 골라서(소진공 해외 온라인 플랫폼 판로지원 · 소상공인 대상, 공고 확인)";
+            if (c.b2c && c.sme) return "B2C + '해외 온라인 쇼핑몰 입점이 어렵다'를 골라서(소진공 해외 온라인 플랫폼 판로지원 · 소상공인 대상, 공고 확인)";
             return '';
         }},
         { id: 'sba-ecommerce', pri: 2, match: function (c) {
@@ -1566,9 +1567,9 @@
                 ? "'물류·배송' 어려움을 골라서(우체국 EMS·특송 할인 · 온라인 수출 바우처 · 풀필먼트 등 물류·배송비 지원정책)" : '';
         }},
         { id: 'op-semas-logi', pri: 2, match: function (c) {
-            if (!c.hasAny(['logistics'])) return '';
+            if (c.nonSmallSize || !c.hasAny(['logistics'])) return '';
             if (c.smallbiz) return "소상공인 + '물류·배송' 어려움을 골라서(소진공 B2C 국제특송·B2B 국제운송·국내 풀필먼트 물류지원)";
-            if (c.b2c) return "B2C + '물류·배송' 어려움을 골라서(소진공 해외 온라인 플랫폼 물류지원 — 소상공인 대상, 공고 확인)";
+            if (c.b2c && c.sme) return "B2C + '물류·배송' 어려움을 골라서(소진공 해외 온라인 플랫폼 물류지원 — 소상공인 대상, 공고 확인)";
             return '';
         }},
         { id: 'c-logi', pri: 2, match: function (c) {
@@ -1795,8 +1796,8 @@
               { id: 'k-bts', on: ['form:b2b', 'buyer'] },
               { id: 'k-aitc' },
               { id: 'c-amazon', when: function (c) { return c.b2c || (!c.pureB2b && c.issues.indexOf('mall') >= 0); } },
-              { id: 'gm-kosmes', when: function (c) { return c.b2c || (!c.pureB2b && c.issues.indexOf('mall') >= 0); } },
-              { id: 'op-semas', when: function (c) { return c.b2c || (!c.pureB2b && c.issues.indexOf('mall') >= 0); } },
+              { id: 'gm-kosmes', when: function (c) { return c.sme && (c.b2c || (!c.pureB2b && c.issues.indexOf('mall') >= 0)); } },
+              { id: 'op-semas', when: function (c) { return !c.nonSmallSize && (c.b2c || (!c.pureB2b && c.issues.indexOf('mall') >= 0)); } },
               { id: 'sba-ecommerce', when: function (c) { return !!(c.region && c.region.v === 'seoul' && c.sme); } },
               { id: 'b2c', when: function (c) { return c.b2c || (!c.pureB2b && c.issues.indexOf('mall') >= 0); } },
               { id: 'c-more', when: function (c) { return c.b2c || (!c.pureB2b && c.issues.indexOf('mall') >= 0); } }
@@ -1811,7 +1812,7 @@
               { id: 'voucher' },
               { id: 'gobizkorea' },
               { id: 'gm-kosmes', when: function (c) { return !c.pureB2b && c.sme; } },
-              { id: 'op-semas', when: function (c) { return c.smallbiz || (!c.pureB2b && c.sme); } },
+              { id: 'op-semas', when: function (c) { return c.smallbiz || (!c.nonSmallSize && !c.pureB2b && c.sme); } },
               { id: 'innovation-voucher', when: function (c) { return c.mfg && c.sme; } },
               { id: 'buykorea' },
               { id: 'voucher-portal' }

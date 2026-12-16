@@ -305,7 +305,7 @@
 
     function classifyGuide(rep) {
         var out = {
-            topCount: 0, progsCount: 0, extraCount: 0, coreTotal: 0, totalUnique: 0,
+            topCount: 0, progsCount: 0, extraCount: 0, coreTotal: 0, mainTotal: 0, extraUnique: 0, totalUnique: 0,
             strategy: [], finance: [], support: [], insurance: [], checkpoints: [],
             remaining: { fin: [], sup: [], ins: [], total: 0 },
             hasEuEsg: false, esgUrl: ''
@@ -384,15 +384,27 @@
         });
 
         // 본문 핵심 선별에 포함되지 않은 나머지 추천 항목(제목 + 링크) 분야별 수집
-        var restPool = topList.concat(coreList).concat(subList).concat(refList).concat(moreList).concat(extraItems);
-        restPool.forEach(function (it) {
+        var mainRestPool = topList.concat(coreList).concat(subList).concat(refList).concat(moreList);
+        var mainRemCnt = 0;
+        mainRestPool.forEach(function (it) {
             if (!it || !it.title) return;
             if (!mark(it)) return;
             var b = remainBucketOf(it);
             out.remaining[b].push({ title: it.title, url: safeUrl(it.url) });
+            mainRemCnt++;
+        });
+        var extraRemCnt = 0;
+        extraItems.forEach(function (it) {
+            if (!it || !it.title) return;
+            if (!mark(it)) return;
+            var b = remainBucketOf(it);
+            out.remaining[b].push({ title: it.title, url: safeUrl(it.url) });
+            extraRemCnt++;
         });
         out.remaining.total = out.remaining.fin.length + out.remaining.sup.length + out.remaining.ins.length;
         out.coreTotal = out.strategy.length + out.finance.length + out.support.length + out.insurance.length;
+        out.mainTotal = out.coreTotal + mainRemCnt;
+        out.extraUnique = extraRemCnt;
         out.totalUnique = out.coreTotal + out.remaining.total;
 
         if (rep.itemGuide) {
@@ -705,7 +717,10 @@
 
         var kpiRec = rep ? ('핵심 ' + cls.coreTotal + '건 선별') : '원문 링크 연동';
         var kpiRecLines = rep
-            ? ['전체 추천 ' + cls.totalUnique + '건 (중복 제외)', '본문 ' + cls.coreTotal + '건' + (cls.remaining.total ? (' · 부록 ' + cls.remaining.total + '건') : '')]
+            ? [
+                '맞춤 추천 ' + cls.mainTotal + '건' + (cls.extraUnique ? (' + 관련 포털 ' + cls.extraUnique + '곳') : ' (중복 제외)'),
+                '본문 ' + cls.coreTotal + '건' + (cls.remaining.total ? (' · 부록 ' + cls.remaining.total + '건') : '')
+            ]
             : ['수출 가이드 결과 바로가기'];
 
         var kpi4Label = pl ? '90일 실행계획' : '타깃 시장 · 결제';
@@ -786,7 +801,9 @@
                 cls.support.length ? ('지원사업 ' + cls.support.length) : '',
                 cls.insurance.length ? ('무역보험 ' + cls.insurance.length) : ''
             ].filter(Boolean).join(' · ');
-            h.push('<div class="lsr-box">전체 추천 <strong>' + cls.totalUnique + '건</strong>(중복 제외) 중 우선 검토할 핵심 <strong>' + cls.coreTotal + '건</strong>' +
+            h.push('<div class="lsr-box">맞춤 추천 <strong>' + cls.mainTotal + '건</strong>' +
+                (cls.extraUnique ? ' (관련 기관·포털 ' + cls.extraUnique + '곳 포함 총 ' + cls.totalUnique + '건, 중복 제외)' : ' (중복 제외)') +
+                ' 중 우선 검토할 핵심 <strong>' + cls.coreTotal + '건</strong>' +
                 (coreBreak ? ' (' + coreBreak + ')' : '') + '을 본문에 선별 정리했습니다. 각 항목 제목을 클릭하시면 상세 페이지로 이동하며, 나머지 <strong>' + cls.remaining.total + '건</strong>은 보고서 하단 <strong>부록</strong>에서도 분야별로 한눈에 보실 수 있습니다. <span style="color:#64748b;">(지원 대상·한도·비율·모집 일정·법령은 각 기관 최신 공고 기준 확인 필요)</span></div>');
 
             if (rep.dealFund && (rep.dealFund.rows || []).length) {
@@ -860,7 +877,7 @@
 
             h.push('<div class="lsr-box gold"><strong>리틀스타에서 전체 추천 사업 직접 둘러보기:</strong> ' +
                 '<a class="lsr-cta" href="' + esc(ctx.resUrl) + '" target="_blank" rel="noopener noreferrer">내 맞춤 수출 가이드 전체 결과 원문 열기 →</a>' +
-                '<div class="lsr-url-hint">littlestar.co.kr/export-guide.html · 클릭 시 입력하신 조건 그대로 전체 추천 ' + cls.totalUnique + '건 및 유관 기관 페이지가 열립니다.' +
+                '<div class="lsr-url-hint">littlestar.co.kr/export-guide.html · 클릭 시 입력하신 조건 그대로 맞춤 추천 ' + cls.mainTotal + '건' + (cls.extraUnique ? ' 및 관련 기관·포털 ' + cls.extraUnique + '곳' : '') + '이 열립니다.' +
                 (cls.remaining.total ? ' 본문 핵심 ' + cls.coreTotal + '건 외 나머지 ' + cls.remaining.total + '건의 제목·링크는 보고서 하단 부록에서도 바로 확인하실 수 있습니다.' : '') + '</div></div>');
         } else if (ctx.resUrl !== GUIDE_FALLBACK) {
             h.push('<h2 class="lsr-sec"><span class="lsr-sec-num">' + nextSec() + '</span>수출 가이드 결과 원문</h2>');
@@ -1099,7 +1116,7 @@
             L.push(sub);
             L.push(nextSec() + '. 수출 가이드 결과 (요약 정리)');
             L.push(sub);
-            L.push('※ 전체 추천 ' + cls.totalUnique + '건(중복 제외) 중 우선 검토할 핵심 ' + cls.coreTotal + '건을 본문에 선별했습니다.');
+            L.push('※ 맞춤 추천 ' + cls.mainTotal + '건' + (cls.extraUnique ? ' (관련 기관·포털 ' + cls.extraUnique + '곳 포함 총 ' + cls.totalUnique + '건, 중복 제외)' : ' (중복 제외)') + ' 중 우선 검토할 핵심 ' + cls.coreTotal + '건을 본문에 선별했습니다.');
             L.push('※ 아래 원문 링크를 열면 추천된 모든 사업의 상세 페이지로 이동하며, 나머지 ' + cls.remaining.total + '건은 보고서 하단 [부록]에서도 확인하실 수 있습니다.');
             L.push('   → 내 맞춤 수출 가이드 원문 보기: ' + ctx.resUrl);
 
