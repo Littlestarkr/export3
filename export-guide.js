@@ -749,6 +749,14 @@
         return names.join('·') + '를 골라서';
     }
 
+    var SMALLBIZ_ONLY_IDS = ['op-semas', 'op-semas-logi', 'hope', 'ibk-smallbiz'];
+    function isSmallbizOnlyId(id) {
+        return id.indexOf('semas-') === 0 || SMALLBIZ_ONLY_IDS.indexOf(id) >= 0;
+    }
+    function isNonSmallSize() {
+        return !has2('smallbiz') && (has2('small') || has2('medium') || has2('mid') || has2('large'));
+    }
+
     function recommend() {
         var st = stageIdx(a.q1);
         var stShort = M.stages[st].short;
@@ -763,6 +771,7 @@
         }
         var ins = st <= 2 ? 'ksure-dplus' : 'ksure-plus';
         var issues = arr(a.q6), forms = arr(a.q4), pays = arr(a.q7), mk = arr(a.q5);
+        var nonSmallSize = isNonSmallSize();
         var pureB2b = forms.indexOf('b2b') >= 0 && forms.indexOf('b2c') < 0;
         var directExport = forms.some(function (f) { return f !== 'local' && f !== 'import'; });
         // 2026-12-15 평가서: 바이어(기업)와 외상·추심으로 거래하는 형태(B2B·중계무역·기타)일 때만 단기수출보험·국외기업 신용조사를 권한다.
@@ -848,8 +857,9 @@
                     add('b-b2b', 5, w); add('gobizkorea', 4, w); add('buykorea', 3, w);
                     return;
                 }
-                add('gm-kosmes', 8, w); add('c-more', 8, w);
-                add('op-semas', has2('smallbiz') ? 8 : 5, w);
+                if (!has2('mid') && !has2('large')) add('gm-kosmes', 8, w);
+                add('c-more', 8, w);
+                if (!nonSmallSize) add('op-semas', has2('smallbiz') ? 8 : 5, w);
                 add('c-amazon', 7, w); add('b2c', 4, w);
             },
             ip: function (w) {
@@ -867,7 +877,7 @@
                 }
                 if (has2('smallbiz')) {
                     add('op-semas', 9, "소상공인 + '" + M.issues.promo + "'를 골라서(소진공 해외 온라인 플랫폼 콘텐츠 제작·직접/간접 홍보 마케팅 지원 · 공고 확인)");
-                } else if (!pureB2b && !has2('mid') && !has2('large')) {
+                } else if (!nonSmallSize && !pureB2b) {
                     add('op-semas', 7, "'" + M.issues.promo + "'를 골라서(소진공 해외 온라인 플랫폼 콘텐츠 제작·홍보 마케팅 지원 · 소상공인 대상, 공고 확인)");
                 }
                 if (has2('mfg') && !has2('mid') && !has2('large')) {
@@ -1033,6 +1043,7 @@
             mkAny: mk.length > 0,
             mkEu: mk.indexOf('eu') >= 0,
             smallbiz: has2('smallbiz'),
+            nonSmallSize: nonSmallSize,
             sme: !has2('mid') && !has2('large'),
             smeOrMid: !has2('large'),
             pre: has2('pre'),
@@ -1186,12 +1197,17 @@
             priMap['c-amazon'] = 1;
             pinned.push('c-amazon');
             // 2026-11-25 작가님: B2C 선택 시 중진공·소진공 온라인 판로 사업도 함께 무조건 추천
-            add('gm-kosmes', 9, "거래 형태로 'B2C 온라인 판매'를 골라서(중소기업 대상, 모집 시기 공고 확인)");
-            priMap['gm-kosmes'] = 1;
-            pinned.push('gm-kosmes');
-            add('op-semas', 9, "거래 형태로 'B2C 온라인 판매'를 골라서(소상공인 대상, 모집 시기 공고 확인)");
-            priMap['op-semas'] = 1;
-            pinned.push('op-semas');
+            // 2026-12-16: 중진공은 중소기업(sme) 대상, 소진공은 소상공인(또는 규모 미선택)만 추천
+            if (ctx.sme) {
+                add('gm-kosmes', 9, "거래 형태로 'B2C 온라인 판매'를 골라서(중소기업 대상, 모집 시기 공고 확인)");
+                priMap['gm-kosmes'] = 1;
+                pinned.push('gm-kosmes');
+            }
+            if (!nonSmallSize) {
+                add('op-semas', 9, "거래 형태로 'B2C 온라인 판매'를 골라서(소상공인 대상, 모집 시기 공고 확인)");
+                priMap['op-semas'] = 1;
+                pinned.push('op-semas');
+            }
             if (reg && reg.v === 'seoul' && ctx.sme) {
                 add('sba-ecommerce', 9, "서울 소재 중소기업 + 'B2C 온라인 판매'를 골라서(SBA 9개 글로벌 채널 입점·마케팅 지원, 통상 3~4월 공고)");
                 priMap['sba-ecommerce'] = 1;
@@ -1227,37 +1243,27 @@
             var u = (M.links[id] && M.links[id].u) || '';
             return D.excludeUrl.some(function (x) { return u.indexOf(x) >= 0; });
         };
-        // 회사 규모별 기관 자금 거르기(2026-12-09 작가님):
+        // 회사 규모별 기관 자금·사업 거르기(2026-12-09, 2026-12-16 보강):
         // ① 소상공인은 중진공 자금 중 신시장진출지원자금(kosmes-dom·glb, 전체 소상공인 가능)만 추천하고, 그 밖의 중진공 자금은
         //    가이드 응답으로 확인되는 적용 예외 요건(제조업 `mfg`, 사회적경제기업 `social`·`dis_social`)이 있을 때만 추천한다
         //    (정책자금 #kosmes-smallbiz). 혁신성장·초격차·신산업 분야, 소상공인 유예기업, 마일스톤자금 대상은 응답으로 확인할 수 없어 추천하지 않는다.
-        // ② 중기업·중견·대기업에게는 소진공 자금(semas-*)을 추천하지 않는다. 소기업(소상공인 제외)은 아래에서
-        //    '특수 조건·향후 참고'(맨 뒤) 칸에만, 원칙적으로 대상이 아니라는 단서(M.smallSemasNote)와 함께 보여 준다(2026-12-09 작가님).
+        // ② 소기업(소상공인 제외)·중기업·중견·대기업에게는 소상공인 전용 사업(semas-*·op-semas·op-semas-logi·hope·ibk-smallbiz)을 추천하지 않는다.
+        //    소기업(소상공인 제외)의 소상공인 유예기업·성장 연계 예외는 추천 목록·건수에 넣지 않고 결과 화면 참고 안내 문구(M.smallSemasNote)로만 표시한다.
+        // ③ 중견·대기업에게는 중소기업 전용(gm-kosmes)도 제외한다.
         var KOSMES_SMALL_OK = ['kosmes-dom', 'kosmes-glb'];
         var smallKosmesExc = has2('mfg') || has2('social') || has2('dis_social');
-        var nonSmallSize = !has2('smallbiz') && (has2('small') || has2('medium') || has2('mid') || has2('large'));
         var sizeSkip = function (id) {
             if (has2('smallbiz') && id.indexOf('kosmes-') === 0 && KOSMES_SMALL_OK.indexOf(id) < 0 && !smallKosmesExc) return true;
-            if (nonSmallSize && id.indexOf('semas-') === 0) return true;
+            if (nonSmallSize && isSmallbizOnlyId(id)) return true;
+            if ((has2('mid') || has2('large')) && id === 'gm-kosmes') return true;
             return false;
         };
         matchedProgs = matchedProgs.filter(function (r) { return !dfSkip(r.id) && !sizeSkip(r.id); });
-        // 소기업: 소상공인이라고 가정해 소진공 자금 규칙을 다시 맞춰 보고, 맞는 자금을 맨 뒤 참고 칸(sizeRef)에 단서와 함께 붙인다
-        if (has2('small') && !has2('smallbiz')) {
-            var ctxSb = Object.assign({}, ctx, { smallbiz: true });
-            (M.programs || []).forEach(function (pg, idx) {
-                if (pg.id.indexOf('semas-') !== 0 || !M.links[pg.id] || typeof pg.match !== 'function' || dfSkip(pg.id)) return;
-                var w0 = pg.match(ctxSb) || '';
-                if (!w0) return;
-                matchedProgs.push({ id: pg.id, why: '소기업(소상공인 아님)이라 원칙적으로 대상이 아닙니다. ' + (M.smallSemasNote || ''), pri: 9, ord: 3000 + idx, sizeRef: true });
-            });
-        }
 
         // 자격 기준 거르기
         var list = order.filter(function (id) {
             if (dfSkip(id) || sizeSkip(id)) return false;
             if (id === 'k-domestic' && !kDomOk) return false;
-            if (has2('small') && !has2('smallbiz') && id.indexOf('semas-') === 0) return false; // 소기업은 참고 칸에만
             var sm = M.stageMap[id];
             if (sm && sm.hard && sm.s[st] === 0) return false;
             if (sm && sm.size && !has2(sm.size)) return false;
@@ -1270,9 +1276,10 @@
             return best[1];
         };
         // 로드맵 우선 추천(2026-12-09)은 한 칸을 더 늘려 기존 '먼저 볼 곳' 추천을 밀어내지 않는다
-        var topLimit = Math.max(3 + (pinned.indexOf('roadmap-must') >= 0 ? 1 : 0), pinned.length + 2);
-        var unpinned = list.filter(function (id) { return pinned.indexOf(id) < 0; });
-        var topIds = pinned.filter(function (id) { return !!M.links[id]; }).concat(unpinned).slice(0, topLimit);
+        var validPinned = pinned.filter(function (id) { return !!M.links[id] && !dfSkip(id) && !sizeSkip(id); });
+        var topLimit = Math.max(3 + (validPinned.indexOf('roadmap-must') >= 0 ? 1 : 0), validPinned.length + 2);
+        var unpinned = list.filter(function (id) { return validPinned.indexOf(id) < 0; });
+        var topIds = validPinned.concat(unpinned).slice(0, topLimit);
         var progs = matchedProgs.filter(function (r) { return topIds.indexOf(r.id) < 0; });
         var progIds = progs.map(function (r) { return r.id; });
         var rest = list.filter(function (id) {
@@ -1295,7 +1302,7 @@
             if (!g.on.some(function (t) { return tags.indexOf(t) >= 0; })) return;
             var ids = [];
             g.items.forEach(function (it) {
-                if (!M.links[it.id] || shown.indexOf(it.id) >= 0 || dfSkip(it.id) || sizeSkip(it.id) || (it.id === 'k-domestic' && !kDomOk) || (has2('small') && !has2('smallbiz') && it.id.indexOf('semas-') === 0)) return;
+                if (!M.links[it.id] || shown.indexOf(it.id) >= 0 || dfSkip(it.id) || sizeSkip(it.id) || (it.id === 'k-domestic' && !kDomOk)) return;
                 if (it.skipIf && it.skipIf.some(function (sid) { return shown.indexOf(sid) >= 0; })) return;
                 if (it.st && it.st.indexOf(st) < 0) return;
                 if (it.on && !it.on.some(function (t) { return tags.indexOf(t) >= 0; })) return;
@@ -1541,20 +1548,27 @@
     function renderSvcCount(rec) {
         var box = $('egSvcCount'), hub = $('egCatHub'), hubBtns = $('egCatHubBtns');
         catData = buildCatData(rec);
-        var total = 0;
-        SVC_CATS.forEach(function (c) { total += catData[c.k].items.length; });
+        var total = 0, extraTotal = 0;
+        SVC_CATS.forEach(function (c) {
+            total += catData[c.k].items.length;
+            extraTotal += catData[c.k].extra.length;
+        });
         if (box) {
             box.textContent = '';
             box.hidden = !total;
             if (total) {
-                box.appendChild(el('span', 'eg-svc-count-t', '분야별 추천'));
-                box.appendChild(el('span', 'eg-svc-count-hint', '누르면 그 분야 추천만 모아 봅니다'));
+                box.appendChild(el('span', 'eg-svc-count-t', '분야별 전체 추천 (' + total + '건)'));
+                box.appendChild(el('span', 'eg-svc-count-hint', '‘먼저 볼 곳’·정책금융·지원사업·실무 안내 합계(중복 제외' + (extraTotal ? ', 관련 기관·포털 ' + extraTotal + '곳 별도' : '') + ') — 누르면 그 분야 추천만 모아 봅니다'));
                 SVC_CATS.forEach(function (c) { box.appendChild(catBtn(c.k, catData[c.k].items.length, 'eg-svc-count-i')); });
             }
         }
         if (hub && hubBtns) {
             hubBtns.textContent = '';
             hub.hidden = !total;
+            var hubTitle = $('egCatHubTitle');
+            if (hubTitle) {
+                hubTitle.textContent = '전체 추천 ' + total + '건' + (extraTotal ? '과 관련 기관·포털 ' + extraTotal + '곳' : '') + '을 분야별로 모아 두었습니다';
+            }
             SVC_CATS.forEach(function (c) {
                 hubBtns.appendChild(catBtn(c.k, catData[c.k].items.length, 'eg-svc-count-i'));
             });
@@ -2256,7 +2270,7 @@
         if (!dealFundOn() && tiers.core.length) {
             var coreNames = tiers.core.slice(0, 2).map(function (r) { return linkTitle(r.id); });
             var coreDesc = coreNames.join(' · ') + (tiers.core.length > 2 ? ' 등 핵심 ' + tiers.core.length + '건' : '') +
-                (rec.progs.length > tiers.core.length ? ' (전체 ' + rec.progs.length + '건 중)' : '');
+                (rec.progs.length > tiers.core.length ? ' (이 섹션 ' + rec.progs.length + '건 중)' : '');
             steps.push({
                 title: '정책금융·무역보험·지원사업',
                 short: '금융·무역보험',
@@ -2733,7 +2747,7 @@
             if (totalP) {
                 L.push('');
                 L.push(sub);
-                L.push('■ 조건에 맞는 정책금융·무역보험·지원사업 (총 ' + totalP + '건)');
+                L.push('■ 조건에 맞는 정책금융·무역보험·지원사업 (' + totalP + '건 · 먼저 볼 곳 제외)');
                 L.push(sub);
                 function pushProgGroup(title, list) {
                     if (!list.length) return;
@@ -3284,9 +3298,10 @@
         $('egProgBox').hidden = !rec.progs.length;
         var cnt = $('egProgCnt');
         if (cnt) {
+            var topExclTxt = rec.top.length ? " · 상단 '먼저 볼 곳' 제외" : '';
             cnt.textContent = !rec.progs.length ? '' : (tiers.sub.length || tiers.ref.length)
-                ? '(총 ' + rec.progs.length + '건 · 핵심 ' + tiers.core.length + '건)'
-                : '(' + rec.progs.length + '건)';
+                ? '(' + rec.progs.length + '건 · 핵심 ' + tiers.core.length + '건' + topExclTxt + ')'
+                : '(' + rec.progs.length + '건' + topExclTxt + ')';
         }
         function makeProgLi(r, isCore) {
             var li = el('li', isCore ? 'eg-tier-item' : null);
@@ -3363,6 +3378,21 @@
             }
         }
 
+        var sNote = $('egSmallSemasNote');
+        if (sNote) {
+            var showSmallNote = has2('small') && !has2('smallbiz') && !!M.smallSemasNote;
+            sNote.hidden = !showSmallNote;
+            sNote.textContent = '';
+            if (showSmallNote) {
+                sNote.appendChild(el('strong', null, '소기업(소상공인 제외) 참고: '));
+                sNote.appendChild(document.createTextNode('소진공 정책자금·온라인 판로사업은 소상공인 전용이라 추천 목록에서 제외했습니다. ' + M.smallSemasNote + ' '));
+                var sLink = el('a', null, '소진공 정책자금 안내 보기');
+                sLink.href = 'policy-finance.html?org=semas';
+                sLink.dataset.egLink = 'small-semas-note';
+                sNote.appendChild(sLink);
+            }
+        }
+
         var more = $('egMoreList');
         more.textContent = '';
         $('egMoreBox').hidden = !rec.more.length;
@@ -3432,10 +3462,13 @@
         var anyForm = false;
         var formsData = [];
         var stForm = stageIdx(a.q1);
+        var nonSmallForm = isNonSmallSize();
         forms.forEach(function (f) {
             var ids = (M.formLinks[f] || []).filter(function (id) {
                 if (!M.links[id]) return false;
                 if (id === 'k-domestic' && (has2('large') || stForm > 3)) return false;
+                if (nonSmallForm && isSmallbizOnlyId(id)) return false;
+                if ((has2('mid') || has2('large')) && id === 'gm-kosmes') return false;
                 return true;
             });
             if (!ids.length) return;
@@ -3663,6 +3696,20 @@
     }
     if ($('egViewSummary')) $('egViewSummary').addEventListener('click', function () { setViewMode('summary'); });
     if ($('egViewFull')) $('egViewFull').addEventListener('click', function () { setViewMode('full'); });
+    // 요약 모드에서 .eg-detail-only 대상 내부 섹션 링크(#egDealFund·#egItemGuide·#egActionPlan 등)를 누르면
+    // back-nav.js의 scrollIntoView보다 먼저 전체 상세 보기로 전환해 이동이 먹통이 되지 않게 한다(2026-12-16).
+    vRes.addEventListener('click', function (e) {
+        var aEl = e.target.closest && e.target.closest('a[href^="#"]');
+        if (!aEl || viewMode !== 'summary') return;
+        var href = aEl.getAttribute('href') || '';
+        if (href.length < 2) return;
+        var target = null;
+        try { target = document.getElementById(decodeURIComponent(href.slice(1))); } catch (err) {}
+        if (!target || target.hidden) return;
+        if (target.classList.contains('eg-detail-only') || (target.closest && target.closest('.eg-detail-only'))) {
+            setViewMode('full');
+        }
+    }, true);
     if ($('egExpandBtn')) {
         $('egExpandBtn').addEventListener('click', function () {
             setViewMode('full');
