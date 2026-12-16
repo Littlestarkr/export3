@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 100;
+    var MAP_VERSION = 101;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -366,6 +366,18 @@
             desc: desc
         };
     }
+
+    // 2027 중기부 수출지원사업 통합공고(공고 제2026-667호) 상세로 가는 작은 배지(2026-12-16 작가님).
+    // 기존 카드와 같은 사업은 새 카드를 만들지 않고 이 배지만 붙인다. [정부사업 매칭 #mss-N, 번호]
+    var MSS_LINKS = {
+        'voucher':    [['mss-1', '①'], ['mss-2', '②']],
+        'gobizkorea': [['mss-9', '⑨']],
+        'gm-kosmes':  [['mss-6', '⑥']],
+        'op-semas':   [['mss-17', '⑰']],
+        'cert':       [['mss-7', '⑦']],
+        'kosmes-dom': [['mss-11', '⑪']],
+        'kosmes-glb': [['mss-11', '⑪']]
+    };
 
     // 주요 제도별 통상 공고 시기(수출캘린더 data/support-calendar.json 연동 표시용, 2026-12-05)
     var CALENDAR_HINTS = {
@@ -764,6 +776,18 @@
         'ip-help':     { t: '해외지식재산센터(IP-DESK)·상표권·수출애로 상담', u: 'global-expansion.html#ip-help', d: '해외 상표·특허 출원, 위조품·지재권 분쟁 대응 상담(IP-DESK)과 무역 전문가 1:1 상담(TradePro)을 안내합니다.' },
         'ip-desk':     { t: '해외지식재산센터(IP-DESK) 공식 포털', u: 'https://www.ip-navi.or.kr', ext: true, d: '특허청·한국지식재산보호원이 운영하는 해외지식재산센터(IP-DESK)입니다. 해외 상표·디자인 출원 비용 지원과 현지 지재권 침해·위조품 대응 상담을 제공합니다.' },
         'voucher':     { t: '2027년 수출바우처', u: 'government-support.html#voucher', d: '2027년부터 두 갈래로 바뀝니다. 내수·수출 초보기업은 수출기반바우처(컨설팅·통번역·해외인증 등, 기업당 2천만 원·최대 4천만 원, 보조율 80%, 연 2회, 2027년 3월 공고 예정), 성장 단계 기업은 수출성장패키지(전시회·디자인개발 등 14개 분야, 단계별 0.5억~1.2억 원, 2026년 12월 공고 예정)를 봅니다. 세부 조건은 개별 공고를 확인하세요.' },
+        // 2027 중기부 수출지원사업 통합공고 사업(2026-12-16 작가님) — 상세는 정부사업 매칭 '중소벤처기업부' 섹션
+        'mss-1000plus': { t: '글로벌 강소기업 1,000+ 프로젝트 (중기부)', u: 'government-support.html#mss-3', d: '직전년도 수출실적 10만 달러 이상 중소기업을 지정해 지정 첫해 수출성장패키지 자동 선정, 시중은행·정책금융기관 금리·보증 우대를 연계합니다(2026년 12월 공고). 2027 중기부 통합공고 기준, 세부 조건은 개별 공고 확인.' },
+        'mss-consortium': { t: '수출컨소시엄 (중기부·중소기업중앙회)', u: 'government-support.html#mss-4', d: '업종별 협단체·수출유관기관이 주관단체가 되어 참여 중소기업을 모집하고, 해외전시회·수출상담회 등 공동 판로개척 비용을 지원합니다(과제별 수시 모집). 2027 중기부 통합공고 기준, 세부 조건은 개별 공고 확인.' },
+        'mss-winwin': { t: '대중소기업 동반진출 (중기부·협력재단)', u: 'government-support.html#mss-5-1', d: '대기업·공공기관 등 주관기업의 해외 네트워크를 활용해 중소기업의 해외 마케팅·현지화를 지원합니다. 주관기업 과제에 공모로 참여합니다(과제별 수시 접수). 2027 중기부 통합공고 기준, 세부 조건은 개별 공고 확인.' },
+        'mss-kstrategic': { t: 'K-수출전략품목 (중기부·중소벤처기업유통원)', u: 'government-support.html#mss-5-2', d: '뷰티·패션 등 글로벌 수요가 늘어나는 소비재 중소기업을 글로벌 유통사와 협업해 해외 홍보·마케팅을 지원합니다(2027년 2월, 판판대로). 대상 품목 범위는 공고 확인. 2027 중기부 통합공고 기준, 세부 조건은 개별 공고 확인.' },
+        'mss-gbc': { t: '글로벌비즈니스센터(GBC) (중기부·중진공)', u: 'government-support.html#mss-8', d: '14개국 22개소 해외 거점에 사무공간과 법률·세무·시장조사 등 현지 정착 지원을 제공합니다(연중 수시 접수). 현지 진출을 준비하는 기업이 볼 만합니다. 2027 중기부 통합공고 기준, 세부 조건은 개별 공고 확인.' },
+        'mss-sth': { t: '수출물류허브 스마트트레이드허브 (중기부·중진공)', u: 'government-support.html#mss-10', d: '중소기업의 항공 국제운송비 절감, 픽업·보관·포장·수출통관 풀필먼트, 물류 교육을 지원합니다(연중 수시 접수). 2027 중기부 통합공고 기준, 세부 조건은 개별 공고 확인.' },
+        'mss-startup-expo': { t: '스타트업 해외전시회 지원 (중기부·창업진흥원)', u: 'government-support.html#mss-12', d: '해외 주요 스타트업 전시회에 K-스타트업 통합관을 만들어 창업기업의 전시·바이어 매칭·홍보를 지원합니다(전시회별 수시 모집). 2027 중기부 통합공고 기준, 세부 조건은 개별 공고 확인.' },
+        'mss-aroundx': { t: '글로벌 기업 협업 프로그램 Around X (중기부·창업진흥원)', u: 'government-support.html#mss-13', d: '구글·엔비디아 등 글로벌 기업과 협업해 창업기업의 사업화 자금과 기술·마케팅·투자유치 서비스를 지원합니다(2027년 2월, 신산업 분야는 업력 10년 이내). 2027 중기부 통합공고 기준, 세부 조건은 개별 공고 확인.' },
+        'mss-accel': { t: '창업기업 글로벌 액셀러레이팅 (중기부·창업진흥원)', u: 'government-support.html#mss-14', d: '해외 진출을 희망하는 창업기업에 분야별 액셀러레이팅·멘토링(법인설립·투자유치 등)을 지원합니다(2027년 2월, K-Startup). 2027 중기부 통합공고 기준, 세부 조건은 개별 공고 확인.' },
+        'mss-ksc': { t: '코리아스타트업센터 KSC·SVC (중기부)', u: 'government-support.html#mss-15', d: '투자유치 실적 또는 최근 3년 수출실적이 있는 창업기업에 해외 거점 사무공간·사업화·VC 매칭을 지원합니다(2027년 3월). 2027 중기부 통합공고 기준, 세부 조건은 개별 공고 확인.' },
+        'mss-smb-global': { t: '글로벌 소상공인 육성 (중기부·소진공)', u: 'government-support.html#mss-16', d: '수출 유망 소상공인의 소비재를 수출형 상품으로 바꾸고(제품·패키징·디자인), 박람회·현지 쇼핑몰 입점까지 패키지로 지원합니다(2027년 2월, 소상공인24). 2027 중기부 통합공고 기준, 세부 조건은 개별 공고 확인.' },
         'innovation-voucher': { t: '중소기업 혁신바우처', u: 'government-support.html#innovation-voucher', d: '「중소기업기본법」 제2조에 따른 제조업 중소기업에 컨설팅·기술지원·마케팅을 바우처로 최대 5,000만 원 지원하는 사업입니다. 일반바우처는 평균(3년) 매출 140억 원 이하 소기업, 중대재해예방·탄소중립 바우처는 140억 초과~1,800억 원 이하 중소기업까지 신청 가능합니다.' },
         'doc-builder': { t: '수출서류 작성기', u: 'doc-builder.html', d: '오퍼시트·PI·CI·P/L·선적통지 초안을 한 번의 입력으로 만듭니다.' },
         'contract':    { t: '계약서 작성기', u: 'contract-builder.html', d: '거래 조건에 맞는 매매계약서 초안과 추천 조항을 만듭니다.' },
@@ -1551,6 +1575,45 @@
             if (c.rev === 1) return c.noRev ? '매출 없음 초기 기업(KOTRA 수출전문위원 1:1 멘토링·첫 수출 지원)이라서' : '매출 1억 원 미만 초기 기업(KOTRA 수출전문위원 1:1 멘토링·첫 수출 지원)이라서';
             return '수출실적 없음(내수기업) 대상이라서(KOTRA 수출전문위원 1:1 멘토링·수출전략보고서·바이어 매칭·유관기관 연계)';
         }},
+        // ── 2027 중기부 수출지원사업 통합공고(2026-12-16 작가님) ──
+        // 공모·주관단체 참여 또는 질문으로 대상 판별이 어려운 사업(컨소시엄·동반진출·GBC·Around X·KSC)은 '참고' 칸(isRefTier)
+        { id: 'mss-1000plus', pri: 2, match: function (c) {
+            return (c.sme && c.st >= 4) ? '수출실적 10만 달러 이상 중소기업이라서(지정 시 수출성장패키지 자동 선정·금융 우대)' : '';
+        }},
+        { id: 'mss-kstrategic', pri: 2, match: function (c) {
+            if (!c.sme) return '';
+            var it = ['cosmetic', 'fashion', 'living'].filter(function (v) { return c.hasItem(v); });
+            return it.length ? '화장품·패션·생활소비재 등 소비재 중소기업이라서(대상 품목 범위 공고 확인)' : '';
+        }},
+        { id: 'mss-sth', pri: 2, match: function (c) {
+            return (c.sme && c.hasAny(['logistics'])) ? "'물류·배송이 어렵거나 비용이 부담된다'를 골라서(항공 운송비 절감·풀필먼트)" : '';
+        }},
+        { id: 'mss-startup-expo', pri: 2, match: function (c) {
+            return (c.sme && c.startupCo && (c.hasAny(['buyer']) || c.mkRegion)) ? '창업 7년 이내 기업이라서(해외 스타트업 전시회 K-스타트업 통합관)' : '';
+        }},
+        { id: 'mss-accel', pri: 2, match: function (c) {
+            return (c.sme && c.startupCo) ? '창업 7년 이내 기업이라서(해외 진출 액셀러레이팅·멘토링)' : '';
+        }},
+        { id: 'mss-smb-global', pri: 2, match: function (c) {
+            if (!c.smallbiz) return '';
+            var it = ['cosmetic', 'agri', 'fashion', 'living'].filter(function (v) { return c.hasItem(v); });
+            return it.length ? '소비재를 만드는 소상공인이라서(수출형 상품화·박람회·쇼핑몰 입점 패키지)' : '';
+        }},
+        { id: 'mss-consortium', pri: 3, match: function (c) {
+            return (c.sme && c.hasAny(['buyer'])) ? "'바이어를 못 찾겠다'를 골라서(주관단체 모집에 참여하는 공동 해외전시·상담회)" : '';
+        }},
+        { id: 'mss-winwin', pri: 3, match: function (c) {
+            return (c.sme && (c.hasAny(['buyer']) || c.b2b)) ? '대기업·공공기관 해외 네트워크를 활용할 수 있어서(주관기업 과제에 공모 참여)' : '';
+        }},
+        { id: 'mss-gbc', pri: 3, match: function (c) {
+            return (c.sme && c.st >= 3 && (c.b2b || c.forms.indexOf('relay') >= 0)) ? '수출실적이 있는 B2B·중계무역 기업이라서(해외 현지 거점 사무공간)' : '';
+        }},
+        { id: 'mss-aroundx', pri: 3, match: function (c) {
+            return (c.sme && c.startupCo && (c.venture || c.lab)) ? '창업기업이면서 벤처·연구소 기업이라서(신산업 분야 해당 여부 공고 확인)' : '';
+        }},
+        { id: 'mss-ksc', pri: 3, match: function (c) {
+            return (c.sme && c.startupCo && c.st >= 1) ? '수출실적이 있는 창업기업이라서(해외 거점 입주·VC 매칭)' : '';
+        }},
         { id: 'voucher', pri: 2, match: function (c) {
             var menus = [];
             if (c.hasAny(['ip'])) menus.push('특허/지재권/시험');
@@ -2053,6 +2116,7 @@
         regions: REGIONS,
         matchRegionalShinbo: matchRegionalShinbo,
         calendarHints: CALENDAR_HINTS,
+        mssLinks: MSS_LINKS,
         issues: ISSUES,
         issueOrder: ISSUE_ORDER,
         issueHelp: ISSUE_HELP,

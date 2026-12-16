@@ -21,7 +21,7 @@
         control:   { s: 3, p: 2, t: '전략물자·제재 대상국·상표 선점 등 법령·거래 리스크 점검', l: [['법령 길잡이', 'https://www.littlestar.co.kr/lawsearch/'], ['통관·FTA·수출통제', 'global-expansion.html#customs']] },
         account:   { s: 3, p: 1, t: '외화 수령 계좌 개설 및 담당자·영문 소통 창구 정하기', l: [['로드맵 3단계', 'export-roadmap.html#step3'], ['영문 바이어 메일', 'export-tools.html#mail']] },
         forwarder: { s: 3, p: 2, t: '포워더 2~3곳 운임·물류 조건 견적 비교', l: [['물류·통관·결제', 'global-expansion.html#c-logi'], ['전문가에게 묻기', 'export-roadmap.html#ask-expert']] },
-        support:   { s: 3, p: 1, t: '우리 기업 조건·우대에 맞는 지원사업 공고·일정 확인', l: [['정부사업 매칭', 'government-support.html'], ['수출캘린더', 'support-calendar.html#now']] },
+        support:   { s: 3, p: 1, t: '우리 기업 조건·우대에 맞는 지원사업 공고·일정 확인', l: [['정부사업 매칭', 'government-support.html'], ['2027 중기부 수출지원사업 통합공고', 'government-support.html#mss-export'], ['수출캘린더', 'support-calendar.html#now']] },
         ip:        { s: 3, p: 2, t: '진출국 상표·특허 선점 여부 및 출원 검토', l: [['지재권·수출애로 상담', 'global-expansion.html#ip-help']] },
         esg:       { s: 3, p: 2, t: '바이어·수입국이 요구하는 ESG 항목 확인', l: [['ESG 가이드', 'esg-guide.html']] },
         // 4단계 바이어 발굴

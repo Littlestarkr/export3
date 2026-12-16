@@ -1642,3 +1642,10 @@ body.eg-res-open .eg-faq-section { display: none; }
     body.eg-print-report-mode > #egPrintReport { display: block !important; width: 100%; }
 }
 
+
+/* 2027 중기부 통합공고 상세 배지 (2026-12-16) */
+.eg-mss-tags { display: inline; }
+.eg-mss-tag { background: #fff8e6; border-color: #e6cf8f; color: #7a5a12; }
+.eg-mss-tag:hover { background: #fdefc8; border-color: #b08425; }
+.eg-cat-body .eg-mss-tags { display: block; margin-bottom: 8px; }
+.eg-cat-body .eg-mss-tag { margin-left: 0; margin-right: 6px; }

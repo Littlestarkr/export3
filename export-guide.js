@@ -1050,6 +1050,8 @@
             under3: has2('pre') || has2('startup'),
             under7: has2('pre') || has2('startup') || has2('y7'),
             over7: has2('y7p'),
+            // 「중소기업창업 지원법」 창업기업(창업 7년 이내, 예비창업자 제외) — 2027 중기부 통합공고 창업기업 사업용(2026-12-16)
+            startupCo: has2('startup') || has2('y7'),
             youth: has2('youth'),
             women: has2('women'),
             // 2026-11-30 작가님: '장애인·사회적기업'(dis_social) 하나로 묶음 → 예전 두 보기의 추천을 모두 건다(옛 결과의 disabled·social도 읽음)
@@ -1324,6 +1326,8 @@
             if (id === 'hope') return !ctx.restart;
             if (id === 'biz-cert-mainbiz') return ctx.under3 && !ctx.mainbiz;
             if (id === 'pp-small' || id === 'pp-sme-mfg') return true;
+            // 2027 중기부 통합공고: 공모·주관단체 참여 또는 대상 판별이 어려운 사업은 참고 칸(2026-12-16 작가님)
+            if (id === 'mss-consortium' || id === 'mss-winwin' || id === 'mss-gbc' || id === 'mss-aroundx' || id === 'mss-ksc') return true;
             if (id === 'exim-growth' || id === 'exim-perform' || id === 'exim-promo') return ctx.sme && ctx.st <= 3 && ctx.rev <= 3;
             if (id === 'kodit-mature') return !(ctx.rev === 5 || ctx.st >= 5 || ctx.has2('mid'));
             if (id === 'k-branch') return ctx.st <= 2 && ctx.rev <= 2;
@@ -1616,6 +1620,8 @@
             if (ds) body.appendChild(el('p', 'eg-card-d', ds));
             var cb = calBadgeEl(it.id);
             if (cb) body.appendChild(cb);
+            var mbC = mssBadgeEl(it.id);
+            if (mbC) body.appendChild(mbC);
             var go = linkEl(it.id, 'eg-card-go', '바로 가기');
             var gi = el('i', isExtLink(it.id) ? 'fa-solid fa-arrow-up-right-from-square' : 'fa-solid fa-arrow-right');
             gi.setAttribute('aria-hidden', 'true');
@@ -1695,6 +1701,22 @@
         x.dataset.egLink = id;
         if (isExtLink(id)) { x.target = '_blank'; x.rel = 'noopener noreferrer'; }
         return x;
+    }
+    // 2027 중기부 통합공고 상세 배지(기존 카드와 같은 사업, 2026-12-16 작가님) — 배지 여러 개를 담은 span 하나를 돌려준다
+    function mssBadgeEl(id) {
+        var list = M.mssLinks && M.mssLinks[id];
+        if (!list || !list.length) return null;
+        if (curCtx && !curCtx.sme) return null; // 통합공고는 중소기업·소상공인 대상(중견·대기업 결과에는 붙이지 않음)
+        var wrap = el('span', 'eg-mss-tags');
+        list.forEach(function (m) {
+            var aM = el('a', 'eg-cal-tag eg-mss-tag');
+            aM.href = 'government-support.html#' + m[0];
+            aM.dataset.egLink = 'mss:' + m[0];
+            aM.title = '2027 중소기업 수출지원사업 통합공고 상세 보기';
+            aM.textContent = '2027 통합공고 ' + m[1];
+            wrap.appendChild(aM);
+        });
+        return wrap;
     }
     function calBadgeEl(id) {
         var hint = M.calendarHints && M.calendarHints[id];
@@ -3270,6 +3292,8 @@
             h.appendChild(document.createTextNode(tName));
             var cBadge = calBadgeEl(r.id);
             if (cBadge) h.appendChild(cBadge);
+            var mBadge = mssBadgeEl(r.id);
+            if (mBadge) h.appendChild(mBadge);
             body.appendChild(h);
             body.appendChild(el('p', 'eg-card-why', r.why));
             body.appendChild(el('p', 'eg-card-d', tDesc));
@@ -3318,6 +3342,8 @@
             li.appendChild(aEl);
             var cb = calBadgeEl(r.id);
             if (cb) li.appendChild(cb);
+            var mb = mssBadgeEl(r.id);
+            if (mb) li.appendChild(mb);
             li.appendChild(el('span', 'eg-more-why', ' — ' + r.why));
             li.appendChild(el('span', 'eg-prog-d', linkDesc(r.id)));
             return li;
