@@ -122,6 +122,9 @@
         var t = document.getElementById(decodeURIComponent(href.slice(1)));
         if (!t || t.hidden) return;
         e.preventDefault();
+        if (t.tagName === 'DETAILS' && (t.classList.contains('qa-item') || t.classList.contains('sl-item'))) {
+            t.open = true;
+        }
         if (a.hasAttribute('data-back-return')) {
             pushBackReturn(href);
         } else {
