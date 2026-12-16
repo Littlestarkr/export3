@@ -363,6 +363,7 @@
       "months": [
         12
       ],
+      "year": 2027,
       "periodLabel": "~2026.12.20(일) 마감 (연말 차년도 선오픈, 공고 확인)",
       "categories": [
         "물류·통관·FTA"
@@ -398,6 +399,7 @@
       "months": [
         12
       ],
+      "year": 2027,
       "periodLabel": "2026.12.11. 공고 · 17개 사업 순차 공고 ('26.12월~'27.8월·수시)",
       "categories": [
         "바우처·마케팅",
@@ -438,6 +440,7 @@
       "months": [
         12
       ],
+      "year": 2026,
       "periodLabel": "상시 접수 (2026년 12월 현재 접수 중, 공고 확인)",
       "categories": [
         "농식품(K-푸드)",
@@ -475,6 +478,7 @@
       "months": [
         12
       ],
+      "year": 2027,
       "periodLabel": "~2026.12.31(목) 마감 (공고 확인)",
       "categories": [
         "바우처·마케팅",
@@ -513,6 +517,7 @@
       "months": [
         12
       ],
+      "year": 2026,
       "periodLabel": "예산 소진 시까지 (2026년 12월 잔여 예산 확인 필요)",
       "categories": [
         "금융·무역보험"
@@ -548,6 +553,7 @@
       "months": [
         12
       ],
+      "year": 2026,
       "periodLabel": "회차별 모집 (12월 회차·마감일 공고 확인)",
       "categories": [
         "인증·지재권·규제"
@@ -583,6 +589,7 @@
       "months": [
         12
       ],
+      "year": 2026,
       "periodLabel": "4차 모집 (모집방식별 마감 다름, 공고 확인)",
       "categories": [
         "인증·지재권·규제"
@@ -617,6 +624,7 @@
       "months": [
         12
       ],
+      "year": 2026,
       "periodLabel": "2026년 예산 소진 시까지 (잔여 예산 확인 필요)",
       "categories": [
         "금융·무역보험"
@@ -653,6 +661,7 @@
         12,
         1
       ],
+      "year": 2027,
       "periodLabel": "12월 말~1월 초 마감 사업 (사업별 마감 공고 확인)",
       "categories": [
         "물류·통관·FTA"
@@ -687,6 +696,7 @@
         12,
         4
       ],
+      "year": 2027,
       "periodLabel": "2026년 12월(1차), 2027년 4월(2차) 공고 예정",
       "categories": [
         "바우처·마케팅",
@@ -728,6 +738,7 @@
       "months": [
         12
       ],
+      "year": 2027,
       "periodLabel": "2026년 12월 공고 예정",
       "categories": [
         "바우처·마케팅",
@@ -765,6 +776,7 @@
       "months": [
         12
       ],
+      "year": 2027,
       "periodLabel": "2026년 12월 공고 예정",
       "categories": [
         "바우처·마케팅",
@@ -802,6 +814,7 @@
       "months": [
         12
       ],
+      "year": 2027,
       "periodLabel": "2026년 12월 공고 · 매월 접수 (예산 소진 시 마감)",
       "categories": [
         "금융·무역보험"
@@ -841,6 +854,7 @@
         3,
         6
       ],
+      "year": 2027,
       "periodLabel": "2027년 3월(1차), 6월(2차) 공고 예정",
       "categories": [
         "바우처·마케팅",
@@ -880,6 +894,7 @@
       "months": [
         1
       ],
+      "year": 2027,
       "periodLabel": "2027년 1월 공고 예정",
       "categories": [
         "바우처·마케팅",
@@ -921,6 +936,7 @@
         5,
         8
       ],
+      "year": 2027,
       "periodLabel": "2027년 1월(1차), 5월(2차), 8월(3차) 공고 예정",
       "categories": [
         "인증·지재권·규제"
@@ -961,6 +977,7 @@
       "months": [
         1
       ],
+      "year": 2027,
       "periodLabel": "2027년 1월 공고 예정",
       "categories": [
         "바우처·마케팅"
@@ -996,6 +1013,7 @@
       "scheduleType": "rolling",
       "status": "expected",
       "months": [],
+      "year": 2027,
       "periodLabel": "과제별 수시 접수 ('27.2월~12월)",
       "categories": [
         "전시·상담회",
@@ -1031,6 +1049,7 @@
       "scheduleType": "rolling",
       "status": "expected",
       "months": [],
+      "year": 2027,
       "periodLabel": "과제별 수시 접수",
       "categories": [
         "전시·상담회",
@@ -1069,6 +1088,7 @@
       "months": [
         2
       ],
+      "year": 2027,
       "periodLabel": "2027년 2월 공고 예정",
       "categories": [
         "바우처·마케팅"
@@ -1106,6 +1126,7 @@
       "scheduleType": "rolling",
       "status": "open",
       "months": [],
+      "year": 2027,
       "periodLabel": "연중 수시 접수",
       "categories": [
         "바우처·마케팅"
@@ -1142,6 +1163,7 @@
       "scheduleType": "rolling",
       "status": "expected",
       "months": [],
+      "year": 2027,
       "periodLabel": "연중 수시 접수 ('27년 상반기 개소 예정)",
       "categories": [
         "물류·통관·FTA"
@@ -1177,6 +1199,7 @@
       "scheduleType": "rolling",
       "status": "expected",
       "months": [],
+      "year": 2027,
       "periodLabel": "과제별 수시 접수 ('27.2~12월, 전시회별 상이)",
       "categories": [
         "스타트업·조달",
@@ -1215,6 +1238,7 @@
       "months": [
         2
       ],
+      "year": 2027,
       "periodLabel": "2027년 2월 공고 예정",
       "categories": [
         "스타트업·조달"
@@ -1253,6 +1277,7 @@
       "months": [
         2
       ],
+      "year": 2027,
       "periodLabel": "2027년 2월 공고 예정",
       "categories": [
         "스타트업·조달"
@@ -1290,6 +1315,7 @@
       "months": [
         3
       ],
+      "year": 2027,
       "periodLabel": "2027년 3월 공고 예정 (중진공·창진원 별도 모집)",
       "categories": [
         "스타트업·조달"
@@ -1328,6 +1354,7 @@
       "months": [
         2
       ],
+      "year": 2027,
       "periodLabel": "2027년 2월 공고 예정",
       "categories": [
         "바우처·마케팅"
@@ -1365,6 +1392,7 @@
       "months": [
         3
       ],
+      "year": 2027,
       "periodLabel": "2027년 3월 공고 예정",
       "categories": [
         "바우처·마케팅"
@@ -1712,6 +1740,7 @@
       "months": [
         3
       ],
+      "year": 2026,
       "periodLabel": "2026년 공고: 3.18~4.1 18:00(마감) · 다음 모집은 공고 확인",
       "categories": [
         "바우처·마케팅"
@@ -1822,6 +1851,10 @@
         12,
         2
       ],
+      "monthYears": {
+        "2": "annual",
+        "12": 2026
+      },
       "periodLabel": "2026년 사업 ~2026.12.31(목) 마감 · 차년도는 통상 2월 공고",
       "categories": [
         "인증·지재권·규제"
