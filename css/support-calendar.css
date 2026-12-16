@@ -388,16 +388,64 @@
     font-size: 0.88rem;
 }
 .sc-share-bar {
-    margin: 0 auto 6px; max-width: 760px; padding: 14px 16px;
-    background: #fff9e8; border: 1px solid #f7d78c; border-radius: 10px;
-    color: #102d3e; font-size: 0.95rem; line-height: 1.6;
+    margin: 0 auto 6px; max-width: 780px; padding: 14px 18px;
+    background: #fff9e8; border: 1px solid #ebd394; border-radius: 12px;
+    color: #102d3e; font-size: 0.94rem; line-height: 1.6;
     word-break: keep-all; overflow-wrap: break-word;
 }
-.sc-share-bar p { margin: 0 0 8px; }
+.sc-share-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px;
+}
+.sc-share-bar p { margin: 0; }
 .sc-share-all {
-    display: inline-block; padding: 6px 14px; border-radius: 999px;
-    background: #155b60; color: #fff; font-weight: 600; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 5px; padding: 6px 14px; border-radius: 999px;
+    background: #155b60; color: #fff; font-size: 0.88rem; font-weight: 600; text-decoration: none;
+    white-space: nowrap; flex-shrink: 0;
 }
 .sc-share-all:hover, .sc-share-all:focus-visible { background: #102d3e; color: #fff; }
+.sc-share-jump {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
+    margin-top: 12px; padding-top: 12px; border-top: 1px dashed #e6d196;
+}
+.sc-share-jump:empty { display: none; }
+.sc-sj-btn {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 5px 12px;
+    border-radius: 999px; border: 1px solid #c5dcd4; background: #fff; color: var(--primary-color);
+    font-family: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.sc-sj-btn:hover:not(:disabled) { border-color: var(--primary-color); background: #f4faf8; }
+.sc-sj-cnt {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 20px; padding: 1px 6px; border-radius: 999px;
+    background: #e8f1ee; color: #102d3e; font-size: 0.76rem; font-weight: 700; line-height: 1.3;
+}
+.sc-sj-btn.is-now { background: var(--primary-color); border-color: var(--primary-color); color: #fff; }
+.sc-sj-btn.is-now:hover:not(:disabled) { background: #155b60; border-color: #155b60; }
+.sc-sj-btn.is-now .sc-sj-cnt { background: var(--secondary-color); color: #102d3e; }
+.sc-sj-btn.is-urgent { background: #fdf2f0; border-color: #df9b94; color: #a93226; }
+.sc-sj-btn.is-urgent:hover:not(:disabled) { background: #fbe4e0; border-color: #c0392b; }
+.sc-sj-btn.is-urgent .sc-sj-cnt { background: #c0392b; color: #fff; }
+.sc-sj-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+.sc-share-urgent { margin: 0 0 22px; scroll-margin-top: 90px; }
 .sc-share-sec { margin-top: 28px; }
 .sc-share-lead { margin: 0 0 14px; color: #4a5d63; font-size: 0.93rem; }
+
+/* 마감 임박 배지·카드 강조 (명시 마감일 D-21 이내, 2026-12-16) */
+.sc-b-deadline.is-hot { background: #c0392b; color: #fff; }
+.sc-b-deadline.is-soon { background: #fef0e6; color: #b94a00; border-color: #e67e22; }
+.sc-card.is-deadline-hot {
+    border-color: #df9b94; border-top: 3px solid #c0392b;
+    background: linear-gradient(180deg, #fffafa 0%, #fff 44%);
+}
+.sc-card.is-deadline-soon {
+    border-color: #e6be98; border-top: 3px solid #d97706;
+}
+@media (max-width: 768px) {
+    .sc-share-bar { padding: 12px 13px; }
+    .sc-share-urgent { scroll-margin-top: 120px; }
+    .sc-sj-btn { min-height: 38px; padding: 5px 11px; font-size: 0.84rem; }
+}
+@media print {
+    .sc-share-jump { display: none !important; }
+}
