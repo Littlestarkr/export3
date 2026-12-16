@@ -270,21 +270,40 @@
     }
 
     function resetAll() {
-        state.q = ''; $('scQ').value = '';
+        state.q = ''; $('scQ').value = ''; $('scHint').hidden = true;
         Object.keys(state.sel).forEach(function (k) { state.sel[k] = {}; });
         syncChips();
         render();
     }
 
+    // 검색어는 입력하는 동안에는 반영하지 않고, 엔터(휴대폰 키보드 '검색')나 [검색·필터] 버튼을 눌렀을 때만 반영한다
+    // (2026-12-16 작가님: 글자마다 목록이 바뀌어 화면이 오락가락함). 검색어를 모두 지우면 바로 전체로 돌아간다.
+    function pendingQ() {
+        var v = $('scQ').value.trim().toLowerCase();
+        return v !== state.q ? v : null;
+    }
+    function applyQ() {
+        var v = pendingQ();
+        $('scHint').hidden = true;
+        if (v === null) return false;
+        state.q = v;
+        render();
+        return true;
+    }
+
     function bindFilter() {
-        var t = null;
         $('scQ').addEventListener('input', function () {
-            clearTimeout(t);
-            var v = this.value;
-            t = setTimeout(function () { state.q = v.trim().toLowerCase(); render(); }, 150);
+            if (!this.value.trim()) { applyQ(); return; }
+            $('scHint').hidden = pendingQ() === null;
         });
-        $('scQ').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); this.blur(); } });
-        $('scFilterToggle').addEventListener('click', function () { setChips($('scChips').hidden); });
+        $('scQ').addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') { e.preventDefault(); applyQ(); this.blur(); }
+        });
+        // [검색·필터]: 반영 안 된 검색어가 있으면 검색만 반영하고(칩 패널은 그대로), 없으면 예전처럼 칩 패널을 열고 닫는다
+        $('scFilterToggle').addEventListener('click', function () {
+            if (applyQ()) return;
+            setChips($('scChips').hidden);
+        });
         $('scReset').addEventListener('click', resetAll);
         $('scNoneReset').addEventListener('click', resetAll);
         $('scPinnedMore').addEventListener('click', function () {

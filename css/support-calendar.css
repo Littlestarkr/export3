@@ -173,6 +173,8 @@
 .sc-chip[aria-pressed="true"]::before { content: '✓ '; color: var(--secondary-color); }
 .sc-count { font-size: 0.8rem; color: #666; margin-top: 6px; }
 .sc-count:empty { display: none; }
+.sc-hint { font-size: 0.8rem; color: #17665e; font-weight: 600; margin-top: 6px; }
+.sc-hint[hidden] { display: none; }
 
 /* Section C: 월 바로가기 */
 .sc-monthnav { margin: 0 -4px 26px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
