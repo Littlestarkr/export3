@@ -79,7 +79,7 @@
         var now = new Date();
         return Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
     }
-    // 명시된 마감일(JSON deadline 또는 '~2026.12.20(토) 마감' 형식) 중 오늘~21일 이내만 반환한다
+    // 명시된 마감일(JSON deadline 또는 '~2026.12.20(일) 마감' 형식) 중 오늘~21일 이내만 반환한다
     function parseDeadline(p) {
         if (!p || p.status === 'closed' || p.scheduleType === 'always') return null;
         var m = null;
