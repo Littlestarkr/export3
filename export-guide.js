@@ -754,6 +754,26 @@
     function isNonSmallSize() {
         return !has2('smallbiz') && (has2('small') || has2('medium') || has2('mid') || has2('large'));
     }
+    // 2026-12-17 작가님(외부 지적 ① 자격 충돌): 중견·대기업에게 중소기업 전용 상품을, 대기업에게 중소·중견 전용 상품을 어느 목록에서도 추천하지 않는다.
+    // PROGRAMS(c.sme)에서는 빠지던 카드가 '더 찾아볼 곳'·먼저 볼 곳·거래 형태별 참고·수출계약 맞춤 안내에서 다시 나오던 문제를 한곳에서 막는다.
+    var SME_ONLY_IDS = ['ksure-dplus', 'ksure-group', 'kita-fund', 'trade-sure', 'seoul-shinbo', 'kodit-export', 'gm-kosmes', 'innovation-voucher', 'kibo-ip',
+        'women-accel', 'pp-women', 'pp-disabled', 'pp-youth', 'pp-venture', 'pp-small', 'pp-sme-mfg'];
+    var LARGE_EXCL_IDS = ['ksure-plus', 'voucher'];
+    function isSmeOnlyId(id) {
+        return id.indexOf('kosmes-') === 0 || SME_ONLY_IDS.indexOf(id) >= 0;
+    }
+    function isLargeExclId(id) {
+        return isSmeOnlyId(id) || LARGE_EXCL_IDS.indexOf(id) >= 0 ||
+            id === 'kibo' || id.indexOf('kibo-') === 0 || id === 'kodit' || id.indexOf('kodit-') === 0;
+    }
+    // 규모 때문에 대상이 아닌 상품인지(소상공인 전용·중소 전용·중소중견 전용)
+    function sizeBlocked(id) {
+        if (!id) return false;
+        if (isNonSmallSize() && isSmallbizOnlyId(id)) return true;
+        if (has2('large') && isLargeExclId(id)) return true;
+        if (has2('mid') && isSmeOnlyId(id)) return true;
+        return false;
+    }
 
     function recommend() {
         var st = stageIdx(a.q1);
@@ -767,7 +787,8 @@
             S[id] += pts;
             R[id].push([pts, why]);
         }
-        var ins = st <= 2 ? 'ksure-dplus' : 'ksure-plus';
+        // 다이렉트-중소Plus+는 중소기업만 가입할 수 있어 중견·대기업은 실적과 상관없이 중소중견Plus+로(대기업은 아래 sizeSkip에서 빠짐)
+        var ins = (st <= 2 && !has2('mid') && !has2('large')) ? 'ksure-dplus' : 'ksure-plus';
         var issues = arr(a.q6), forms = arr(a.q4), pays = arr(a.q7), mk = arr(a.q5);
         var nonSmallSize = isNonSmallSize();
         var pureB2b = forms.indexOf('b2b') >= 0 && forms.indexOf('b2c') < 0;
@@ -1254,8 +1275,7 @@
         var smallKosmesExc = has2('mfg') || has2('social') || has2('dis_social');
         var sizeSkip = function (id) {
             if (has2('smallbiz') && id.indexOf('kosmes-') === 0 && KOSMES_SMALL_OK.indexOf(id) < 0 && !smallKosmesExc) return true;
-            if (nonSmallSize && isSmallbizOnlyId(id)) return true;
-            if ((has2('mid') || has2('large')) && id === 'gm-kosmes') return true;
+            if (sizeBlocked(id)) return true;
             return false;
         };
         matchedProgs = matchedProgs.filter(function (r) { return !dfSkip(r.id) && !sizeSkip(r.id); });
@@ -1838,6 +1858,7 @@
         orderedRows.forEach(function (r) {
             if (r.small && nonSmallBiz) return;
             if (r.directOnly && !dfDirect) return;
+            if (r.link && sizeBlocked(r.link)) return; // 중견·대기업에게 중소 전용 기관 카드는 빼기(2026-12-17)
             var card = el('article', 'eg-df-card is-' + r.st);
             if ((r.tech && tech) || (r.small && small) || (r.regional && (rg || isSmallOrBiz)) || (r.ins && dfInsFit)) card.classList.add('is-fit');
             var top = el('div', 'eg-df-card-top');
@@ -3025,6 +3046,7 @@
         function pushTodo(title, desc, id, customHref, customLabel, isExt) {
             if (todos.length >= 3) return;
             if (id && usedIds[id]) return;
+            if (id && sizeBlocked(id)) return; // 규모상 대상이 아닌 상품은 할 일에도 넣지 않는다(2026-12-17)
             if (id) usedIds[id] = true;
             todos.push({ title: title, desc: desc, id: id || '', href: customHref || '', label: customLabel || '', ext: !!isExt });
         }
@@ -3051,11 +3073,12 @@
 
         // 2) 대금 미회수·외상거래 리스크 > ESG/해외인증/HS/서류/바이어
         if (wantsIns) {
-            var insId = hasItem('agri') ? 'ksure-agri' : (stageIdx(a.q1) <= 3 ? 'ksure-dplus' : 'ksure-plus');
+            var smeTd = !has2('mid') && !has2('large');
+            var insId = hasItem('agri') ? 'ksure-agri' : ((stageIdx(a.q1) <= 3 && smeTd) ? 'ksure-dplus' : 'ksure-plus');
             if (!M.links[insId]) insId = 'ksure-dplus';
             var insDesc = dealFundOn()
-                ? '외상·추심 거래는 첫 계약 확정 후 선적 전에 ' + (rg ? rg.short + ' 지자체 단체보험·' : '지자체 단체보험·') + '다이렉트-중소Plus+ 가입과 바이어 신용조사를 꼭 챙기세요.'
-                : '대금 미회수에 대비해 ' + (rg ? rg.short + ' 지자체 단체보험·' : '') + '단기수출보험 가입과 바이어 신용조사를 우선 확인하세요.';
+                ? '외상·추심 거래는 첫 계약 확정 후 선적 전에 ' + (smeTd ? (rg ? rg.short + ' 지자체 단체보험·' : '지자체 단체보험·') + '다이렉트-중소Plus+' : '단기수출보험') + ' 가입과 바이어 신용조사를 꼭 챙기세요.'
+                : '대금 미회수에 대비해 ' + (rg && smeTd ? rg.short + ' 지자체 단체보험·' : '') + '단기수출보험 가입과 바이어 신용조사를 우선 확인하세요.';
             pushTodo(
                 '외상거래 안전망: 무역보험·바이어 신용조사 확인',
                 insDesc,
@@ -3492,7 +3515,7 @@
                 if (!M.links[id]) return false;
                 if (id === 'k-domestic' && (has2('large') || stForm > 3)) return false;
                 if (nonSmallForm && isSmallbizOnlyId(id)) return false;
-                if ((has2('mid') || has2('large')) && id === 'gm-kosmes') return false;
+                if (sizeBlocked(id)) return false;
                 return true;
             });
             if (!ids.length) return;

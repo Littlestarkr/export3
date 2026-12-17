@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 102;
+    var MAP_VERSION = 103;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -2046,7 +2046,7 @@
         etc: {
             priorityTip: '품목의 정확한 HS코드 확정과 수출국 규제 여부를 먼저 확인한 뒤 맞춤 지원사업을 매칭하는 것이 안전합니다.',
             programs: [
-                { name: '원스톱 수출·수주지원단', url: 'https://www.export119.go.kr', ext: true, desc: '통관·물류·금융·인증 등 범부처 수출 현장 애로사항 원스톱 접수 및 해결' },
+                { name: '수출플러스지원단', url: 'https://www.export119.go.kr', ext: true, desc: '통관·물류·금융·인증 등 범부처 수출 현장 애로사항 원스톱 접수 및 해결' },
                 { name: '무역협회 TradePro', url: 'https://kita.net/tradePro/tradeProMain/tradeProMain.do', ext: true, desc: '관세·물류·계약·마케팅 등 무역 현장 전문가 온라인 무료 상담' },
                 { name: '오주현 경영지도사 1:1 수출 컨설팅', url: 'index.html#contact', ext: false, desc: '품목·수출단계·자금 상황에 맞춘 1:1 무료 맞춤 설계 상담 신청' }
             ]
