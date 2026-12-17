@@ -134,9 +134,7 @@
             var o = JSON.parse(raw);
             if (!o || !o.ans) return null;
             var items = [], yesCnt = 0;
-            var naCnt = 0;
             for (var i = 1; i <= 10; i++) {
-                if (o.ans[i] === 'x') { naCnt++; continue; }   // '해당 없음'은 항목에서 뺀다(2026-12-15)
                 var val = o.ans[i] === 'y' ? 'y' : 'n';
                 if (val === 'y') yesCnt++;
                 items.push({ n: i, name: SC_NAMES[i], val: val });
@@ -145,8 +143,8 @@
                 v: '1',
                 t: String(o.t || '').slice(0, 10),
                 yesCount: yesCnt,
-                total: 10 - naCnt,
-                tally: naCnt ? ('‘예’ ' + yesCnt + ' / 해당 ' + (10 - naCnt) + '문항(해당 없음 ' + naCnt + ')') : ('‘예’ ' + yesCnt + ' / 전체 10문항'),
+                total: 10,
+                tally: '‘예’ ' + yesCnt + ' / 전체 10문항',
                 no: Array.isArray(o.no) ? o.no.slice() : [],
                 items: items
             };

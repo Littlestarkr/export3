@@ -746,8 +746,7 @@
         if (!Array.isArray(a.sc)) return null;
         var N = (M && M.selfCheck && M.selfCheck.names) || {};
         var no = a.sc.filter(function (n) { return n >= 1 && n <= 10; });
-        var na = Math.max(0, Math.min(10 - no.length, Number(a.scNa) || 0));   // '해당 없음'(2026-12-15)
-        return { yes: 10 - no.length - na, total: 10 - na, na: na, t: String(a.scT || '').slice(0, 10), not: no.map(function (n) { return N[n] || (n + '번'); }) };
+        return { yes: 10 - no.length, t: String(a.scT || '').slice(0, 10), not: no.map(function (n) { return N[n] || (n + '번'); }) };
     }
     function showReady(h) {
         pending = h;
@@ -761,7 +760,7 @@
         var sc = scInfo(a), scBox = $('xpReadySc');
         scBox.textContent = '';
         if (sc) {
-            scBox.appendChild(el('p', 'xp-ready-big', '‘예’ ' + sc.yes + (sc.na ? ' / 해당 ' + sc.total + '문항(해당 없음 ' + sc.na + ')' : ' / 전체 10문항')));
+            scBox.appendChild(el('p', 'xp-ready-big', '‘예’ ' + sc.yes + ' / 전체 10문항'));
             scBox.appendChild(el('p', 'xp-ready-sub', (sc.t ? '체크한 날 ' + sc.t + ' · ' : '') + (sc.not.length ? '‘아직’: ' + sc.not.join(', ') : '모두 ‘예’')));
             if (sc.not.length) scBox.appendChild(el('p', 'xp-ready-note', '‘아직’ 항목은 선후 관계에 맞춰 1~30일·31~60일·61~90일 구간에 고르게 배치합니다.'));
         } else {

@@ -54,9 +54,7 @@
             var o = JSON.parse(localStorage.getItem(SC.key) || 'null');
             if (!o || !o.ans) return null;
             var no = arr(o.no).map(Number).filter(function (n) { return n >= 1 && n <= 10; });
-            var na = 0;   // '해당 없음'(2026-12-15) 개수: 90일 계획 요약의 '예 N / 해당 M문항'에 쓴다
-            for (var i = 1; i <= 10; i++) if (o.ans[i] === 'x') na++;
-            return { no: no, na: na, t: String(o.t || '').slice(0, 10) };
+            return { no: no, t: String(o.t || '').slice(0, 10) };
         } catch (e) { return null; }
     }
     function scNo() { return Array.isArray(a.sc) ? a.sc : []; }
@@ -290,7 +288,7 @@
     $('egBegin').addEventListener('click', function () {
         a = {}; step = 0; moreViewed = false; saved = null; viewMode = 'summary'; nowClear();
         var scs = scStored();
-        if (scs) { a.sc = scs.no; a.scT = scs.t; if (scs.na) a.scNa = scs.na; }
+        if (scs) { a.sc = scs.no; a.scT = scs.t; }
         if ($('egClientName')) $('egClientName').value = '';
         if ($('egClientMemo')) $('egClientMemo').value = '';
         if (!started) { started = true; ga('guide_start'); }
