@@ -419,21 +419,19 @@ function togglePrivacy() {
             var o = JSON.parse(localStorage.getItem('rmSelfCheck') || 'null');
             if (!o || !o.ans || typeof o.ans !== 'object' || !Array.isArray(o.no)) return '';
             var yes = [], items = [];
-            var na = 0;
             for (var i = 1; i <= 10; i++) {
-                if (o.ans[i] === 'x') { na++; continue; }   // '해당 없음'은 항목에서 뺀다(2026-12-15)
                 var v = o.ans[i] === 'y' ? 'y' : 'n';
                 if (v === 'y') yes.push(i + '번');
                 items.push({ n: i, name: SC_NAMES[i] || '', val: v, guide: '' });
             }
-            var tallyTxt = na ? ('‘예’ ' + yes.length + ' / 해당 ' + (10 - na) + '문항(해당 없음 ' + na + ')') : ('‘예’ ' + yes.length + ' / 전체 10문항');
+            var tallyTxt = '‘예’ ' + yes.length + ' / 전체 10문항';
             var sum = [
                 '[1단계 수출 역량 체크(10문항) 요약] (' + (o.t || '') + ' · ' + tallyTxt + ')',
                 '- 예(준비됨): ' + (yes.length ? yes.join(', ') : '없음'),
                 '- 아직(확인 필요): ' + (o.no.length ? o.no.map(function (n) { return n + '번(' + (SC_NAMES[n] || '') + ')'; }).join(', ') : '없음(모두 예)')
             ].join('\n');
             return JSON.stringify({
-                v: '1', t: o.t || '', at: o.at || '', yesCount: yes.length, total: 10 - na,
+                v: '1', t: o.t || '', at: o.at || '', yesCount: yes.length, total: 10,
                 tally: tallyTxt, no: o.no, focus: null, items: items, summary: sum
             });
         } catch (e) { return ''; }

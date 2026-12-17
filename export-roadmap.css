@@ -345,7 +345,6 @@
 .rm-sc-opt label { display: inline-flex; align-items: center; gap: 4px; padding: 5px 12px; border: 1px solid #d9cfb4; border-radius: 999px; background: #fff; font-size: .88rem; cursor: pointer; white-space: nowrap; }
 .rm-sc-opt label:has(input[value="y"]:checked) { border-color: var(--primary-color); background: var(--primary-color); color: #fff; }
 .rm-sc-opt label:has(input[value="n"]:checked) { border-color: #9a5b13; background: #9a5b13; color: #fff; }
-.rm-sc-opt label:has(input[value="x"]:checked) { border-color: #6b7c78; background: #6b7c78; color: #fff; }
 .rm-sc-opt input { margin: 0; accent-color: var(--secondary-color); }
 .rm-sc-consent { display: flex; gap: 8px; align-items: flex-start; margin: 12px 0 0; font-size: .84rem; color: #555; line-height: 1.55; }
 .rm-sc-consent input { margin-top: 3px; }
