@@ -206,3 +206,21 @@ ul.xp-list { list-style: none; margin: 0; padding: 0 16px 8px; }
 }
 
 
+
+/* AI로 이어서 선택지 좁히기(프롬프트 복사형, 2026-12-18) */
+.xp-aichat { margin-top: 22px; padding: 18px 20px; background: #fff; border: 1px solid #dce7e3; border-left: 4px solid #17665e; border-radius: 10px; }
+.xp-aichat h3 { margin: 0 0 8px; font-size: 1.05rem; color: #102d3e; }
+.xp-aichat h3 i { color: #17665e; margin-right: 4px; }
+.xp-aichat p { margin: 0 0 8px; line-height: 1.7; font-size: 0.93rem; }
+.xp-aichat-pts { margin: 0 0 12px; padding-left: 1.2em; list-style: disc; font-size: 0.9rem; line-height: 1.7; color: #334; }
+.xp-aichat-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.xp-aichat-links { font-size: 0.88rem; color: #556; }
+.xp-aichat-links a { color: #17665e; font-weight: 600; }
+.xp-aichat-preview { margin: 6px 0 8px; }
+.xp-aichat-preview summary { cursor: pointer; font-size: 0.88rem; color: #17665e; }
+.xp-aichat-preview textarea { width: 100%; box-sizing: border-box; margin-top: 8px; font-size: 0.82rem; line-height: 1.5; padding: 10px; border: 1px solid #dce7e3; border-radius: 6px; resize: vertical; font-family: inherit; }
+@media (max-width: 768px) {
+    .xp-aichat { padding: 16px 14px; }
+    .xp-aichat-btns .btn { width: 100%; justify-content: center; }
+}
+@media print { .xp-aichat { display: none !important; } }
