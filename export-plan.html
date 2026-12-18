@@ -28,7 +28,7 @@
     <link rel="stylesheet" href="css/site-search.css?v=8">
     <link rel="stylesheet" href="policy-finance.css?v=42">
     <link rel="stylesheet" href="cert-guide.css?v=3">
-    <link rel="stylesheet" href="export-plan.css?v=15">
+    <link rel="stylesheet" href="export-plan.css?v=16">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -269,6 +269,26 @@
                 </div>
                 <p class="xp-msg" id="xpToolMsg" role="status" aria-live="polite"></p>
                 <p class="xp-small">계획은 이 기기 브라우저에 저장됩니다. 브라우저 기록을 지우거나 카카오톡 등 앱 안에서 열면 사라질 수 있으니 백업을 내려받아 두세요.</p>
+
+                <!-- AI로 이어서 선택지 좁히기(프롬프트 복사형, 2026-12-18 작가님) -->
+                <section class="xp-aichat" id="xpAiChat" aria-labelledby="xpAiChatTitle">
+                    <h3 id="xpAiChatTitle"><i class="fa-solid fa-comments" aria-hidden="true"></i> AI로 이어서 선택지 좁히기</h3>
+                    <p>남은 과제를 어떤 순서·방법으로 할지 고르기 어렵다면, 이 계획(회사 현황 + 구간별 과제·진행 상태 + 대화 지침)을 복사해 평소 쓰는 AI(ChatGPT·Claude·Gemini 등)에 붙여 넣으세요. AI가 질문을 이어 가며 우리 회사에 맞는 실행 방법을 좁혀 가도록 안내문을 함께 넣었습니다.</p>
+                    <ul class="xp-aichat-pts">
+                        <li>AI는 <strong>리틀스타 페이지를 먼저</strong> 참고하고, 필요할 때만 각 지원기관 공식 사이트를 확인하도록 안내합니다.</li>
+                        <li>계획 이름·계획번호·비밀번호·메모는 들어가지 않습니다(직접 추가한 과제 이름은 들어갑니다). 복사한 내용은 이 사이트로 전송되지 않고, 붙여 넣은 AI 서비스의 정책에 따라 처리됩니다.</li>
+                    </ul>
+                    <div class="xp-aichat-btns">
+                        <button type="button" class="btn btn-primary" id="xpAiCopy"><i class="fa-regular fa-copy" aria-hidden="true"></i> AI 상담용 내용 복사</button>
+                        <span class="xp-aichat-links">붙여 넣을 곳: <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" data-xp-ai="chatgpt">ChatGPT</a> · <a href="https://claude.ai/" target="_blank" rel="noopener noreferrer" data-xp-ai="claude">Claude</a> · <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" data-xp-ai="gemini">Gemini</a></span>
+                    </div>
+                    <p class="xp-msg" id="xpAiMsg" role="status" aria-live="polite"></p>
+                    <details class="xp-aichat-preview" id="xpAiPreview">
+                        <summary>복사될 내용 미리 보기</summary>
+                        <textarea id="xpAiText" rows="10" readonly aria-label="AI 상담용 내용"></textarea>
+                    </details>
+                    <p class="xp-small">AI 답변은 틀리거나 오래된 내용일 수 있습니다. 사이트를 열지 못하는 AI도 있어, 답변의 근거 주소를 꼭 확인하고 신청 전에는 기관 공고 원문을 확인하세요. 웹 검색(사이트 열기)이 켜진 AI에서 더 정확합니다.</p>
+                </section>
             </div>
 
             <!-- 계획번호로 열기 -->
@@ -326,7 +346,7 @@
     <script src="export-guide-map.js?v=122"></script>
     <script src="export-plan-map.js?v=8"></script>
     <script src="js/export-report.js?v=9"></script>
-    <script src="export-plan.js?v=28"></script>
+    <script src="export-plan.js?v=29"></script>
     <script src="back-nav.js?v=6"></script>
     <script src="js/site-search.js?v=33"></script>
 </body>

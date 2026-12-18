@@ -859,6 +859,7 @@
     }
     function render() {
         if (plan !== lastPlanRef) { pendingDue = {}; lastPlanRef = plan; }
+        if ($('xpAiPreview') && $('xpAiPreview').open) $('xpAiText').value = buildAiPrompt();
         var nc = plan.custom.length;
         $('xpAddCnt').textContent = '(' + nc + '/' + MAX_CUSTOM + ')';
         $('xpAddBtn').disabled = nc >= MAX_CUSTOM;
@@ -1267,6 +1268,100 @@
     }
 
     /* ---------- 내보내기·상담 ---------- */
+    /* ---------- AI로 이어서 선택지 좁히기(프롬프트 복사형, 2026-12-18 작가님) ----------
+       수출 가이드(export-guide.js buildAiPrompt)와 같은 지침. 계획 이름·계획번호·비밀번호·메모·작가님 메모는 넣지 않는다 */
+    var SITE = 'https://www.littlestar.co.kr/';
+    var AI_ORGS = [   // 2순위 '기관 공식 사이트'(export-guide.js AI_ORGS와 같은 목록)
+        { re: /지역신보|신용보증재단|koreg\.or\.kr/i, n: '지역신용보증재단(신용보증재단중앙회)', u: 'https://www.koreg.or.kr' },
+        { re: /중진공|중소벤처기업진흥공단|kosmes|고비즈/i, n: '중소벤처기업진흥공단(중진공)', u: 'https://www.kosmes.or.kr' },
+        { re: /소진공|소상공인시장진흥공단|semas|sbiz24/i, n: '소상공인시장진흥공단(소진공)', u: 'https://www.semas.or.kr' },
+        { re: /신용보증기금|(^|[^역])신보|kodit/i, n: '신용보증기금(신보)', u: 'https://www.kodit.or.kr' },
+        { re: /기술보증기금|기보|kibo/i, n: '기술보증기금(기보)', u: 'https://www.kibo.or.kr' },
+        { re: /무보|무역보험|K-?SURE|단기수출보험|환변동보험|수출신용보증|trade-insurance\.html/i, n: '한국무역보험공사(K-SURE)', u: 'https://www.ksure.or.kr' },
+        { re: /KOTRA|코트라|트라이빅|바이코리아|kotra\.or\.kr/i, n: 'KOTRA', u: 'https://www.kotra.or.kr' },
+        { re: /무역협회|kita\.net/i, n: '한국무역협회', u: 'https://www.kita.net' },
+        { re: /\baT\b|농식품|농수산|at\.or\.kr/, n: 'aT 수출종합지원시스템', u: 'https://global.at.or.kr' },
+        { re: /수출입은행|koreaexim/i, n: '한국수출입은행', u: 'https://www.koreaexim.go.kr' },
+        { re: /창업진흥원|창업패키지|TIPS|k-startup/i, n: 'K-Startup(창업진흥원)', u: 'https://www.k-startup.go.kr' },
+        { re: /한국은행|org=bok/i, n: '한국은행', u: 'https://www.bok.or.kr' },
+        { re: /IBK|기업은행/i, n: 'IBK기업은행', u: 'https://www.ibk.co.kr' },
+        { re: /수출바우처|exportvoucher/i, n: '수출바우처 포털', u: 'https://www.exportvoucher.com' },
+        { re: /혁신바우처|mssmiv/i, n: '중소기업 혁신바우처 플랫폼', u: 'https://www.mssmiv.com' }
+    ];
+    var AI_BIZINFO = { n: '기업마당(정부 지원사업 공고 통합 검색)', u: 'https://www.bizinfo.go.kr' };
+    function absUrl(u) {
+        u = String(u || '');
+        if (/^https?:\/\//i.test(u)) return u;
+        return SITE + u.replace(/^\.?\//, '');
+    }
+    function buildAiPrompt() {
+        if (!plan) return '';
+        var list = allTasks(), all = counts(list), L = [], body = [], used = {}, n = 0;
+        function src(u) { return (u.indexOf(SITE) === 0 ? '리틀스타: ' : '공식 사이트: ') + u; }
+        DUE.forEach(function (lab, w) {
+            var mine = list.filter(function (t) { return t.w === w; });
+            if (!mine.length) return;
+            var c = counts(mine);
+            body.push('');
+            body.push('[' + lab + ' 구간] 완료 ' + c.done + '/' + c.n);
+            mine.forEach(function (t) {
+                var s = plan.st[t.id] || {}, X0 = X.tasks[t.id] || {};
+                var mark = s.s === 'done' ? '[완료]' : s.s === 'na' ? '[해당 없음]' : '[미완료]';
+                n++;
+                var links = t.custom ? [] : taskLinks(t.id).map(function (l) { return [l[0], absUrl(l[1])]; });
+                var cal = t.custom ? null : calLine(t.id);
+                var hay = t.t + ' ' + links.map(function (l) { return l[0] + ' ' + l[1]; }).join(' ');
+                var orgs = AI_ORGS.filter(function (o) { return o.re.test(hay); });
+                orgs.forEach(function (o) { used[o.u] = o; });
+                body.push(n + '. ' + mark + (s.c && s.s !== 'na' ? '[기한 확인됨]' : '') + (X0.urgent && t.t.indexOf('[긴급]') < 0 ? '[긴급]' : '') + (t.custom ? '[직접 추가]' : '') + ' ' + t.t + (cal ? ' [공고 확인]' : ''));
+                if (cal) body.push('   - 수출캘린더: ' + cal.text + ' — ' + src(absUrl(cal.url)));
+                links.slice(0, 4).forEach(function (l) { body.push('   - ' + l[0] + ' — ' + src(l[1])); });
+                if (orgs.length) body.push('   - 관련 기관: ' + orgs.slice(0, 3).map(function (o) { return o.n; }).join(', '));
+            });
+        });
+        var a = plan.a || {};
+        L.push('[리틀스타 90일 수출 실행계획으로 이어서 상담하기]');
+        L.push('');
+        L.push('당신은 한국 수출기업이 수출 준비·지원사업·정책자금·무역보험 가운데 자기 회사에 맞는 실행 방법을 고르도록 돕는 보조 상담자입니다. 아래는 제가 리틀스타(https://www.littlestar.co.kr) 「수출 가이드」에 답한 회사 현황과, 그 답으로 리틀스타가 미리 정한 규칙으로 만든 「90일 수출 실행계획」(과제 ' + n + '개)과 지금까지의 진행 상태입니다. 남은 과제의 순서와 실행 방법을 우리 회사에 맞게 좁히고 구체화하고 싶습니다.');
+        L.push('');
+        L.push('■ 대화 방식');
+        L.push('1. 정답이나 최적안을 판정·단정하지 마세요. 리틀스타는 정답을 찍어 주는 곳이 아니라 선택지를 제시하는 곳이고, 최종 선택은 회사가(필요하면 전문가 상담을 거쳐) 합니다. 당신의 역할은 질문으로 선택지를 좁히고 구체화하는 보조입니다.');
+        L.push('2. 먼저 우리 회사 상황을 더 알기 위한 질문을 한 번에 3개 이내로 해 주세요. 답을 들으면 미완료 과제의 순서·방법 후보를 좁히고, 남긴 이유와 뺀 이유를 짧게 적어 주세요.');
+        L.push('3. 아래 계획에 없는 과제나 사업을 말할 때는 「목록 밖 제안」이라고 구분해 주세요.');
+        L.push('4. 회사명·대표자·연락처·사업자등록번호 같은 개인정보는 묻지 마세요.');
+        L.push('');
+        L.push('■ 참고 순서');
+        L.push('1순위: 각 과제의 「리틀스타:」 주소(www.littlestar.co.kr) 페이지를 먼저 읽고 그 내용을 근거로 답하세요.');
+        L.push('2순위: 리틀스타에 없는 내용이거나 최신 여부를 확인해야 할 때만, 맨 아래 「기관 공식 사이트」(또는 과제의 「공식 사이트:」 주소)를 조회하세요.');
+        L.push('- 답할 때마다 근거로 삼은 페이지 주소를 함께 적어 주세요.');
+        L.push('- 사이트를 열지 못했으면 「열지 못했다」고 분명히 말하고, 추측으로 채우지 말고 이 글에 적힌 내용 범위에서만 답하세요.');
+        L.push('');
+        L.push('■ 확인 원칙');
+        L.push('- [공고 확인] 표시 과제의 공고 시기는 수출캘린더의 통상 시기이며 리틀스타에서도 공고 원문과 대조하지 못한 내용입니다. 단정하지 말고 해당 기관의 공식 공고를 확인하라고 권해 주세요.');
+        L.push('- 지원 대상·한도·금리·보증료·보험료·일정은 해마다(때로는 수시로) 바뀝니다. 수치·요건을 말할 때는 「공고 원문 확인 필요」를 붙이고, 선정·승인 가능성을 장담하지 마세요.');
+        L.push('- 이 대화는 일반 안내이며 법률·세무·금융 자문이 아닙니다. 구체적인 판단이 필요하면 리틀스타 상담 신청(https://www.littlestar.co.kr/index.html#contact, 오주현 경영지도사 / Happy Oh Consulting)을 안내해 주세요.');
+        L.push('');
+        L.push('■ 우리 회사 현황(수출 가이드에 답한 내용)');
+        var rows = guideRows(a);
+        if (rows.length) rows.forEach(function (r) { L.push('- ' + r[0] + ': ' + r[1]); });
+        else L.push('- (수출 가이드 답 정보가 없는 계획입니다)');
+        var sc = scInfo(a);
+        if (sc) L.push('- 수출역량 셀프체크: ‘예’ ' + sc.yes + ' / 전체 10문항' + (sc.not.length ? ' · ‘아직’: ' + sc.not.join(', ') : ''));
+        if (arr(a.q6).indexOf('overdue') >= 0) L.push('- 주의: 연체·미수금 사후 대응이 필요한 상황으로 골랐습니다(사고 통지 기한·채권 증빙·회수 지원을 먼저 다뤄 주세요).');
+        L.push('');
+        L.push('■ 90일 실행계획과 진행 상태');
+        L.push('- 시작일 ' + plan.start + ' · ' + dayLabel() + ' · 진행률 ' + all.pct + '% (' + all.done + '/' + all.n + ', 해당 없음 제외)');
+        L.push('- ' + basisText());
+        L.push('- 표시: [완료] 끝낸 과제, [미완료] 남은 과제, [해당 없음] 우리 회사에 맞지 않아 뺀 과제, [기한 확인됨] 기한 구간을 확정한 과제, [직접 추가] 회사가 직접 넣은 과제');
+        body.forEach(function (s) { L.push(s); });
+        L.push('');
+        L.push('■ 기관 공식 사이트(2순위)');
+        Object.keys(used).forEach(function (u) { L.push('- ' + used[u].n + ': ' + u); });
+        L.push('- ' + AI_BIZINFO.n + ': ' + AI_BIZINFO.u);
+        L.push('');
+        L.push('위 내용을 이해했다면 먼저 한두 줄로 확인한 뒤, 미완료 과제의 순서·방법을 좁히기 위한 질문부터 시작해 주세요.');
+        return L.join('\n');
+    }
     function toolMsg(t) { $('xpToolMsg').textContent = t; }
     function addMsg(t) { $('xpAddMsg').textContent = t; }
     function copy(text) {
@@ -1326,6 +1421,23 @@
         });
         $('xpCopy').addEventListener('click', function () {
             copy(summaryText()).then(function () { toolMsg('계획을 복사했습니다.'); ga('plan_export', { type: 'copy' }); }, function () { toolMsg('복사하지 못했습니다.'); });
+        });
+        $('xpAiCopy').addEventListener('click', function () {
+            var txt = buildAiPrompt();
+            if (!txt) return;
+            $('xpAiText').value = txt;
+            copy(txt).then(function () {
+                $('xpAiMsg').textContent = 'AI 상담용 내용(' + txt.length.toLocaleString() + '자)을 복사했습니다. 쓰시는 AI 대화창에 붙여 넣으세요.';
+            }, function () {
+                $('xpAiPreview').open = true;
+                $('xpAiText').focus(); $('xpAiText').select();
+                $('xpAiMsg').textContent = '자동 복사가 안 되어 아래에 내용을 펼쳤습니다. 길게 눌러(또는 Ctrl+C) 직접 복사해 주세요.';
+            });
+            ga('plan_ai_prompt', { act: 'copy', chars: txt.length });
+        });
+        $('xpAiPreview').addEventListener('toggle', function () { if (this.open) $('xpAiText').value = buildAiPrompt(); });
+        document.querySelectorAll('[data-xp-ai]').forEach(function (a) {
+            a.addEventListener('click', function () { ga('plan_ai_prompt', { act: 'open', ai: a.getAttribute('data-xp-ai') }); });
         });
         $('xpExport').addEventListener('click', function () {
             var data = JSON.parse(JSON.stringify(plan));
