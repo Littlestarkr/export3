@@ -3613,6 +3613,7 @@
             };
         }
         lastSummary = summaryText(true);
+        if (window.AiFacts) window.AiFacts.load().catch(function () {});   // AI 상담용 '사이트 핵심' 미리 불러오기
         lastReport = {
             v: '2',
             mapV: String(M.version || ''),
@@ -3834,8 +3835,8 @@
     var AI_BIZINFO = { n: '기업마당(정부 지원사업 공고 통합 검색)', u: 'https://www.bizinfo.go.kr' };
     // 원문 대조 전이라 사이트·보고서에서 '공고 확인'으로 두는 것(js/export-report.js의 UNVERIFIED와 같은 목록)
     var AI_UNVERIFIED = [/60억\s*(?:→|->)\s*70억/, /한도\s*(?:확대\s*)?70억/, /TIPS\s*선투자[^.]{0,12}1억/, /선투자\s*완화\s*\(?\s*1억/];
-    function aiChk(it) {
-        var t = [it.title, it.why, it.desc].join(' ');
+    function aiChk(it, extra) {
+        var t = [it.title, it.why, it.desc].concat(extra || []).join(' ');
         return /공고\s*확인/.test(t) || AI_UNVERIFIED.some(function (r) { return r.test(t); });
     }
     function aiShort(s, n) {
@@ -3853,10 +3854,19 @@
         function srcLine(url) {
             return (url.indexOf(SITE_ORIGIN) === 0 ? '리틀스타: ' : '공식 사이트: ') + url;
         }
-        function note(it) {
+        // 사이트 핵심: 리틀스타 페이지(검색 색인)에 이미 있는 내용만, 설명과 같은 줄은 뺀다
+        function factsOf(it, n, len) {
+            if (!window.AiFacts || it.url.indexOf(SITE_ORIGIN) !== 0 && /^https?:/i.test(it.url)) return [];
+            var d = String(it.desc || '').replace(/\s+/g, ' ');
+            return window.AiFacts.facts(it.url, n, len).filter(function (f) {
+                var h = f.replace(/…$/, '').slice(0, 40);
+                return !(d && d.indexOf(h) >= 0);
+            });
+        }
+        function note(it, fx) {
             var orgs = aiOrgs(it);
             orgs.forEach(function (o) { used[o.u] = o; });
-            return { orgs: orgs.map(function (o) { return o.n; }).slice(0, 3).join(', '), chk: aiChk(it) };
+            return { orgs: orgs.map(function (o) { return o.n; }).slice(0, 3).join(', '), chk: aiChk(it, fx) };
         }
         // 자세히(먼저 볼 곳·핵심 추천): 이유·내용·주소·기관
         function full(list) {
@@ -3864,10 +3874,12 @@
                 if (!it || !it.url || seen[it.url]) return;
                 seen[it.url] = 1;
                 n++;
-                var x = note(it);
+                var fx = factsOf(it, 3, 160);
+                var x = note(it, fx);
                 L.push(n + '. ' + it.title + (it.badge ? ' [' + it.badge + ']' : '') + (x.chk ? ' [공고 확인]' : ''));
                 if (it.why) L.push('   - 추천 이유: ' + aiShort(it.why, 160));
-                if (it.desc) L.push('   - 내용: ' + aiShort(it.desc, 220));
+                if (it.desc) L.push('   - 내용: ' + aiShort(it.desc, 300));
+                fx.forEach(function (f) { L.push('   - 사이트 핵심: ' + f); });
                 L.push('   - ' + srcLine(it.url));
                 if (x.orgs) L.push('   - 관련 기관: ' + x.orgs);
             });
@@ -3880,6 +3892,19 @@
                 n++;
                 var x = note(it);
                 L.push(n + '. ' + it.title + (x.chk ? ' [공고 확인]' : '') + ' — ' + srcLine(it.url));
+            });
+        }
+        // 추가 검토: 제목·주소에 한 줄 설명을 붙인다(글이 너무 길어지지 않게 100자)
+        function mid(list) {
+            list.forEach(function (it) {
+                if (!it || !it.url || seen[it.url]) return;
+                seen[it.url] = 1;
+                n++;
+                var fx = it.desc ? [] : factsOf(it, 1, 100);
+                var x = note(it, fx);
+                L.push(n + '. ' + it.title + (x.chk ? ' [공고 확인]' : '') + ' — ' + srcLine(it.url));
+                var d = it.desc ? aiShort(it.desc, 100) : (fx[0] || '');
+                if (d) L.push('   - ' + d);
             });
         }
         function sec(t, list, fn) {
@@ -3896,7 +3921,7 @@
         L = body;
         sec('먼저 볼 곳', R.top, full);
         sec('조건에 맞는 정책금융·지원사업 — 핵심 추천', P.core, full);
-        sec('추가 검토', P.sub, brief);
+        sec('추가 검토', P.sub, mid);
         sec('특수 조건·향후 참고', P.ref, brief);
         sec('함께 보면 좋은 곳', R.more, brief);
         var ex = [];
@@ -3920,6 +3945,7 @@
         L.push('2순위: 리틀스타에 없는 내용이거나 최신 여부를 확인해야 할 때만, 맨 아래 「기관 공식 사이트」(또는 항목의 「공식 사이트:」 주소)를 조회하세요.');
         L.push('- 답할 때마다 근거로 삼은 페이지 주소를 함께 적어 주세요.');
         L.push('- 사이트를 열지 못했으면 「열지 못했다」고 분명히 말하고, 추측으로 채우지 말고 이 글에 적힌 내용 범위에서만 답하세요.');
+        L.push('- 각 항목의 「내용」·「사이트 핵심」은 리틀스타 페이지에 있는 내용을 옮긴 것입니다. 사이트를 열지 못해도 이 내용으로 상담을 이어 갈 수 있습니다(신청 전 최신 공고 확인은 필요).');
         L.push('');
         L.push('■ 확인 원칙');
         L.push('- [공고 확인] 표시 항목은 리틀스타에서도 공고 원문과 대조하지 못한 내용이 있습니다. 단정하지 말고 해당 기관의 공식 공고를 확인하라고 권해 주세요.');
@@ -3943,6 +3969,19 @@
     }
     if ($('egAiCopy')) {
         $('egAiCopy').addEventListener('click', function () {
+            // '사이트 핵심'을 아직 못 불러왔으면 잠깐(최대 3초) 기다린다. 못 불러와도 나머지 내용으로 복사한다
+            if (window.AiFacts && !window.AiFacts.isReady()) {
+                var btn = this, done = false;
+                btn.disabled = true;
+                $('egAiMsg').textContent = '내용을 준비하는 중입니다…';
+                var go = function () { if (done) return; done = true; btn.disabled = false; aiCopyNow(); };
+                window.AiFacts.load().then(go, go);
+                setTimeout(go, 3000);
+                return;
+            }
+            aiCopyNow();
+        });
+        function aiCopyNow() {
             var t = buildAiPrompt();
             if (!t) return;
             $('egAiText').value = t;
@@ -3953,9 +3992,13 @@
                 if (!ok) $('egAiPreview').open = true;
             });
             ga('guide_ai_prompt', { act: 'copy', chars: t.length });
-        });
+        }
         $('egAiPreview').addEventListener('toggle', function () {
-            if ($('egAiPreview').open) $('egAiText').value = buildAiPrompt();
+            if (!$('egAiPreview').open) return;
+            $('egAiText').value = buildAiPrompt();
+            if (window.AiFacts && !window.AiFacts.isReady()) window.AiFacts.load().then(function () {
+                if ($('egAiPreview').open) $('egAiText').value = buildAiPrompt();
+            }, function () {});
         });
         document.querySelectorAll('[data-eg-ai]').forEach(function (x) {
             x.addEventListener('click', function () { ga('guide_ai_prompt', { act: 'open', target: x.dataset.egAi }); });
