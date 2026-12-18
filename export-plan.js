@@ -1310,12 +1310,22 @@
                 n++;
                 var links = t.custom ? [] : taskLinks(t.id).map(function (l) { return [l[0], absUrl(l[1])]; });
                 var cal = t.custom ? null : calLine(t.id);
-                var hay = t.t + ' ' + links.map(function (l) { return l[0] + ' ' + l[1]; }).join(' ');
+                // 사이트 핵심: 과제 링크(리틀스타 페이지) 중 내용이 있는 앞 2곳, 곳마다 2줄(검색 색인에 이미 있는 내용만)
+                var fx = [];
+                if (window.AiFacts) links.some(function (l) {
+                    if (l[1].indexOf(SITE) !== 0 || /export-(guide|plan)\.html/.test(l[1])) return false;   // 가이드·계획 화면 자신은 빼기
+                    var f = window.AiFacts.facts(l[1], 2, 140);
+                    if (f.length) fx.push([l[0], f]);
+                    return fx.length >= 2;
+                });
+                var hay = t.t + ' ' + links.map(function (l) { return l[0] + ' ' + l[1]; }).join(' ') + ' ' + fx.map(function (x) { return x[1].join(' '); }).join(' ');
+                var chk = !!cal || fx.some(function (x) { return x[1].some(function (f) { return /공고\s*확인/.test(f); }); });
                 var orgs = AI_ORGS.filter(function (o) { return o.re.test(hay); });
                 orgs.forEach(function (o) { used[o.u] = o; });
-                body.push(n + '. ' + mark + (s.c && s.s !== 'na' ? '[기한 확인됨]' : '') + (X0.urgent && t.t.indexOf('[긴급]') < 0 ? '[긴급]' : '') + (t.custom ? '[직접 추가]' : '') + ' ' + t.t + (cal ? ' [공고 확인]' : ''));
+                body.push(n + '. ' + mark + (s.c && s.s !== 'na' ? '[기한 확인됨]' : '') + (X0.urgent && t.t.indexOf('[긴급]') < 0 ? '[긴급]' : '') + (t.custom ? '[직접 추가]' : '') + ' ' + t.t + (chk ? ' [공고 확인]' : ''));
                 if (cal) body.push('   - 수출캘린더: ' + cal.text + ' — ' + src(absUrl(cal.url)));
                 links.slice(0, 4).forEach(function (l) { body.push('   - ' + l[0] + ' — ' + src(l[1])); });
+                fx.forEach(function (x) { x[1].forEach(function (f) { body.push('   - 사이트 핵심(' + x[0] + '): ' + f); }); });
                 if (orgs.length) body.push('   - 관련 기관: ' + orgs.slice(0, 3).map(function (o) { return o.n; }).join(', '));
             });
         });
@@ -1335,6 +1345,7 @@
         L.push('2순위: 리틀스타에 없는 내용이거나 최신 여부를 확인해야 할 때만, 맨 아래 「기관 공식 사이트」(또는 과제의 「공식 사이트:」 주소)를 조회하세요.');
         L.push('- 답할 때마다 근거로 삼은 페이지 주소를 함께 적어 주세요.');
         L.push('- 사이트를 열지 못했으면 「열지 못했다」고 분명히 말하고, 추측으로 채우지 말고 이 글에 적힌 내용 범위에서만 답하세요.');
+        L.push('- 과제의 「사이트 핵심」은 리틀스타 페이지에 있는 내용을 옮긴 것입니다. 사이트를 열지 못해도 이 내용으로 상담을 이어 갈 수 있습니다(신청 전 최신 공고 확인은 필요).');
         L.push('');
         L.push('■ 확인 원칙');
         L.push('- [공고 확인] 표시 과제의 공고 시기는 수출캘린더의 통상 시기이며 리틀스타에서도 공고 원문과 대조하지 못한 내용입니다. 단정하지 말고 해당 기관의 공식 공고를 확인하라고 권해 주세요.');
@@ -1423,6 +1434,19 @@
             copy(summaryText()).then(function () { toolMsg('계획을 복사했습니다.'); ga('plan_export', { type: 'copy' }); }, function () { toolMsg('복사하지 못했습니다.'); });
         });
         $('xpAiCopy').addEventListener('click', function () {
+            // '사이트 핵심'을 아직 못 불러왔으면 잠깐(최대 3초) 기다린다. 못 불러와도 나머지 내용으로 복사한다
+            if (window.AiFacts && !window.AiFacts.isReady()) {
+                var btn = this, done = false;
+                btn.disabled = true;
+                $('xpAiMsg').textContent = '내용을 준비하는 중입니다…';
+                var go = function () { if (done) return; done = true; btn.disabled = false; aiCopyNow(); };
+                window.AiFacts.load().then(go, go);
+                setTimeout(go, 3000);
+                return;
+            }
+            aiCopyNow();
+        });
+        function aiCopyNow() {
             var txt = buildAiPrompt();
             if (!txt) return;
             $('xpAiText').value = txt;
@@ -1434,8 +1458,16 @@
                 $('xpAiMsg').textContent = '자동 복사가 안 되어 아래에 내용을 펼쳤습니다. 길게 눌러(또는 Ctrl+C) 직접 복사해 주세요.';
             });
             ga('plan_ai_prompt', { act: 'copy', chars: txt.length });
+        }
+        $('xpAiPreview').addEventListener('toggle', function () {
+            if (!this.open) return;
+            $('xpAiText').value = buildAiPrompt();
+            if (window.AiFacts && !window.AiFacts.isReady()) window.AiFacts.load().then(function () {
+                if ($('xpAiPreview').open) $('xpAiText').value = buildAiPrompt();
+            }, function () {});
         });
-        $('xpAiPreview').addEventListener('toggle', function () { if (this.open) $('xpAiText').value = buildAiPrompt(); });
+        // 계획 화면이면 '사이트 핵심'을 미리 불러온다(AI 상담용 복사에 씀)
+        if (window.AiFacts) window.AiFacts.load().catch(function () {});
         document.querySelectorAll('[data-xp-ai]').forEach(function (a) {
             a.addEventListener('click', function () { ga('plan_ai_prompt', { act: 'open', ai: a.getAttribute('data-xp-ai') }); });
         });
