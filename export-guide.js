@@ -286,6 +286,7 @@
         renderStart();
     });
     $('egBegin').addEventListener('click', function () {
+        if ($('egAiText')) { $('egAiText').value = ''; $('egAiMsg').textContent = ''; $('egAiPreview').open = false; }
         a = {}; step = 0; moreViewed = false; saved = null; viewMode = 'summary'; nowClear();
         var scs = scStored();
         if (scs) { a.sc = scs.no; a.scT = scs.t; }
@@ -3810,6 +3811,156 @@
         });
         ga('guide_to_contact', { method: 'copy' });
     });
+    /* ---------- AI로 이어서 선택지 좁히기(2026-12-18 작가님, 프롬프트 복사형 · API·서버 없음) ----------
+       결과 화면에 실제로 보인 추천(lastReport: 규모 제외 규칙 등을 거친 최종 목록)과 회사 현황(접수번호 없는 요약)을
+       대화 지침과 함께 묶어 사용자가 쓰는 AI에 붙여 넣게 한다. 기업명·컨설턴트 메모는 넣지 않는다. */
+    var AI_ORGS = [   // 2순위 '기관 공식 사이트'. 제목·주소에 낱말이 있으면 그 기관으로 본다(사이트에 이미 쓰는 주소)
+        { re: /지역신보|신용보증재단|koreg\.or\.kr/i, n: '지역신용보증재단(신용보증재단중앙회)', u: 'https://www.koreg.or.kr' },
+        { re: /중진공|중소벤처기업진흥공단|kosmes|고비즈/i, n: '중소벤처기업진흥공단(중진공)', u: 'https://www.kosmes.or.kr' },
+        { re: /소진공|소상공인시장진흥공단|semas|sbiz24/i, n: '소상공인시장진흥공단(소진공)', u: 'https://www.semas.or.kr' },
+        { re: /신용보증기금|(^|[^역])신보|kodit/i, n: '신용보증기금(신보)', u: 'https://www.kodit.or.kr' },
+        { re: /기술보증기금|기보|kibo/i, n: '기술보증기금(기보)', u: 'https://www.kibo.or.kr' },
+        { re: /무보|무역보험|K-?SURE|단기수출보험|환변동보험|수출신용보증|trade-insurance\.html/i, n: '한국무역보험공사(K-SURE)', u: 'https://www.ksure.or.kr' },
+        { re: /KOTRA|코트라|트라이빅|바이코리아|kotra\.or\.kr/i, n: 'KOTRA', u: 'https://www.kotra.or.kr' },
+        { re: /무역협회|kita\.net/i, n: '한국무역협회', u: 'https://www.kita.net' },
+        { re: /\baT\b|농식품|농수산|at\.or\.kr/, n: 'aT 수출종합지원시스템', u: 'https://global.at.or.kr' },
+        { re: /수출입은행|koreaexim/i, n: '한국수출입은행', u: 'https://www.koreaexim.go.kr' },
+        { re: /창업진흥원|창업패키지|TIPS|k-startup/i, n: 'K-Startup(창업진흥원)', u: 'https://www.k-startup.go.kr' },
+        { re: /한국은행|org=bok/i, n: '한국은행', u: 'https://www.bok.or.kr' },
+        { re: /IBK|기업은행/i, n: 'IBK기업은행', u: 'https://www.ibk.co.kr' },
+        { re: /수출바우처|exportvoucher/i, n: '수출바우처 포털', u: 'https://www.exportvoucher.com' },
+        { re: /혁신바우처|mssmiv/i, n: '중소기업 혁신바우처 플랫폼', u: 'https://www.mssmiv.com' }
+    ];
+    var AI_BIZINFO = { n: '기업마당(정부 지원사업 공고 통합 검색)', u: 'https://www.bizinfo.go.kr' };
+    // 원문 대조 전이라 사이트·보고서에서 '공고 확인'으로 두는 것(js/export-report.js의 UNVERIFIED와 같은 목록)
+    var AI_UNVERIFIED = [/60억\s*(?:→|->)\s*70억/, /한도\s*(?:확대\s*)?70억/, /TIPS\s*선투자[^.]{0,12}1억/, /선투자\s*완화\s*\(?\s*1억/];
+    function aiChk(it) {
+        var t = [it.title, it.why, it.desc].join(' ');
+        return /공고\s*확인/.test(t) || AI_UNVERIFIED.some(function (r) { return r.test(t); });
+    }
+    function aiShort(s, n) {
+        s = String(s || '').replace(/\s+/g, ' ').trim();
+        return s.length > n ? s.slice(0, n - 1) + '…' : s;
+    }
+    function aiOrgs(it) {
+        var key = (it.title || '') + ' ' + (it.url || '');
+        return AI_ORGS.filter(function (o) { return o.re.test(key); });
+    }
+    function buildAiPrompt() {
+        var R = lastReport;
+        if (!R) return '';
+        var L = [], seen = {}, used = {}, n = 0;
+        function srcLine(url) {
+            return (url.indexOf(SITE_ORIGIN) === 0 ? '리틀스타: ' : '공식 사이트: ') + url;
+        }
+        function note(it) {
+            var orgs = aiOrgs(it);
+            orgs.forEach(function (o) { used[o.u] = o; });
+            return { orgs: orgs.map(function (o) { return o.n; }).slice(0, 3).join(', '), chk: aiChk(it) };
+        }
+        // 자세히(먼저 볼 곳·핵심 추천): 이유·내용·주소·기관
+        function full(list) {
+            list.forEach(function (it) {
+                if (!it || !it.url || seen[it.url]) return;
+                seen[it.url] = 1;
+                n++;
+                var x = note(it);
+                L.push(n + '. ' + it.title + (it.badge ? ' [' + it.badge + ']' : '') + (x.chk ? ' [공고 확인]' : ''));
+                if (it.why) L.push('   - 추천 이유: ' + aiShort(it.why, 160));
+                if (it.desc) L.push('   - 내용: ' + aiShort(it.desc, 220));
+                L.push('   - ' + srcLine(it.url));
+                if (x.orgs) L.push('   - 관련 기관: ' + x.orgs);
+            });
+        }
+        // 짧게(추가 검토·참고·함께 보면 좋은 곳·관련 기관): 제목·주소만
+        function brief(list) {
+            list.forEach(function (it) {
+                if (!it || !it.url || seen[it.url]) return;
+                seen[it.url] = 1;
+                n++;
+                var x = note(it);
+                L.push(n + '. ' + it.title + (x.chk ? ' [공고 확인]' : '') + ' — ' + srcLine(it.url));
+            });
+        }
+        function sec(t, list, fn) {
+            var before = L.length;
+            L.push('');
+            L.push('[' + t + ']');
+            var mark = L.length;
+            fn(list || []);
+            if (L.length === mark) L.length = before;   // 새 항목이 없으면 제목도 뺀다
+        }
+        var P = R.progs || {};
+        var body = [];
+        var keep = L;
+        L = body;
+        sec('먼저 볼 곳', R.top, full);
+        sec('조건에 맞는 정책금융·지원사업 — 핵심 추천', P.core, full);
+        sec('추가 검토', P.sub, brief);
+        sec('특수 조건·향후 참고', P.ref, brief);
+        sec('함께 보면 좋은 곳', R.more, brief);
+        var ex = [];
+        (R.extra || []).forEach(function (g) { (g.items || []).forEach(function (it) { ex.push(it); }); });
+        sec('더 찾아볼 곳(관련 기관·포털)', ex, brief);
+        L = keep;
+
+        var prof = String(summaryText(false) || '').split('\n').slice(1);   // 첫 줄 '[수출 가이드 결과]' 제외, 접수번호 없음
+        L.push('[리틀스타 수출 가이드 결과로 이어서 상담하기]');
+        L.push('');
+        L.push('당신은 한국 수출기업이 수출 지원사업·정책자금·무역보험 가운데 자기 회사에 맞는 것을 고르도록 돕는 보조 상담자입니다. 아래는 제가 리틀스타(https://www.littlestar.co.kr) 「수출 가이드」에 답한 회사 현황과, 그 답에 따라 리틀스타가 미리 정한 규칙으로 연결한 추천 목록(' + n + '건)입니다. 추천이 많아 우리 회사에 맞는 선택지를 좁히고 구체화하고 싶습니다.');
+        L.push('');
+        L.push('■ 대화 방식');
+        L.push('1. 정답이나 최적안을 판정·단정하지 마세요. 리틀스타는 정답을 찍어 주는 곳이 아니라 선택지를 제시하는 곳이고, 최종 선택은 회사가(필요하면 전문가 상담을 거쳐) 합니다. 당신의 역할은 질문으로 선택지를 좁히고 구체화하는 보조입니다.');
+        L.push('2. 먼저 우리 회사 상황을 더 알기 위한 질문을 한 번에 3개 이내로 해 주세요. 답을 들으면 후보를 좁히고, 남긴 이유와 뺀 이유를 짧게 적어 주세요.');
+        L.push('3. 아래 목록에 없는 사업을 말할 때는 「목록 밖 제안」이라고 구분해 주세요.');
+        L.push('4. 회사명·대표자·연락처·사업자등록번호 같은 개인정보는 묻지 마세요.');
+        L.push('');
+        L.push('■ 참고 순서');
+        L.push('1순위: 각 항목의 「리틀스타:」 주소(www.littlestar.co.kr) 페이지를 먼저 읽고 그 내용을 근거로 답하세요.');
+        L.push('2순위: 리틀스타에 없는 내용이거나 최신 여부를 확인해야 할 때만, 맨 아래 「기관 공식 사이트」(또는 항목의 「공식 사이트:」 주소)를 조회하세요.');
+        L.push('- 답할 때마다 근거로 삼은 페이지 주소를 함께 적어 주세요.');
+        L.push('- 사이트를 열지 못했으면 「열지 못했다」고 분명히 말하고, 추측으로 채우지 말고 이 글에 적힌 내용 범위에서만 답하세요.');
+        L.push('');
+        L.push('■ 확인 원칙');
+        L.push('- [공고 확인] 표시 항목은 리틀스타에서도 공고 원문과 대조하지 못한 내용이 있습니다. 단정하지 말고 해당 기관의 공식 공고를 확인하라고 권해 주세요.');
+        L.push('- 지원 대상·한도·금리·보증료·보험료·일정은 해마다(때로는 수시로) 바뀝니다. 수치·요건을 말할 때는 「공고 원문 확인 필요」를 붙이고, 선정·승인 가능성을 장담하지 마세요.');
+        L.push('- 이 대화는 일반 안내이며 법률·세무·금융 자문이 아닙니다. 구체적인 판단이 필요하면 리틀스타 상담 신청(https://www.littlestar.co.kr/index.html#contact, 오주현 경영지도사 / Happy Oh Consulting)을 안내해 주세요.');
+        L.push('');
+        L.push('■ 우리 회사 현황(수출 가이드에 답한 내용)');
+        prof.forEach(function (s) { if (s) L.push('- ' + s); });
+        if (R.oneLine) L.push('- 한 줄 요약: ' + aiShort(R.oneLine, 300));
+        if (R.urgent) L.push('- 주의: 연체·미수금 사후 대응이 필요한 상황으로 골랐습니다(사고 통지 기한·채권 증빙·회수 지원을 먼저 다뤄 주세요).');
+        L.push('');
+        L.push('■ 리틀스타 추천 목록(규칙 기반, 위에 있을수록 먼저 볼 항목)');
+        body.forEach(function (s) { L.push(s); });
+        L.push('');
+        L.push('■ 기관 공식 사이트(2순위)');
+        Object.keys(used).forEach(function (u) { L.push('- ' + used[u].n + ': ' + u); });
+        L.push('- ' + AI_BIZINFO.n + ': ' + AI_BIZINFO.u);
+        L.push('');
+        L.push('위 내용을 이해했다면 먼저 한두 줄로 확인한 뒤, 후보를 좁히기 위한 질문부터 시작해 주세요.');
+        return L.join('\n');
+    }
+    if ($('egAiCopy')) {
+        $('egAiCopy').addEventListener('click', function () {
+            var t = buildAiPrompt();
+            if (!t) return;
+            $('egAiText').value = t;
+            copyText(t, function (ok) {
+                $('egAiMsg').textContent = ok
+                    ? 'AI 상담용 내용을 복사했습니다(' + t.length.toLocaleString() + '자). 쓰시는 AI 대화창에 붙여 넣어 주세요.'
+                    : '복사하지 못했습니다. 아래 미리 보기를 펼쳐 내용을 직접 선택해 복사해 주세요.';
+                if (!ok) $('egAiPreview').open = true;
+            });
+            ga('guide_ai_prompt', { act: 'copy', chars: t.length });
+        });
+        $('egAiPreview').addEventListener('toggle', function () {
+            if ($('egAiPreview').open) $('egAiText').value = buildAiPrompt();
+        });
+        document.querySelectorAll('[data-eg-ai]').forEach(function (x) {
+            x.addEventListener('click', function () { ga('guide_ai_prompt', { act: 'open', target: x.dataset.egAi }); });
+        });
+    }
     function downloadBlob(blob, filename) {
         var url = URL.createObjectURL(blob);
         var aEl = document.createElement('a');
@@ -3915,6 +4066,7 @@
         ga('guide_to_contact', { method: 'print_pdf' });
     });
     $('egRestart').addEventListener('click', function () {
+        if ($('egAiText')) { $('egAiText').value = ''; $('egAiMsg').textContent = ''; $('egAiPreview').open = false; }
         a = {}; step = 0; moreViewed = false; saved = null; lastReport = null; viewMode = 'summary'; urlPreset = ''; nowClear();
         if ($('egClientName')) $('egClientName').value = '';
         if ($('egClientMemo')) $('egClientMemo').value = '';

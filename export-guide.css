@@ -1649,3 +1649,33 @@ body.eg-res-open .eg-faq-section { display: none; }
 .eg-mss-tag:hover { background: #fdefc8; border-color: #b08425; }
 .eg-cat-body .eg-mss-tags { display: block; margin-bottom: 8px; }
 .eg-cat-body .eg-mss-tag { margin-left: 0; margin-right: 6px; }
+
+/* AI로 이어서 선택지 좁히기(2026-12-18, 프롬프트 복사형) */
+.eg-aichat {
+    margin: 24px 0 8px;
+    background: #fff;
+    border: 1px solid #dce7e3;
+    border-left: 4px solid #17665e;
+    border-radius: 12px;
+    padding: 18px 20px;
+}
+.eg-aichat h4 { color: var(--primary-color); font-size: 1.1rem; margin-bottom: 6px; }
+.eg-aichat h4 i { color: #17665e; margin-right: 4px; }
+.eg-aichat > p { color: #444; line-height: 1.65; font-size: 0.95rem; }
+.eg-aichat-pts { margin: 8px 0 4px; padding-left: 1.2em; list-style: disc; color: #444; font-size: 0.92rem; line-height: 1.6; }
+.eg-aichat-pts li { margin: 2px 0; }
+.eg-aichat-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 12px 0 4px; }
+.eg-aichat-btns .btn { display: inline-flex; align-items: center; gap: 6px; border-radius: 10px; }
+.eg-aichat-links { font-size: 0.9rem; color: #555; }
+.eg-aichat-links a { color: #17665e; font-weight: 600; }
+.eg-aichat-preview { margin: 8px 0 6px; }
+.eg-aichat-preview > summary { cursor: pointer; color: #17665e; font-size: 0.92rem; font-weight: 600; }
+.eg-aichat-preview textarea {
+    width: 100%; box-sizing: border-box; margin-top: 8px; padding: 10px;
+    font: 0.85rem/1.55 inherit; color: #333; border: 1px solid #dce7e3; border-radius: 8px; background: #f5f8f7; resize: vertical;
+}
+@media (max-width: 768px) {
+    .eg-aichat { padding: 16px; }
+    .eg-aichat-btns .btn { flex: 1 1 100%; justify-content: center; }
+}
+@media print { .eg-aichat { display: none !important; } }
