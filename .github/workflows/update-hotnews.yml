@@ -11,10 +11,6 @@ on:
   schedule:
     - cron: '0 22 * * *'   # UTC 22:00 = KST 07:00
   workflow_dispatch:
-  # [임시·병합 전 삭제] 작업 가지에서 실제 API 응답을 확인하려는 시험 실행
-  push:
-    branches: [claude/project-thread-49fm2n]
-    paths: [scripts/fetch_hotnews.py, .github/workflows/update-hotnews.yml]
 
 permissions:
   contents: write
@@ -37,15 +33,13 @@ jobs:
       - name: 기업마당 공고 수집
         env:
           BIZINFO_API_KEY: ${{ secrets.BIZINFO_API_KEY }}
-          # [임시·병합 전 삭제] 작업 가지에서만 응답 항목 견본을 남긴다
-          HOTNEWS_SAMPLE: ${{ github.ref_name != 'main' && 'data/hotnews-sample.json' || '' }}
         run: python3 scripts/fetch_hotnews.py data/hotnews.json
 
       - name: 바뀐 경우에만 커밋·푸시
         id: commit
         run: |
           set -euo pipefail
-          if [ -z "$(git status --porcelain -- data/hotnews.json data/hotnews-sample.json)" ]; then
+          if [ -z "$(git status --porcelain -- data/hotnews.json)" ]; then
             echo "변경 없음"
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
@@ -53,7 +47,6 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898949+github-actions[bot]@users.noreply.github.com'
           git add data/hotnews.json
-          [ -f data/hotnews-sample.json ] && git add data/hotnews-sample.json || true
           git commit -m "핫이슈: 기업마당 수출지원 공고 자동 갱신 ($(TZ=Asia/Seoul date +%Y-%m-%d))"
           for i in 1 2 3; do
             git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
