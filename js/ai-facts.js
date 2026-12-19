@@ -10,8 +10,8 @@
         var s = document.currentScript && document.currentScript.src;
         return s ? s.replace(/js\/ai-facts\.js.*$/, '') : '';
     })();
-    var CONTENT_URL = BASE + 'data/site-search-content.json?v=6';   // js/site-search.js 의 CONTENT_URL 과 같은 값
-    var DATA_URL = BASE + 'data/site-search.json?v=50';             // js/site-search.js 의 DATA_URL 과 같은 값
+    var CONTENT_URL = BASE + 'data/site-search-content.json?v=7';   // js/site-search.js 의 CONTENT_URL 과 같은 값
+    var DATA_URL = BASE + 'data/site-search.json?v=51';             // js/site-search.js 의 DATA_URL 과 같은 값
     var SITE = 'https://www.littlestar.co.kr/';
     var lines = {}, sums = {}, ready = false, loading = null;
 

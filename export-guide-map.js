@@ -971,7 +971,7 @@
         'fxinfo':      { t: '환율 정보 (무보 환변동보험)', u: 'trade-insurance.html#fxinfo', d: '무보 환변동보험 홈페이지의 환율 정보로 연결합니다.' },
         'roadmap':     { t: '수출 6단계 로드맵', u: 'export-roadmap.html', d: '' },
         'roadmap-must':{ t: '수출 6단계 로드맵 · 단계별 꼭 챙길 것', u: 'export-roadmap.html#must', d: '수출 역량 진단 → 해외시장 조사 → 수출 실무 준비 → 바이어 발굴 → 거래 진행 → 대금 회수 및 사후관리의 6단계마다 놓치면 안 되는 핵심을 업무 순서대로 짧게 모은 점검표입니다. 단계 제목을 누르면 자세한 방법과 기관·도구로 이어집니다.' },
-        'notices':     { t: '핫이슈(최신 공고·수출 소식)', u: 'notices.html', d: '' },
+        'notices':     { t: '수출뉴스(최신 공고·수출 소식)', u: 'notices.html', d: '' },
         'ins-cases':   { t: '무역보험 활용사례', u: 'trade-insurance.html#cases', d: '' },
         'k-cases':     { t: 'KOTRA 활용사례', u: 'global-expansion.html#k-cases', d: '' }
     };

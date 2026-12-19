@@ -195,7 +195,7 @@
         box.appendChild(p2);
         var ul = el('ul', 'sc-fallback');
         [['government-support.html', '정부지원사업(수출바우처 등)'], ['policy-finance.html', '정책자금 및 수출금융'],
-         ['trade-insurance.html', '무역보험 및 수출 안전망'], ['notices.html', '핫이슈(최신 공고 소식)'],
+         ['trade-insurance.html', '무역보험 및 수출 안전망'], ['notices.html', '수출뉴스(최신 공고 소식)'],
          ['index.html#contact', '상담 신청']].forEach(function (l) {
             var li = el('li'); var a = el('a', null, l[1]); a.href = l[0]; li.appendChild(a); ul.appendChild(li);
         });
