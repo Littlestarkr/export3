@@ -55,9 +55,9 @@ def fetch_page(key, page):
                                 'pageNo': page, 'numOfRows': ROWS})
     req = urllib.request.Request(API_URL + '?' + q, headers={'User-Agent': 'littlestar-hotnews/1.0'})
     last = None
-    for attempt in range(3):
+    for attempt in range(5):
         try:
-            with urllib.request.urlopen(req, timeout=40) as r:
+            with urllib.request.urlopen(req, timeout=60) as r:
                 raw = r.read().decode('utf-8', errors='replace')
             return json.loads(raw)
         except urllib.error.HTTPError as e:
@@ -72,9 +72,11 @@ def fetch_page(key, page):
                 break
             time.sleep(3 * (attempt + 1))
         except Exception as e:  # 주소(인증키 포함)는 기록하지 않는다
-            last = type(e).__name__
-            time.sleep(3 * (attempt + 1))
-    raise RuntimeError('API 호출 실패(' + str(last) + ')')
+            reason = getattr(e, 'reason', '')
+            last = type(e).__name__ + (' ' + type(reason).__name__ if reason else '')
+            log('%d쪽 호출 재시도 %d (%s)' % (page, attempt + 1, last))
+            time.sleep(5 * 2 ** attempt)
+    raise RuntimeError('%d쪽 API 호출 실패(%s)' % (page, last))
 
 
 def as_list(x):
@@ -152,7 +154,7 @@ def main():
             raw.extend(items)
             if not items or len(raw) >= total:
                 break
-            time.sleep(0.5)
+            time.sleep(1)
     except RuntimeError as e:
         stop(str(e), 1)
 
