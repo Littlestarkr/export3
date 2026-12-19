@@ -92,8 +92,13 @@
         det.appendChild(p);
     }
 
+    // 카드 주소 #hn-<공고ID>: 통합 검색 '내용 일치'에서 공고를 누르면 이 카드로 와서 펼친다(2026-12-19 작가님).
+    // 공고ID(기업마당 pblancId)는 매일 갱신돼도 바뀌지 않는다. build_search_content.mjs 의 규칙과 같아야 한다.
+    function cardId(id) { return 'hn-' + String(id).replace(/[^A-Za-z0-9_-]/g, ''); }
+
     function card(it) {
         var c = el('details', 'nt-item hn-item' + (it.st === 'urgent' ? ' is-urgent' : ''));
+        if (it.id) c.id = cardId(it.id);
         var sum = el('summary', 'nt-sum');
         var meta = el('div', 'nt-meta');
         if (it.st === 'urgent') {
@@ -154,6 +159,45 @@
 
     $('hnMore').addEventListener('click', function () { shown += PAGE; render(); });
 
+    // 주소가 #hn-… 이면 그 공고가 보이도록 '전체' 탭으로 바꾸고 필요한 만큼 펼친 뒤, 카드를 열고 옮긴다.
+    // 마감·삭제로 목록에서 빠진 공고면 섹션 맨 위에 안내 한 줄을 보이고 섹션으로 옮긴다.
+    var loaded = false;
+    function jump(e) {
+        var h = location.hash;
+        if (!loaded || h.indexOf('#hn-') !== 0) return;
+        var want = h.slice(1);
+        var note = $('hnGone');
+        if (note) note.hidden = true;
+        var idx = -1;
+        for (var i = 0; i < items.length; i++) { if (items[i].id && cardId(items[i].id) === want) { idx = i; break; } }
+        var target;
+        if (idx < 0) {
+            if (note) note.hidden = false;
+            target = $('bizinfo');
+        } else {
+            tab = 'all';
+            if (shown < idx + 1) shown = Math.ceil((idx + 1) / PAGE) * PAGE;
+            renderTabs();
+            render();
+            target = document.getElementById(want);
+            if (target) {
+                target.open = true;
+                target.classList.add('is-hit');
+            }
+        }
+        if (!target) return;
+        var go = function () {
+            var de = document.documentElement;
+            de.style.scrollBehavior = 'auto';
+            target.scrollIntoView({ block: 'start' });
+            de.style.scrollBehavior = '';
+        };
+        setTimeout(go, 0);
+        // 위쪽 시트 핫뉴스 목록이 늦게 그려져 자리가 밀리면 한 번 더 맞춘다
+        if (!e) setTimeout(function () { if (location.hash === h) go(); }, 900);
+    }
+    window.addEventListener('hashchange', jump);
+
     fetch(DATA_URL + '?t=' + todayKst(), { cache: 'no-cache' })
         .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
         .then(function (data) {
@@ -161,6 +205,8 @@
             foot(data && data.meta);
             renderTabs();
             render();
+            loaded = true;
+            jump();
         })
         .catch(function () {
             state('기업마당 공고를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.');

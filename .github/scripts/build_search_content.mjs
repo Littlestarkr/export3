@@ -274,7 +274,8 @@ for (const src of SOURCES) {
 }
 
 // 핫뉴스 '기업마당 수출지원 공고'(data/hotnews.json, 매일 자동 갱신, 2026-12-19 작가님): 공고 하나가 한 항목.
-// 결과를 누르면 기업마당 공고 원문을 새 창으로 연다(newTab). 매일 갱신 뒤 배포 때 이 스크립트가 다시 돌아 색인도 따라온다.
+// 결과를 누르면 핫뉴스 페이지의 그 공고 카드(notices.html#hn-<공고ID>)로 가서 펼친다(2026-12-19 작가님; 원문은 카드 안 '기업마당 공고 보기').
+// 공고ID는 매일 갱신돼도 바뀌지 않는다. id 규칙은 js/hotnews.js 의 cardId()와 같아야 한다. 매일 갱신 뒤 배포 때 이 스크립트가 다시 돌아 색인도 따라온다.
 // 파일이 없거나 읽지 못하면 공고 항목만 빼고 나머지 색인은 그대로 만든다.
 const HOTNEWS = path.join(root, 'data', 'hotnews.json');
 let hotCount = 0;
@@ -282,15 +283,16 @@ try {
   const hn = JSON.parse(fs.readFileSync(HOTNEWS, 'utf8'));
   for (const it of (Array.isArray(hn.items) ? hn.items : [])) {
     const title = String(it.title || '').trim();
-    const url = String(it.url || '').trim();
-    if (!title || !/^https:\/\/[^\s"'<>]+$/i.test(url)) continue;
+    const hid = String(it.id || '').replace(/[^A-Za-z0-9_-]/g, '');
+    if (!title || !hid) continue;
+    const url = 'notices.html#hn-' + hid;
     const head = [it.agency, it.category].filter(Boolean).join(' · ');
     const lines = [
       head,
       it.period ? '신청기간: ' + it.period : '',
       it.target ? '지원대상: ' + String(it.target).slice(0, 200) : ''
     ].filter(Boolean);
-    items.push({ title, page: '핫뉴스 · 기업마당 공고', cat: it.category || '', url, newTab: true,
+    items.push({ title, page: '핫뉴스 · 기업마당 공고', cat: it.category || '', url,
       keywords: [it.agency, it.ministry, '기업마당', '공고'].concat(Array.isArray(it.keywords) ? it.keywords : []).filter(Boolean).join(' '),
       lines });
     hotCount++;
