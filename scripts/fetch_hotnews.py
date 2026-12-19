@@ -27,13 +27,13 @@ KST = timezone(timedelta(hours=9))
 # 제목·분야·해시태그에 하나라도 들어 있으면 고른다(작가님 지정).
 KEYWORDS = ['수출', '무역', '해외', '바우처', '무역보험', '환변동', '인증', '전시회',
             '판로', '정책자금', '융자', '보증', '글로벌']
-ROLLING_WORDS = ['상시', '소진', '수시', '연중']
+ROLLING_WORDS = ['상시', '소진', '수시', '연중', '완료시', '완료 시', '선착순']
 
 ROWS = 100          # 한 번에 받는 건수
 MAX_PAGES = 15      # 최대 1,500건까지 훑는다(개발계정 하루 10,000회 한도 안)
 NEW_DAYS = 7        # 등록 7일 이내 = 신규
 URGENT_DAYS = 7     # 마감 D-7 이내 = 임박
-MAX_ITEMS = 150     # 화면에 넘기는 최대 건수
+MAX_ITEMS = 400     # 화면에 넘기는 최대 건수
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
     os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'hotnews.json')
@@ -186,7 +186,10 @@ def main():
         if deadline and deadline < today:
             continue  # 마감 지난 공고
 
-        agency = clean(it.get('excInsttNm')) or clean(it.get('jrsdInsttNm'))
+        exc = clean(it.get('excInsttNm'))
+        if exc in ('직접수행', '기초자치단체'):  # 실제 응답에 기관명 대신 들어오는 값
+            exc = ''
+        agency = exc or clean(it.get('jrsdInsttNm'))
         url = full_url(it.get('pblancUrl')) or full_url(it.get('rceptEngnHmpgUrl'))
         pid = clean(it.get('pblancId'))
         dl = deadline.isoformat() if deadline else ''
@@ -205,7 +208,7 @@ def main():
             status = 'urgent'
         elif is_new:
             status = 'new'
-        elif rolling or not deadline:
+        elif rolling:
             status = 'rolling'
         else:
             status = 'open'
@@ -233,7 +236,7 @@ def main():
     # 같은 묶음 안에서는 최근 등록 먼저, 임박·접수중은 마감 빠른 순
     picked.sort(key=lambda x: x['registeredAt'], reverse=True)
     picked.sort(key=lambda x: (order[x['status']],
-                               x['deadline'] if x['status'] in ('urgent', 'open') else ''))
+                               (x['deadline'] or '9999') if x['status'] in ('urgent', 'open') else ''))
     picked = picked[:MAX_ITEMS]
 
     counts = {k: sum(1 for x in picked if x['status'] == k) for k in order}

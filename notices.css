@@ -73,3 +73,31 @@
 @media (prefers-reduced-motion: reduce) {
     .nt-skel-bar { animation: none; background: #efeae0; }
 }
+
+/* 기업마당 수출지원 공고 (js/hotnews.js) */
+.nt-jump { margin: 0 0 12px; text-align: right; font-size: 0.9rem; }
+.nt-jump a { color: var(--navy, #102d3e); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--gold, #d8b45c); }
+.hn-section { padding-top: 0; }
+.hn-head { text-align: center; margin: 0 0 22px; padding-top: 36px; border-top: 1px solid #e6e1d4; }
+.hn-h { margin: 6px 0 10px; font-size: 1.5rem; color: var(--navy, #102d3e); }
+.hn-desc { margin: 0; color: #555; font-size: 0.95rem; line-height: 1.7; word-break: keep-all; }
+.hn-tabs { margin: 0 0 14px; }
+.hn-tab-n { display: inline-block; min-width: 1.6em; padding: 0 6px; border-radius: 10px; background: #f3efe3; color: #7a6221; font-size: 0.78rem; font-weight: 700; }
+.nt-filter button.is-active .hn-tab-n { background: rgba(255, 255, 255, 0.2); color: #fff; }
+.hn-item.is-urgent { border-left: 4px solid #c62828; }
+.nt-chip.hn-urgent { background: #c62828; color: #fff; }
+.nt-chip.hn-rolling { background: #e4f0eb; color: #17665e; }
+.hn-agency { color: #777; }
+.hn-sub { margin: 6px 0 0; font-size: 0.86rem; color: #777; }
+.hn-row { display: flex; gap: 12px; margin: 0 0 6px; font-size: 0.93rem; line-height: 1.6; }
+.hn-row-k { flex: 0 0 70px; color: #888; }
+.hn-row-v { flex: 1; color: #333; word-break: break-word; }
+.hn-foot { margin: 22px 0 0; text-align: center; font-size: 0.86rem; color: #666; line-height: 1.6; }
+.hn-foot a { color: var(--navy, #102d3e); font-weight: 700; }
+@media (max-width: 768px) {
+    .nt-jump { text-align: left; }
+    .hn-h { font-size: 1.3rem; }
+    .hn-row { flex-direction: column; gap: 0; }
+    .hn-row-k { flex-basis: auto; font-size: 0.84rem; }
+}
+.nt-more[hidden] { display: none; }
