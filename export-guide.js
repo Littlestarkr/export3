@@ -218,7 +218,7 @@
         if (scNote) {
             scNote.hidden = !scs;
             if ($('egScInvite')) $('egScInvite').hidden = !!scs;   // 체크한 기기는 '다시 체크' 안내가 대신 나온다
-            if (scs) $('egScNoteText').textContent = '로드맵 1단계 수출 역량 진단 체크 결과(' + (scs.no.length ? '‘아직’ ' + scs.no.length + '개' : '모두 ‘예’') + ')를 추천에 함께 반영합니다.';
+            if (scs) $('egScNoteText').textContent = '체크 결과 ‘예’ ' + (10 - scs.no.length) + ' / 전체 10문항' + (scs.no.length ? ' (‘아직’ ' + scs.no.length + '개)' : '') + (scs.t ? ' · ' + scs.t + ' 체크' : '') + '. 아래 ‘시작하기’를 누르면 이 결과가 추천에 함께 반영됩니다.';
         }
         var wantNote = $('egPlanWant');
         if (wantNote) {
