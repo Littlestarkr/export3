@@ -1,4 +1,4 @@
-# 핫이슈 '기업마당 수출지원 공고' 자동 수집
+# 수출뉴스 '기업마당 수출지원 공고' 자동 수집
 # 매일 오전 7시(KST) 기업마당 API에서 수출지원 공고를 모아 data/hotnews.json 을 갱신한다.
 # - 인증키는 저장소 Settings > Secrets and variables > Actions 의 BIZINFO_API_KEY 에서만 읽는다.
 # - 키가 없거나 API 오류이면 기존 파일을 그대로 두고 끝난다(오류는 Actions 탭에 빨간 표시).
@@ -47,7 +47,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898949+github-actions[bot]@users.noreply.github.com'
           git add data/hotnews.json
-          git commit -m "핫이슈: 기업마당 수출지원 공고 자동 갱신 ($(TZ=Asia/Seoul date +%Y-%m-%d))"
+          git commit -m "수출뉴스: 기업마당 수출지원 공고 자동 갱신 ($(TZ=Asia/Seoul date +%Y-%m-%d))"
           for i in 1 2 3; do
             git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
             sleep $((i * 5))
