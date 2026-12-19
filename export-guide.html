@@ -27,7 +27,7 @@
     <link rel="stylesheet" href="styles.css?v=87">
     <link rel="stylesheet" href="css/site-search.css?v=8">
     <link rel="stylesheet" href="policy-finance.css?v=43">
-    <link rel="stylesheet" href="export-guide.css?v=53">
+    <link rel="stylesheet" href="export-guide.css?v=54">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -191,19 +191,41 @@
                         <li>(희망하는) 무역 거래 형태·목표 시장</li>
                         <li>어려운 점·결제 방식</li>
                     </ol>
+                    <!-- 셀프체크 권유 카드 (2026-12-19 작가님: 시작하기 전에 눈에 띄게. 강제 이동 없음, 순서 ① 셀프체크(선택) → ② 수출 가이드 → ③ 90일 계획) -->
+                    <div class="eg-sc-card" id="egScInvite">
+                        <ol class="eg-sc-flow" aria-label="이용 순서">
+                            <li class="is-now">① 수출역량 셀프체크 <small>(선택)</small></li>
+                            <li>② 수출 가이드</li>
+                            <li>③ 90일 실행계획</li>
+                        </ol>
+                        <p class="eg-sc-title"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> 시작하기 전에, 수출역량 셀프체크부터 해 보세요</p>
+                        <p class="eg-sc-desc">내 회사의 준비 상태를 10문항 ‘예/아직’으로 가볍게 짚어 봅니다. 체크한 결과는 이 수출 가이드 추천에 함께 반영됩니다.</p>
+                        <div class="eg-sc-acts">
+                            <a class="btn eg-sc-go" href="export-roadmap.html#self-check" data-eg-link="roadmap-selfcheck">셀프체크 먼저 하기 (10문항) <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                            <span class="eg-sc-skip">선택 사항이라 건너뛰고 아래 ‘시작하기’로 바로 시작해도 됩니다.</span>
+                        </div>
+                    </div>
+                    <div class="eg-sc-card is-done" id="egScNote" hidden>
+                        <ol class="eg-sc-flow" aria-label="이용 순서">
+                            <li class="is-done">① 수출역량 셀프체크 <small>✓ 완료</small></li>
+                            <li class="is-now">② 수출 가이드</li>
+                            <li>③ 90일 실행계획</li>
+                        </ol>
+                        <p class="eg-sc-title"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> 셀프체크 완료 · 추천에 함께 반영합니다</p>
+                        <p class="eg-sc-desc" id="egScNoteText"></p>
+                        <p class="eg-sc-links"><a href="export-roadmap.html#self-check">다시 체크</a> · <button type="button" class="eg-link-btn" id="egScClear">반영하지 않기</button></p>
+                    </div>
                     <div class="eg-consent" id="egConsentBox" hidden>
                         <label class="eg-check"><input type="checkbox" id="egConsent"> <span>고른 답을 이름·연락처 없이 통계용으로 저장하는 데 동의합니다(선택). 저장하면 이 기기에서만 이전 결과를 다시 볼 수 있습니다. <a href="privacy.html">개인정보 처리방침</a></span></label>
                     </div>
                     <input type="text" id="egHp" class="hp-field" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
                     <p class="eg-note eg-start-sc eg-plan-want" id="egPlanWant" hidden><i class="fa-solid fa-list-check" aria-hidden="true"></i> 90일 수출 실행계획을 만들러 오셨습니다. 수출 가이드를 마치면 결과 화면의 <strong>‘이 결과로 90일 실행계획 만들기’</strong>로 계획 화면에 돌아가 이어서 만듭니다.</p>
                     <p class="eg-note eg-start-sc eg-plan-want" id="egPresetNote" hidden><i class="fa-solid fa-building-columns" aria-hidden="true"></i> 정책자금·수출금융 페이지에서 오셨습니다. 어려운 점 문항에 <strong>‘생산·선적 전 자금이 부족하다’</strong>를 미리 선택해 두었으니, 필요하면 자유롭게 추가·변경하세요. <button type="button" class="eg-link-btn" id="egPresetClear">미리 선택 해제</button></p>
-                    <p class="eg-note eg-start-sc" id="egScNote" hidden><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> <span id="egScNoteText"></span> <a href="export-roadmap.html#self-check">다시 체크</a> · <button type="button" class="eg-link-btn" id="egScClear">반영하지 않기</button></p>
                     <div class="eg-begin-wrap">
                         <button type="button" class="btn btn-primary eg-begin" id="egBegin">시작하기 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
                     </div>
                     <div class="eg-start-links">
                         <p class="eg-note eg-start-roadmap"><i class="fa-solid fa-route" aria-hidden="true"></i> 수출 전 과정을 순서대로 먼저 보고 싶다면 <a href="export-roadmap.html">수출 6단계 로드맵</a></p>
-                        <p class="eg-note eg-start-sc" id="egScInvite"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> 시작하기 전에 내 회사의 준비 상태부터 가볍게 짚어보고 싶다면? <a href="export-roadmap.html#self-check" data-eg-link="roadmap-selfcheck">수출역량 셀프체크 먼저 해보기</a></p>
                         <p class="eg-note eg-start-domestic"><i class="fa-solid fa-building" aria-hidden="true"></i> 아직 수출 계획이 없는 내수기업이라면 <a href="policy-finance.html">정책자금·금융</a> · <a href="government-support.html">정부지원사업</a> · <a href="biz-cert.html">기업인증</a> 바로 보기</p>
                     </div>
                     <div class="eg-history" id="egHistory" hidden>
@@ -680,7 +702,7 @@
     <script src="export-guide-map.js?v=122"></script>
     <script src="js/export-report.js?v=9"></script>
     <script src="js/ai-facts.js?v=1"></script>
-    <script src="export-guide.js?v=119"></script>
+    <script src="export-guide.js?v=120"></script>
     <script src="back-nav.js?v=7"></script>
     <script src="js/site-search.js?v=33"></script>
 </body>
