@@ -273,6 +273,32 @@ for (const src of SOURCES) {
   }
 }
 
+// 핫이슈 '기업마당 수출지원 공고'(data/hotnews.json, 매일 자동 갱신, 2026-12-19 작가님): 공고 하나가 한 항목.
+// 결과를 누르면 기업마당 공고 원문을 새 창으로 연다(newTab). 매일 갱신 뒤 배포 때 이 스크립트가 다시 돌아 색인도 따라온다.
+// 파일이 없거나 읽지 못하면 공고 항목만 빼고 나머지 색인은 그대로 만든다.
+const HOTNEWS = path.join(root, 'data', 'hotnews.json');
+let hotCount = 0;
+try {
+  const hn = JSON.parse(fs.readFileSync(HOTNEWS, 'utf8'));
+  for (const it of (Array.isArray(hn.items) ? hn.items : [])) {
+    const title = String(it.title || '').trim();
+    const url = String(it.url || '').trim();
+    if (!title || !/^https:\/\/[^\s"'<>]+$/i.test(url)) continue;
+    const head = [it.agency, it.category].filter(Boolean).join(' · ');
+    const lines = [
+      head,
+      it.period ? '신청기간: ' + it.period : '',
+      it.target ? '지원대상: ' + String(it.target).slice(0, 200) : ''
+    ].filter(Boolean);
+    items.push({ title, page: '핫이슈 · 기업마당 공고', cat: it.category || '', url, newTab: true,
+      keywords: [it.agency, it.ministry, '기업마당', '공고'].concat(Array.isArray(it.keywords) ? it.keywords : []).filter(Boolean).join(' '),
+      lines });
+    hotCount++;
+  }
+} catch (err) {
+  if (err.code !== 'ENOENT') console.error('hotnews.json 을 읽지 못해 공고 항목은 뺍니다: ' + err.message);
+}
+
 if (items.length < 10) {
   console.error('내용 색인 카드가 너무 적습니다: ' + items.length);
   process.exit(1);
@@ -280,8 +306,8 @@ if (items.length < 10) {
 
 const out = {
   meta: {
-    note: '자동 생성 파일(손으로 고치지 않는다). .github/scripts/build_search_content.mjs 가 정책자금 금융 우대조건 카드, 무역보험·글로벌 진출·정부사업 매칭·ESG·해외인증·무역클레임 페이지의 카드·섹션, 수출 도구함(단가 계산기 설명·영문 메일 틀·용어사전)에서 만든다. 통합 검색의 \'내용 일치\' 결과에 쓴다.',
-    sources: SOURCES.map((s) => s.file)
+    note: '자동 생성 파일(손으로 고치지 않는다). .github/scripts/build_search_content.mjs 가 정책자금 금융 우대조건 카드, 무역보험·글로벌 진출·정부사업 매칭·ESG·해외인증·무역클레임 페이지의 카드·섹션, 수출 도구함(단가 계산기 설명·영문 메일 틀·용어사전), 핫이슈 기업마당 공고(data/hotnews.json)에서 만든다. 통합 검색의 \'내용 일치\' 결과에 쓴다.',
+    sources: SOURCES.map((s) => s.file).concat(hotCount ? ['data/hotnews.json'] : [])
   },
   items
 };
@@ -290,4 +316,4 @@ const json = '{\n "meta": ' + JSON.stringify(out.meta) + ',\n "items": [\n' +
   out.items.map((it) => '  ' + JSON.stringify(it)).join(',\n') + '\n ]\n}\n';
 const prev = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
 if (prev !== json) fs.writeFileSync(OUT, json);
-console.log('내용 색인 ' + items.length + '개 카드, 줄 ' + items.reduce((n, i) => n + i.lines.length, 0) + '개' + (prev === json ? ' (변경 없음)' : ' → ' + path.relative(root, OUT)));
+console.log('내용 색인 ' + items.length + '개 카드(기업마당 공고 ' + hotCount + '건), 줄 ' + items.reduce((n, i) => n + i.lines.length, 0) + '개' + (prev === json ? ' (변경 없음)' : ' → ' + path.relative(root, OUT)));

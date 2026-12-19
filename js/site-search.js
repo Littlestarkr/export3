@@ -16,7 +16,7 @@
 
     var DATA_URL = BASE + 'data/site-search.json?v=50';
     // 내용 일치 색인(2026-12-15): 정책자금 금융 우대조건 카드·무역보험 종목 카드·Q&A의 본문 줄. .github/scripts/build_search_content.mjs가 만든다
-    var CONTENT_URL = BASE + 'data/site-search-content.json?v=5';
+    var CONTENT_URL = BASE + 'data/site-search-content.json?v=6';
     var CONTENT_FIRST = 5;   // '내용 일치'에서 처음 보여 줄 수
     var SHOW_FIRST = 8;      // 처음 보여 줄 결과 수
     var MIN_LEN = 2;         // 검색을 시작할 최소 글자 수(띄어쓰기 제외)
@@ -442,7 +442,8 @@
             .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
             .then(function (d) {
                 cItems = (d && Array.isArray(d.items) ? d.items : []).filter(function (it) {
-                    return it && it.title && safeUrl(it.url) && !/^https:/i.test(it.url);
+                    // 바깥 주소는 새 창으로 여는 항목(핫이슈 기업마당 공고 원문, 2026-12-19)만 받는다
+                    return it && it.title && safeUrl(it.url) && (!/^https:/i.test(it.url) || it.newTab === true);
                 }).map(function (it) {
                     var lines = Array.isArray(it.lines) ? it.lines.map(String) : [];
                     return {
@@ -546,9 +547,21 @@
         var a = el('a', 'ss-item ss-citem');
         a.href = hrefOf(r.raw.url);
         a.setAttribute('data-title', r.raw.title);
+        var ext = r.raw.newTab === true && /^https:/i.test(r.raw.url);
+        if (ext) {
+            a.target = '_blank';
+            a.rel = 'noopener';
+        }
         var top = el('span', 'ss-top');
         top.appendChild(el('span', 'ss-page', r.raw.page || ''));
-        top.appendChild(el('span', 'ss-title', r.raw.title));
+        var title = el('span', 'ss-title', r.raw.title);
+        if (ext) {
+            title.appendChild(document.createTextNode('\u2060'));
+            var ic = el('i', 'fa-solid fa-arrow-up-right-from-square ss-ext');
+            ic.setAttribute('aria-hidden', 'true');
+            title.appendChild(ic);
+        }
+        top.appendChild(title);
         a.appendChild(top);
         if (r.line) a.appendChild(snippet(r.line, r.toks));
         li.appendChild(a);
