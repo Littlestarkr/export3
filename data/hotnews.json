@@ -3,14 +3,14 @@
   "source": "중소벤처기업부·기업마당",
   "api": "공공데이터포털 중소벤처기업부_중소기업 지원사업 공고 조회 서비스",
   "sourceUrl": "https://www.bizinfo.go.kr",
-  "updatedAt": "2026-12-19T18:36:00+09:00",
+  "updatedAt": "2026-12-19T18:41:38+09:00",
   "scanned": 1050,
-  "count": 150,
+  "count": 400,
   "counts": {
    "urgent": 19,
    "new": 29,
-   "rolling": 102,
-   "open": 0
+   "rolling": 343,
+   "open": 9
   },
   "keywords": [
    "수출",
@@ -191,7 +191,7 @@
    "id": "PBLN_000000000128254",
    "source": "기업마당",
    "title": "[경남] 사천시 2026년 해양수산 보조사업 신청 공고(인증부표 보급지원 추가 사업비)",
-   "agency": "기초자치단체",
+   "agency": "경상남도",
    "ministry": "경상남도",
    "category": "경영",
    "target": "중소기업",
@@ -269,7 +269,7 @@
    "id": "PBLN_000000000128322",
    "source": "기업마당",
    "title": "[인천] 2027년 예비마을기업 모집 공고",
-   "agency": "직접수행",
+   "agency": "인천광역시",
    "ministry": "인천광역시",
    "category": "경영",
    "target": "마을기업",
@@ -288,7 +288,7 @@
    "id": "PBLN_000000000128321",
    "source": "기업마당",
    "title": "[인천] 2027년 마을기업 모집 공고",
-   "agency": "직접수행",
+   "agency": "인천광역시",
    "ministry": "인천광역시",
    "category": "경영",
    "target": "마을기업",
@@ -327,7 +327,7 @@
    "id": "PBLN_000000000128403",
    "source": "기업마당",
    "title": "[경기] 포천시 2026년 하반기 2차 식품제조가공업소 HACCP 인증 수수료 지원사업 모집 공고",
-   "agency": "기초자치단체",
+   "agency": "경기도",
    "ministry": "경기도",
    "category": "기술",
    "target": "중소기업",
@@ -405,7 +405,7 @@
    "id": "PBLN_000000000128463",
    "source": "기업마당",
    "title": "2027년 벤처나라제품 지정 신청 공고",
-   "agency": "직접수행",
+   "agency": "조달청",
    "ministry": "조달청",
    "category": "내수",
    "target": "중소기업",
@@ -424,7 +424,7 @@
    "id": "PBLN_000000000128461",
    "source": "기업마당",
    "title": "[경기] 남양주시 2027년 서울국제식품산업대전 참가 업체 모집 공고",
-   "agency": "기초자치단체",
+   "agency": "경기도",
    "ministry": "경기도",
    "category": "내수",
    "target": "중소기업",
@@ -503,7 +503,7 @@
    "id": "PBLN_000000000128448",
    "source": "기업마당",
    "title": "[경북] 문경시 2027년 농업현대화사업 추진계획 공고",
-   "agency": "기초자치단체",
+   "agency": "경상북도",
    "ministry": "경상북도",
    "category": "금융",
    "target": "중소기업",
@@ -541,7 +541,7 @@
    "id": "PBLN_000000000128442",
    "source": "기업마당",
    "title": "[경남] 진주시 2027년 K-농산물 생산농가(농단) 지원사업 추진계획 공고",
-   "agency": "기초자치단체",
+   "agency": "경상남도",
    "ministry": "경상남도",
    "category": "경영",
    "target": "중소기업",
@@ -703,7 +703,7 @@
    "id": "PBLN_000000000128410",
    "source": "기업마당",
    "title": "[전북] 정읍시 2026년 중소기업육성기금 지원계획 변경 공고",
-   "agency": "기초자치단체",
+   "agency": "전북특별자치도",
    "ministry": "전북특별자치도",
    "category": "금융",
    "target": "중소기업",
@@ -800,7 +800,7 @@
    "id": "PBLN_000000000128397",
    "source": "기업마당",
    "title": "2027년 양자산업협력사업 시행계획 수시 공고",
-   "agency": "직접수행",
+   "agency": "산업통상부",
    "ministry": "산업통상부",
    "category": "수출",
    "target": "중소기업",
@@ -902,7 +902,7 @@
    "id": "PBLN_000000000128377",
    "source": "기업마당",
    "title": "[부산] 소상공인 에너지바우처 지급 신청기간 연장 공고",
-   "agency": "직접수행",
+   "agency": "부산광역시",
    "ministry": "부산광역시",
    "category": "경영",
    "target": "소상공인",
@@ -961,7 +961,7 @@
    "id": "PBLN_000000000128362",
    "source": "기업마당",
    "title": "[울산] 2027년 마을기업 모집 공고",
-   "agency": "직접수행",
+   "agency": "울산광역시",
    "ministry": "울산광역시",
    "category": "경영",
    "target": "마을기업",
@@ -1016,33 +1016,10 @@
    ]
   },
   {
-   "id": "PBLN_000000000128349",
-   "source": "기업마당",
-   "title": "2027년 중소기업 수출지원사업 통합공고",
-   "agency": "직접수행",
-   "ministry": "중소벤처기업부",
-   "category": "수출",
-   "target": "중소기업",
-   "period": "세부사업별 상이",
-   "deadline": "",
-   "status": "rolling",
-   "isNew": false,
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128349",
-   "registeredAt": "2026-12-11",
-   "updatedAt": "2026-12-11",
-   "keywords": [
-    "수출",
-    "해외",
-    "바우처",
-    "판로",
-    "글로벌"
-   ]
-  },
-  {
    "id": "PBLN_000000000128289",
    "source": "기업마당",
    "title": "[서울] 광진구 식품진흥기금 융자계획 공고",
-   "agency": "기초자치단체",
+   "agency": "서울특별시",
    "ministry": "서울특별시",
    "category": "금융",
    "target": "중소기업",
@@ -1082,7 +1059,7 @@
    "id": "PBLN_000000000128216",
    "source": "기업마당",
    "title": "[강원] 횡성군 2026년 중소기업 특례보증 지원 변경 공고",
-   "agency": "기초자치단체",
+   "agency": "강원특별자치도",
    "ministry": "강원특별자치도",
    "category": "금융",
    "target": "중소기업",
@@ -1139,7 +1116,7 @@
    "id": "PBLN_000000000128129",
    "source": "기업마당",
    "title": "[인천] 영종구 2026년 소상공인 특례보증 지원사업 공고",
-   "agency": "기초자치단체",
+   "agency": "인천광역시",
    "ministry": "인천광역시",
    "category": "금융",
    "target": "소상공인",
@@ -1375,7 +1352,7 @@
    "id": "PBLN_000000000127565",
    "source": "기업마당",
    "title": "[경북] 칠곡군 2026년 수시2차 중소기업 운전자금(이차보전) 지원계획 공고",
-   "agency": "기초자치단체",
+   "agency": "경상북도",
    "ministry": "경상북도",
    "category": "금융",
    "target": "중소기업",
@@ -1477,7 +1454,7 @@
    "id": "PBLN_000000000127501",
    "source": "기업마당",
    "title": "2026년 연천군 중소기업 육성자금 융자 지원사업 공고",
-   "agency": "기초자치단체",
+   "agency": "경기도",
    "ministry": "경기도",
    "category": "금융",
    "target": "중소기업",
@@ -1496,7 +1473,7 @@
    "id": "PBLN_000000000127494",
    "source": "기업마당",
    "title": "[경기] 수원시 2026년 중소기업 수출용 자재 조달비 지원 참가기업 모집 공고(수출활성화 시범 추진 시책)",
-   "agency": "기초자치단체",
+   "agency": "경기도",
    "ministry": "경기도",
    "category": "수출",
    "target": "중소기업",
@@ -1554,7 +1531,7 @@
    "id": "PBLN_000000000127426",
    "source": "기업마당",
    "title": "[전남광주] 2026년 청년기업 인증 계획 공고",
-   "agency": "직접수행",
+   "agency": "전남광주통합특별시",
    "ministry": "전남광주통합특별시",
    "category": "기타",
    "target": "중소기업",
@@ -1592,7 +1569,7 @@
    "id": "PBLN_000000000127399",
    "source": "기업마당",
    "title": "[서울] 서초구 2026년 하반기 중소기업육성기금 융자지원 공고",
-   "agency": "기초자치단체",
+   "agency": "서울특별시",
    "ministry": "서울특별시",
    "category": "금융",
    "target": "중소기업",
@@ -1650,7 +1627,7 @@
    "id": "PBLN_000000000127206",
    "source": "기업마당",
    "title": "[강원] 태백시 2026년 사회적경제기업 판로확대 지원사업 확대지원 공고",
-   "agency": "기초자치단체",
+   "agency": "강원특별자치도",
    "ministry": "강원특별자치도",
    "category": "경영",
    "target": "사회적기업",
@@ -1663,44 +1640,6 @@
    "updatedAt": "2026-10-14",
    "keywords": [
     "판로"
-   ]
-  },
-  {
-   "id": "PBLN_000000000127116",
-   "source": "기업마당",
-   "title": "2026년 일본 다자간 국제공동기술개발사업 (Eureka Globalstars Call with Japan) 공고",
-   "agency": "한국산업기술진흥원",
-   "ministry": "산업통상부",
-   "category": "기술",
-   "target": "중소기업",
-   "period": "세부사업별 상이",
-   "deadline": "",
-   "status": "rolling",
-   "isNew": false,
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127116",
-   "registeredAt": "2026-10-12",
-   "updatedAt": "2026-10-12",
-   "keywords": [
-    "글로벌"
-   ]
-  },
-  {
-   "id": "PBLN_000000000126997",
-   "source": "기업마당",
-   "title": "2026년 2차 산업 분야 온실가스 국제감축사업 공고",
-   "agency": "대한무역투자진흥공사",
-   "ministry": "산업통상부",
-   "category": "경영",
-   "target": "중소기업",
-   "period": "세부사업별 상이",
-   "deadline": "",
-   "status": "rolling",
-   "isNew": false,
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126997",
-   "registeredAt": "2026-10-06",
-   "updatedAt": "2026-10-06",
-   "keywords": [
-    "무역"
    ]
   },
   {
@@ -1789,7 +1728,7 @@
    "id": "PBLN_000000000126815",
    "source": "기업마당",
    "title": "[경남] 양산시 2026년 4분기 소상공인 육성자금 지원 계획 공고",
-   "agency": "기초자치단체",
+   "agency": "경상남도",
    "ministry": "경상남도",
    "category": "금융",
    "target": "소상공인",
@@ -1866,7 +1805,7 @@
    "id": "PBLN_000000000126760",
    "source": "기업마당",
    "title": "[강원] 2026년 강원특별자치도 소상공인 경영안정 특별자금 지원사업 수정 공고",
-   "agency": "직접수행",
+   "agency": "강원특별자치도",
    "ministry": "강원특별자치도",
    "category": "금융",
    "target": "소상공인",
@@ -1885,7 +1824,7 @@
    "id": "PBLN_000000000126734",
    "source": "기업마당",
    "title": "[부산] 영도구 2026년 소상공인 보증료 지원사업 공고",
-   "agency": "기초자치단체",
+   "agency": "부산광역시",
    "ministry": "부산광역시",
    "category": "금융",
    "target": "소상공인",
@@ -2019,7 +1958,7 @@
    "id": "PBLN_000000000126597",
    "source": "기업마당",
    "title": "[전북] 임실군 2026년 소상공인 희망더드림 특례보증 및 이차보전 지원 사업 공고",
-   "agency": "기초자치단체",
+   "agency": "전북특별자치도",
    "ministry": "전북특별자치도",
    "category": "금융",
    "target": "소상공인",
@@ -2038,7 +1977,7 @@
    "id": "PBLN_000000000126594",
    "source": "기업마당",
    "title": "[전북] 무주군 2026년 인구감소지역 기업지원 특례보증 금융지원 신청 공고",
-   "agency": "기초자치단체",
+   "agency": "전북특별자치도",
    "ministry": "전북특별자치도",
    "category": "금융",
    "target": "중소기업",
@@ -2098,7 +2037,7 @@
    "id": "PBLN_000000000126560",
    "source": "기업마당",
    "title": "[전북] 남원시 2026년 소상공인 희망더드림 특례보증 지원사업 재공고",
-   "agency": "기초자치단체",
+   "agency": "전북특별자치도",
    "ministry": "전북특별자치도",
    "category": "금융",
    "target": "소상공인",
@@ -2117,7 +2056,7 @@
    "id": "PBLN_000000000126517",
    "source": "기업마당",
    "title": "[경남] 김해시 2026년 하반기 소상공인 육성자금 지원계획 공고",
-   "agency": "기초자치단체",
+   "agency": "경상남도",
    "ministry": "경상남도",
    "category": "금융",
    "target": "소상공인",
@@ -2365,29 +2304,10 @@
    ]
   },
   {
-   "id": "PBLN_000000000126172",
-   "source": "기업마당",
-   "title": "[경기] 남양주시 2026년 하반기 중소기업육성자금 추가지원 공고",
-   "agency": "기초자치단체",
-   "ministry": "경기도",
-   "category": "금융",
-   "target": "중소기업",
-   "period": "지원내용별 상이",
-   "deadline": "",
-   "status": "rolling",
-   "isNew": false,
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126172",
-   "registeredAt": "2026-09-04",
-   "updatedAt": "2026-09-04",
-   "keywords": [
-    "융자"
-   ]
-  },
-  {
    "id": "PBLN_000000000126138",
    "source": "기업마당",
    "title": "[경기] 수원시 2026년 하반기 착한가격업소 신규지정 모집 공고",
-   "agency": "기초자치단체",
+   "agency": "경기도",
    "ministry": "경기도",
    "category": "경영",
    "target": "중소기업",
@@ -2406,7 +2326,7 @@
    "id": "PBLN_000000000126130",
    "source": "기업마당",
    "title": "[충북] 진천군 2026년 국내 전시회 및 박람회 참가기업 지원사업 공고",
-   "agency": "기초자치단체",
+   "agency": "충청북도",
    "ministry": "충청북도",
    "category": "내수",
    "target": "중소기업",
@@ -2463,7 +2383,7 @@
    "id": "PBLN_000000000126068",
    "source": "기업마당",
    "title": "[울산] 2026년 4차 소상공인 경영안정자금 융자지원계획 공고",
-   "agency": "직접수행",
+   "agency": "울산광역시",
    "ministry": "울산광역시",
    "category": "금융",
    "target": "소상공인",
@@ -2501,7 +2421,7 @@
    "id": "PBLN_000000000125943",
    "source": "기업마당",
    "title": "[부산] 동래구 2026년 청년기업 인증 및 지원 계획 공고",
-   "agency": "기초자치단체",
+   "agency": "부산광역시",
    "ministry": "부산광역시",
    "category": "경영",
    "target": "중소기업",
@@ -2552,25 +2472,6 @@
    "updatedAt": "2026-08-26",
    "keywords": [
     "판로"
-   ]
-  },
-  {
-   "id": "PBLN_000000000125803",
-   "source": "기업마당",
-   "title": "[전북] 진안군 2026년 하반기 착한가격업소 신규 모집 공고",
-   "agency": "기초자치단체",
-   "ministry": "전북특별자치도",
-   "category": "경영",
-   "target": "중소기업",
-   "period": "모집 마감시까지",
-   "deadline": "",
-   "status": "rolling",
-   "isNew": false,
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000125803",
-   "registeredAt": "2026-08-25",
-   "updatedAt": "2026-08-25",
-   "keywords": [
-    "인증"
    ]
   },
   {
@@ -2676,7 +2577,7 @@
    "id": "PBLN_000000000125499",
    "source": "기업마당",
    "title": "[서울] 용산구 이태원 1ㆍ2동 대상 특별 중소기업육성기금 융자지원계획 공고",
-   "agency": "기초자치단체",
+   "agency": "서울특별시",
    "ministry": "서울특별시",
    "category": "금융",
    "target": "중소기업",
@@ -2714,7 +2615,7 @@
    "id": "PBLN_000000000125411",
    "source": "기업마당",
    "title": "[강원] 양양군 2026년 2차 소상공인 특례보증수수료 지원사업 공고",
-   "agency": "기초자치단체",
+   "agency": "강원특별자치도",
    "ministry": "강원특별자치도",
    "category": "금융",
    "target": "소상공인",
@@ -2733,7 +2634,7 @@
    "id": "PBLN_000000000125410",
    "source": "기업마당",
    "title": "[강원] 양양군 2026년 2차 소상공인 특례보증 지원사업 공고",
-   "agency": "기초자치단체",
+   "agency": "강원특별자치도",
    "ministry": "강원특별자치도",
    "category": "금융",
    "target": "소상공인",
@@ -2752,7 +2653,7 @@
    "id": "PBLN_000000000125352",
    "source": "기업마당",
    "title": "[경남] 2026년 하반기 식품진흥기금 융자금 지원계획 공고",
-   "agency": "기초자치단체",
+   "agency": "경상남도",
    "ministry": "경상남도",
    "category": "금융",
    "target": "중소기업",
@@ -2828,7 +2729,7 @@
    "id": "PBLN_000000000125084",
    "source": "기업마당",
    "title": "[경기] 화성시 2026년 중소기업 매출채권보험 지원사업 변경사항 공고",
-   "agency": "기초자치단체",
+   "agency": "경기도",
    "ministry": "경기도",
    "category": "금융",
    "target": "중소기업",
@@ -2879,25 +2780,6 @@
    "updatedAt": "2026-07-31",
    "keywords": [
     "보증"
-   ]
-  },
-  {
-   "id": "PBLN_000000000124940",
-   "source": "기업마당",
-   "title": "2026년 대경권(대구) 지역혁신클러스터육성(비R&D) 기업지원 수혜기업 상시 모집 공고",
-   "agency": "대구테크노파크",
-   "ministry": "산업통상부",
-   "category": "경영",
-   "target": "중소기업",
-   "period": "모집 마감시",
-   "deadline": "",
-   "status": "rolling",
-   "isNew": false,
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000124940",
-   "registeredAt": "2026-07-30",
-   "updatedAt": "2026-07-30",
-   "keywords": [
-    "판로"
    ]
   },
   {
@@ -2957,6 +2839,5015 @@
     "수출",
     "해외",
     "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000124747",
+   "source": "기업마당",
+   "title": "2026년 K-푸드페어ㆍ국제식품박람회 비대면 홍보 참여기업 상시 모집 공고",
+   "agency": "한국농수산식품유통공사",
+   "ministry": "농림축산식품부",
+   "category": "내수",
+   "target": "중소기업",
+   "period": "상시 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000124747",
+   "registeredAt": "2026-07-27",
+   "updatedAt": "2026-07-27",
+   "keywords": [
+    "수출"
+   ]
+  },
+  {
+   "id": "PBLN_000000000124671",
+   "source": "기업마당",
+   "title": "[부산] 2026년 청년 글로벌잡(JOB) 챌린지 프로젝트 사업 참여기업 모집 공고",
+   "agency": "부산경영자총협회",
+   "ministry": "부산광역시",
+   "category": "인력",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000124671",
+   "registeredAt": "2026-07-23",
+   "updatedAt": "2026-07-23",
+   "keywords": [
+    "수출",
+    "해외",
+    "글로벌"
+   ]
+  },
+  {
+   "id": "PBLN_000000000124651",
+   "source": "기업마당",
+   "title": "[서울] 글로벌 리스크 관리 지원사업 참가기업 2차 상시 모집 공고",
+   "agency": "서울경제진흥원",
+   "ministry": "서울특별시",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "상시 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000124651",
+   "registeredAt": "2026-07-23",
+   "updatedAt": "2026-07-23",
+   "keywords": [
+    "수출",
+    "글로벌"
+   ]
+  },
+  {
+   "id": "PBLN_000000000124648",
+   "source": "기업마당",
+   "title": "[강원] 정선군 2026년 수출기업 해외 물류비 지원 참여기업 모집 공고",
+   "agency": "강원특별자치도경제진흥원",
+   "ministry": "강원특별자치도",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000124648",
+   "registeredAt": "2026-07-23",
+   "updatedAt": "2026-07-23",
+   "keywords": [
+    "수출",
+    "해외"
+   ]
+  },
+  {
+   "id": "PBLN_000000000124589",
+   "source": "기업마당",
+   "title": "[경북] 안동시 2026년 수출기업 역량강화 지원사업 참여기업 모집 공고(수출직불금)",
+   "agency": "경상북도경제진흥원",
+   "ministry": "경상북도",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000124589",
+   "registeredAt": "2026-07-22",
+   "updatedAt": "2026-07-22",
+   "keywords": [
+    "수출",
+    "무역"
+   ]
+  },
+  {
+   "id": "PBLN_000000000124560",
+   "source": "기업마당",
+   "title": "[대구] 북구 2026년 하반기 소상공인 경영안정자금 지원사업 공고",
+   "agency": "대구신용보증재단",
+   "ministry": "대구광역시",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000124560",
+   "registeredAt": "2026-07-21",
+   "updatedAt": "2026-07-21",
+   "keywords": [
+    "융자",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000124502",
+   "source": "기업마당",
+   "title": "[전북] 군산시ㆍ김제시 2026년 4차 자유무역지역 기업지원사업 통합 공고",
+   "agency": "전북지역산업진흥원",
+   "ministry": "산업통상부",
+   "category": "경영",
+   "target": "중소기업",
+   "period": "상시 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000124502",
+   "registeredAt": "2026-07-20",
+   "updatedAt": "2026-07-20",
+   "keywords": [
+    "무역"
+   ]
+  },
+  {
+   "id": "PBLN_000000000124484",
+   "source": "기업마당",
+   "title": "2026년 베트남 복합형 거점 물류센터(DC) 지원사업 이용업체 수시 모집 공고",
+   "agency": "한국농수산식품유통공사",
+   "ministry": "농림축산식품부",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "수시 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000124484",
+   "registeredAt": "2026-07-20",
+   "updatedAt": "2026-07-20",
+   "keywords": [
+    "수출",
+    "해외"
+   ]
+  },
+  {
+   "id": "PBLN_000000000124300",
+   "source": "기업마당",
+   "title": "AIoT융합부품 성능검증시스템 고도화사업 수혜기업모집 수시 공고",
+   "agency": "충북테크노파크",
+   "ministry": "산업통상부",
+   "category": "기술",
+   "target": "중소기업",
+   "period": "상시 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000124300",
+   "registeredAt": "2026-07-13",
+   "updatedAt": "2026-07-13",
+   "keywords": [
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000124268",
+   "source": "기업마당",
+   "title": "[대구] 2026년 수출기업 외국어 통ㆍ번역 사업 참가기업 모집 공고",
+   "agency": "대구테크노파크",
+   "ministry": "대구광역시",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000124268",
+   "registeredAt": "2026-07-13",
+   "updatedAt": "2026-08-24",
+   "keywords": [
+    "수출"
+   ]
+  },
+  {
+   "id": "PBLN_000000000124246",
+   "source": "기업마당",
+   "title": "[인천] 2026년 하반기 소상공인시장진흥자금 융자 계획 공고",
+   "agency": "인천신용보증재단",
+   "ministry": "인천광역시",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000124246",
+   "registeredAt": "2026-07-10",
+   "updatedAt": "2026-07-10",
+   "keywords": [
+    "융자",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000124223",
+   "source": "기업마당",
+   "title": "[경북] 2026년 수출기업 통상경쟁력 강화지원(수출물류) 참가기업 모집 변경 공고",
+   "agency": "경상북도경제진흥원",
+   "ministry": "경상북도",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000124223",
+   "registeredAt": "2026-07-10",
+   "updatedAt": "2026-07-10",
+   "keywords": [
+    "수출"
+   ]
+  },
+  {
+   "id": "PBLN_000000000124179",
+   "source": "기업마당",
+   "title": "[전남광주] 여수시 2026년 소상공인 융자금 이차보전 지원 계획 변경 공고",
+   "agency": "전남광주통합특별시",
+   "ministry": "전남광주통합특별시",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000124179",
+   "registeredAt": "2026-07-09",
+   "updatedAt": "2026-07-09",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000124045",
+   "source": "기업마당",
+   "title": "[서울] 2026년 서울기후테크산업지원센터 경영 및 기술컨설팅 공고",
+   "agency": "국가녹색기술연구소",
+   "ministry": "서울특별시",
+   "category": "경영",
+   "target": "중소기업",
+   "period": "상시 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000124045",
+   "registeredAt": "2026-07-07",
+   "updatedAt": "2026-07-07",
+   "keywords": [
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000123923",
+   "source": "기업마당",
+   "title": "[경남] 김해시 2026년 하반기 중소기업 산업인증비용 지원사업 공고",
+   "agency": "김해의생명산업진흥원",
+   "ministry": "경상남도",
+   "category": "기술",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123923",
+   "registeredAt": "2026-07-03",
+   "updatedAt": "2026-07-03",
+   "keywords": [
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000123915",
+   "source": "기업마당",
+   "title": "[서울] 2026년 중소기업 워라밸 포인트제 적립 운영 공고(인증서 유효기간만료 및 포인트 추가 적립)",
+   "agency": "서울시여성가족재단",
+   "ministry": "서울특별시",
+   "category": "경영",
+   "target": "중소기업",
+   "period": "상시 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123915",
+   "registeredAt": "2026-07-03",
+   "updatedAt": "2026-07-03",
+   "keywords": [
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000123907",
+   "source": "기업마당",
+   "title": "[경남] 진주시 2026년 하반기 중소기업육성기금 지원계획 공고",
+   "agency": "경상남도",
+   "ministry": "경상남도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123907",
+   "registeredAt": "2026-07-02",
+   "updatedAt": "2026-07-02",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000123844",
+   "source": "기업마당",
+   "title": "[서울] 2026년 하반기 중장년 소상공인 디지털 전환지원 사업 모집 공고",
+   "agency": "서울신용보증재단",
+   "ministry": "서울특별시",
+   "category": "경영",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123844",
+   "registeredAt": "2026-07-01",
+   "updatedAt": "2026-07-01",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000123842",
+   "source": "기업마당",
+   "title": "[서울] 2026년 하반기 위기 소상공인 조기발굴 및 선제지원(Track2) 사업 모집 공고",
+   "agency": "서울신용보증재단",
+   "ministry": "서울특별시",
+   "category": "경영",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123842",
+   "registeredAt": "2026-07-01",
+   "updatedAt": "2026-07-01",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000123820",
+   "source": "기업마당",
+   "title": "[충남] 2026년 사용후 배터리 재사용 산업활성화 지원사업 수혜기업 상시 모집 공고",
+   "agency": "충남테크노파크",
+   "ministry": "충청남도",
+   "category": "기술",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123820",
+   "registeredAt": "2026-07-01",
+   "updatedAt": "2026-07-01",
+   "keywords": [
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000123769",
+   "source": "기업마당",
+   "title": "[인천] 2026년 중동 상황 위기 대응 긴급 수출바우처 지원사업 참여기업 모집 공고",
+   "agency": "인천테크노파크",
+   "ministry": "인천광역시",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123769",
+   "registeredAt": "2026-06-30",
+   "updatedAt": "2026-06-30",
+   "keywords": [
+    "수출",
+    "해외",
+    "바우처",
+    "인증",
+    "전시회"
+   ]
+  },
+  {
+   "id": "PBLN_000000000123711",
+   "source": "기업마당",
+   "title": "[전남] 2026년 소상공인 육성자금 지원계획 변경 공고",
+   "agency": "전남신용보증재단",
+   "ministry": "전남광주통합특별시",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123711",
+   "registeredAt": "2026-06-29",
+   "updatedAt": "2026-07-08",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000123709",
+   "source": "기업마당",
+   "title": "[강원] 2026년 2차 소상공인 경영안정자금 지원사업 공고",
+   "agency": "강원신용보증재단",
+   "ministry": "강원특별자치도",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123709",
+   "registeredAt": "2026-06-29",
+   "updatedAt": "2026-06-29",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000123696",
+   "source": "기업마당",
+   "title": "[대구] 2026년 노동존중 기업 모집 공고",
+   "agency": "대구노동권익센터",
+   "ministry": "대구광역시",
+   "category": "기타",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123696",
+   "registeredAt": "2026-06-29",
+   "updatedAt": "2026-06-29",
+   "keywords": [
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000123451",
+   "source": "기업마당",
+   "title": "바이오의약품 소재부품장비 기업지원 프로그램 모집 공고",
+   "agency": "충북테크노파크",
+   "ministry": "산업통상부",
+   "category": "기술",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123451",
+   "registeredAt": "2026-06-22",
+   "updatedAt": "2026-06-22",
+   "keywords": [
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000123213",
+   "source": "기업마당",
+   "title": "[경북] 2026년 FTA활용지원사업 추가 공고",
+   "agency": "구미상공회의소",
+   "ministry": "산업통상부",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123213",
+   "registeredAt": "2026-06-16",
+   "updatedAt": "2026-06-16",
+   "keywords": [
+    "수출",
+    "무역",
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000123140",
+   "source": "기업마당",
+   "title": "[제주] 2026년 해양수산 국내전시회(2026 부산 국제수산 EXPO) 참가 및 바이어 초청 통합지원 참가기업 모집 재공고",
+   "agency": "제주테크노파크",
+   "ministry": "해양수산부",
+   "category": "경영",
+   "target": "중소기업",
+   "period": "수시 모집",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123140",
+   "registeredAt": "2026-06-15",
+   "updatedAt": "2026-06-15",
+   "keywords": [
+    "전시회"
+   ]
+  },
+  {
+   "id": "PBLN_000000000123138",
+   "source": "기업마당",
+   "title": "해외 K-푸드 전시ㆍ홍보 사업 참여 제품 모집 공고",
+   "agency": "한국농수산식품유통공사",
+   "ministry": "농림축산식품부",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "상시 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123138",
+   "registeredAt": "2026-06-12",
+   "updatedAt": "2026-07-01",
+   "keywords": [
+    "수출",
+    "해외"
+   ]
+  },
+  {
+   "id": "PBLN_000000000123108",
+   "source": "기업마당",
+   "title": "[서울ㆍ인천ㆍ경기ㆍ강원] 2026년 중소기업 AI훈련확산센터 참여기업 모집 공고",
+   "agency": "한국산업인력공단",
+   "ministry": "고용노동부",
+   "category": "경영",
+   "target": "중소기업",
+   "period": "모집 완료시",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123108",
+   "registeredAt": "2026-06-12",
+   "updatedAt": "2026-08-11",
+   "keywords": [
+    "글로벌"
+   ]
+  },
+  {
+   "id": "PBLN_000000000123091",
+   "source": "기업마당",
+   "title": "[제주] 2026년 해양수산 창업투자 지원센터사업 수혜기업 모집 재공고",
+   "agency": "제주테크노파크",
+   "ministry": "제주특별자치도",
+   "category": "창업",
+   "target": "창업벤처",
+   "period": "상시 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123091",
+   "registeredAt": "2026-06-12",
+   "updatedAt": "2026-06-12",
+   "keywords": [
+    "전시회"
+   ]
+  },
+  {
+   "id": "PBLN_000000000123019",
+   "source": "기업마당",
+   "title": "[인천] 2026년 7차 중소기업육성자금 지원 공고(기술전환지원 융자자금 신설)",
+   "agency": "인천테크노파크",
+   "ministry": "인천광역시",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123019",
+   "registeredAt": "2026-06-10",
+   "updatedAt": "2026-06-10",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000123003",
+   "source": "기업마당",
+   "title": "[인천] 2026년 수산물 전시회 및 박람회 참가지원 사업 공고",
+   "agency": "인천광역시",
+   "ministry": "인천광역시",
+   "category": "내수",
+   "target": "중소기업",
+   "period": "상시 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123003",
+   "registeredAt": "2026-06-10",
+   "updatedAt": "2026-06-10",
+   "keywords": [
+    "수출",
+    "전시회"
+   ]
+  },
+  {
+   "id": "PBLN_000000000122876",
+   "source": "기업마당",
+   "title": "2026년 2차 일반 물류바우처 사업 참여기업 모집 공고",
+   "agency": "중소벤처기업진흥공단",
+   "ministry": "중소벤처기업부",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122876",
+   "registeredAt": "2026-06-08",
+   "updatedAt": "2026-06-08",
+   "keywords": [
+    "수출",
+    "해외",
+    "바우처"
+   ]
+  },
+  {
+   "id": "PBLN_000000000122801",
+   "source": "기업마당",
+   "title": "2026년 수출기업 맞춤형 조사 지원사업 추가 모집 공고",
+   "agency": "한국농수산식품유통공사",
+   "ministry": "농림축산식품부",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "모집 완료시",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122801",
+   "registeredAt": "2026-06-05",
+   "updatedAt": "2026-07-01",
+   "keywords": [
+    "수출",
+    "해외"
+   ]
+  },
+  {
+   "id": "PBLN_000000000122716",
+   "source": "기업마당",
+   "title": "[울산] 2026년 국제특송 해외물류비 지원사업 참가기업 모집 수정 공고",
+   "agency": "울산경제일자리진흥원",
+   "ministry": "울산광역시",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122716",
+   "registeredAt": "2026-06-02",
+   "updatedAt": "2026-06-02",
+   "keywords": [
+    "수출",
+    "해외"
+   ]
+  },
+  {
+   "id": "PBLN_000000000122625",
+   "source": "기업마당",
+   "title": "2026년 무탄소에너지보증사업(해상풍력 맞춤형 보증지원) 공고",
+   "agency": "한국에너지공단",
+   "ministry": "기후에너지환경부",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122625",
+   "registeredAt": "2026-06-01",
+   "updatedAt": "2026-07-01",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000122470",
+   "source": "기업마당",
+   "title": "[강원] 인제군 2026년 중소기업 해외물류비 지원사업 공고",
+   "agency": "강원특별자치도경제진흥원",
+   "ministry": "강원특별자치도",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122470",
+   "registeredAt": "2026-05-27",
+   "updatedAt": "2026-05-27",
+   "keywords": [
+    "수출",
+    "해외"
+   ]
+  },
+  {
+   "id": "PBLN_000000000122418",
+   "source": "기업마당",
+   "title": "[경기] 용인시 2026년 공공조달 멘토링 지원 참여기업 모집 공고",
+   "agency": "용인시산업진흥원",
+   "ministry": "경기도",
+   "category": "경영",
+   "target": "중소기업",
+   "period": "선착순 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122418",
+   "registeredAt": "2026-05-26",
+   "updatedAt": "2026-05-26",
+   "keywords": [
+    "판로"
+   ]
+  },
+  {
+   "id": "PBLN_000000000122346",
+   "source": "기업마당",
+   "title": "[인천] 2026년 원도심ㆍ지역상권 활성화를 위한 상권 활성화 특례보증 지원사업 공고",
+   "agency": "인천신용보증재단",
+   "ministry": "인천광역시",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122346",
+   "registeredAt": "2026-05-22",
+   "updatedAt": "2026-05-22",
+   "keywords": [
+    "융자",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000122333",
+   "source": "기업마당",
+   "title": "2026년 SDV 전장부품 보안 평가센터 기업지원사업 수혜기업 모집 공고",
+   "agency": "지능형자동차부품진흥원",
+   "ministry": "산업통상부",
+   "category": "기술",
+   "target": "중소기업",
+   "period": "모집 완료시",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122333",
+   "registeredAt": "2026-05-22",
+   "updatedAt": "2026-08-21",
+   "keywords": [
+    "해외",
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000122332",
+   "source": "기업마당",
+   "title": "[대구ㆍ경북] 경제자유구역기술 창업기업 맞춤형 멘토링 지원 공고",
+   "agency": "대구경북과학기술원",
+   "ministry": "대구광역시",
+   "category": "경영",
+   "target": "창업벤처",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122332",
+   "registeredAt": "2026-05-22",
+   "updatedAt": "2026-05-22",
+   "keywords": [
+    "판로"
+   ]
+  },
+  {
+   "id": "PBLN_000000000122268",
+   "source": "기업마당",
+   "title": "2026년 2차 메카노바이오활성소재 혁신의료기기 실증 기반구축 생물학적 시험평가인증 지원사업 공고(산업혁신기반구축사업)",
+   "agency": "국가독성과학연구소",
+   "ministry": "산업통상부",
+   "category": "기술",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122268",
+   "registeredAt": "2026-05-21",
+   "updatedAt": "2026-05-21",
+   "keywords": [
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000122249",
+   "source": "기업마당",
+   "title": "[부산] 기계-부품산업 수출활성화 지원사업 高유가 대응 수출기업 물류비 지원사업 공고",
+   "agency": "부산시기계공업협동조합",
+   "ministry": "부산광역시",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "선착순 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122249",
+   "registeredAt": "2026-05-20",
+   "updatedAt": "2026-05-20",
+   "keywords": [
+    "수출"
+   ]
+  },
+  {
+   "id": "PBLN_000000000122247",
+   "source": "기업마당",
+   "title": "[부산] 기계-부품산업 수출활성화 지원사업 해외전시회 개별참가 지원사업 공고",
+   "agency": "부산시기계공업협동조합",
+   "ministry": "부산광역시",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "선착순 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122247",
+   "registeredAt": "2026-05-20",
+   "updatedAt": "2026-05-20",
+   "keywords": [
+    "수출",
+    "해외",
+    "전시회"
+   ]
+  },
+  {
+   "id": "PBLN_000000000122103",
+   "source": "기업마당",
+   "title": "2026년 기술임치기업 보증용 기술가치평가 지원사업 참여기업 모집 공고",
+   "agency": "대중소기업농어업협력재단",
+   "ministry": "중소벤처기업부",
+   "category": "기술",
+   "target": "중소기업",
+   "period": "상시 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122103",
+   "registeredAt": "2026-05-18",
+   "updatedAt": "2026-05-18",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000122057",
+   "source": "기업마당",
+   "title": "[경기] 김포시 중소기업 육성자금 긴급 경영자금(중동위기 피해 관련) 지원계획 공고",
+   "agency": "경기도",
+   "ministry": "경기도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122057",
+   "registeredAt": "2026-05-15",
+   "updatedAt": "2026-05-15",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000122026",
+   "source": "기업마당",
+   "title": "[경기] 하남시 2026년 소상공인 특례보증 지원 확대 계획 공고",
+   "agency": "경기신용보증재단",
+   "ministry": "경기도",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122026",
+   "registeredAt": "2026-05-15",
+   "updatedAt": "2026-05-15",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000122024",
+   "source": "기업마당",
+   "title": "[경기] 하남시 2026년 중소기업 특례보증 지원 확대 계획 공고",
+   "agency": "경기신용보증재단",
+   "ministry": "경기도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122024",
+   "registeredAt": "2026-05-15",
+   "updatedAt": "2026-05-15",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000121945",
+   "source": "기업마당",
+   "title": "2026년 자이언트캐스팅(다이캐스팅) 부품 시험ㆍ평가ㆍ인증 및 기술지도 지원 시행 공고(자이언트캐스팅 공용센터 기반구축 사업)",
+   "agency": "한국기계연구원",
+   "ministry": "과학기술정보통신부",
+   "category": "기술",
+   "target": "중소기업",
+   "period": "상시 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121945",
+   "registeredAt": "2026-05-13",
+   "updatedAt": "2026-05-14",
+   "keywords": [
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000121832",
+   "source": "기업마당",
+   "title": "[강원] 2026년 청년창업자금 무이자 대출지원 사업시행 변경 공고",
+   "agency": "강원특별자치도경제진흥원",
+   "ministry": "강원특별자치도",
+   "category": "금융",
+   "target": "창업벤처",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121832",
+   "registeredAt": "2026-05-11",
+   "updatedAt": "2026-05-11",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000121819",
+   "source": "기업마당",
+   "title": "[울산] 2026년 울산자유무역지역 역량강화 기업지원사업 참여기업 모집 공고",
+   "agency": "울산테크노파크",
+   "ministry": "산업통상부",
+   "category": "경영",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121819",
+   "registeredAt": "2026-05-11",
+   "updatedAt": "2026-05-11",
+   "keywords": [
+    "무역"
+   ]
+  },
+  {
+   "id": "PBLN_000000000121791",
+   "source": "기업마당",
+   "title": "2026년 수출 중소ㆍ중견기업 ESG 공급망 컨설팅 지원사업 참여기업 모집 추가 공고",
+   "agency": "한국생산성본부",
+   "ministry": "산업통상부",
+   "category": "경영",
+   "target": "중소기업",
+   "period": "선착순 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121791",
+   "registeredAt": "2026-05-11",
+   "updatedAt": "2026-05-12",
+   "keywords": [
+    "수출",
+    "글로벌"
+   ]
+  },
+  {
+   "id": "PBLN_000000000121702",
+   "source": "기업마당",
+   "title": "[강원] 2026년 수출단체보험 가입 희망기업 모집 공고(강원특별자치도청 전액 보험료지원)",
+   "agency": "한국무역보험공사",
+   "ministry": "강원특별자치도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121702",
+   "registeredAt": "2026-05-07",
+   "updatedAt": "2026-05-07",
+   "keywords": [
+    "수출",
+    "무역",
+    "무역보험"
+   ]
+  },
+  {
+   "id": "PBLN_000000000121611",
+   "source": "기업마당",
+   "title": "2026년 2차 EU CBAM 대응 기업지원 컨설팅 공고",
+   "agency": "한국환경공단",
+   "ministry": "기후에너지환경부",
+   "category": "경영",
+   "target": "중소기업",
+   "period": "모집 완료시",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121611",
+   "registeredAt": "2026-05-06",
+   "updatedAt": "2026-05-06",
+   "keywords": [
+    "수출"
+   ]
+  },
+  {
+   "id": "PBLN_000000000121593",
+   "source": "기업마당",
+   "title": "[충남] 2026년 공산품 온라인 판로지원 사업 참가기업 모집 공고",
+   "agency": "충남경제진흥원",
+   "ministry": "충청남도",
+   "category": "내수",
+   "target": "중소기업",
+   "period": "상시 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121593",
+   "registeredAt": "2026-05-04",
+   "updatedAt": "2026-05-04",
+   "keywords": [
+    "판로"
+   ]
+  },
+  {
+   "id": "PBLN_000000000121480",
+   "source": "기업마당",
+   "title": "2026년 TV홈쇼핑 및 데이터홈쇼핑 입점지원사업 소상공인 모집 공고",
+   "agency": "한국중소벤처기업유통원",
+   "ministry": "중소벤처기업부",
+   "category": "내수",
+   "target": "소상공인",
+   "period": "상시 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121480",
+   "registeredAt": "2026-04-30",
+   "updatedAt": "2026-04-30",
+   "keywords": [
+    "판로"
+   ]
+  },
+  {
+   "id": "PBLN_000000000121444",
+   "source": "기업마당",
+   "title": "[경기] 군포시 2026년 품질경쟁력 강화 지원사업 참여기업 모집 공고",
+   "agency": "군포산업진흥원",
+   "ministry": "경기도",
+   "category": "기술",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121444",
+   "registeredAt": "2026-04-29",
+   "updatedAt": "2026-04-29",
+   "keywords": [
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000121254",
+   "source": "기업마당",
+   "title": "[충북] 2026년 B2C 해외쇼핑몰 판매지원 사업 참여기업 모집 공고",
+   "agency": "청주상공회의소",
+   "ministry": "충청북도",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121254",
+   "registeredAt": "2026-04-24",
+   "updatedAt": "2026-04-24",
+   "keywords": [
+    "수출",
+    "해외"
+   ]
+  },
+  {
+   "id": "PBLN_000000000121221",
+   "source": "기업마당",
+   "title": "[서울] 2026년 중동상황 대응 물류지원금 지원사업 모집 공고",
+   "agency": "서울경제진흥원",
+   "ministry": "서울특별시",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121221",
+   "registeredAt": "2026-04-24",
+   "updatedAt": "2026-04-24",
+   "keywords": [
+    "수출"
+   ]
+  },
+  {
+   "id": "PBLN_000000000121214",
+   "source": "기업마당",
+   "title": "[광주ㆍ전북ㆍ전남] 2026년 광주ㆍ호남권 거점기업 육성 금융지원 공고",
+   "agency": "광주경제진흥상생일자리재단",
+   "ministry": "전남광주통합특별시",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121214",
+   "registeredAt": "2026-04-23",
+   "updatedAt": "2026-07-08",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000121099",
+   "source": "기업마당",
+   "title": "[경남ㆍ부산ㆍ울산ㆍ전남] 2026년 중소조선 함정MRO 글로벌 경쟁력 강화지원사업 함정MRO 전문인력양성 참여기업 모집 공고",
+   "agency": "중소조선연구원",
+   "ministry": "산업통상부",
+   "category": "인력",
+   "target": "중소기업",
+   "period": "상시 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121099",
+   "registeredAt": "2026-04-21",
+   "updatedAt": "2026-04-21",
+   "keywords": [
+    "인증",
+    "글로벌"
+   ]
+  },
+  {
+   "id": "PBLN_000000000121003",
+   "source": "기업마당",
+   "title": "2026년 수출패키징 지원사업 지원업체 모집 공고",
+   "agency": "한국수산회",
+   "ministry": "해양수산부",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121003",
+   "registeredAt": "2026-04-20",
+   "updatedAt": "2026-05-22",
+   "keywords": [
+    "수출",
+    "해외"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120976",
+   "source": "기업마당",
+   "title": "[광주] 2026년 광주산업화디자인프로젝트 글로벌 디자인 전문기업 육성 지원 참여기업 모집 공고",
+   "agency": "광주디자인진흥원",
+   "ministry": "전남광주통합특별시",
+   "category": "내수",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120976",
+   "registeredAt": "2026-04-17",
+   "updatedAt": "2026-07-08",
+   "keywords": [
+    "글로벌"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120957",
+   "source": "기업마당",
+   "title": "[강원] 강릉시 수출기업 홍보 웹사이트 입점 희망 기업 모집 공고",
+   "agency": "강원특별자치도",
+   "ministry": "강원특별자치도",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "상시 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120957",
+   "registeredAt": "2026-04-17",
+   "updatedAt": "2026-04-17",
+   "keywords": [
+    "수출"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120905",
+   "source": "기업마당",
+   "title": "[경남] 2026년 중소기업 녹색인증 컨설팅 지원사업 참여기업 모집 공고",
+   "agency": "창원상공회의소",
+   "ministry": "경상남도",
+   "category": "경영",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120905",
+   "registeredAt": "2026-04-16",
+   "updatedAt": "2026-04-16",
+   "keywords": [
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120903",
+   "source": "기업마당",
+   "title": "[경남] 창원시 2026년 OK FTA 컨설팅 사업 참여기업 모집 공고(경남FTA통상진흥센터)",
+   "agency": "창원상공회의소",
+   "ministry": "산업통상부",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120903",
+   "registeredAt": "2026-04-16",
+   "updatedAt": "2026-04-16",
+   "keywords": [
+    "수출"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120889",
+   "source": "기업마당",
+   "title": "[전남] 목포시 2026년 소상공인 융자금 이차보전 지원 정정 공고",
+   "agency": "전남신용보증재단",
+   "ministry": "전남광주통합특별시",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120889",
+   "registeredAt": "2026-04-16",
+   "updatedAt": "2026-07-08",
+   "keywords": [
+    "융자",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120829",
+   "source": "기업마당",
+   "title": "[울산] 2026년 소상공인 재기지원자금 긴급 융자 지원계획 공고",
+   "agency": "울산광역시",
+   "ministry": "울산광역시",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "선착순 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120829",
+   "registeredAt": "2026-04-15",
+   "updatedAt": "2026-04-15",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120822",
+   "source": "기업마당",
+   "title": "[경북] 영천시 2026년 영천기업 연구시설장비 바우처 지원사업 수혜기업 모집 공고",
+   "agency": "경북테크노파크",
+   "ministry": "경상북도",
+   "category": "기술",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120822",
+   "registeredAt": "2026-04-15",
+   "updatedAt": "2026-04-15",
+   "keywords": [
+    "바우처"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120805",
+   "source": "기업마당",
+   "title": "[광주] 2026년 해외 세일즈출장 및 바이어초청 지원사업 참가업체 모집 공고",
+   "agency": "광주경제진흥상생일자리재단",
+   "ministry": "전남광주통합특별시",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120805",
+   "registeredAt": "2026-04-14",
+   "updatedAt": "2026-07-08",
+   "keywords": [
+    "수출",
+    "해외"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120780",
+   "source": "기업마당",
+   "title": "2026년 통상변화대응지원사업 참여기업 모집 공고",
+   "agency": "중소벤처기업진흥공단",
+   "ministry": "산업통상부",
+   "category": "경영",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120780",
+   "registeredAt": "2026-04-14",
+   "updatedAt": "2026-04-14",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120715",
+   "source": "기업마당",
+   "title": "[광주] 2026년 중동사태 대응을 위한 소상공인 특례보증 지원사업 공고",
+   "agency": "광주신용보증재단",
+   "ministry": "전남광주통합특별시",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120715",
+   "registeredAt": "2026-04-13",
+   "updatedAt": "2026-07-08",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120653",
+   "source": "기업마당",
+   "title": "[강원] 2026년 K-브랜드분쟁 대응전략 지원사업 수시 공고(강원연계)",
+   "agency": "강원특별자치도경제진흥원",
+   "ministry": "지식재산처",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120653",
+   "registeredAt": "2026-04-10",
+   "updatedAt": "2026-04-10",
+   "keywords": [
+    "수출"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120620",
+   "source": "기업마당",
+   "title": "2026년 소프트웨어 지식재산권(IP) 평가보증 지원사업 공고",
+   "agency": "정보통신산업진흥원",
+   "ministry": "과학기술정보통신부",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120620",
+   "registeredAt": "2026-04-09",
+   "updatedAt": "2026-07-01",
+   "keywords": [
+    "융자",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120618",
+   "source": "기업마당",
+   "title": "[충북] 충주시 2026년 중소기업육성기금 지원계획 변경 공고",
+   "agency": "충청북도",
+   "ministry": "충청북도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120618",
+   "registeredAt": "2026-04-09",
+   "updatedAt": "2026-04-09",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120604",
+   "source": "기업마당",
+   "title": "[경북] 구미시 2026년 중소기업 신용보증수수료 지원사업 공고",
+   "agency": "경상북도경제진흥원",
+   "ministry": "경상북도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120604",
+   "registeredAt": "2026-04-09",
+   "updatedAt": "2026-04-09",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120527",
+   "source": "기업마당",
+   "title": "2026년 스마트 전자약 종합지원센터 인허가 지원 기업 상시 모집 공고",
+   "agency": "한국산업기술시험원",
+   "ministry": "보건복지부",
+   "category": "기술",
+   "target": "중소기업",
+   "period": "상시 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120527",
+   "registeredAt": "2026-04-08",
+   "updatedAt": "2026-04-08",
+   "keywords": [
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120509",
+   "source": "기업마당",
+   "title": "[충남] 2026년 혁신기업 기술창업 활성화 지원사업 모집 공고",
+   "agency": "충남창조경제혁신센터",
+   "ministry": "충청남도",
+   "category": "기술",
+   "target": "창업벤처",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120509",
+   "registeredAt": "2026-04-07",
+   "updatedAt": "2026-04-07",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120443",
+   "source": "기업마당",
+   "title": "[충남] 2026년 해외지사화 참가비 지원사업 공고",
+   "agency": "KOTRA대전세종충남지원본부",
+   "ministry": "충청남도",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120443",
+   "registeredAt": "2026-04-06",
+   "updatedAt": "2026-04-06",
+   "keywords": [
+    "수출",
+    "무역",
+    "해외"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120418",
+   "source": "기업마당",
+   "title": "[경남] 김해시 2026년 창업기업 마케팅 역량강화 지원사업 디자인 멘토링 및 어워드 출품료 수혜기업 모집 공고",
+   "agency": "김해의생명산업진흥원",
+   "ministry": "경상남도",
+   "category": "경영",
+   "target": "창업벤처",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120418",
+   "registeredAt": "2026-04-06",
+   "updatedAt": "2026-04-06",
+   "keywords": [
+    "해외"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120389",
+   "source": "기업마당",
+   "title": "[경기] 시흥시 2026년 시흥산업진흥원 수출입 컨설팅 운영 공고",
+   "agency": "시흥산업진흥원",
+   "ministry": "경기도",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120389",
+   "registeredAt": "2026-04-03",
+   "updatedAt": "2026-04-03",
+   "keywords": [
+    "수출",
+    "무역"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120342",
+   "source": "기업마당",
+   "title": "2026년 기업승계 M&A 활성화를 위한 컨설팅 지원사업 시행계획 공고",
+   "agency": "기술보증기금",
+   "ministry": "중소벤처기업부",
+   "category": "경영",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120342",
+   "registeredAt": "2026-04-03",
+   "updatedAt": "2026-04-03",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120318",
+   "source": "기업마당",
+   "title": "[광주] 2026년 해외물류비 지원사업 참가업체 모집 공고",
+   "agency": "광주경제진흥상생일자리재단",
+   "ministry": "전남광주통합특별시",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120318",
+   "registeredAt": "2026-04-02",
+   "updatedAt": "2026-07-08",
+   "keywords": [
+    "수출",
+    "해외"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120306",
+   "source": "기업마당",
+   "title": "[경북] 2026년 미국 수출기업 컨설팅 지원 참가기업 모집 공고",
+   "agency": "경상북도경제진흥원",
+   "ministry": "경상북도",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "선착순 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120306",
+   "registeredAt": "2026-04-02",
+   "updatedAt": "2026-04-02",
+   "keywords": [
+    "수출"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120303",
+   "source": "기업마당",
+   "title": "[강원] 2026년 수출 보험료 지원공고",
+   "agency": "한국무역보험공사 강원지사",
+   "ministry": "강원특별자치도",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120303",
+   "registeredAt": "2026-04-02",
+   "updatedAt": "2026-04-02",
+   "keywords": [
+    "수출",
+    "무역",
+    "무역보험",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120282",
+   "source": "기업마당",
+   "title": "2026년 장애인기업 공공판로(공공입찰ㆍMASㆍ이음장터ㆍ벤처나라ㆍ혁신장터) 컨설팅 지원사업 모집 공고",
+   "agency": "장애인기업종합지원센터",
+   "ministry": "중소벤처기업부",
+   "category": "경영",
+   "target": "장애인기업",
+   "period": "상시 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120282",
+   "registeredAt": "2026-04-02",
+   "updatedAt": "2026-04-02",
+   "keywords": [
+    "판로"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120268",
+   "source": "기업마당",
+   "title": "[강원] 원주시 2026년 소상공인 경영안정자금 지원 사업 변경 공고",
+   "agency": "강원특별자치도",
+   "ministry": "강원특별자치도",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120268",
+   "registeredAt": "2026-04-01",
+   "updatedAt": "2026-04-01",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120252",
+   "source": "기업마당",
+   "title": "[경기] 2026년 1차 중소기업육성자금 융자지원계획 변경 공고",
+   "agency": "경기신용보증재단",
+   "ministry": "경기도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120252",
+   "registeredAt": "2026-04-01",
+   "updatedAt": "2026-04-01",
+   "keywords": [
+    "수출",
+    "융자",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120250",
+   "source": "기업마당",
+   "title": "[광주] 2026년 가족친화인증 지원 및 가족친화경영문화 확산을 위한 가족친화경영 컨설팅 참여 기업(관) 모집 공고",
+   "agency": "광주광역시일가정양립지원본부",
+   "ministry": "전남광주통합특별시",
+   "category": "경영",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120250",
+   "registeredAt": "2026-04-01",
+   "updatedAt": "2026-07-08",
+   "keywords": [
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120234",
+   "source": "기업마당",
+   "title": "[광주] 2026년 청년창업특례보증 지원계획 공고",
+   "agency": "전남광주통합특별시",
+   "ministry": "전남광주통합특별시",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120234",
+   "registeredAt": "2026-04-01",
+   "updatedAt": "2026-07-08",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120233",
+   "source": "기업마당",
+   "title": "[전남] 2026년 중소기업 수출보험료 지원사업 신청 안내 변경 공고",
+   "agency": "한국무역보험공사광주전남지사",
+   "ministry": "전남광주통합특별시",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120233",
+   "registeredAt": "2026-04-01",
+   "updatedAt": "2026-07-08",
+   "keywords": [
+    "수출",
+    "무역",
+    "무역보험",
+    "환변동",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120219",
+   "source": "기업마당",
+   "title": "2026년 투자연계형 기술확보지원사업(기술검증지원) 참여기업 모집 공고",
+   "agency": "한국소재부품장비투자기관협의회",
+   "ministry": "산업통상부",
+   "category": "기술",
+   "target": "중소기업",
+   "period": "상시 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120219",
+   "registeredAt": "2026-04-01",
+   "updatedAt": "2026-04-01",
+   "keywords": [
+    "해외"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120187",
+   "source": "기업마당",
+   "title": "[서울] 2026년 수출보험ㆍ보증료 지원사업 수정 공고",
+   "agency": "한국무역보험공사",
+   "ministry": "서울특별시",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120187",
+   "registeredAt": "2026-03-31",
+   "updatedAt": "2026-03-31",
+   "keywords": [
+    "수출",
+    "무역",
+    "무역보험",
+    "환변동",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120177",
+   "source": "기업마당",
+   "title": "[경기] 2026년 중소기업육성자금 융자지원계획 변경 공고(경기도-IBK기업은행 협약)",
+   "agency": "경기신용보증재단",
+   "ministry": "경기도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120177",
+   "registeredAt": "2026-03-31",
+   "updatedAt": "2026-04-01",
+   "keywords": [
+    "융자",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120138",
+   "source": "기업마당",
+   "title": "[인천] 중동 수출 중소기업 긴급 경영안정자금 지원 공고",
+   "agency": "인천테크노파크",
+   "ministry": "인천광역시",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120138",
+   "registeredAt": "2026-03-30",
+   "updatedAt": "2026-03-30",
+   "keywords": [
+    "수출"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120135",
+   "source": "기업마당",
+   "title": "[광주] 2026년 하남산업단지 중소기업 보증료 지원사업 공고",
+   "agency": "광주경제진흥상생일자리재단",
+   "ministry": "전남광주통합특별시",
+   "category": "경영",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120135",
+   "registeredAt": "2026-03-30",
+   "updatedAt": "2026-07-08",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120134",
+   "source": "기업마당",
+   "title": "[광주] 2026년 평동산업단지 중소기업 보증료 지원사업 공고",
+   "agency": "광주경제진흥상생일자리재단",
+   "ministry": "전남광주통합특별시",
+   "category": "경영",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120134",
+   "registeredAt": "2026-03-30",
+   "updatedAt": "2026-07-08",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120117",
+   "source": "기업마당",
+   "title": "2026년 소상공인 투자연계 지원사업 립스(LIPS) 프로그램 소상공인 모집 공고",
+   "agency": "소상공인시장진흥공단",
+   "ministry": "중소벤처기업부",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120117",
+   "registeredAt": "2026-03-30",
+   "updatedAt": "2026-03-30",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120102",
+   "source": "기업마당",
+   "title": "[전북] 2026년 중동분쟁 대응 수출입기업 긴급 경영안정자금 지원계획 변경 공고",
+   "agency": "전북특별자치도",
+   "ministry": "전북특별자치도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120102",
+   "registeredAt": "2026-03-30",
+   "updatedAt": "2026-03-30",
+   "keywords": [
+    "수출"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120062",
+   "source": "기업마당",
+   "title": "[충북] 2026년 긴급 운전자금 융자(이차보전) 지원계획 공고",
+   "agency": "충청북도",
+   "ministry": "충청북도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120062",
+   "registeredAt": "2026-03-27",
+   "updatedAt": "2026-03-27",
+   "keywords": [
+    "수출",
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120054",
+   "source": "기업마당",
+   "title": "[대전] 2026년 중소유통업 시설투자 및 운전자금 융자지원계획 공고",
+   "agency": "대전일자리경제진흥원",
+   "ministry": "대전광역시",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120054",
+   "registeredAt": "2026-03-27",
+   "updatedAt": "2026-03-27",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120023",
+   "source": "기업마당",
+   "title": "[경남] 2026년 소상공인 정책자금 운용계획 변경 공고",
+   "agency": "경남신용보증재단",
+   "ministry": "경상남도",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120023",
+   "registeredAt": "2026-03-27",
+   "updatedAt": "2026-03-27",
+   "keywords": [
+    "정책자금",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000120009",
+   "source": "기업마당",
+   "title": "[광주] 2026년 가족친화경영 컨설팅 참여 기업(관) 모집 공고(가족친화인증 지원 및 가족친화경영문화 확산)",
+   "agency": "광주광역시일가정양립지원본부",
+   "ministry": "전남광주통합특별시",
+   "category": "경영",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120009",
+   "registeredAt": "2026-03-26",
+   "updatedAt": "2026-07-08",
+   "keywords": [
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119988",
+   "source": "기업마당",
+   "title": "[충남] 2026년 비즈콜센터 컨설팅 지원사업 참여기업 모집 공고",
+   "agency": "충남경제진흥원",
+   "ministry": "충청남도",
+   "category": "경영",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119988",
+   "registeredAt": "2026-03-26",
+   "updatedAt": "2026-03-26",
+   "keywords": [
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119983",
+   "source": "기업마당",
+   "title": "[경북] 2026년 FTA활용 지원사업 공고",
+   "agency": "경북FTA통상진흥센터",
+   "ministry": "경상북도",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119983",
+   "registeredAt": "2026-03-26",
+   "updatedAt": "2026-04-29",
+   "keywords": [
+    "수출",
+    "무역",
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119967",
+   "source": "기업마당",
+   "title": "[전북] 2026년 게임인재 맞춤형 인턴십 지원사업 공고(전북 글로벌게임센터)",
+   "agency": "전북특별자치도콘텐츠융합진흥원",
+   "ministry": "전북특별자치도",
+   "category": "인력",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119967",
+   "registeredAt": "2026-03-26",
+   "updatedAt": "2026-03-26",
+   "keywords": [
+    "글로벌"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119941",
+   "source": "기업마당",
+   "title": "[경기] 시흥시 2026년 해외지사화 활용 지원사업 참여기업 모집 공고",
+   "agency": "시흥산업진흥원",
+   "ministry": "경기도",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119941",
+   "registeredAt": "2026-03-25",
+   "updatedAt": "2026-03-25",
+   "keywords": [
+    "수출",
+    "무역",
+    "해외"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119918",
+   "source": "기업마당",
+   "title": "2026년 IP보증연계 지식재산평가 지원사업 공고",
+   "agency": "한국발명진흥회",
+   "ministry": "지식재산처",
+   "category": "기술",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119918",
+   "registeredAt": "2026-03-25",
+   "updatedAt": "2026-03-25",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119891",
+   "source": "기업마당",
+   "title": "[대구] 2026년 식품제조업소 식품박람회 참가 지원 사업 참여업소 모집 공고",
+   "agency": "대구광역시",
+   "ministry": "대구광역시",
+   "category": "내수",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119891",
+   "registeredAt": "2026-03-24",
+   "updatedAt": "2026-03-24",
+   "keywords": [
+    "판로"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119879",
+   "source": "기업마당",
+   "title": "[강원] 태백시 2026년 중소기업 해외물류비 지원사업 참가기업 모집 공고",
+   "agency": "강원특별자치도경제진흥원",
+   "ministry": "강원특별자치도",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119879",
+   "registeredAt": "2026-03-24",
+   "updatedAt": "2026-03-24",
+   "keywords": [
+    "수출",
+    "해외"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119834",
+   "source": "기업마당",
+   "title": "[광주] 2026년 벤처기업육성자금 지원계획 공고",
+   "agency": "기술보증기금",
+   "ministry": "전남광주통합특별시",
+   "category": "금융",
+   "target": "창업벤처",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119834",
+   "registeredAt": "2026-03-23",
+   "updatedAt": "2026-07-08",
+   "keywords": [
+    "융자",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119809",
+   "source": "기업마당",
+   "title": "[경남] 2026년 중국시장 안심수출 지원사업 공고",
+   "agency": "한국화학융합시험연구원",
+   "ministry": "경상남도",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119809",
+   "registeredAt": "2026-03-23",
+   "updatedAt": "2026-03-23",
+   "keywords": [
+    "수출",
+    "해외"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119802",
+   "source": "기업마당",
+   "title": "2026년 소상공인(법인사업자) 비즈플러스카드 지원사업 시행 공고",
+   "agency": "신용보증재단중앙회",
+   "ministry": "중소벤처기업부",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119802",
+   "registeredAt": "2026-03-23",
+   "updatedAt": "2026-03-23",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119801",
+   "source": "기업마당",
+   "title": "2026년 소상공인(개인사업자) 비즈플러스카드 지원사업 시행 공고",
+   "agency": "신용보증재단중앙회",
+   "ministry": "중소벤처기업부",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119801",
+   "registeredAt": "2026-03-23",
+   "updatedAt": "2026-03-23",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119733",
+   "source": "기업마당",
+   "title": "[울산] 울주군 2026년 강소기업 육성 기술 혁신 지원사업 시행 공고",
+   "agency": "울산경제일자리진흥원",
+   "ministry": "울산광역시",
+   "category": "기술",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119733",
+   "registeredAt": "2026-03-19",
+   "updatedAt": "2026-03-23",
+   "keywords": [
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119694",
+   "source": "기업마당",
+   "title": "2026년 해외점포 미스터리쇼퍼 사업 참가기업 모집 공고",
+   "agency": "대한무역투자진흥공사",
+   "ministry": "산업통상부",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "상시 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119694",
+   "registeredAt": "2026-03-19",
+   "updatedAt": "2026-03-19",
+   "keywords": [
+    "수출",
+    "무역",
+    "해외"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119692",
+   "source": "기업마당",
+   "title": "2026년 중동 특화 긴급 물류바우처 사업 참여기업 수정 공고",
+   "agency": "중소벤처기업진흥공단",
+   "ministry": "중소벤처기업부",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119692",
+   "registeredAt": "2026-03-19",
+   "updatedAt": "2026-03-19",
+   "keywords": [
+    "수출",
+    "바우처"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119669",
+   "source": "기업마당",
+   "title": "[경북] 2026년 원산지확인서 제3자 확인 컨설팅 사업 모집 공고",
+   "agency": "포항상공회의소",
+   "ministry": "산업통상부",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119669",
+   "registeredAt": "2026-03-18",
+   "updatedAt": "2026-03-18",
+   "keywords": [
+    "수출"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119666",
+   "source": "기업마당",
+   "title": "[경북] 2026년 FTA 맞춤형 컨설팅 지원사업 공고",
+   "agency": "포항상공회의소",
+   "ministry": "산업통상부",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119666",
+   "registeredAt": "2026-03-18",
+   "updatedAt": "2026-03-18",
+   "keywords": [
+    "수출",
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119584",
+   "source": "기업마당",
+   "title": "2026년 광주테크노파크 공동활용 연구시설ㆍ장비 사용 안내 공고",
+   "agency": "광주테크노파크",
+   "ministry": "전남광주통합특별시",
+   "category": "기술",
+   "target": "중소기업",
+   "period": "상시 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119584",
+   "registeredAt": "2026-03-17",
+   "updatedAt": "2026-07-08",
+   "keywords": [
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119499",
+   "source": "기업마당",
+   "title": "2026년 방사선 기술 IP보증연계 지식재산평가 지원사업 공고",
+   "agency": "한국방사선진흥협회",
+   "ministry": "과학기술정보통신부",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119499",
+   "registeredAt": "2026-03-16",
+   "updatedAt": "2026-07-01",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119454",
+   "source": "기업마당",
+   "title": "[경기] 평택시 2026년 국내외 지식재산 권리화 지원사업 모집 공고",
+   "agency": "평택산업진흥원",
+   "ministry": "경기도",
+   "category": "기술",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119454",
+   "registeredAt": "2026-03-13",
+   "updatedAt": "2026-03-13",
+   "keywords": [
+    "해외"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119436",
+   "source": "기업마당",
+   "title": "[충북] 2026년 국제특송(EMS) 해외물류비 지원사업 참여기업 모집 공고",
+   "agency": "충청북도기업진흥원",
+   "ministry": "충청북도",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119436",
+   "registeredAt": "2026-03-12",
+   "updatedAt": "2026-03-12",
+   "keywords": [
+    "수출",
+    "무역",
+    "해외"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119434",
+   "source": "기업마당",
+   "title": "2026년 (예비)사회적기업 이차보전 지원계획 공고",
+   "agency": "한국사회적기업진흥원",
+   "ministry": "고용노동부",
+   "category": "금융",
+   "target": "사회적기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119434",
+   "registeredAt": "2026-03-12",
+   "updatedAt": "2026-03-12",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119420",
+   "source": "기업마당",
+   "title": "[대전] 2026년 수출보증보험료 지원사업 참가기업 모집 공고",
+   "agency": "한국무역보험공사 대전세종충남본부",
+   "ministry": "대전광역시",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119420",
+   "registeredAt": "2026-03-12",
+   "updatedAt": "2026-03-12",
+   "keywords": [
+    "수출",
+    "무역",
+    "무역보험",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119409",
+   "source": "기업마당",
+   "title": "[경남] 2026 중소기업 통ㆍ번역 지원사업 참가업체 모집 공고",
+   "agency": "경남무역",
+   "ministry": "경상남도",
+   "category": "경영",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119409",
+   "registeredAt": "2026-03-12",
+   "updatedAt": "2026-03-12",
+   "keywords": [
+    "무역"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119373",
+   "source": "기업마당",
+   "title": "[인천] 2026년 신개념 세대융합 청년창업 지원 멘티 상시모집 공고",
+   "agency": "인천창조경제혁신센터",
+   "ministry": "인천광역시",
+   "category": "경영",
+   "target": "창업벤처",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119373",
+   "registeredAt": "2026-03-11",
+   "updatedAt": "2026-03-11",
+   "keywords": [
+    "글로벌"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119321",
+   "source": "기업마당",
+   "title": "[세종] 2026년 수출보증보험료 지원 사업 참가기업 모집 공고",
+   "agency": "세종특별자치시",
+   "ministry": "세종특별자치시",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119321",
+   "registeredAt": "2026-03-10",
+   "updatedAt": "2026-03-10",
+   "keywords": [
+    "수출",
+    "무역",
+    "무역보험",
+    "환변동",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119261",
+   "source": "기업마당",
+   "title": "[경북] 칠곡군 2026년 해외지사화(해외마케팅) 및 공동물류센터 지원사업 참여기업 모집 공고",
+   "agency": "경상북도경제진흥원",
+   "ministry": "경상북도",
+   "category": "경영",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119261",
+   "registeredAt": "2026-03-09",
+   "updatedAt": "2026-03-09",
+   "keywords": [
+    "무역",
+    "해외"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119206",
+   "source": "기업마당",
+   "title": "[충남] 아산시 2026년 해외마케팅 지원사업 참가기업 모집 공고",
+   "agency": "충청남도",
+   "ministry": "충청남도",
+   "category": "경영",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119206",
+   "registeredAt": "2026-03-06",
+   "updatedAt": "2026-03-06",
+   "keywords": [
+    "해외"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119103",
+   "source": "기업마당",
+   "title": "[충북] 2026년 농식품 수출 인증ㆍ통관ㆍ검역 지원 모집 공고",
+   "agency": "충청북도기업진흥원",
+   "ministry": "충청북도",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119103",
+   "registeredAt": "2026-03-04",
+   "updatedAt": "2026-03-04",
+   "keywords": [
+    "수출",
+    "해외",
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119095",
+   "source": "기업마당",
+   "title": "[충남] 2026년 보증기업 위기극복 패키지 지원사업 모집 공고",
+   "agency": "충남신용보증재단",
+   "ministry": "충청남도",
+   "category": "경영",
+   "target": "중소기업",
+   "period": "선착순 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119095",
+   "registeredAt": "2026-03-04",
+   "updatedAt": "2026-03-04",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119093",
+   "source": "기업마당",
+   "title": "[인천] 2026년 파브(PAV) 부품 시험ㆍ인증 지원사업 참여기업 모집 공고",
+   "agency": "인천테크노파크",
+   "ministry": "인천광역시",
+   "category": "기술",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119093",
+   "registeredAt": "2026-03-04",
+   "updatedAt": "2026-03-04",
+   "keywords": [
+    "수출",
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119043",
+   "source": "기업마당",
+   "title": "[강원] 2026년 베트남 초기 진출기업 마중물 지원사업 모집 수정 공고",
+   "agency": "강원특별자치도경제진흥원",
+   "ministry": "강원특별자치도",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119043",
+   "registeredAt": "2026-03-03",
+   "updatedAt": "2026-03-03",
+   "keywords": [
+    "수출",
+    "전시회",
+    "판로"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119038",
+   "source": "기업마당",
+   "title": "[울산] 울주군 2026년 사회적경제 온라인 판로지원사업 참여기업 모집 안내 공고",
+   "agency": "창업일자리연구원",
+   "ministry": "울산광역시",
+   "category": "내수",
+   "target": "사회적기업",
+   "period": "선착순 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119038",
+   "registeredAt": "2026-03-03",
+   "updatedAt": "2026-03-03",
+   "keywords": [
+    "판로"
+   ]
+  },
+  {
+   "id": "PBLN_000000000119017",
+   "source": "기업마당",
+   "title": "[서울] 2026년 새 길 여는 폐업지원 사업 모집 공고",
+   "agency": "서울신용보증재단",
+   "ministry": "서울특별시",
+   "category": "경영",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119017",
+   "registeredAt": "2026-03-03",
+   "updatedAt": "2026-03-03",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000118974",
+   "source": "기업마당",
+   "title": "2026년 중소기업 기술침해 손해액 산정 지원사업 공고",
+   "agency": "대중소기업농어업협력재단",
+   "ministry": "중소벤처기업부",
+   "category": "기술",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118974",
+   "registeredAt": "2026-02-27",
+   "updatedAt": "2026-02-27",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000118917",
+   "source": "기업마당",
+   "title": "[경남] 진주시 2026년 창업기업 신용보증수수료 지원사업 공고",
+   "agency": "경상남도",
+   "ministry": "경상남도",
+   "category": "금융",
+   "target": "창업벤처",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118917",
+   "registeredAt": "2026-02-26",
+   "updatedAt": "2026-02-26",
+   "keywords": [
+    "융자",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000118891",
+   "source": "기업마당",
+   "title": "[경기] 2026년 식품진흥기금 식품위생업소 융자사업 수정 공고",
+   "agency": "경기도",
+   "ministry": "경기도",
+   "category": "경영",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118891",
+   "registeredAt": "2026-02-26",
+   "updatedAt": "2026-02-26",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000118881",
+   "source": "기업마당",
+   "title": "[인천] 2026년 소공인 경영안정 및 성장지원을 위한 소공인 지원 특례보증 지원사업 공고",
+   "agency": "인천신용보증재단",
+   "ministry": "인천광역시",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118881",
+   "registeredAt": "2026-02-25",
+   "updatedAt": "2026-02-25",
+   "keywords": [
+    "융자",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000118880",
+   "source": "기업마당",
+   "title": "[인천] 2026년 지역 내 소상공인 고용창출 확대를 위한 일자리 창출 특례보증 지원사업 공고",
+   "agency": "인천신용보증재단",
+   "ministry": "인천광역시",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118880",
+   "registeredAt": "2026-02-25",
+   "updatedAt": "2026-02-25",
+   "keywords": [
+    "융자",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000118879",
+   "source": "기업마당",
+   "title": "[인천] 2026년 청년 창업가 육성 및 지원을 위한 청년창업 특례보증 지원사업 공고",
+   "agency": "인천신용보증재단",
+   "ministry": "인천광역시",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118879",
+   "registeredAt": "2026-02-25",
+   "updatedAt": "2026-02-25",
+   "keywords": [
+    "융자",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000118786",
+   "source": "기업마당",
+   "title": "2026년 중소기업 K-뷰티론 정책자금 지원계획 공고",
+   "agency": "중소벤처기업진흥공단",
+   "ministry": "중소벤처기업부",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118786",
+   "registeredAt": "2026-02-24",
+   "updatedAt": "2026-02-24",
+   "keywords": [
+    "정책자금"
+   ]
+  },
+  {
+   "id": "PBLN_000000000118750",
+   "source": "기업마당",
+   "title": "[경남] 진주시 2026년 중소기업 국내외 인증수수료 지원사업 공고",
+   "agency": "중소기업기술혁신협회",
+   "ministry": "경상남도",
+   "category": "기술",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118750",
+   "registeredAt": "2026-02-23",
+   "updatedAt": "2026-03-13",
+   "keywords": [
+    "해외",
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000118682",
+   "source": "기업마당",
+   "title": "[경남] 진주시 2026년 특허기술 해외 출원ㆍ등록 비용 지원사업 공고",
+   "agency": "경상남도",
+   "ministry": "경상남도",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118682",
+   "registeredAt": "2026-02-20",
+   "updatedAt": "2026-02-20",
+   "keywords": [
+    "수출",
+    "해외"
+   ]
+  },
+  {
+   "id": "PBLN_000000000118586",
+   "source": "기업마당",
+   "title": "[경남] 2026년 식품진흥기금 융자금 지원계획 공고",
+   "agency": "경상남도",
+   "ministry": "경상남도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118586",
+   "registeredAt": "2026-02-19",
+   "updatedAt": "2026-02-19",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000118394",
+   "source": "기업마당",
+   "title": "[경남] 2026년 기업 채용연계 청년일자리 지원사업 참여기업 모집 공고",
+   "agency": "경상남도",
+   "ministry": "경상남도",
+   "category": "인력",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118394",
+   "registeredAt": "2026-02-10",
+   "updatedAt": "2026-02-10",
+   "keywords": [
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000118377",
+   "source": "기업마당",
+   "title": "[전북] 2026년 식품진흥기금 융자지원 사업 공고",
+   "agency": "전북특별자치도",
+   "ministry": "전북특별자치도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118377",
+   "registeredAt": "2026-02-10",
+   "updatedAt": "2026-02-10",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000118361",
+   "source": "기업마당",
+   "title": "[경기] 부천시 2026년 유해물질 시험분석 수수료 지원 사업 참여 기업 모집 공고",
+   "agency": "부천산업진흥원",
+   "ministry": "경기도",
+   "category": "기술",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118361",
+   "registeredAt": "2026-02-10",
+   "updatedAt": "2026-02-10",
+   "keywords": [
+    "수출"
+   ]
+  },
+  {
+   "id": "PBLN_000000000118345",
+   "source": "기업마당",
+   "title": "[경기] 광명시 2026년 소규모 유통업 육성자금 지원 공고",
+   "agency": "경기도",
+   "ministry": "경기도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118345",
+   "registeredAt": "2026-02-09",
+   "updatedAt": "2026-02-09",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000118341",
+   "source": "기업마당",
+   "title": "[경기] 광명시 2026년 중소기업 특례보증 지원계획 공고",
+   "agency": "경기신용보증재단",
+   "ministry": "경기도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118341",
+   "registeredAt": "2026-02-09",
+   "updatedAt": "2026-02-09",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000118336",
+   "source": "기업마당",
+   "title": "[경기] 광명시 2026년 중소기업 육성자금(제조업ㆍ지식산업ㆍ정보통신산업) 지원계획 공고",
+   "agency": "경기도",
+   "ministry": "경기도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118336",
+   "registeredAt": "2026-02-09",
+   "updatedAt": "2026-02-09",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000118301",
+   "source": "기업마당",
+   "title": "2026년 환경기업 해외 진출 전문 컨설팅 지원사업 상시 모집 공고",
+   "agency": "한국환경산업기술원",
+   "ministry": "기후에너지환경부",
+   "category": "경영",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118301",
+   "registeredAt": "2026-02-09",
+   "updatedAt": "2026-11-23",
+   "keywords": [
+    "해외"
+   ]
+  },
+  {
+   "id": "PBLN_000000000118210",
+   "source": "기업마당",
+   "title": "2026년 리스크안전망 구축 지원업체 모집 공고",
+   "agency": "한국수산무역협회",
+   "ministry": "해양수산부",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118210",
+   "registeredAt": "2026-02-04",
+   "updatedAt": "2026-02-04",
+   "keywords": [
+    "수출",
+    "무역",
+    "환변동",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000118203",
+   "source": "기업마당",
+   "title": "[광주] 2026년 식품진흥기금 융자지원계획 공고",
+   "agency": "전남광주통합특별시",
+   "ministry": "전남광주통합특별시",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118203",
+   "registeredAt": "2026-02-04",
+   "updatedAt": "2026-07-08",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000118191",
+   "source": "기업마당",
+   "title": "[인천] 2026년 식품진흥기금 융자사업 공고",
+   "agency": "인천광역시",
+   "ministry": "인천광역시",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118191",
+   "registeredAt": "2026-02-04",
+   "updatedAt": "2026-02-06",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000118182",
+   "source": "기업마당",
+   "title": "[경기] 2026년 사회적경제조직 특례보증 및 이차보전 지원 사업 공고",
+   "agency": "경기신용보증재단",
+   "ministry": "경기도",
+   "category": "금융",
+   "target": "사회적기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118182",
+   "registeredAt": "2026-02-04",
+   "updatedAt": "2026-02-06",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000118099",
+   "source": "기업마당",
+   "title": "[서울] 2026년 조직문화 더하기+ 컨설팅 참여 기업 모집 공고",
+   "agency": "서울광역여성새로일하기센터",
+   "ministry": "성평등가족부",
+   "category": "인력",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118099",
+   "registeredAt": "2026-02-02",
+   "updatedAt": "2026-02-04",
+   "keywords": [
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000118094",
+   "source": "기업마당",
+   "title": "[서울] 관악구 2026년 상반기 중소기업육성기금 융자지원 계획 공고",
+   "agency": "서울특별시",
+   "ministry": "서울특별시",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118094",
+   "registeredAt": "2026-02-02",
+   "updatedAt": "2026-02-02",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000118064",
+   "source": "기업마당",
+   "title": "[대구] 달성군 2026년 소상공인 경영안정자금 지원사업 공고",
+   "agency": "대구신용보증재단",
+   "ministry": "대구광역시",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118064",
+   "registeredAt": "2026-02-02",
+   "updatedAt": "2026-02-02",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000118033",
+   "source": "기업마당",
+   "title": "[충북] 2026년 사회적기업 육성자금 이차보전금 지원계획 공고",
+   "agency": "신용보증기금",
+   "ministry": "충청북도",
+   "category": "금융",
+   "target": "사회적기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118033",
+   "registeredAt": "2026-01-30",
+   "updatedAt": "2026-01-30",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000118027",
+   "source": "기업마당",
+   "title": "2026년 KOLAS 공인 제품인증 서비스 바우처 지원사업 참가 희망기업 모집 공고",
+   "agency": "부산테크노파크",
+   "ministry": "부산광역시",
+   "category": "기술",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118027",
+   "registeredAt": "2026-01-30",
+   "updatedAt": "2026-01-30",
+   "keywords": [
+    "바우처",
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000118017",
+   "source": "기업마당",
+   "title": "[인천] 2026년 중소기업육성자금 지원계획 공고",
+   "agency": "인천테크노파크",
+   "ministry": "인천광역시",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118017",
+   "registeredAt": "2026-01-30",
+   "updatedAt": "2026-01-30",
+   "keywords": [
+    "융자",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117995",
+   "source": "기업마당",
+   "title": "[경기] 용인시 2026년 중소기업 특례보증 지원계획 공고",
+   "agency": "경기신용보증재단",
+   "ministry": "경기도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117995",
+   "registeredAt": "2026-01-30",
+   "updatedAt": "2026-01-30",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000118003",
+   "source": "기업마당",
+   "title": "[경기] 용인시 2026년 다통해 서포터즈(시민 통번역 서포터즈) 지원사업 공고",
+   "agency": "용인시산업진흥원",
+   "ministry": "경기도",
+   "category": "인력",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118003",
+   "registeredAt": "2026-01-29",
+   "updatedAt": "2026-01-29",
+   "keywords": [
+    "수출",
+    "해외"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117985",
+   "source": "기업마당",
+   "title": "2026년 방송광고비 할인지원사업 모집 공고",
+   "agency": "한국방송광고진흥공사",
+   "ministry": "방송미디어통신위원회",
+   "category": "내수",
+   "target": "중소기업",
+   "period": "상시 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117985",
+   "registeredAt": "2026-01-29",
+   "updatedAt": "2026-01-29",
+   "keywords": [
+    "인증",
+    "글로벌"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117953",
+   "source": "기업마당",
+   "title": "2026년 1:1 무료 수출컨설팅(이동코트라) 공고",
+   "agency": "대한무역투자진흥공사",
+   "ministry": "산업통상부",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "상시 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117953",
+   "registeredAt": "2026-01-29",
+   "updatedAt": "2026-01-29",
+   "keywords": [
+    "수출",
+    "무역"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117950",
+   "source": "기업마당",
+   "title": "[인천] 중구 2026년 소상공인 (특례)협약보증 지원 사업 공고",
+   "agency": "인천신용보증재단",
+   "ministry": "인천광역시",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117950",
+   "registeredAt": "2026-01-29",
+   "updatedAt": "2026-01-29",
+   "keywords": [
+    "융자",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117979",
+   "source": "기업마당",
+   "title": "[인천] 중구 2026년 소상공인 특례보증 지원 사업 공고",
+   "agency": "인천신용보증재단",
+   "ministry": "인천광역시",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117979",
+   "registeredAt": "2026-01-29",
+   "updatedAt": "2026-01-29",
+   "keywords": [
+    "융자",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117973",
+   "source": "기업마당",
+   "title": "[인천] 부평구 2026년 중소기업 무료번역 지원사업 공고",
+   "agency": "인천광역시",
+   "ministry": "인천광역시",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117973",
+   "registeredAt": "2026-01-29",
+   "updatedAt": "2026-01-29",
+   "keywords": [
+    "수출",
+    "무역"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117972",
+   "source": "기업마당",
+   "title": "[대전] 중구 2026년 소상공인 특례보증 지원사업 공고",
+   "agency": "대전신용보증재단",
+   "ministry": "대전광역시",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117972",
+   "registeredAt": "2026-01-29",
+   "updatedAt": "2026-01-29",
+   "keywords": [
+    "융자",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117967",
+   "source": "기업마당",
+   "title": "[경기] 수원시 2026년 중소기업육성자금 융자지원 계획 공고",
+   "agency": "경기도",
+   "ministry": "경기도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117967",
+   "registeredAt": "2026-01-28",
+   "updatedAt": "2026-01-28",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117965",
+   "source": "기업마당",
+   "title": "[경기] 수원시 2026년 중소기업 동행지원 사업계획 공고",
+   "agency": "경기도",
+   "ministry": "경기도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117965",
+   "registeredAt": "2026-01-28",
+   "updatedAt": "2026-01-28",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117945",
+   "source": "기업마당",
+   "title": "[경기] 수원시 2026년 중소기업 특례보증 지원계획 공고",
+   "agency": "경기신용보증재단",
+   "ministry": "경기도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117945",
+   "registeredAt": "2026-01-28",
+   "updatedAt": "2026-01-28",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117964",
+   "source": "기업마당",
+   "title": "[경기] 수원시 2026년 소상공인 특례보증 및 수수료 지원 계획 공고",
+   "agency": "경기신용보증재단",
+   "ministry": "경기도",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117964",
+   "registeredAt": "2026-01-28",
+   "updatedAt": "2026-01-28",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117920",
+   "source": "기업마당",
+   "title": "[경기] 안양시 2026년 소상공인 육성 특례보증 지원계획 공고",
+   "agency": "경기신용보증재단",
+   "ministry": "경기도",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117920",
+   "registeredAt": "2026-01-28",
+   "updatedAt": "2026-01-29",
+   "keywords": [
+    "융자",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117918",
+   "source": "기업마당",
+   "title": "[경기] 안양시 2026년 소상공인 이자차액 보전금 지원계획 공고",
+   "agency": "경기도",
+   "ministry": "경기도",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117918",
+   "registeredAt": "2026-01-28",
+   "updatedAt": "2026-01-28",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117935",
+   "source": "기업마당",
+   "title": "[제주] 2026년 식품진흥기금 융자지원 계획 공고",
+   "agency": "제주특별자치도",
+   "ministry": "제주특별자치도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117935",
+   "registeredAt": "2026-01-28",
+   "updatedAt": "2026-02-04",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117791",
+   "source": "기업마당",
+   "title": "[인천] 2026년 희망인천 특례보증 1단계 공고",
+   "agency": "인천신용보증재단",
+   "ministry": "인천광역시",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117791",
+   "registeredAt": "2026-01-23",
+   "updatedAt": "2026-01-23",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117782",
+   "source": "기업마당",
+   "title": "[경북] 2026년 경북ㆍ구미 방산혁신클러스터 판로개척 지원사업 공고",
+   "agency": "국방기술진흥연구소",
+   "ministry": "경상북도",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "상시 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117782",
+   "registeredAt": "2026-01-23",
+   "updatedAt": "2026-01-23",
+   "keywords": [
+    "수출",
+    "판로"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117768",
+   "source": "기업마당",
+   "title": "[울산] 2026년 식품진흥기금 융자사업 시행 공고",
+   "agency": "울산광역시",
+   "ministry": "울산광역시",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117768",
+   "registeredAt": "2026-01-22",
+   "updatedAt": "2026-01-22",
+   "keywords": [
+    "인증",
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117751",
+   "source": "기업마당",
+   "title": "[충남] 2026년 중소기업육성자금 융자 지원계획 공고",
+   "agency": "충남경제진흥원",
+   "ministry": "충청남도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117751",
+   "registeredAt": "2026-01-22",
+   "updatedAt": "2026-01-22",
+   "keywords": [
+    "융자",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117728",
+   "source": "기업마당",
+   "title": "[경기] 화성시 2026년 중소기업 특례보증 지원계획 공고",
+   "agency": "경기신용보증재단",
+   "ministry": "경기도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117728",
+   "registeredAt": "2026-01-22",
+   "updatedAt": "2026-01-22",
+   "keywords": [
+    "융자",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117711",
+   "source": "기업마당",
+   "title": "[경기] 포천시 2026년 중소기업 육성자금 융자지원 (이자차액 보전) 계획 공고",
+   "agency": "경기도",
+   "ministry": "경기도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117711",
+   "registeredAt": "2026-01-21",
+   "updatedAt": "2026-01-21",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117708",
+   "source": "기업마당",
+   "title": "[경기] 여주시 2026년 국내ㆍ외 박람회 및 전시회 참가(개최) 지원사업 공고",
+   "agency": "경기도",
+   "ministry": "경기도",
+   "category": "내수",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117708",
+   "registeredAt": "2026-01-21",
+   "updatedAt": "2026-01-21",
+   "keywords": [
+    "수출",
+    "해외",
+    "전시회"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117722",
+   "source": "기업마당",
+   "title": "[충북] 2026년 글로벌 IP스타기업 육성 해외출원비용 지원사업 모집 공고",
+   "agency": "충북지식재산센터",
+   "ministry": "충청북도",
+   "category": "수출",
+   "target": "창업벤처",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117722",
+   "registeredAt": "2026-01-21",
+   "updatedAt": "2026-01-21",
+   "keywords": [
+    "수출",
+    "해외",
+    "글로벌"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117702",
+   "source": "기업마당",
+   "title": "[충북] 2026년 글로벌 IP스타기업 육성 해외등록비용 지원사업 모집 공고",
+   "agency": "충북지식재산센터",
+   "ministry": "충청북도",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117702",
+   "registeredAt": "2026-01-21",
+   "updatedAt": "2026-01-21",
+   "keywords": [
+    "수출",
+    "해외",
+    "글로벌"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117671",
+   "source": "기업마당",
+   "title": "[인천] 서구 2026년 제품인증획득 지원사업 신청 공고",
+   "agency": "인천광역시",
+   "ministry": "인천광역시",
+   "category": "기술",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117671",
+   "registeredAt": "2026-01-21",
+   "updatedAt": "2026-01-21",
+   "keywords": [
+    "수출",
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117688",
+   "source": "기업마당",
+   "title": "[인천] 서구(검단지역) 2026년 제품인증획득 지원사업 신청 공고",
+   "agency": "인천광역시",
+   "ministry": "인천광역시",
+   "category": "기술",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117688",
+   "registeredAt": "2026-01-21",
+   "updatedAt": "2026-01-21",
+   "keywords": [
+    "수출",
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117664",
+   "source": "기업마당",
+   "title": "[제주] 2026년 수출보험료 지원 사업 참여기업 모집 공고",
+   "agency": "한국무역보험공사제주지사",
+   "ministry": "제주특별자치도",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117664",
+   "registeredAt": "2026-01-21",
+   "updatedAt": "2026-01-21",
+   "keywords": [
+    "수출",
+    "무역",
+    "무역보험",
+    "환변동",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117656",
+   "source": "기업마당",
+   "title": "[강원] 양양군 2026년 중소기업육성자금 지원계획 공고",
+   "agency": "강원특별자치도",
+   "ministry": "강원특별자치도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117656",
+   "registeredAt": "2026-01-20",
+   "updatedAt": "2026-01-20",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117646",
+   "source": "기업마당",
+   "title": "[강원] 철원군 2026년 중소기업육성융자금 이차보전금 지원계획 공고",
+   "agency": "강원특별자치도",
+   "ministry": "강원특별자치도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117646",
+   "registeredAt": "2026-01-20",
+   "updatedAt": "2026-01-20",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117644",
+   "source": "기업마당",
+   "title": "[강원] 화천군 2026년 중소기업 및 소상공인 육성자금 융자추천 및 이차보전 지원계획 공고",
+   "agency": "강원특별자치도",
+   "ministry": "강원특별자치도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117644",
+   "registeredAt": "2026-01-20",
+   "updatedAt": "2026-01-20",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117634",
+   "source": "기업마당",
+   "title": "[강원] 횡성군 2026년 중소기업육성자금 이차보전 지원 공고",
+   "agency": "강원특별자치도",
+   "ministry": "강원특별자치도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117634",
+   "registeredAt": "2026-01-20",
+   "updatedAt": "2026-01-20",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117630",
+   "source": "기업마당",
+   "title": "[강원] 횡성군 2026년 인구감소지역 중소기업 특례보증 기업지원 공고",
+   "agency": "강원특별자치도",
+   "ministry": "강원특별자치도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117630",
+   "registeredAt": "2026-01-20",
+   "updatedAt": "2026-12-01",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117624",
+   "source": "기업마당",
+   "title": "[강원] 속초시 2026년 소상공인 특례보증 지원 계획 공고",
+   "agency": "강원신용보증재단",
+   "ministry": "강원특별자치도",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117624",
+   "registeredAt": "2026-01-20",
+   "updatedAt": "2026-01-20",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117621",
+   "source": "기업마당",
+   "title": "[강원] 속초시 2026년 소상공인 특례보증 수수료 지원 사업 공고",
+   "agency": "강원특별자치도",
+   "ministry": "강원특별자치도",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117621",
+   "registeredAt": "2026-01-20",
+   "updatedAt": "2026-01-20",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117600",
+   "source": "기업마당",
+   "title": "[강원] 태백시 2026년 중소기업육성자금 지원 사업 공고",
+   "agency": "강원특별자치도",
+   "ministry": "강원특별자치도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117600",
+   "registeredAt": "2026-01-20",
+   "updatedAt": "2026-01-20",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117597",
+   "source": "기업마당",
+   "title": "[강원] 태백시 2026년 소상공인 특례보증ㆍ이차보전 지원 계획 공고",
+   "agency": "강원신용보증재단",
+   "ministry": "강원특별자치도",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117597",
+   "registeredAt": "2026-01-20",
+   "updatedAt": "2026-01-29",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117603",
+   "source": "기업마당",
+   "title": "[강원] 원주시 2026년 창업기업자금 동행지원 계획 공고",
+   "agency": "강원특별자치도",
+   "ministry": "강원특별자치도",
+   "category": "금융",
+   "target": "창업벤처",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117603",
+   "registeredAt": "2026-01-19",
+   "updatedAt": "2026-01-19",
+   "keywords": [
+    "융자",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117588",
+   "source": "기업마당",
+   "title": "[강원] 춘천시 2026년 중소기업 특례보증 지원계획 공고",
+   "agency": "강원신용보증재단",
+   "ministry": "강원특별자치도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117588",
+   "registeredAt": "2026-01-19",
+   "updatedAt": "2026-01-19",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117579",
+   "source": "기업마당",
+   "title": "[충북] 단양군 2026년 소상공인 융자금 이차보전 지원사업 공고",
+   "agency": "충북신용보증재단",
+   "ministry": "충청북도",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117579",
+   "registeredAt": "2026-01-19",
+   "updatedAt": "2026-01-19",
+   "keywords": [
+    "융자",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117583",
+   "source": "기업마당",
+   "title": "[강원] 춘천시 2026년 창업지원자금(중소기업동행지원) 지원계획 공고",
+   "agency": "IBK기업은행",
+   "ministry": "강원특별자치도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117583",
+   "registeredAt": "2026-01-19",
+   "updatedAt": "2026-01-19",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117582",
+   "source": "기업마당",
+   "title": "[강원] 춘천시 2026년 중소기업 신용보증수수료 지원 사업 공고",
+   "agency": "강원특별자치도",
+   "ministry": "강원특별자치도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117582",
+   "registeredAt": "2026-01-19",
+   "updatedAt": "2026-01-19",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117557",
+   "source": "기업마당",
+   "title": "[충북] 충주시 2026년 기술평가 인증 수수료 지원사업 공고",
+   "agency": "충청북도",
+   "ministry": "충청북도",
+   "category": "기술",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117557",
+   "registeredAt": "2026-01-19",
+   "updatedAt": "2026-01-19",
+   "keywords": [
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117554",
+   "source": "기업마당",
+   "title": "[충북] 괴산군 2026년 중소기업육성자금 이차보전금 지원 선정계획 공고",
+   "agency": "충청북도",
+   "ministry": "충청북도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117554",
+   "registeredAt": "2026-01-19",
+   "updatedAt": "2026-01-19",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117535",
+   "source": "기업마당",
+   "title": "[충북] 청주시 2026년 중소기업육성자금 융자(이차보전) 지원계획 공고",
+   "agency": "충청북도",
+   "ministry": "충청북도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117535",
+   "registeredAt": "2026-01-16",
+   "updatedAt": "2026-01-16",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117534",
+   "source": "기업마당",
+   "title": "[충남] 태안군 2026년 소상공인 특례보증 신청 공고",
+   "agency": "충남신용보증재단",
+   "ministry": "충청남도",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117534",
+   "registeredAt": "2026-01-16",
+   "updatedAt": "2026-01-16",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117528",
+   "source": "기업마당",
+   "title": "[서울] 2026년 중소기업육성기금 사회적경제계정 사회적경제기업 융자지원 계획 공고",
+   "agency": "서울신용보증재단",
+   "ministry": "서울특별시",
+   "category": "금융",
+   "target": "사회적기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117528",
+   "registeredAt": "2026-01-16",
+   "updatedAt": "2026-01-19",
+   "keywords": [
+    "융자",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117526",
+   "source": "기업마당",
+   "title": "[경남] 2026년 소상공인 정책자금 운용계획 공고",
+   "agency": "경남신용보증재단",
+   "ministry": "경상남도",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117526",
+   "registeredAt": "2026-01-16",
+   "updatedAt": "2026-03-27",
+   "keywords": [
+    "정책자금",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117498",
+   "source": "기업마당",
+   "title": "[충남] 공주시 2026년 소상공인 특례보증 지원계획 공고",
+   "agency": "충남신용보증재단",
+   "ministry": "충청남도",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117498",
+   "registeredAt": "2026-01-16",
+   "updatedAt": "2026-01-16",
+   "keywords": [
+    "융자",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117518",
+   "source": "기업마당",
+   "title": "[충남] 보령시 2026년 중소기업제품 국내ㆍ외 박람회(전시회) 참가업체 모집 공고",
+   "agency": "충청남도",
+   "ministry": "충청남도",
+   "category": "내수",
+   "target": "중소기업",
+   "period": "상시 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117518",
+   "registeredAt": "2026-01-16",
+   "updatedAt": "2026-01-16",
+   "keywords": [
+    "수출",
+    "전시회"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117495",
+   "source": "기업마당",
+   "title": "[전북] 무주군 2026년 소상공인 특례보증 및 이차보전금 지원 사업 공고",
+   "agency": "전북신용보증재단",
+   "ministry": "전북특별자치도",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117495",
+   "registeredAt": "2026-01-16",
+   "updatedAt": "2026-01-16",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117480",
+   "source": "기업마당",
+   "title": "[전북] 2026년 해외규격인증 획득 지원사업 참여기업 모집 공고",
+   "agency": "전북특별자치도경제통상진흥원",
+   "ministry": "전북특별자치도",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117480",
+   "registeredAt": "2026-01-15",
+   "updatedAt": "2026-01-15",
+   "keywords": [
+    "수출",
+    "해외",
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117337",
+   "source": "기업마당",
+   "title": "[전남] 여수시 2026년 중소기업발전자금 지원계획 공고",
+   "agency": "전남광주통합특별시",
+   "ministry": "전남광주통합특별시",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117337",
+   "registeredAt": "2026-01-12",
+   "updatedAt": "2026-07-08",
+   "keywords": [
+    "융자",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117324",
+   "source": "기업마당",
+   "title": "[경북] 문경시 2026년 중소기업 운전자금 지원 계획 공고",
+   "agency": "경상북도",
+   "ministry": "경상북도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117324",
+   "registeredAt": "2026-01-12",
+   "updatedAt": "2026-01-12",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117298",
+   "source": "기업마당",
+   "title": "[경남] 창녕군 2026년 상반기 중소기업 육성자금 융자지원 계획 공고",
+   "agency": "경상남도",
+   "ministry": "경상남도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117298",
+   "registeredAt": "2026-01-12",
+   "updatedAt": "2026-01-12",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117309",
+   "source": "기업마당",
+   "title": "[경남] 함안군 2026년 소상공인 육성자금(이자) 지원계획 공고",
+   "agency": "경남신용보증재단",
+   "ministry": "경상남도",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117309",
+   "registeredAt": "2026-01-12",
+   "updatedAt": "2026-01-12",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117294",
+   "source": "기업마당",
+   "title": "[경남] 창녕군 2026년 중소기업 전시(박람)회 참가 지원 계획 공고",
+   "agency": "경상남도",
+   "ministry": "경상남도",
+   "category": "경영",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117294",
+   "registeredAt": "2026-01-09",
+   "updatedAt": "2026-01-09",
+   "keywords": [
+    "전시회"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117278",
+   "source": "기업마당",
+   "title": "[경남] 산청군 인구감소지역 소재 중소기업 특례보증 금융지원 신청 공고",
+   "agency": "경상남도",
+   "ministry": "경상남도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117278",
+   "registeredAt": "2026-01-09",
+   "updatedAt": "2026-01-09",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117276",
+   "source": "기업마당",
+   "title": "[경남] 김해시 2026년 사회적경제기업 금융지원 사업 계획 공고",
+   "agency": "경상남도",
+   "ministry": "경상남도",
+   "category": "금융",
+   "target": "사회적기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117276",
+   "registeredAt": "2026-01-09",
+   "updatedAt": "2026-01-09",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117254",
+   "source": "기업마당",
+   "title": "[경남] 창원시 2026년 중소기업 육성자금 융자지원 계획 공고",
+   "agency": "경상남도",
+   "ministry": "경상남도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117254",
+   "registeredAt": "2026-01-09",
+   "updatedAt": "2026-01-09",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117214",
+   "source": "기업마당",
+   "title": "[경북] 2026년 중소기업 운전자금(이차보전) 지원 계획 공고",
+   "agency": "경상북도경제진흥원",
+   "ministry": "경상북도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117214",
+   "registeredAt": "2026-01-08",
+   "updatedAt": "2026-01-08",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117240",
+   "source": "기업마당",
+   "title": "[전남] 2026년 소량수출 국제특송비 지원계획 공고",
+   "agency": "전남지방우정청",
+   "ministry": "전남광주통합특별시",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117240",
+   "registeredAt": "2026-01-08",
+   "updatedAt": "2026-07-08",
+   "keywords": [
+    "수출",
+    "해외"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117223",
+   "source": "기업마당",
+   "title": "[대전] 2026년 1차 소상공인 초저금리 특별자금 지원 계획 공고",
+   "agency": "대전신용보증재단",
+   "ministry": "대전광역시",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117223",
+   "registeredAt": "2026-01-07",
+   "updatedAt": "2026-01-07",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117221",
+   "source": "기업마당",
+   "title": "[대전] 소상공인 경영위기극복 특례보증 지원 공고",
+   "agency": "대전신용보증재단",
+   "ministry": "대전광역시",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117221",
+   "registeredAt": "2026-01-07",
+   "updatedAt": "2026-01-29",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117191",
+   "source": "기업마당",
+   "title": "[부산] 2026년 식품진흥기금 융자사업 계획 공고",
+   "agency": "부산광역시",
+   "ministry": "부산광역시",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117191",
+   "registeredAt": "2026-01-07",
+   "updatedAt": "2026-01-07",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117177",
+   "source": "기업마당",
+   "title": "[경기] 성남시 2026년 중소기업 특례보증 지원계획 공고",
+   "agency": "경기신용보증재단",
+   "ministry": "경기도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117177",
+   "registeredAt": "2026-01-07",
+   "updatedAt": "2026-01-07",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117188",
+   "source": "기업마당",
+   "title": "[경기] 성남시 2026년 중소기업육성자금 이차보전금 지원계획 공고",
+   "agency": "농협은행",
+   "ministry": "경기도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117188",
+   "registeredAt": "2026-01-07",
+   "updatedAt": "2026-01-07",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117158",
+   "source": "기업마당",
+   "title": "[경북] 2026년 벤처기업 육성자금 운용계획 공고",
+   "agency": "경상북도경제진흥원",
+   "ministry": "경상북도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117158",
+   "registeredAt": "2026-01-06",
+   "updatedAt": "2026-01-06",
+   "keywords": [
+    "융자",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117162",
+   "source": "기업마당",
+   "title": "[경북] 2026년 창업 및 경쟁력강화 사업자금 지원 계획 공고",
+   "agency": "경상북도경제진흥원",
+   "ministry": "경상북도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117162",
+   "registeredAt": "2026-01-06",
+   "updatedAt": "2026-01-06",
+   "keywords": [
+    "융자",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117153",
+   "source": "기업마당",
+   "title": "[경기] 용인시 2026년 중소기업 수출멘토링 지원사업 참가기업 모집 공고",
+   "agency": "경기도",
+   "ministry": "경기도",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117153",
+   "registeredAt": "2026-01-06",
+   "updatedAt": "2026-01-06",
+   "keywords": [
+    "수출",
+    "무역",
+    "해외",
+    "판로"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117150",
+   "source": "기업마당",
+   "title": "[인천] 서구 2026년 청년기업 인증 신청 공고",
+   "agency": "인천광역시",
+   "ministry": "인천광역시",
+   "category": "경영",
+   "target": "중소기업",
+   "period": "상시 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117150",
+   "registeredAt": "2026-01-06",
+   "updatedAt": "2026-01-06",
+   "keywords": [
+    "수출",
+    "무역",
+    "해외",
+    "인증",
+    "전시회",
+    "판로"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117139",
+   "source": "기업마당",
+   "title": "[전남] 2026년 수출 중소기업 통ㆍ 번역비 지원 신청 공고",
+   "agency": "전남광주통합특별시",
+   "ministry": "전남광주통합특별시",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117139",
+   "registeredAt": "2026-01-06",
+   "updatedAt": "2026-07-08",
+   "keywords": [
+    "수출"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117130",
+   "source": "기업마당",
+   "title": "2026년 상반기 관광진흥개발기금 이차보전 지원 지침 공고",
+   "agency": "한국관광협회중앙회",
+   "ministry": "문화체육관광부",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117130",
+   "registeredAt": "2026-01-06",
+   "updatedAt": "2026-01-16",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117096",
+   "source": "기업마당",
+   "title": "[대전] 서구 2026년 소상공인 경영안정자금 지원사업 공고",
+   "agency": "중소기업중앙회",
+   "ministry": "대전광역시",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117096",
+   "registeredAt": "2026-01-05",
+   "updatedAt": "2026-01-14",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117095",
+   "source": "기업마당",
+   "title": "[충남] 2026년 사회적경제기금 융자지원 계획 공고",
+   "agency": "신협중앙회",
+   "ministry": "충청남도",
+   "category": "금융",
+   "target": "사회적기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117095",
+   "registeredAt": "2026-01-05",
+   "updatedAt": "2026-01-05",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117094",
+   "source": "기업마당",
+   "title": "[충남] 2026년 소상공인자금 융자 지원계획 공고",
+   "agency": "충남신용보증재단",
+   "ministry": "충청남도",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117094",
+   "registeredAt": "2026-01-05",
+   "updatedAt": "2026-01-05",
+   "keywords": [
+    "융자",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117109",
+   "source": "기업마당",
+   "title": "[경기] 2026년 사회적경제조직 특별융자 사업 공고",
+   "agency": "신용협동조합",
+   "ministry": "경기도",
+   "category": "금융",
+   "target": "사회적기업",
+   "period": "상시 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117109",
+   "registeredAt": "2026-01-05",
+   "updatedAt": "2026-01-05",
+   "keywords": [
+    "융자"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117103",
+   "source": "기업마당",
+   "title": "[대전] 유성구 2026년 소상공인 특례보증 지원사업 공고",
+   "agency": "대전신용보증재단",
+   "ministry": "대전광역시",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117103",
+   "registeredAt": "2026-01-02",
+   "updatedAt": "2026-01-29",
+   "keywords": [
+    "융자",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117081",
+   "source": "기업마당",
+   "title": "[인천] 남동구 2026년 해외수출 물류비 지원사업 참가 업체 모집 공고",
+   "agency": "인천광역시",
+   "ministry": "인천광역시",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117081",
+   "registeredAt": "2026-01-02",
+   "updatedAt": "2026-01-02",
+   "keywords": [
+    "수출",
+    "해외",
+    "판로"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117075",
+   "source": "기업마당",
+   "title": "[경기] 부천시 2026년 특례보증 지원 계획 공고",
+   "agency": "경기신용보증재단",
+   "ministry": "경기도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117075",
+   "registeredAt": "2026-01-02",
+   "updatedAt": "2026-01-02",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117074",
+   "source": "기업마당",
+   "title": "[경기] 부천시 2026년 중소기업특례보증 지원 계획 공고",
+   "agency": "경기신용보증재단",
+   "ministry": "경기도",
+   "category": "금융",
+   "target": "중소기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117074",
+   "registeredAt": "2026-01-02",
+   "updatedAt": "2026-01-02",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117071",
+   "source": "기업마당",
+   "title": "[부산] 사상구 2026년 소상공인 보증료 지원사업 대상자 모집 공고",
+   "agency": "부산광역시",
+   "ministry": "부산광역시",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117071",
+   "registeredAt": "2026-01-02",
+   "updatedAt": "2026-01-02",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117067",
+   "source": "기업마당",
+   "title": "[세종] 2026년 사회적경제 조직 금융(이차보전) 지원계획 공고",
+   "agency": "신용보증기금",
+   "ministry": "세종특별자치시",
+   "category": "금융",
+   "target": "사회적기업",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117067",
+   "registeredAt": "2025-12-31",
+   "updatedAt": "2025-12-31",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000117038",
+   "source": "기업마당",
+   "title": "[충북] 2026년 소상공인 육성자금 지원계획 공고",
+   "agency": "충북신용보증재단",
+   "ministry": "충청북도",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "예산 소진시까지",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117038",
+   "registeredAt": "2025-12-31",
+   "updatedAt": "2025-12-31",
+   "keywords": [
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000116998",
+   "source": "기업마당",
+   "title": "[경북] 2026년 소상공인육성자금(경북버팀금융) 이차보전 지원 계획 공고",
+   "agency": "경북신용보증재단",
+   "ministry": "경상북도",
+   "category": "금융",
+   "target": "소상공인",
+   "period": "상시 접수",
+   "deadline": "",
+   "status": "rolling",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000116998",
+   "registeredAt": "2025-12-30",
+   "updatedAt": "2025-12-30",
+   "keywords": [
+    "융자",
+    "보증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000128333",
+   "source": "기업마당",
+   "title": "2027년 칸 시리즈 연계 방송콘텐츠 해외유통 지원 사업 공고",
+   "agency": "한국방송통신전파진흥원",
+   "ministry": "방송미디어통신위원회",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "2026-12-09 ~ 2026-12-28",
+   "deadline": "2026-12-28",
+   "status": "open",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128333",
+   "registeredAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "keywords": [
+    "수출",
+    "해외"
+   ]
+  },
+  {
+   "id": "PBLN_000000000128320",
+   "source": "기업마당",
+   "title": "[대구] 2027년 마을기업 모집 공고",
+   "agency": "대구광역시",
+   "ministry": "대구광역시",
+   "category": "경영",
+   "target": "마을기업",
+   "period": "2026-12-09 ~ 2026-12-28",
+   "deadline": "2026-12-28",
+   "status": "open",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128320",
+   "registeredAt": "2026-12-09",
+   "updatedAt": "2026-12-10",
+   "keywords": [
+    "판로"
+   ]
+  },
+  {
+   "id": "PBLN_000000000128231",
+   "source": "기업마당",
+   "title": "2027년 상반기 무역상담회 참가업체 모집 공고",
+   "agency": "수협중앙회",
+   "ministry": "해양수산부",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "2026-11-30 ~ 2026-12-28",
+   "deadline": "2026-12-28",
+   "status": "open",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128231",
+   "registeredAt": "2026-12-02",
+   "updatedAt": "2026-12-02",
+   "keywords": [
+    "수출",
+    "무역"
+   ]
+  },
+  {
+   "id": "PBLN_000000000128330",
+   "source": "기업마당",
+   "title": "2027년 튀르키예 이스탄불 자동차부품 전시회 (Automechanika Istanbul 2027) 한국관 참가기업 모집 공고",
+   "agency": "대한무역투자진흥공사",
+   "ministry": "산업통상부",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "2026-12-09 ~ 2026-12-29",
+   "deadline": "2026-12-29",
+   "status": "open",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128330",
+   "registeredAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "keywords": [
+    "수출",
+    "무역",
+    "전시회"
+   ]
+  },
+  {
+   "id": "PBLN_000000000128335",
+   "source": "기업마당",
+   "title": "2026년 3차 생산단계 축산물(집유장ㆍ도축장) 스마트 HACCP 현장구축 사업대상자 선정 공고",
+   "agency": "한국식품안전관리인증원",
+   "ministry": "농림축산식품부",
+   "category": "경영",
+   "target": "중소기업",
+   "period": "2026-12-09 ~ 2026-12-31",
+   "deadline": "2026-12-31",
+   "status": "open",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128335",
+   "registeredAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "keywords": [
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000128331",
+   "source": "기업마당",
+   "title": "2027년 일본 도쿄 K-ITㆍAI DX시장 전략진출 수출컨소시엄 일본 도쿄 춘계 IT 전시회 (IT Week Spring) 한국관 참가기업 모집 공고",
+   "agency": "한국디지털컨버전스협회",
+   "ministry": "중소벤처기업부",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "2026-12-09 ~ 2026-12-31",
+   "deadline": "2026-12-31",
+   "status": "open",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128331",
+   "registeredAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "keywords": [
+    "수출",
+    "전시회"
+   ]
+  },
+  {
+   "id": "PBLN_000000000128282",
+   "source": "기업마당",
+   "title": "[인천] 중국 선양시 온ㆍ오프라인 입점 지원사업 연계 지원 참가업체 모집 공고",
+   "agency": "인천상공회의소",
+   "ministry": "인천광역시",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "2026-03-11 ~ 2026-12-31",
+   "deadline": "2026-12-31",
+   "status": "open",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128282",
+   "registeredAt": "2026-12-07",
+   "updatedAt": "2026-12-07",
+   "keywords": [
+    "수출"
+   ]
+  },
+  {
+   "id": "PBLN_000000000128267",
+   "source": "기업마당",
+   "title": "[제주] 서귀포시 2027년 유기농업자재 지원사업 신청ㆍ접수 공고",
+   "agency": "제주특별자치도",
+   "ministry": "제주특별자치도",
+   "category": "경영",
+   "target": "중소기업",
+   "period": "2026-11-02 ~ 2026-12-31",
+   "deadline": "2026-12-31",
+   "status": "open",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128267",
+   "registeredAt": "2026-12-04",
+   "updatedAt": "2026-12-04",
+   "keywords": [
+    "인증"
+   ]
+  },
+  {
+   "id": "PBLN_000000000128212",
+   "source": "기업마당",
+   "title": "2027년 Central Market HㆍEㆍB 입점 지원 사업 공고",
+   "agency": "대한무역투자진흥공사",
+   "ministry": "산업통상부",
+   "category": "경영",
+   "target": "중소기업",
+   "period": "2026-12-01 ~ 2026-12-31",
+   "deadline": "2026-12-31",
+   "status": "open",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128212",
+   "registeredAt": "2026-12-01",
+   "updatedAt": "2026-12-01",
+   "keywords": [
+    "무역"
    ]
   }
  ]
