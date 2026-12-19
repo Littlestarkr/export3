@@ -14,9 +14,9 @@
     var BASE = (curScript && /^\/(?!\/)/.test(curScript.getAttribute('src') || '')) ? '/' : '';
     var IS_HOME = /(?:^|\/)(?:index\.html)?$/.test(location.pathname);
 
-    var DATA_URL = BASE + 'data/site-search.json?v=51';
+    var DATA_URL = BASE + 'data/site-search.json?v=52';
     // 내용 일치 색인(2026-12-15): 정책자금 금융 우대조건 카드·무역보험 종목 카드·Q&A의 본문 줄. .github/scripts/build_search_content.mjs가 만든다
-    var CONTENT_URL = BASE + 'data/site-search-content.json?v=7';
+    var CONTENT_URL = BASE + 'data/site-search-content.json?v=8';
     var CONTENT_FIRST = 5;   // '내용 일치'에서 처음 보여 줄 수
     var SHOW_FIRST = 8;      // 처음 보여 줄 결과 수
     var MIN_LEN = 2;         // 검색을 시작할 최소 글자 수(띄어쓰기 제외)
@@ -442,7 +442,7 @@
             .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
             .then(function (d) {
                 cItems = (d && Array.isArray(d.items) ? d.items : []).filter(function (it) {
-                    // 바깥 주소는 새 창으로 여는 항목(수출뉴스 기업마당 공고 원문, 2026-12-19)만 받는다
+                    // 바깥 주소는 새 창으로 여는 항목(핫뉴스 기업마당 공고 원문, 2026-12-19)만 받는다
                     return it && it.title && safeUrl(it.url) && (!/^https:/i.test(it.url) || it.newTab === true);
                 }).map(function (it) {
                     var lines = Array.isArray(it.lines) ? it.lines.map(String) : [];
