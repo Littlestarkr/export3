@@ -1,4 +1,4 @@
-// 수출뉴스 '기업마당 수출지원 공고': data/hotnews.json(매일 오전 7시 GitHub Actions가 갱신)을 읽어 그린다.
+// 핫뉴스 '기업마당 수출지원 공고': data/hotnews.json(매일 오전 7시 GitHub Actions가 갱신)을 읽어 그린다.
 // 인증키는 이 파일에 없다. 화면은 textContent로만 그리고, 링크는 http(s)만 쓴다.
 (function () {
     'use strict';
