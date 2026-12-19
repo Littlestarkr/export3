@@ -33,7 +33,8 @@ ROWS = 100          # 한 번에 받는 건수
 MAX_PAGES = 15      # 최대 1,500건까지 훑는다(개발계정 하루 10,000회 한도 안)
 NEW_DAYS = 7        # 등록 7일 이내 = 신규
 URGENT_DAYS = 7     # 마감 D-7 이내 = 임박
-MAX_ITEMS = 400     # 화면에 넘기는 최대 건수
+MAX_ROLLING = 100   # 상시·예산소진 공고는 최근 등록 100건만(오래된 상시 공고가 목록을 덮지 않게)
+MAX_ITEMS = 600     # 화면에 넘기는 최대 건수(안전 상한)
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
     os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'hotnews.json')
@@ -239,7 +240,15 @@ def main():
     picked.sort(key=lambda x: x['registeredAt'], reverse=True)
     picked.sort(key=lambda x: (order[x['status']],
                                (x['deadline'] or '9999') if x['status'] in ('urgent', 'open') else ''))
-    picked = picked[:MAX_ITEMS]
+    rolling_kept = 0
+    trimmed = []
+    for x in picked:
+        if x['status'] == 'rolling':
+            rolling_kept += 1
+            if rolling_kept > MAX_ROLLING:
+                continue
+        trimmed.append(x)
+    picked = trimmed[:MAX_ITEMS]
 
     counts = {k: sum(1 for x in picked if x['status'] == k) for k in order}
     new_data = {
