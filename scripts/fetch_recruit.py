@@ -106,6 +106,7 @@ INSTITUTIONS = [
     {'name': '신용보증기금 (KODIT)', 'group': '정책자금·보증', 'region': '전국', 'url': 'https://www.kodit.co.kr/'},
     {'name': '서민금융진흥원 (KINFA)', 'group': '정책자금·보증', 'region': '전국', 'url': 'https://www.kinfa.or.kr/'},
     {'name': '서민금융진흥원 금융교육포털', 'group': '정책자금·보증', 'region': '전국', 'url': 'https://edu.kinfa.or.kr/fnncEduInfo/notice/noticeList.do'},
+    {'name': '신용회복위원회 (CCRS)', 'group': '정책자금·보증', 'region': '전국', 'url': 'https://www.ccrs.or.kr/'},
     {'name': '부산경제진흥원 (BEPA)', 'group': '지역진흥원', 'region': '부산', 'url': 'https://www.bepa.kr/kor/view.do?no=1508'},
     {'name': '기업마당 지원사업', 'group': '통합포털', 'region': '전국', 'url': 'https://www.bizinfo.go.kr/'},
     {'name': '나라장터 (G2B)', 'group': '통합포털', 'region': '전국', 'url': 'https://www.g2b.go.kr/'},
@@ -651,7 +652,7 @@ def collect_bizinfo(today):
                 ag = '수출·무역'
             elif '신용보증재단' in agency:
                 ag = '지역신보'
-            elif '신용보증기금' in agency or '서민금융진흥원' in agency:
+            elif '신용보증기금' in agency or '서민금융진흥원' in agency or '신용회복위원회' in agency:
                 ag = '정책자금·보증'
             elif '소상공인' in agency:
                 ag = '소상공인'
@@ -719,6 +720,7 @@ NAVER_QUERIES = [
     '한국무역협회 컨설턴트 전문위원 멘토 모집 공고',
     '신용보증기금 컨설턴트 평가위원 자문위원 모집 공고',
     '서민금융진흥원 컨설턴트 위촉강사 평가위원 모집 공고',
+    '신용회복위원회 컨설턴트 전문위원 평가위원 자문위원 모집 공고',
     '서울신용보증재단 컨설턴트 강사 멘토 모집 공고',
     '중소벤처기업진흥공단 컨설턴트 평가위원 전문위원 모집 공고',
     '소상공인시장진흥공단 컨설턴트 멘토 평가위원 모집 공고',
@@ -734,6 +736,7 @@ def guess_agency_from_url_and_title(url, title):
         ('ksure.or.kr', '한국무역보험공사 (K-SURE)', '수출·무역'),
         ('kodit.co.kr', '신용보증기금 (KODIT)', '정책자금·보증'),
         ('kinfa.or.kr', '서민금융진흥원 (KINFA)', '정책자금·보증'),
+        ('ccrs.or.kr', '신용회복위원회 (CCRS)', '정책자금·보증'),
         ('kosmes.or.kr', '중소벤처기업진흥공단 (KOSME)', '공공기관'),
         ('semas.or.kr', '소상공인시장진흥공단 (SEMAS)', '소상공인'),
         ('seoulshinbo.co.kr', '서울신용보증재단', '지역신보'),
