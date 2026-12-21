@@ -74,6 +74,35 @@
     .nt-skel-bar { animation: none; background: #efeae0; }
 }
 
+/* 상단 1줄 3단 통합 서브탭 (리틀스타 핫뉴스 · 기업마당 공고 · 모집 공고) */
+.nt-subnav {
+    display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    padding: 5px; margin: 0 0 18px;
+    background: #f6f3ea; border: 1px solid #e4decb; border-radius: 12px;
+}
+.nt-subnav-item {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 15px; border-radius: 8px;
+    font-size: 0.9rem; font-weight: 700; color: #394b53;
+    text-decoration: none; transition: background .15s, color .15s;
+    white-space: nowrap;
+}
+.nt-subnav-item:hover { background: #fff; color: var(--navy, #102d3e); }
+.nt-subnav-item.is-active {
+    background: var(--navy, #102d3e); color: #fff;
+    box-shadow: 0 2px 6px rgba(16, 45, 62, 0.16);
+}
+.nt-subnav-cnt {
+    font-size: 0.74rem; font-weight: 700; padding: 1px 7px; border-radius: 999px;
+    background: rgba(16, 45, 62, 0.08); color: #52636b;
+}
+.nt-subnav-item.is-active .nt-subnav-cnt { background: rgba(255, 255, 255, 0.2); color: #f6e3a8; }
+.rc-top-bar .nt-subnav { margin: 0; }
+@media (max-width: 680px) {
+    .nt-subnav { display: flex; width: 100%; }
+    .nt-subnav-item { flex: 1 1 auto; justify-content: center; padding: 8px 10px; font-size: 0.84rem; }
+}
+
 /* 기업마당 수출지원 공고 (js/hotnews.js) */
 .nt-jump { margin: 0 0 12px; text-align: right; font-size: 0.9rem; }
 .nt-jump a { color: var(--navy, #102d3e); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--gold, #d8b45c); }
@@ -82,8 +111,9 @@
 .nt-jump-link:hover { color: #7a6221; }
 .nt-jump-link.is-recruit { background: var(--navy, #102d3e); color: #fff; border-bottom: 0; border-radius: 999px; padding: 6px 14px; font-size: 0.86rem; }
 .nt-jump-link.is-recruit:hover { background: #17495c; color: #f6e3a8; }
+.hn-panel[hidden], #ntPanelNews[hidden] { display: none; }
 .hn-section { padding-top: 0; }
-.hn-head { text-align: center; margin: 0 0 22px; padding-top: 36px; border-top: 1px solid #e6e1d4; }
+.hn-head { text-align: center; margin: 0 0 22px; padding-top: 8px; }
 .hn-h { margin: 6px 0 10px; font-size: 1.5rem; color: var(--navy, #102d3e); }
 .hn-desc { margin: 0; color: #555; font-size: 0.95rem; line-height: 1.7; word-break: keep-all; }
 .hn-tabs { margin: 0 0 14px; }

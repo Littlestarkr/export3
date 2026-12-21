@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="styles.css?v=87">
     <link rel="stylesheet" href="css/site-search.css?v=8">
     <link rel="stylesheet" href="policy-finance.css?v=42">
-    <link rel="stylesheet" href="notices.css?v=9">
+    <link rel="stylesheet" href="notices.css?v=10">
     <link rel="stylesheet" href="css/recruit.css?v=4">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,7 +77,11 @@
     <section class="pf-section">
         <div class="container rc-wrap">
             <div class="rc-top-bar">
-                <a class="rc-back" href="notices.html">← 핫뉴스 · 기업마당 공고로 돌아가기</a>
+                <nav class="nt-subnav" aria-label="핫뉴스·공고 전환">
+                    <a class="nt-subnav-item" href="notices.html">리틀스타 핫뉴스</a>
+                    <a class="nt-subnav-item" href="notices.html#bizinfo">기업마당 수출지원 공고</a>
+                    <a class="nt-subnav-item is-active" href="recruit.html" aria-current="page">모집 공고 (위원·컨설턴트·멘토)</a>
+                </nav>
                 <span class="rc-updated" id="rcUpdated">모집 공고를 불러오는 중…</span>
             </div>
 

@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="styles.css?v=87">
     <link rel="stylesheet" href="css/site-search.css?v=8">
     <link rel="stylesheet" href="policy-finance.css?v=42">
-    <link rel="stylesheet" href="notices.css?v=9">
+    <link rel="stylesheet" href="notices.css?v=10">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -123,61 +123,64 @@
 
     <section class="pf-section">
         <div class="container nt-wrap">
-            <div class="nt-jump-bar">
-                <a class="nt-jump-link" href="#bizinfo">기업마당 최신 수출지원 공고(매일 자동 갱신) 바로 보기 ↓</a>
-                <a class="nt-jump-link is-recruit" href="recruit.html">모집 공고 (전문위원·컨설턴트·멘토·공공기관) →</a>
-            </div>
-            <p class="nt-tip">※ 원문 링크를 열면 안내창이 뜰 수 있습니다. 확인을 누르시면 원문이 열립니다.</p>
-            <div class="nt-bar">
-                <div class="nt-filter" id="ntFilter" role="group" aria-label="분류 선택" hidden></div>
-                <form class="nt-search" id="ntSearch" role="search" hidden>
-                    <input type="search" id="ntQ" placeholder="주제어 검색" aria-label="핫뉴스 검색" autocomplete="off" maxlength="40">
-                    <button type="submit" aria-label="검색"><i class="fa-solid fa-magnifying-glass"></i></button>
-                </form>
-            </div>
-            <div class="nt-list-head"><span id="ntCount"></span></div>
-            <div id="ntList" aria-live="polite" aria-busy="true">
-                <p class="nt-sr">핫뉴스 목록을 불러오는 중입니다…</p>
-                <div class="nt-skel-list" aria-hidden="true">
-                    <div class="nt-item pin nt-skel">
-                        <div class="nt-skel-meta"><span class="nt-skel-bar w-pin"></span><span class="nt-skel-bar w-chip"></span><span class="nt-skel-bar w-date"></span></div>
-                        <div class="nt-skel-bar w-title1"></div>
-                    </div>
-                    <div class="nt-item nt-skel">
-                        <div class="nt-skel-meta"><span class="nt-skel-bar w-chip2"></span><span class="nt-skel-bar w-date"></span></div>
-                        <div class="nt-skel-bar w-title2"></div>
-                    </div>
-                    <div class="nt-item nt-skel">
-                        <div class="nt-skel-meta"><span class="nt-skel-bar w-chip"></span><span class="nt-skel-bar w-date"></span></div>
-                        <div class="nt-skel-bar w-title3"></div>
-                    </div>
-                    <div class="nt-item nt-skel">
-                        <div class="nt-skel-meta"><span class="nt-skel-bar w-chip2"></span><span class="nt-skel-bar w-date"></span></div>
-                        <div class="nt-skel-bar w-title4"></div>
+            <nav class="nt-subnav" aria-label="핫뉴스·공고 전환">
+                <a class="nt-subnav-item is-active" href="notices.html" id="ntTabNews" aria-current="page">리틀스타 핫뉴스</a>
+                <a class="nt-subnav-item" href="#bizinfo" id="ntTabBizinfo">기업마당 수출지원 공고 <span class="nt-subnav-cnt" id="ntTabBizCnt" hidden></span></a>
+                <a class="nt-subnav-item" href="recruit.html">모집 공고 (위원·컨설턴트·멘토)</a>
+            </nav>
+
+            <div id="ntPanelNews">
+                <p class="nt-tip">※ 원문 링크를 열면 안내창이 뜰 수 있습니다. 확인을 누르시면 원문이 열립니다.</p>
+                <div class="nt-bar">
+                    <div class="nt-filter" id="ntFilter" role="group" aria-label="분류 선택" hidden></div>
+                    <form class="nt-search" id="ntSearch" role="search" hidden>
+                        <input type="search" id="ntQ" placeholder="주제어 검색" aria-label="핫뉴스 검색" autocomplete="off" maxlength="40">
+                        <button type="submit" aria-label="검색"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    </form>
+                </div>
+                <div class="nt-list-head"><span id="ntCount"></span></div>
+                <div id="ntList" aria-live="polite" aria-busy="true">
+                    <p class="nt-sr">핫뉴스 목록을 불러오는 중입니다…</p>
+                    <div class="nt-skel-list" aria-hidden="true">
+                        <div class="nt-item pin nt-skel">
+                            <div class="nt-skel-meta"><span class="nt-skel-bar w-pin"></span><span class="nt-skel-bar w-chip"></span><span class="nt-skel-bar w-date"></span></div>
+                            <div class="nt-skel-bar w-title1"></div>
+                        </div>
+                        <div class="nt-item nt-skel">
+                            <div class="nt-skel-meta"><span class="nt-skel-bar w-chip2"></span><span class="nt-skel-bar w-date"></span></div>
+                            <div class="nt-skel-bar w-title2"></div>
+                        </div>
+                        <div class="nt-item nt-skel">
+                            <div class="nt-skel-meta"><span class="nt-skel-bar w-chip"></span><span class="nt-skel-bar w-date"></span></div>
+                            <div class="nt-skel-bar w-title3"></div>
+                        </div>
+                        <div class="nt-item nt-skel">
+                            <div class="nt-skel-meta"><span class="nt-skel-bar w-chip2"></span><span class="nt-skel-bar w-date"></span></div>
+                            <div class="nt-skel-bar w-title4"></div>
+                        </div>
                     </div>
                 </div>
+                <button type="button" class="nt-more" id="ntMore" style="display:none">더 보기</button>
+                <p class="nt-note">공고의 한도·일정·자격은 수시로 바뀝니다. 신청 전에 반드시 원문 공고를 확인하세요.</p>
             </div>
-            <button type="button" class="nt-more" id="ntMore" style="display:none">더 보기</button>
-            <p class="nt-note">공고의 한도·일정·자격은 수시로 바뀝니다. 신청 전에 반드시 원문 공고를 확인하세요.</p>
-        </div>
-    </section>
-    <!-- 기업마당 수출지원 공고: data/hotnews.json(매일 오전 7시 자동 갱신, .github/workflows/update-hotnews.yml)을 js/hotnews.js가 그린다 -->
-    <section class="pf-section hn-section" id="bizinfo">
-        <div class="container nt-wrap">
-            <div class="hn-head">
-                <span class="section-subtitle">Bizinfo</span>
-                <h2 class="hn-h">기업마당 수출지원 공고</h2>
-                <p class="hn-desc">기업마당에 올라온 지원사업 공고 중 수출·무역·해외·바우처·인증·전시회·판로·정책자금·보증 등과 관련된 공고를 <br class="pf-br">매일 오전 7시에 자동으로 모아 보여 드립니다. 마감이 지난 공고는 빠집니다.</p>
+
+            <!-- 기업마당 수출지원 공고: data/hotnews.json(매일 오전 7시 자동 갱신)을 js/hotnews.js가 그린다 -->
+            <div class="hn-panel" id="bizinfo" hidden>
+                <div class="hn-head">
+                    <span class="section-subtitle">Bizinfo</span>
+                    <h2 class="hn-h">기업마당 수출지원 공고</h2>
+                    <p class="hn-desc">기업마당에 올라온 지원사업 공고 중 수출·무역·해외·바우처·인증·전시회·판로·정책자금·보증 등과 관련된 공고를 <br class="pf-br">매일 오전 7시에 자동으로 모아 보여 드립니다. 마감이 지난 공고는 빠집니다.</p>
+                </div>
+                <p class="hn-gone" id="hnGone" role="status" hidden>찾으신 공고는 마감되었거나 기업마당 목록에서 빠져 지금은 보여 드릴 수 없습니다. 아래 최신 공고를 확인해 주세요.</p>
+                <div class="nt-filter hn-tabs" id="hnTabs" role="group" aria-label="공고 분류 선택" hidden></div>
+                <div class="nt-list-head"><span id="hnCount"></span></div>
+                <div id="hnList" aria-live="polite" aria-busy="true">
+                    <p class="nt-state">기업마당 공고를 불러오는 중입니다…</p>
+                </div>
+                <button type="button" class="nt-more" id="hnMore" hidden>더 보기</button>
+                <p class="hn-foot" id="hnFoot">출처: 중소벤처기업부·기업마당</p>
+                <p class="nt-note">자동으로 모은 공고라 수출과 직접 관련이 적은 공고가 섞일 수 있습니다. 지원 자격·일정은 반드시 기업마당 원문 공고로 확인하세요.</p>
             </div>
-            <p class="hn-gone" id="hnGone" role="status" hidden>찾으신 공고는 마감되었거나 기업마당 목록에서 빠져 지금은 보여 드릴 수 없습니다. 아래 최신 공고를 확인해 주세요.</p>
-            <div class="nt-filter hn-tabs" id="hnTabs" role="group" aria-label="공고 분류 선택" hidden></div>
-            <div class="nt-list-head"><span id="hnCount"></span></div>
-            <div id="hnList" aria-live="polite" aria-busy="true">
-                <p class="nt-state">기업마당 공고를 불러오는 중입니다…</p>
-            </div>
-            <button type="button" class="nt-more" id="hnMore" hidden>더 보기</button>
-            <p class="hn-foot" id="hnFoot">출처: 중소벤처기업부·기업마당</p>
-            <p class="nt-note">자동으로 모은 공고라 수출과 직접 관련이 적은 공고가 섞일 수 있습니다. 지원 자격·일정은 반드시 기업마당 원문 공고로 확인하세요.</p>
         </div>
     </section>
 
@@ -211,7 +214,7 @@
     </footer>
 
     <script src="notices.js?v=7"></script>
-    <script src="js/hotnews.js?v=2"></script>
+    <script src="js/hotnews.js?v=3"></script>
     <script src="back-nav.js?v=6"></script>
     <script src="js/site-search.js?v=37"></script>
 </body>
