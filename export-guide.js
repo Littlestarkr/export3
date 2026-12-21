@@ -3237,7 +3237,7 @@
     // 결과 맨 위 '임박한 수출지원사업'(2026-12-16 작가님): 답과 상관없이 모든 사용자에게
     // 이번 달+다음 달(한국 시간) 수출캘린더 공유 보기(support-calendar.html?view=M-N)로 연결한다.
     // 건수·사업명은 수출캘린더와 같은 JSON에서 읽고, 못 읽으면 링크만 보여 준다.
-    var CAL_SOON_URL = 'data/support-calendar.json?v=11';
+    var CAL_SOON_URL = 'data/support-calendar.json?v=12';
     var calSoonData = null, calSoonLoading = false;
     function kstMonthNow() {
         try {
