@@ -35,6 +35,7 @@ jobs:
           BIZINFO_API_KEY: ${{ secrets.BIZINFO_API_KEY }}
           RECRUIT_MAIL_FEED_ID: ${{ secrets.RECRUIT_MAIL_FEED_ID }}
           RECRUIT_MAIL_FEED_URL: ${{ secrets.RECRUIT_MAIL_FEED_URL }}
+          GOOGLE_ALERTS_FEEDS: ${{ secrets.GOOGLE_ALERTS_FEEDS }}
           NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
           NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
           DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
