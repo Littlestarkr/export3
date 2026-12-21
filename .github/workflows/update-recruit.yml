@@ -35,6 +35,7 @@ jobs:
           NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
           NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
           DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
+          SARAMIN_ACCESS_KEY: ${{ secrets.SARAMIN_ACCESS_KEY }}
         run: python3 scripts/fetch_recruit.py data/recruit-notices.json
 
       - name: 바뀐 경우에만 커밋·푸시
@@ -46,12 +47,21 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          cp data/recruit-notices.json /tmp/recruit-notices.json
           git config user.name 'github-actions[bot]'
           git config user.email '41898949+github-actions[bot]@users.noreply.github.com'
-          git add data/recruit-notices.json
-          git commit -m "모집 공고: 수출·공공기관·전문가 모집 공고 자동 갱신 ($(TZ=Asia/Seoul date +%Y-%m-%d))"
           for i in 1 2 3; do
-            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            git fetch origin "${GITHUB_REF_NAME}"
+            git reset --hard "origin/${GITHUB_REF_NAME}"
+            cp /tmp/recruit-notices.json data/recruit-notices.json
+            if [ -z "$(git status --porcelain -- data/recruit-notices.json)" ]; then
+              echo "변경 없음"
+              echo "changed=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git add data/recruit-notices.json
+            git commit -m "모집 공고: 수출·공공기관·전문가 모집 공고 자동 갱신 ($(TZ=Asia/Seoul date +%Y-%m-%d))"
+            git push origin "HEAD:${GITHUB_REF_NAME}" && break
             sleep $((i * 5))
           done
           echo "changed=true" >> "$GITHUB_OUTPUT"
