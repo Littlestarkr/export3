@@ -76,9 +76,18 @@
 }
 .rc-sidebar {
     position: sticky; top: 86px;
+    max-height: calc(100vh - 104px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #d5cfc0 transparent;
     background: #fff; border: 1px solid #e6e1d4; border-radius: 14px;
-    padding: 16px; display: flex; flex-direction: column; gap: 16px;
+    padding: 16px; display: flex; flex-direction: column; gap: 14px;
 }
+.rc-sidebar::-webkit-scrollbar { width: 6px; }
+.rc-sidebar::-webkit-scrollbar-track { background: transparent; }
+.rc-sidebar::-webkit-scrollbar-thumb { background: #d5cfc0; border-radius: 999px; }
+.rc-sidebar::-webkit-scrollbar-thumb:hover { background: #b8b09c; }
 .rc-side-head {
     display: flex; justify-content: space-between; align-items: center;
     padding-bottom: 10px; border-bottom: 1px solid #eee9dc;
@@ -256,7 +265,7 @@
 @media (max-width: 980px) {
     .rc-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .rc-layout { grid-template-columns: minmax(0, 1fr); }
-    .rc-sidebar { position: static; }
+    .rc-sidebar { position: static; max-height: none; overflow-y: visible; }
     .rc-sidebar.is-collapsed { display: none; }
     .rc-mobile-filter-btn { display: inline-block; }
 }
