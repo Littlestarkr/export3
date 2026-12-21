@@ -203,6 +203,7 @@
     font-size: 0.74rem; font-weight: 600; background: #f4f1e7; color: #5c4e24;
 }
 .rc-tag.is-role { background: #e8f1f3; color: #164f5e; }
+.rc-tag.is-support { background: #edf3ee; color: #265938; }
 .rc-tag.is-person { background: #fff; border: 1px solid #d5dbd9; color: #47565b; font-weight: 500; }
 .rc-tag.is-region { background: #f2f4f7; color: #3d5467; font-weight: 500; }
 

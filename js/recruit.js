@@ -19,7 +19,7 @@
     var todayStr = todayKst();
     var hubTab = 'export';
 
-    var ROLES = ['컨설턴트', '전문위원', '자문위원', '평가위원', '멘토', '강사·교육', '수행기관', '용역입찰'];
+    var ROLES = ['지원사업', '컨설턴트', '전문위원', '자문위원', '평가위원', '멘토', '강사·교육', '수행기관', '용역입찰'];
     var FIELDS = ['수출·무역', '소상공인', '정책자금·보증', '창업·사업화', '마케팅·판로', '디지털·AI', '전략·경영', '기타'];
     var STATUSES = [
         { id: 'open', label: '접수중' },
@@ -114,6 +114,11 @@
         });
     }
 
+    function hasRole(it, r) {
+        if (r === '지원사업') return it.noticeType === '지원사업·모집' || !it.roles.length;
+        return it.roles.indexOf(r) >= 0;
+    }
+
     // ---- 1. 상단 KPI 프리셋 타일 ----
     function renderKpis() {
         var active = allItems.filter(function (it) { return it.status !== 'closed'; });
@@ -175,7 +180,7 @@
         var rBox = $('rcRoleChips');
         rBox.textContent = '';
         ROLES.forEach(function (r) {
-            var cnt = active.filter(function (it) { return it.roles.indexOf(r) >= 0; }).length;
+            var cnt = active.filter(function (it) { return hasRole(it, r); }).length;
             var btn = el('button', 'rc-chip' + (state.role === r ? ' is-on' : ''), r);
             btn.type = 'button';
             btn.appendChild(el('span', 'n', String(cnt)));
@@ -247,7 +252,7 @@
                 return false;
             }
         }
-        if (state.role && it.roles.indexOf(state.role) < 0) return false;
+        if (state.role && !hasRole(it, state.role)) return false;
         if (state.field && it.fields.indexOf(state.field) < 0) return false;
         if (state.agencyGroup && it.agencyGroup !== state.agencyGroup) return false;
         if (state.region && it.region !== state.region) return false;
@@ -256,7 +261,7 @@
 
         if (state.q) {
             var terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
-            var hay = (it.title + ' ' + it.agency + ' ' + it.source + ' ' + it.roles.join(' ') + ' ' + it.fields.join(' ') + ' ' + it.region).toLowerCase();
+            var hay = (it.title + ' ' + it.agency + ' ' + it.source + ' ' + (it.noticeType || '') + ' ' + it.roles.join(' ') + ' ' + it.fields.join(' ') + ' ' + it.region).toLowerCase();
             for (var i = 0; i < terms.length; i++) {
                 if (hay.indexOf(terms[i]) < 0) return false;
             }
@@ -297,7 +302,7 @@
         if (state.preset) pills.push({ label: presetNames[state.preset], clear: function () { state.preset = ''; } });
         if (state.deadlineDate) pills.push({ label: '마감일 ' + state.deadlineDate.replace(/-/g, '.'), clear: function () { state.deadlineDate = ''; } });
         if (state.q) pills.push({ label: '검색: ' + state.q, clear: function () { state.q = ''; } });
-        if (state.role) pills.push({ label: '역할: ' + state.role, clear: function () { state.role = ''; } });
+        if (state.role) pills.push({ label: '유형: ' + state.role, clear: function () { state.role = ''; } });
         if (state.field) pills.push({ label: '분야: ' + state.field, clear: function () { state.field = ''; } });
         if (state.status) pills.push({ label: '상태: ' + statusLabel(state.status, null), clear: function () { state.status = ''; } });
         if (state.agencyGroup) pills.push({ label: '기관: ' + state.agencyGroup, clear: function () { state.agencyGroup = ''; } });
@@ -385,7 +390,11 @@
 
             // 역할 + 분야 + 개인지원 태그
             var tags = el('div', 'rc-card-tags');
-            it.roles.slice(0, 2).forEach(function (r) { tags.appendChild(el('span', 'rc-tag is-role', r)); });
+            if (it.roles.length) {
+                it.roles.slice(0, 2).forEach(function (r) { tags.appendChild(el('span', 'rc-tag is-role', r)); });
+            } else if (it.noticeType === '지원사업·모집') {
+                tags.appendChild(el('span', 'rc-tag is-support', '지원사업'));
+            }
             it.fields.slice(0, 2).forEach(function (f) {
                 if (f === '수출·무역') return; // 상단 골드 배지로 이미 표시
                 tags.appendChild(el('span', 'rc-tag', f));
