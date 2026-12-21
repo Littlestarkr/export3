@@ -31,7 +31,7 @@
     ];
 
     var state = {
-        preset: '',        // '', 'export', 'urgent', 'expert', 'scrap'
+        preset: 'expert',  // '', 'export', 'urgent', 'expert', 'scrap' (초기 진입 시 위원·컨설턴트·멘토 기본 선택)
         deadlineDate: '',  // 타임라인 날짜 필터 YYYY-MM-DD
         q: '',
         role: '',
@@ -165,6 +165,9 @@
             pill.appendChild(el('span', 'cnt', byDate[ymd] + '건'));
             pill.addEventListener('click', function () {
                 state.deadlineDate = state.deadlineDate === ymd ? '' : ymd;
+                if (state.deadlineDate && state.preset && !allItems.some(matches)) {
+                    state.preset = '';
+                }
                 state.shown = PAGE_SIZE;
                 renderAll();
             });
@@ -223,7 +226,9 @@
             btn.appendChild(el('span', 'n', String(cnt)));
             btn.addEventListener('click', function () {
                 state.status = state.status === st.id ? '' : st.id;
-                if (state.preset === 'urgent') state.preset = '';
+                if (state.preset === 'urgent' || (state.status === 'closed' && state.preset && state.preset !== 'scrap')) {
+                    state.preset = '';
+                }
                 state.shown = PAGE_SIZE;
                 renderAll();
             });
