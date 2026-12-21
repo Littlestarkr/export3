@@ -159,10 +159,55 @@
 
     $('hnMore').addEventListener('click', function () { shown += PAGE; render(); });
 
-    // 주소가 #hn-… 이면 그 공고가 보이도록 '전체' 탭으로 바꾸고 필요한 만큼 펼친 뒤, 카드를 열고 옮긴다.
+    // 상단 3단 탭 전환 (리틀스타 핫뉴스 ↔ 기업마당 수출지원 공고). #bizinfo 또는 #hn-… 해시 진입 시 자동으로 기업마당 탭을 연다.
+    var tabNews = $('ntTabNews');
+    var tabBiz = $('ntTabBizinfo');
+    var panelNews = $('ntPanelNews');
+    var panelBiz = $('bizinfo');
+
+    function setBoardTab(mode) {
+        if (!panelNews || !panelBiz) return;
+        var isBiz = mode === 'bizinfo';
+        panelNews.hidden = isBiz;
+        panelBiz.hidden = !isBiz;
+        if (tabNews) {
+            tabNews.classList.toggle('is-active', !isBiz);
+            if (!isBiz) tabNews.setAttribute('aria-current', 'page');
+            else tabNews.removeAttribute('aria-current');
+        }
+        if (tabBiz) {
+            tabBiz.classList.toggle('is-active', isBiz);
+            if (isBiz) tabBiz.setAttribute('aria-current', 'page');
+            else tabBiz.removeAttribute('aria-current');
+        }
+    }
+
+    function syncBoardTabFromHash() {
+        var h = location.hash || '';
+        setBoardTab(h === '#bizinfo' || h.indexOf('#hn-') === 0 ? 'bizinfo' : 'news');
+    }
+
+    if (tabNews) {
+        tabNews.addEventListener('click', function (e) {
+            e.preventDefault();
+            if (location.hash) history.replaceState(null, '', 'notices.html');
+            setBoardTab('news');
+        });
+    }
+    if (tabBiz) {
+        tabBiz.addEventListener('click', function (e) {
+            e.preventDefault();
+            if (location.hash !== '#bizinfo') history.replaceState(null, '', '#bizinfo');
+            setBoardTab('bizinfo');
+        });
+    }
+    syncBoardTabFromHash();
+
+    // 주소가 #hn-… 이면 기업마당 탭을 열고 그 공고가 보이도록 '전체' 탭으로 바꾼 뒤 카드를 열어 옮긴다.
     // 마감·삭제로 목록에서 빠진 공고면 섹션 맨 위에 안내 한 줄을 보이고 섹션으로 옮긴다.
     var loaded = false;
     function jump(e) {
+        syncBoardTabFromHash();
         var h = location.hash;
         if (!loaded || h.indexOf('#hn-') !== 0) return;
         var want = h.slice(1);
@@ -193,8 +238,7 @@
             de.style.scrollBehavior = '';
         };
         setTimeout(go, 0);
-        // 위쪽 시트 핫뉴스 목록이 늦게 그려져 자리가 밀리면 한 번 더 맞춘다
-        if (!e) setTimeout(function () { if (location.hash === h) go(); }, 900);
+        if (!e) setTimeout(function () { if (location.hash === h) go(); }, 400);
     }
     window.addEventListener('hashchange', jump);
 
@@ -202,6 +246,11 @@
         .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
         .then(function (data) {
             items = prepare((data && data.items) || []);
+            var cntBadge = $('ntTabBizCnt');
+            if (cntBadge && items.length) {
+                cntBadge.textContent = String(items.length);
+                cntBadge.hidden = false;
+            }
             foot(data && data.meta);
             renderTabs();
             render();
