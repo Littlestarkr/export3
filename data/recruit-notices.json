@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-21T13:11:36+09:00",
   "today": "2026-12-21",
-  "totalCount": 149,
+  "totalCount": 132,
   "sources": [
     {
       "id": "mail_feed",
@@ -36,25 +36,25 @@
     {
       "id": "kita",
       "name": "한국무역협회 (KITA)",
-      "count": 27,
+      "count": 10,
       "status": "ok"
     },
     {
       "id": "ksure",
       "name": "한국무역보험공사 (K-SURE)",
-      "count": 31,
+      "count": 29,
       "status": "ok"
     },
     {
       "id": "semas",
       "name": "소상공인시장진흥공단 (SEMAS)",
-      "count": 26,
+      "count": 25,
       "status": "ok"
     },
     {
       "id": "bepa",
       "name": "부산경제진흥원 (BEPA)",
-      "count": 32,
+      "count": 31,
       "status": "ok"
     },
     {
@@ -66,7 +66,7 @@
     {
       "id": "icsp",
       "name": "인천신용보증재단",
-      "count": 10,
+      "count": 9,
       "status": "ok"
     },
     {
@@ -370,158 +370,6 @@
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50542490"
     },
     {
-      "id": "rc_a1f4700b064a",
-      "title": "[무역아카데미] 쉽게 배우는 신용장 원데이 클래스(고용부환급★1/25) 선착순 수강생 모집",
-      "agency": "한국무역협회 (KITA)",
-      "agencyGroup": "수출·무역",
-      "source": "기관 게시판 (한국무역협회)",
-      "sourceId": "kita",
-      "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "강사·교육"
-      ],
-      "fields": [
-        "수출·무역"
-      ],
-      "applicantType": "공통",
-      "status": "rolling",
-      "registeredAt": "2026-12-17",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": true,
-      "isExportFocus": true,
-      "url": "https://www.kita.net/board/notice/noticeDetail.do?postIndex=1875568"
-    },
-    {
-      "id": "rc_b335ef3e68d0",
-      "title": "★[무역아카데미] 하루 만에 정복하는 무역실무 단기속성 선착순 모집(1/22)",
-      "agency": "한국무역협회 (KITA)",
-      "agencyGroup": "수출·무역",
-      "source": "기관 게시판 (한국무역협회)",
-      "sourceId": "kita",
-      "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "강사·교육"
-      ],
-      "fields": [
-        "수출·무역"
-      ],
-      "applicantType": "공통",
-      "status": "rolling",
-      "registeredAt": "2026-12-17",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": true,
-      "isExportFocus": true,
-      "url": "https://www.kita.net/board/notice/noticeDetail.do?postIndex=1875566"
-    },
-    {
-      "id": "rc_dad4bf77edfb",
-      "title": "[무역아카데미] 무역실무 생초보를 위한 핵심기초 무역실무(고용부환급★1/11~13) 선착순 수강생 모집",
-      "agency": "한국무역협회 (KITA)",
-      "agencyGroup": "수출·무역",
-      "source": "기관 게시판 (한국무역협회)",
-      "sourceId": "kita",
-      "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "강사·교육"
-      ],
-      "fields": [
-        "수출·무역"
-      ],
-      "applicantType": "공통",
-      "status": "rolling",
-      "registeredAt": "2026-12-14",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": true,
-      "isExportFocus": true,
-      "url": "https://www.kita.net/board/notice/noticeDetail.do?postIndex=1875469"
-    },
-    {
-      "id": "rc_369be2e1a448",
-      "title": "★[무역아카데미]바이어를 사로잡는 해외마케팅 전략 교육(고용부 환급, 12/21~22, 선착순 모집)",
-      "agency": "한국무역협회 (KITA)",
-      "agencyGroup": "수출·무역",
-      "source": "기관 게시판 (한국무역협회)",
-      "sourceId": "kita",
-      "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "강사·교육"
-      ],
-      "fields": [
-        "수출·무역",
-        "마케팅·판로",
-        "전략·경영"
-      ],
-      "applicantType": "공통",
-      "status": "rolling",
-      "registeredAt": "2026-11-23",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": false,
-      "isExportFocus": true,
-      "url": "https://www.kita.net/board/notice/noticeDetail.do?postIndex=1874932"
-    },
-    {
-      "id": "rc_ce4c3d173c91",
-      "title": "★[무역아카데미] 하루 만에 정복하는 무역실무 단기속성 선착순 모집(12/16)",
-      "agency": "한국무역협회 (KITA)",
-      "agencyGroup": "수출·무역",
-      "source": "기관 게시판 (한국무역협회)",
-      "sourceId": "kita",
-      "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "강사·교육"
-      ],
-      "fields": [
-        "수출·무역"
-      ],
-      "applicantType": "공통",
-      "status": "rolling",
-      "registeredAt": "2026-11-23",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": false,
-      "isExportFocus": true,
-      "url": "https://www.kita.net/board/notice/noticeDetail.do?postIndex=1874930"
-    },
-    {
-      "id": "rc_4887c8721888",
-      "title": "[무역아카데미] 쉽게 배우는 신용장 원데이 클래스(고용부환급★12/15) 선착순 수강생 모집",
-      "agency": "한국무역협회 (KITA)",
-      "agencyGroup": "수출·무역",
-      "source": "기관 게시판 (한국무역협회)",
-      "sourceId": "kita",
-      "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "강사·교육"
-      ],
-      "fields": [
-        "수출·무역"
-      ],
-      "applicantType": "공통",
-      "status": "rolling",
-      "registeredAt": "2026-11-23",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": false,
-      "isExportFocus": true,
-      "url": "https://www.kita.net/board/notice/noticeDetail.do?postIndex=1874929"
-    },
-    {
       "id": "rc_8c4d978b1fb7",
       "title": "★국제금융시장의 이해와 달러/원 환율 동향 특강 (12/15, 선착순)",
       "agency": "한국무역협회 (KITA)",
@@ -529,10 +377,8 @@
       "source": "기관 게시판 (한국무역협회)",
       "sourceId": "kita",
       "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "강사·교육"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "정책자금·보증"
@@ -663,56 +509,6 @@
       "url": "https://www.ksure.or.kr/rh-kr/bbs/i-412/detail.do?ntt_sn=625146"
     },
     {
-      "id": "rc_d080bb8148e7",
-      "title": "★[무역아카데미] 신입사원 무역실무(회원사 할인, 고용부환급, 1/18~21) 수강생 모집",
-      "agency": "한국무역협회 (KITA)",
-      "agencyGroup": "수출·무역",
-      "source": "기관 게시판 (한국무역협회)",
-      "sourceId": "kita",
-      "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "강사·교육"
-      ],
-      "fields": [
-        "수출·무역"
-      ],
-      "applicantType": "공통",
-      "status": "unknown",
-      "registeredAt": "2026-12-17",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": true,
-      "isExportFocus": true,
-      "url": "https://www.kita.net/board/notice/noticeDetail.do?postIndex=1875578"
-    },
-    {
-      "id": "rc_74db074036f8",
-      "title": "★[무역아카데미] 하루 만에 배우는 수출입 비용 절감 A to Z (1/26)",
-      "agency": "한국무역협회 (KITA)",
-      "agencyGroup": "수출·무역",
-      "source": "기관 게시판 (한국무역협회)",
-      "sourceId": "kita",
-      "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "강사·교육"
-      ],
-      "fields": [
-        "수출·무역"
-      ],
-      "applicantType": "공통",
-      "status": "unknown",
-      "registeredAt": "2026-12-17",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": true,
-      "isExportFocus": true,
-      "url": "https://www.kita.net/board/notice/noticeDetail.do?postIndex=1875567"
-    },
-    {
       "id": "rc_72823b0fa985",
       "title": "심층감시국 변경 안내 새 글",
       "agency": "한국무역보험공사 (K-SURE)",
@@ -806,29 +602,6 @@
       "url": "https://www.ksure.or.kr/rh-kr/bbs/i-412/detail.do?ntt_sn=625143"
     },
     {
-      "id": "rc_116a03f97389",
-      "title": "★ 수출 1조 달러 달성 기념 한강 드론쇼 영상",
-      "agency": "한국무역협회 (KITA)",
-      "agencyGroup": "수출·무역",
-      "source": "기관 게시판 (한국무역협회)",
-      "sourceId": "kita",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "수출·무역"
-      ],
-      "applicantType": "공통",
-      "status": "unknown",
-      "registeredAt": "2026-12-08",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": false,
-      "isExportFocus": true,
-      "url": "https://www.kita.net/board/notice/noticeDetail.do?postIndex=1875330"
-    },
-    {
       "id": "rc_a57bff6032e0",
       "title": "무역보험 빅데이터 플랫폼(K-SIGHT) ‘수출 공급망 지도’ 오픈 이벤트",
       "agency": "한국무역보험공사 (K-SURE)",
@@ -851,52 +624,6 @@
       "isNew": false,
       "isExportFocus": true,
       "url": "https://www.ksure.or.kr/rh-kr/bbs/i-412/detail.do?ntt_sn=625141"
-    },
-    {
-      "id": "rc_aa183fcd66de",
-      "title": "제63회 무역의 날 슬로건 공모전 결과 발표",
-      "agency": "한국무역협회 (KITA)",
-      "agencyGroup": "수출·무역",
-      "source": "기관 게시판 (한국무역협회)",
-      "sourceId": "kita",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "수출·무역"
-      ],
-      "applicantType": "공통",
-      "status": "unknown",
-      "registeredAt": "2026-12-04",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": false,
-      "isExportFocus": true,
-      "url": "https://www.kita.net/board/notice/noticeDetail.do?postIndex=1875268"
-    },
-    {
-      "id": "rc_f329aab33bfc",
-      "title": "2026년 무역의 날 수출의 탑 및 유공자 명단 안내",
-      "agency": "한국무역협회 (KITA)",
-      "agencyGroup": "수출·무역",
-      "source": "기관 게시판 (한국무역협회)",
-      "sourceId": "kita",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "수출·무역"
-      ],
-      "applicantType": "공통",
-      "status": "unknown",
-      "registeredAt": "2026-12-04",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": false,
-      "isExportFocus": true,
-      "url": "https://www.kita.net/board/notice/noticeDetail.do?postIndex=1875257"
     },
     {
       "id": "rc_d81da8f3bf76",
@@ -946,56 +673,6 @@
       "url": "https://www.kita.net/board/notice/noticeDetail.do?postIndex=1875164"
     },
     {
-      "id": "rc_87217e4edd73",
-      "title": "★ [무역아카데미] 외환딜러가 살짝 알려주는 환율예측 노하우(★12/11) 수강생 모집 (★ 2026년 마무리)",
-      "agency": "한국무역협회 (KITA)",
-      "agencyGroup": "수출·무역",
-      "source": "기관 게시판 (한국무역협회)",
-      "sourceId": "kita",
-      "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "강사·교육"
-      ],
-      "fields": [
-        "수출·무역"
-      ],
-      "applicantType": "공통",
-      "status": "unknown",
-      "registeredAt": "2026-11-30",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": false,
-      "isExportFocus": true,
-      "url": "https://www.kita.net/board/notice/noticeDetail.do?postIndex=1875118"
-    },
-    {
-      "id": "rc_0b78e1794b6a",
-      "title": "★ [무역아카데미] 글로벌 화장품 트렌드 및 주요 국별 수출 실무(★12/18) 수강생 모집 (★ 2026년 마무리)",
-      "agency": "한국무역협회 (KITA)",
-      "agencyGroup": "수출·무역",
-      "source": "기관 게시판 (한국무역협회)",
-      "sourceId": "kita",
-      "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "강사·교육"
-      ],
-      "fields": [
-        "수출·무역"
-      ],
-      "applicantType": "공통",
-      "status": "unknown",
-      "registeredAt": "2026-11-30",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": false,
-      "isExportFocus": true,
-      "url": "https://www.kita.net/board/notice/noticeDetail.do?postIndex=1875117"
-    },
-    {
       "id": "rc_56fb014b2633",
       "title": "2027년 세계경제통상전망 세미나",
       "agency": "한국무역협회 (KITA)",
@@ -1040,29 +717,6 @@
       "isNew": false,
       "isExportFocus": true,
       "url": "https://www.kita.net/board/notice/noticeDetail.do?postIndex=1875035"
-    },
-    {
-      "id": "rc_a8fb7eea59d8",
-      "title": "[EVENT] 무역의 날 기념 KITA.net 회원 이벤트(네이버페이 1만원)",
-      "agency": "한국무역협회 (KITA)",
-      "agencyGroup": "수출·무역",
-      "source": "기관 게시판 (한국무역협회)",
-      "sourceId": "kita",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "수출·무역"
-      ],
-      "applicantType": "공통",
-      "status": "unknown",
-      "registeredAt": "2026-11-26",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": false,
-      "isExportFocus": true,
-      "url": "https://www.kita.net/board/notice/noticeDetail.do?postIndex=1875034"
     },
     {
       "id": "rc_32ea4caa0e9b",
@@ -1135,29 +789,6 @@
       "url": "https://www.kita.net/board/notice/noticeDetail.do?postIndex=1874891"
     },
     {
-      "id": "rc_79a122950fba",
-      "title": "★수출 1조 달러 달성 기념 한강 드론 라이트쇼 개최 (12/3, 서울 뚝섬한강공원)",
-      "agency": "한국무역협회 (KITA)",
-      "agencyGroup": "수출·무역",
-      "source": "기관 게시판 (한국무역협회)",
-      "sourceId": "kita",
-      "region": "서울",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "수출·무역"
-      ],
-      "applicantType": "공통",
-      "status": "unknown",
-      "registeredAt": "2026-11-20",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": false,
-      "isExportFocus": true,
-      "url": "https://www.kita.net/board/notice/noticeDetail.do?postIndex=1874886"
-    },
-    {
       "id": "rc_390f5076e4e8",
       "title": "튀르키예수출협회(TİM) 공동 한-튀르키예 B2B 미팅(12/8)",
       "agency": "한국무역협회 (KITA)",
@@ -1179,30 +810,6 @@
       "isNew": false,
       "isExportFocus": true,
       "url": "https://www.kita.net/board/notice/noticeDetail.do?postIndex=1874882"
-    },
-    {
-      "id": "rc_9dd496c11429",
-      "title": "수출 1조 달러 달성 기념 홍보영상",
-      "agency": "한국무역협회 (KITA)",
-      "agencyGroup": "수출·무역",
-      "source": "기관 게시판 (한국무역협회)",
-      "sourceId": "kita",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "수출·무역",
-        "마케팅·판로"
-      ],
-      "applicantType": "공통",
-      "status": "unknown",
-      "registeredAt": "2026-11-19",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": false,
-      "isExportFocus": true,
-      "url": "https://www.kita.net/board/notice/noticeDetail.do?postIndex=1874860"
     },
     {
       "id": "rc_2c3a35214850",
@@ -2278,10 +1885,8 @@
       "source": "기관 게시판 (경기신용보증재단)",
       "sourceId": "gcgf",
       "region": "경기",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "강사·교육"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "소상공인",
         "정책자금·보증",
@@ -3132,29 +2737,6 @@
       "isNew": false,
       "isExportFocus": false,
       "url": "https://www.icsp.or.kr/main/pst/view.do?pst_id=notice&pst_sn=123&search=SjZybW5rRmRIWk0yWE1TVjBoWGdxZz09"
-    },
-    {
-      "id": "rc_2b0d76d5dd2a",
-      "title": "✷수출 1조 달러 기념 대국민 Quiz 이벤트✷(11/20~12/3)",
-      "agency": "한국무역협회 (KITA)",
-      "agencyGroup": "수출·무역",
-      "source": "기관 게시판 (한국무역협회)",
-      "sourceId": "kita",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "수출·무역"
-      ],
-      "applicantType": "공통",
-      "status": "closed",
-      "registeredAt": "2026-11-19",
-      "startDate": "",
-      "deadline": "2026-12-03",
-      "period": "~ 2026-12-03",
-      "isNew": false,
-      "isExportFocus": true,
-      "url": "https://www.kita.net/board/notice/noticeDetail.do?postIndex=1874851"
     },
     {
       "id": "rc_a3e4f9ffcd53",
