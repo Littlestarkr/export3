@@ -39,6 +39,7 @@ SARAMIN_API_URL = 'https://oapi.saramin.co.kr/job-search'
 
 URGENT_DAYS = 7
 NEW_DAYS = 7
+UNKNOWN_MAX_AGE_DAYS = 21
 MAX_ITEMS = 300
 
 # ---- 분류 규칙 ----
@@ -1287,6 +1288,13 @@ def dedupe_and_sort(items, today):
     cutoff = (today - timedelta(days=30)).isoformat()
     res = [it for it in res if not (it['deadline'] and it['deadline'] < cutoff)]
 
+    # 일정 미확인 공고는 최초 공고일로부터 3주(21일) 초과 시 제외
+    unknown_cutoff = (today - timedelta(days=UNKNOWN_MAX_AGE_DAYS)).isoformat()
+    res = [
+        it for it in res
+        if not (it['status'] == 'unknown' and it.get('registeredAt') and it['registeredAt'][:10] < unknown_cutoff)
+    ]
+
     # 정렬: 수출·무역 + 접수중/임박 우선, 그다음 등록일 최신순
     status_rank = {'urgent': 0, 'open': 1, 'upcoming': 2, 'rolling': 3, 'unknown': 4, 'closed': 5}
     res.sort(key=lambda x: (
@@ -1337,10 +1345,12 @@ def main():
             classified = [classify_item(r, today) for r in raws if r.get('title')]
             # 구글 알리미는 최근 1~3일 신규분만 노출하므로 직전 30일 이내 수집분을 누적 병합한다.
             if sid == 'google_alerts' and prev_by_src.get(sid):
+                today_iso = today.isoformat()
                 prev_keep = [
                     refresh_cached_item(x, today)
                     for x in prev_by_src[sid]
-                    if not (x.get('registeredAt') and x['registeredAt'] < alert_cutoff)
+                    if (x.get('deadline') and x['deadline'] >= today_iso)
+                    or not (x.get('registeredAt') and x['registeredAt'] < alert_cutoff)
                 ]
                 classified = classified + prev_keep
             if not classified and sid in preserve_on_empty and prev_by_src.get(sid):
