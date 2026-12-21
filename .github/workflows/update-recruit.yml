@@ -1,0 +1,63 @@
+# 모집 공고 (수출·소상공인·공공기관·지역신보·전문위원·컨설턴트·멘토·용역입찰) 자동 수집
+# 매일 오전 7시 10분(KST) 실행되어 data/recruit-notices.json 을 갱신한다.
+# - BIZINFO_API_KEY: 기존 기업마당 Secrets 재사용
+# - NAVER_CLIENT_ID / NAVER_CLIENT_SECRET (선택): 네이버 웹문서 검색 API (등록 시 전국 공공기관·지역신보 발굴 자동 활성화)
+# - DATA_GO_KR_API_KEY (선택): 조달청 나라장터 용역 입찰공고 API (등록 시 자동 활성화)
+# 수동 실행: Actions 탭 > 'Update recruit notices' > 'Run workflow'
+name: Update recruit notices
+
+on:
+  schedule:
+    - cron: '10 22 * * *'   # UTC 22:10 = KST 07:10
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: update-recruit
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 모집 공고 수집
+        env:
+          BIZINFO_API_KEY: ${{ secrets.BIZINFO_API_KEY }}
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+          DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
+        run: python3 scripts/fetch_recruit.py data/recruit-notices.json
+
+      - name: 바뀐 경우에만 커밋·푸시
+        id: commit
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain -- data/recruit-notices.json)" ]; then
+            echo "변경 없음"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898949+github-actions[bot]@users.noreply.github.com'
+          git add data/recruit-notices.json
+          git commit -m "모집 공고: 수출·공공기관·전문가 모집 공고 자동 갱신 ($(TZ=Asia/Seoul date +%Y-%m-%d))"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            sleep $((i * 5))
+          done
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: 사이트 배포 실행 (main 만)
+        if: steps.commit.outputs.changed == 'true' && github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
