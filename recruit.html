@@ -4,10 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>모집 공고 | 수출·공공기관·전문위원·컨설턴트·멘토 | 리틀스타</title>
-    <meta name="description" content="수출·소상공인·공공기관(KOTRA, 무역협회, K-SURE, 신용보증기금, 중진공, 소진공, 지역신용보증재단 등)의 컨설턴트·전문위원·자문위원·평가위원·멘토·수행기관 모집 공고를 로그인 없이 매일 자동 갱신해 조회합니다.">
+    <title>모집 공고 보드 | 수출·공공기관·전문위원·컨설턴트·멘토 | 리틀스타</title>
+    <meta name="description" content="수출·소상공인·공공기관(KOTRA, 무역협회, K-SURE, 신용보증기금, 서민금융진흥원, 신용회복위원회, 중진공, 소진공, 지역신용보증재단 등)의 컨설턴트·전문위원·자문위원·평가위원·멘토·수행기관 모집 공고를 로그인 없이 매일 자동 갱신해 조회합니다.">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="모집 공고 | 수출·공공기관·전문위원·컨설턴트·멘토 | 리틀스타">
+    <meta property="og:title" content="모집 공고 보드 | 수출·공공기관·전문위원·컨설턴트·멘토 | 리틀스타">
     <meta property="og:description" content="수출·소상공인·공공기관의 전문위원·자문위원·평가위원·컨설턴트·멘토 모집 공고를 매일 자동으로 모아 로그인 없이 제공합니다.">
     <meta property="og:image" content="https://www.littlestar.co.kr/og-image.jpg?v=5">
     <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="css/site-search.css?v=8">
     <link rel="stylesheet" href="policy-finance.css?v=42">
     <link rel="stylesheet" href="notices.css?v=9">
-    <link rel="stylesheet" href="css/recruit.css?v=1">
+    <link rel="stylesheet" href="css/recruit.css?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
@@ -68,9 +68,9 @@
 
     <section class="pf-hero" id="main-content" tabindex="-1">
         <div class="container">
-            <span class="section-subtitle">Recruit &amp; Tenders</span>
+            <span class="section-subtitle">Littlestar Opportunity Board</span>
             <h2>모집 공고</h2>
-            <p>수출·소상공인·공공기관의 컨설턴트·전문위원·자문위원·평가위원·멘토·수행기관 모집 공고를 <br class="pf-br">매일 자동으로 모아 로그인 없이 검색·필터링할 수 있습니다.</p>
+            <p>수출·소상공인·공공기관의 컨설턴트·전문위원·자문위원·평가위원·멘토·수행기관 모집 공고를 <br class="pf-br">매일 자동으로 수집해 로그인 없이 바로 탐색할 수 있습니다.</p>
         </div>
     </section>
 
@@ -81,139 +81,150 @@
                 <span class="rc-updated" id="rcUpdated">모집 공고를 불러오는 중…</span>
             </div>
 
-            <!-- 1. 브리핑 대시보드 (좌: 유형별 핵심 공고 / 우: 2주 마감 캘린더 + 분야별 현황) -->
-            <div class="rc-dash">
-                <div class="rc-card">
-                    <h3 class="rc-card-h">오늘의 모집 공고 브리핑 <small>마감 제외 · 수출·공공기관 우선</small></h3>
-                    <div class="rc-type-tabs" id="rcBriefTabs" role="tablist" aria-label="공고 유형"></div>
-                    <ul class="rc-brief-list" id="rcBriefList">
-                        <li class="nt-state">브리핑을 불러오는 중입니다…</li>
-                    </ul>
-                    <button type="button" class="rc-brief-more" id="rcBriefMoreBtn">전체 공고 보기 →</button>
-                </div>
+            <!-- 1. 리틀스타 4열 인사이트 프리셋 타일 (클릭으로 즉시 필터) -->
+            <div class="rc-kpi-grid" role="group" aria-label="빠른 보기 프리셋">
+                <button type="button" class="rc-kpi is-export" id="kpiExport" data-preset="export">
+                    <span class="rc-kpi-eyebrow">수출 · 무역 집중</span>
+                    <span class="rc-kpi-val" id="kpiExportVal">-</span>
+                    <span class="rc-kpi-sub">KOTRA·KITA·K-SURE 등 수출 공고</span>
+                </button>
+                <button type="button" class="rc-kpi is-urgent" id="kpiUrgent" data-preset="urgent">
+                    <span class="rc-kpi-eyebrow">마감 임박 (D-7)</span>
+                    <span class="rc-kpi-val" id="kpiUrgentVal">-</span>
+                    <span class="rc-kpi-sub">일주일 이내 접수 마감</span>
+                </button>
+                <button type="button" class="rc-kpi is-expert" id="kpiExpert" data-preset="expert">
+                    <span class="rc-kpi-eyebrow">위원 · 컨설턴트 · 멘토</span>
+                    <span class="rc-kpi-val" id="kpiExpertVal">-</span>
+                    <span class="rc-kpi-sub">전문가·평가·자문·강사 모집</span>
+                </button>
+                <button type="button" class="rc-kpi is-scrap" id="kpiScrap" data-preset="scrap">
+                    <span class="rc-kpi-eyebrow">내 스크랩함 ★</span>
+                    <span class="rc-kpi-val" id="kpiScrapVal">0건</span>
+                    <span class="rc-kpi-sub">로그인 없이 이 브라우저에 저장</span>
+                </button>
+            </div>
 
-                <div class="rc-side">
-                    <div class="rc-card">
-                        <h3 class="rc-card-h">2주 마감 캘린더 <small>날짜 클릭 시 마감 목록</small></h3>
-                        <div class="rc-cal-grid" id="rcCalGrid"></div>
-                        <div class="rc-cal-detail" id="rcCalDetail"></div>
+            <!-- 2. 다가오는 마감 타임라인 리본 (가로 스크롤 날짜 칩) -->
+            <div class="rc-timeline-box" id="rcTimelineBox" hidden>
+                <div class="rc-timeline-head">
+                    <h3>다가오는 마감 타임라인</h3>
+                    <small>날짜를 누르면 해당일 마감 공고만 모아 봅니다</small>
+                </div>
+                <div class="rc-timeline-strip" id="rcTimelineStrip" role="group" aria-label="마감일별 보기"></div>
+            </div>
+
+            <!-- 3. 좌측 필터 사이드바 + 우측 2열 리틀스타 공고 카드 보드 -->
+            <div class="rc-layout">
+                <aside class="rc-sidebar" id="rcSidebar" aria-label="공고 필터">
+                    <div class="rc-side-head">
+                        <h3>조건 필터</h3>
+                        <button type="button" class="rc-reset" id="rcResetBtn">↺ 전체 초기화</button>
                     </div>
-                    <div class="rc-card">
-                        <h3 class="rc-card-h">분야별 공고 <small>마감 제외 · 클릭해 필터</small></h3>
-                        <div class="rc-bars" id="rcFieldBars"></div>
+
+                    <div class="rc-filter-sec">
+                        <label class="rc-filter-lbl" for="rcSearch">키워드 검색</label>
+                        <input type="search" id="rcSearch" class="rc-search" placeholder="공고명·기관·지역 입력" autocomplete="off">
                     </div>
+
+                    <div class="rc-filter-sec">
+                        <span class="rc-filter-lbl">빠른 조건</span>
+                        <div class="rc-chip-wrap">
+                            <button type="button" class="rc-chip" id="rcUnreadToggle">안 읽은 공고만</button>
+                            <button type="button" class="rc-chip" id="rcPersonToggle">개인 지원 가능</button>
+                        </div>
+                    </div>
+
+                    <div class="rc-filter-sec">
+                        <span class="rc-filter-lbl">모집 역할 · 유형</span>
+                        <div class="rc-chip-wrap" id="rcRoleChips"></div>
+                    </div>
+
+                    <div class="rc-filter-sec">
+                        <span class="rc-filter-lbl">분야</span>
+                        <div class="rc-chip-wrap" id="rcFieldChips"></div>
+                    </div>
+
+                    <div class="rc-filter-sec">
+                        <span class="rc-filter-lbl">접수 상태</span>
+                        <div class="rc-chip-wrap" id="rcStatusChips"></div>
+                    </div>
+
+                    <div class="rc-filter-sec">
+                        <label class="rc-filter-lbl" for="rcAgencyGroup">기관 구분</label>
+                        <select id="rcAgencyGroup" class="rc-select">
+                            <option value="">기관 구분 전체</option>
+                            <option value="수출·무역">수출·무역 기관</option>
+                            <option value="공공기관">중앙부처·공공기관</option>
+                            <option value="소상공인">소상공인 기관</option>
+                            <option value="정책자금·보증">신용보증기금·서민금융진흥원·신용회복위원회</option>
+                            <option value="지역신보">지역신용보증재단</option>
+                            <option value="지역진흥원">지역경제진흥원·TP</option>
+                        </select>
+                    </div>
+
+                    <div class="rc-filter-sec">
+                        <label class="rc-filter-lbl" for="rcRegion">지역</label>
+                        <select id="rcRegion" class="rc-select">
+                            <option value="">지역 전체</option>
+                            <option value="전국">전국</option>
+                            <option value="서울">서울</option>
+                            <option value="부산">부산</option>
+                            <option value="경기">경기</option>
+                            <option value="인천">인천</option>
+                            <option value="대구">대구</option>
+                            <option value="광주">광주</option>
+                            <option value="대전">대전</option>
+                            <option value="울산">울산</option>
+                            <option value="세종">세종</option>
+                            <option value="강원">강원</option>
+                            <option value="충북">충북</option>
+                            <option value="충남">충남</option>
+                            <option value="전북">전북</option>
+                            <option value="전남">전남</option>
+                            <option value="경북">경북</option>
+                            <option value="경남">경남</option>
+                            <option value="제주">제주</option>
+                        </select>
+                    </div>
+                </aside>
+
+                <div class="rc-board" id="rcBoard">
+                    <div class="rc-board-head">
+                        <div class="rc-board-count">
+                            <span id="rcTotalCount">공고를 불러오는 중…</span>
+                        </div>
+                        <div class="rc-board-ctl">
+                            <button type="button" class="rc-mobile-filter-btn" id="rcMobileFilterBtn">조건 필터 열기</button>
+                            <select id="rcSort" class="rc-select rc-select-sm" aria-label="정렬">
+                                <option value="recommend">추천순 (접수중·수출 우선)</option>
+                                <option value="latest">등록일 최신순</option>
+                                <option value="deadline">마감일 빠른순</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="rc-active-pills" id="rcActivePills" hidden></div>
+
+                    <div class="rc-grid" id="rcCardGrid" aria-live="polite">
+                        <div class="rc-empty">모집 공고를 불러오는 중입니다…</div>
+                    </div>
+
+                    <button type="button" class="nt-more" id="rcMoreBtn" hidden>더 보기</button>
                 </div>
             </div>
 
-            <!-- 2. 공고 찾기 (로그인 없는 다중 필터 + 관심 공고/미열람 로컬 저장) -->
-            <div class="rc-finder" id="rcFinder">
-                <div class="rc-status-tabs" id="rcStatusTabs" role="tablist" aria-label="접수 상태"></div>
-
-                <div class="rc-filters">
-                    <input type="search" id="rcSearch" class="rc-search" placeholder="공고명, 기관, 키워드 검색 (예: 수출, 평가위원, 멘토, 부산)" autocomplete="off">
-                    <button type="button" class="rc-toggle" id="rcExportToggle">수출·무역만</button>
-                    <button type="button" class="rc-toggle" id="rcBmToggle">★ 관심 공고 (0)</button>
-                    <button type="button" class="rc-toggle" id="rcUnreadToggle">미열람만</button>
+            <!-- 4. 기관별 공고 게시판 허브 (탭 전환형 디렉토리) -->
+            <div class="rc-hub" id="institutions">
+                <div class="rc-hub-head">
+                    <h3>기관별 공식 공고 게시판 바로가기</h3>
+                    <div class="rc-hub-tabs" id="rcHubTabs" role="tablist" aria-label="기관 분류"></div>
                 </div>
-
-                <div class="rc-filters">
-                    <select id="rcRole" class="rc-select" aria-label="모집 역할">
-                        <option value="">역할 전체</option>
-                        <option value="컨설턴트">컨설턴트</option>
-                        <option value="전문위원">전문위원</option>
-                        <option value="자문위원">자문위원</option>
-                        <option value="평가위원">평가위원</option>
-                        <option value="멘토">멘토</option>
-                        <option value="강사·교육">강사·교육</option>
-                        <option value="수행기관">수행기관</option>
-                        <option value="용역입찰">용역입찰</option>
-                    </select>
-                    <select id="rcField" class="rc-select" aria-label="분야">
-                        <option value="">분야 전체</option>
-                        <option value="수출·무역">수출·무역</option>
-                        <option value="소상공인">소상공인</option>
-                        <option value="정책자금·보증">정책자금·보증</option>
-                        <option value="창업·사업화">창업·사업화</option>
-                        <option value="마케팅·판로">마케팅·판로</option>
-                        <option value="디지털·AI">디지털·AI</option>
-                        <option value="전략·경영">전략·경영</option>
-                        <option value="기타">기타</option>
-                    </select>
-                    <select id="rcAgencyGroup" class="rc-select" aria-label="기관 구분">
-                        <option value="">기관 구분 전체</option>
-                        <option value="수출·무역">수출·무역 기관</option>
-                        <option value="공공기관">중앙부처·공공기관</option>
-                        <option value="소상공인">소상공인 기관</option>
-                        <option value="정책자금·보증">신용보증기금·서민금융진흥원·신용회복위원회</option>
-                        <option value="지역신보">지역신용보증재단</option>
-                        <option value="지역진흥원">지역경제진흥원·TP</option>
-                    </select>
-                    <select id="rcRegion" class="rc-select" aria-label="지역">
-                        <option value="">지역 전체</option>
-                        <option value="전국">전국</option>
-                        <option value="서울">서울</option>
-                        <option value="부산">부산</option>
-                        <option value="경기">경기</option>
-                        <option value="인천">인천</option>
-                        <option value="대구">대구</option>
-                        <option value="광주">광주</option>
-                        <option value="대전">대전</option>
-                        <option value="울산">울산</option>
-                        <option value="세종">세종</option>
-                        <option value="강원">강원</option>
-                        <option value="충북">충북</option>
-                        <option value="충남">충남</option>
-                        <option value="전북">전북</option>
-                        <option value="전남">전남</option>
-                        <option value="경북">경북</option>
-                        <option value="경남">경남</option>
-                        <option value="제주">제주</option>
-                    </select>
-                    <select id="rcApplicant" class="rc-select" aria-label="지원자 유형">
-                        <option value="">지원자 전체</option>
-                        <option value="개인 지원 가능">개인 지원 가능</option>
-                        <option value="기관·기업">기관·기업</option>
-                    </select>
-                    <button type="button" class="rc-reset" id="rcResetBtn">↺ 초기화</button>
-                </div>
-
-                <div class="rc-list-bar">
-                    <span id="rcTotalCount">총 0개의 공고</span>
-                    <select id="rcSort" class="rc-select" aria-label="정렬">
-                        <option value="recommend">추천순 (접수중·수출 우선)</option>
-                        <option value="latest">등록일 최신순</option>
-                        <option value="deadline">마감일 빠른순</option>
-                    </select>
-                </div>
-
-                <table class="rc-table">
-                    <thead>
-                        <tr>
-                            <th>공고명 / 기관</th>
-                            <th>분야</th>
-                            <th>역할 · 유형</th>
-                            <th>상태</th>
-                            <th>등록일</th>
-                            <th>마감일</th>
-                            <th>관심</th>
-                        </tr>
-                    </thead>
-                    <tbody id="rcListBody">
-                        <tr><td colspan="7" class="nt-state">모집 공고를 불러오는 중입니다…</td></tr>
-                    </tbody>
-                </table>
-
-                <button type="button" class="nt-more" id="rcMoreBtn" hidden>더 보기</button>
-            </div>
-
-            <!-- 3. 주요 수출·공공기관 및 전국 지역신용보증재단 공고 게시판 바로가기 -->
-            <div class="rc-inst-box" id="institutions">
-                <h3 class="rc-card-h">주요 기관 · 전국 지역신용보증재단 공고 바로가기 <small>원문 게시판 직접 확인</small></h3>
-                <div class="rc-inst-groups" id="rcInstGroups"></div>
+                <div class="rc-hub-grid" id="rcHubGrid"></div>
             </div>
 
             <p class="rc-sources-foot" id="rcSourcesFoot"></p>
-            <p class="nt-note">자동 수집된 공고의 일정·자격·제출서류는 변경될 수 있습니다. 지원 전 반드시 해당 기관 원문 공고를 확인하세요. 관심 공고(★)와 열람 표시는 로그인 없이 현재 브라우저에만 저장됩니다.</p>
+            <p class="nt-note">자동 수집된 공고의 일정·자격·제출서류는 수시로 변경될 수 있습니다. 지원 전 반드시 해당 기관 원문 공고를 확인하세요. 스크랩(★)과 열람 표시는 로그인 없이 현재 브라우저에만 저장됩니다.</p>
         </div>
     </section>
 
@@ -245,7 +256,7 @@
         </div>
     </footer>
 
-    <script src="js/recruit.js?v=1"></script>
+    <script src="js/recruit.js?v=2"></script>
     <script src="back-nav.js?v=6"></script>
     <script src="js/site-search.js?v=37"></script>
 </body>
