@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-21T11:24:23+09:00",
+  "updatedAt": "2026-12-21T12:35:15+09:00",
   "today": "2026-12-21",
-  "totalCount": 171,
+  "totalCount": 147,
   "sources": [
     {
       "id": "bizinfo",
@@ -10,10 +10,22 @@
       "status": "error"
     },
     {
+      "id": "kotra",
+      "name": "KOTRA (무역투자24)",
+      "count": 0,
+      "status": "ok"
+    },
+    {
+      "id": "jobalio",
+      "name": "잡알리오 (공공기관 채용)",
+      "count": 0,
+      "status": "ok"
+    },
+    {
       "id": "mss",
       "name": "중소벤처기업부",
-      "count": 30,
-      "status": "ok"
+      "count": 0,
+      "status": "error"
     },
     {
       "id": "kita",
@@ -30,7 +42,7 @@
     {
       "id": "semas",
       "name": "소상공인시장진흥공단 (SEMAS)",
-      "count": 27,
+      "count": 26,
       "status": "ok"
     },
     {
@@ -58,6 +70,12 @@
       "status": "ok"
     },
     {
+      "id": "saramin",
+      "name": "사람인 Open API",
+      "count": 0,
+      "status": "unconfigured"
+    },
+    {
       "id": "naver_web",
       "name": "네이버 웹문서 (전국 공공기관)",
       "count": 0,
@@ -72,10 +90,16 @@
   ],
   "institutions": [
     {
-      "name": "KOTRA (무역투자24)",
+      "name": "KOTRA 공지사항 (무역투자24)",
       "group": "수출·무역",
       "region": "전국",
       "url": "https://www.kotra.or.kr/subList/41000022001"
+    },
+    {
+      "name": "KOTRA 채용 공고 (무역투자24)",
+      "group": "수출·무역",
+      "region": "전국",
+      "url": "https://www.kotra.or.kr/subList/20000005817"
     },
     {
       "name": "한국무역협회 (KITA)",
@@ -126,6 +150,12 @@
       "url": "https://edu.kinfa.or.kr/fnncEduInfo/notice/noticeList.do"
     },
     {
+      "name": "신용회복위원회 (CCRS)",
+      "group": "정책자금·보증",
+      "region": "전국",
+      "url": "https://www.ccrs.or.kr/"
+    },
+    {
       "name": "부산경제진흥원 (BEPA)",
       "group": "지역진흥원",
       "region": "부산",
@@ -142,6 +172,24 @@
       "group": "통합포털",
       "region": "전국",
       "url": "https://www.g2b.go.kr/"
+    },
+    {
+      "name": "잡알리오 (공공기관 전문위원·채용)",
+      "group": "통합포털",
+      "region": "전국",
+      "url": "https://job.alio.go.kr/recruit.do?keyword=%EC%A0%84%EB%AC%B8%EC%9C%84%EC%9B%90&ing=2"
+    },
+    {
+      "name": "잡코리아 (수출전문위원 검색)",
+      "group": "통합포털",
+      "region": "전국",
+      "url": "https://www.jobkorea.co.kr/Search/?stext=%EC%88%98%EC%B6%9C%EC%A0%84%EB%AC%B8%EC%9C%84%EC%9B%90"
+    },
+    {
+      "name": "사람인 (수출전문위원 검색)",
+      "group": "통합포털",
+      "region": "전국",
+      "url": "https://www.saramin.co.kr/zf_user/search?searchword=%EC%88%98%EC%B6%9C%EC%A0%84%EB%AC%B8%EC%9C%84%EC%9B%90"
     },
     {
       "name": "신용보증재단중앙회 (보증드림)",
@@ -253,170 +301,6 @@
     }
   ],
   "items": [
-    {
-      "id": "rc_0e37d506f2d7",
-      "title": "2026년 하반기 창업보육센터 신규 사업자 모집 공고",
-      "agency": "중소벤처기업부",
-      "agencyGroup": "공공기관",
-      "source": "기관 게시판 (중소벤처기업부)",
-      "sourceId": "mss",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "창업·사업화"
-      ],
-      "applicantType": "기관·기업",
-      "status": "urgent",
-      "registeredAt": "2026-12-17",
-      "startDate": "2026-12-17",
-      "deadline": "2026-12-28",
-      "period": "2026-12-17 ~ 2026-12-28",
-      "isNew": true,
-      "isExportFocus": false,
-      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073403"
-    },
-    {
-      "id": "rc_9c20cccf1614",
-      "title": "2027년 신성장 분야 혁신기업 육성 참여기업 모집공고",
-      "agency": "중소벤처기업부",
-      "agencyGroup": "공공기관",
-      "source": "기관 게시판 (중소벤처기업부)",
-      "sourceId": "mss",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "기타"
-      ],
-      "applicantType": "기관·기업",
-      "status": "open",
-      "registeredAt": "2026-12-07",
-      "startDate": "2026-12-07",
-      "deadline": "2026-12-30",
-      "period": "2026-12-07 ~ 2026-12-30",
-      "isNew": false,
-      "isExportFocus": false,
-      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073062"
-    },
-    {
-      "id": "rc_a43fcf434b77",
-      "title": "｢소상공인 경영안정 바우처 지원사업｣ 시행 수정 공고",
-      "agency": "중소벤처기업부",
-      "agencyGroup": "공공기관",
-      "source": "기관 게시판 (중소벤처기업부)",
-      "sourceId": "mss",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "소상공인",
-        "전략·경영"
-      ],
-      "applicantType": "기관·기업",
-      "status": "open",
-      "registeredAt": "2026-12-14",
-      "startDate": "2026-02-09",
-      "deadline": "2026-12-31",
-      "period": "2026-02-09 ~ 2026-12-31",
-      "isNew": true,
-      "isExportFocus": false,
-      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073327"
-    },
-    {
-      "id": "rc_e43d31536a4f",
-      "title": "2027년 모두의 창업 프로젝트 멘토기관 모집공고",
-      "agency": "중소벤처기업부",
-      "agencyGroup": "공공기관",
-      "source": "기관 게시판 (중소벤처기업부)",
-      "sourceId": "mss",
-      "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "멘토"
-      ],
-      "fields": [
-        "창업·사업화"
-      ],
-      "applicantType": "개인 지원 가능",
-      "status": "open",
-      "registeredAt": "2026-12-17",
-      "startDate": "2026-12-17",
-      "deadline": "2027-01-14",
-      "period": "2026-12-17 ~ 2027-01-14",
-      "isNew": true,
-      "isExportFocus": false,
-      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073396"
-    },
-    {
-      "id": "rc_d343ced69e95",
-      "title": "2027년 제조기반기업 공정자동화 구축 지원사업 수정 공고",
-      "agency": "중소벤처기업부",
-      "agencyGroup": "공공기관",
-      "source": "기관 게시판 (중소벤처기업부)",
-      "sourceId": "mss",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "기타"
-      ],
-      "applicantType": "기관·기업",
-      "status": "open",
-      "registeredAt": "2026-12-14",
-      "startDate": "2026-12-11",
-      "deadline": "2027-01-21",
-      "period": "2026-12-11 ~ 2027-01-21",
-      "isNew": true,
-      "isExportFocus": false,
-      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073326"
-    },
-    {
-      "id": "rc_cf12678df19d",
-      "title": "2027년 제조기반기업 공정자동화 구축 지원사업 공고",
-      "agency": "중소벤처기업부",
-      "agencyGroup": "공공기관",
-      "source": "기관 게시판 (중소벤처기업부)",
-      "sourceId": "mss",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "기타"
-      ],
-      "applicantType": "기관·기업",
-      "status": "open",
-      "registeredAt": "2026-12-11",
-      "startDate": "2026-12-11",
-      "deadline": "2027-01-21",
-      "period": "2026-12-11 ~ 2027-01-21",
-      "isNew": false,
-      "isExportFocus": false,
-      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073237"
-    },
-    {
-      "id": "rc_3388b8bc6420",
-      "title": "2027년도 로봇활용 제조혁신 지원사업 공고",
-      "agency": "중소벤처기업부",
-      "agencyGroup": "공공기관",
-      "source": "기관 게시판 (중소벤처기업부)",
-      "sourceId": "mss",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "기타"
-      ],
-      "applicantType": "기관·기업",
-      "status": "open",
-      "registeredAt": "2026-12-11",
-      "startDate": "2026-12-11",
-      "deadline": "2027-01-21",
-      "period": "2026-12-11 ~ 2027-01-21",
-      "isNew": false,
-      "isExportFocus": false,
-      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073236"
-    },
     {
       "id": "rc_a1f4700b064a",
       "title": "[무역아카데미] 쉽게 배우는 신용장 원데이 클래스(고용부환급★1/25) 선착순 수강생 모집",
@@ -829,29 +713,6 @@
       "isNew": true,
       "isExportFocus": true,
       "url": "https://www.kita.net/board/notice/noticeDetail.do?postIndex=1875460"
-    },
-    {
-      "id": "rc_74b1330aeb64",
-      "title": "2027년 중소기업 수출지원사업 통합공고",
-      "agency": "중소벤처기업부",
-      "agencyGroup": "공공기관",
-      "source": "기관 게시판 (중소벤처기업부)",
-      "sourceId": "mss",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "수출·무역"
-      ],
-      "applicantType": "기관·기업",
-      "status": "unknown",
-      "registeredAt": "2026-12-10",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": false,
-      "isExportFocus": true,
-      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073228"
     },
     {
       "id": "rc_b8b98337636e",
@@ -1932,31 +1793,6 @@
       "url": "https://www.semas.or.kr/web/board/webBoardView.kmdc?bCd=1&pNm=BOA0101&b_idx=57434"
     },
     {
-      "id": "rc_9adfb2fc4cb9",
-      "title": "2027년 창업중심대학 신규 주관기관 모집공고",
-      "agency": "중소벤처기업부",
-      "agencyGroup": "공공기관",
-      "source": "기관 게시판 (중소벤처기업부)",
-      "sourceId": "mss",
-      "region": "전국",
-      "noticeType": "수행기관 등록",
-      "roles": [
-        "수행기관"
-      ],
-      "fields": [
-        "창업·사업화"
-      ],
-      "applicantType": "기관·기업",
-      "status": "unknown",
-      "registeredAt": "2026-12-02",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": false,
-      "isExportFocus": false,
-      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1072991"
-    },
-    {
       "id": "rc_3a4d023d30d1",
       "title": "2026년 12월 찾아가는 현장보증 상담회 일정(1차)",
       "agency": "경기신용보증재단",
@@ -2005,54 +1841,6 @@
       "url": "https://www.gcgf.or.kr/gcgf/pt/pst/selectPstInfo.do?mi=1024&bbsId=1002&pstSn=51429"
     },
     {
-      "id": "rc_5fc44cbc98e0",
-      "title": "2026년도 중소기업 정책자금 융자계획 변경공고",
-      "agency": "중소벤처기업부",
-      "agencyGroup": "공공기관",
-      "source": "기관 게시판 (중소벤처기업부)",
-      "sourceId": "mss",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "정책자금·보증"
-      ],
-      "applicantType": "기관·기업",
-      "status": "unknown",
-      "registeredAt": "2026-11-24",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": false,
-      "isExportFocus": false,
-      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1072735"
-    },
-    {
-      "id": "rc_ea91585b146a",
-      "title": "2026년 중소벤처기업부 소상공인 정책자금 융자사업 공고(변경)",
-      "agency": "중소벤처기업부",
-      "agencyGroup": "공공기관",
-      "source": "기관 게시판 (중소벤처기업부)",
-      "sourceId": "mss",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "소상공인",
-        "정책자금·보증",
-        "전략·경영"
-      ],
-      "applicantType": "기관·기업",
-      "status": "unknown",
-      "registeredAt": "2026-11-24",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": false,
-      "isExportFocus": false,
-      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1072683"
-    },
-    {
       "id": "rc_b540b5b3861c",
       "title": "2026년도 소상공인 정책자금 융자계획 공고(수정)",
       "agency": "소상공인시장진흥공단 (SEMAS)",
@@ -2075,29 +1863,6 @@
       "isNew": false,
       "isExportFocus": false,
       "url": "https://www.semas.or.kr/web/board/webBoardView.kmdc?bCd=1&pNm=BOA0101&b_idx=57419"
-    },
-    {
-      "id": "rc_ce9c8455da85",
-      "title": "2027년 스마트공장 구축지원사업 모집공고",
-      "agency": "중소벤처기업부",
-      "agencyGroup": "공공기관",
-      "source": "기관 게시판 (중소벤처기업부)",
-      "sourceId": "mss",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "디지털·AI"
-      ],
-      "applicantType": "기관·기업",
-      "status": "unknown",
-      "registeredAt": "2026-11-23",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": false,
-      "isExportFocus": false,
-      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1072666"
     },
     {
       "id": "rc_cd1a6ffe1356",
@@ -2195,31 +1960,6 @@
       "isNew": false,
       "isExportFocus": false,
       "url": "https://www.gcgf.or.kr/gcgf/pt/pst/selectPstInfo.do?mi=1024&bbsId=1002&pstSn=51404"
-    },
-    {
-      "id": "rc_9595c7af83fa",
-      "title": "2026년 1인 창조기업 지원센터‧중장년 기술창업센터 신규 주관기관 모집 수정 공고",
-      "agency": "중소벤처기업부",
-      "agencyGroup": "공공기관",
-      "source": "기관 게시판 (중소벤처기업부)",
-      "sourceId": "mss",
-      "region": "전국",
-      "noticeType": "수행기관 등록",
-      "roles": [
-        "수행기관"
-      ],
-      "fields": [
-        "창업·사업화"
-      ],
-      "applicantType": "기관·기업",
-      "status": "unknown",
-      "registeredAt": "2026-11-05",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": false,
-      "isExportFocus": false,
-      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1072312"
     },
     {
       "id": "rc_b8484d096209",
@@ -2321,29 +2061,6 @@
       "url": "https://www.gcgf.or.kr/gcgf/pt/pst/selectPstInfo.do?mi=1024&bbsId=1002&pstSn=51379"
     },
     {
-      "id": "rc_b8dd4d300e07",
-      "title": "2027년 스마트 제조혁신 지원사업 통합공고",
-      "agency": "중소벤처기업부",
-      "agencyGroup": "공공기관",
-      "source": "기관 게시판 (중소벤처기업부)",
-      "sourceId": "mss",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "기타"
-      ],
-      "applicantType": "기관·기업",
-      "status": "unknown",
-      "registeredAt": "2026-10-30",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": false,
-      "isExportFocus": false,
-      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1072138"
-    },
-    {
       "id": "rc_200574e7825b",
       "title": "리딩ON경기경기도서관 「그늘 아래 리딩파티」 개최 안내",
       "agency": "경기신용보증재단",
@@ -2389,52 +2106,6 @@
       "isNew": false,
       "isExportFocus": false,
       "url": "https://www.semas.or.kr/web/board/webBoardView.kmdc?bCd=1&pNm=BOA0101&b_idx=57241"
-    },
-    {
-      "id": "rc_f725c142d474",
-      "title": "2026년 제4차 기술개발제품 시범구매 지원계획 공고",
-      "agency": "중소벤처기업부",
-      "agencyGroup": "공공기관",
-      "source": "기관 게시판 (중소벤처기업부)",
-      "sourceId": "mss",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "마케팅·판로"
-      ],
-      "applicantType": "기관·기업",
-      "status": "unknown",
-      "registeredAt": "2026-10-21",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": false,
-      "isExportFocus": false,
-      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1071892"
-    },
-    {
-      "id": "rc_22ef9143afd7",
-      "title": "2026년 소공인 클린제조환경조성사업 3차 모집 공고(연장)",
-      "agency": "중소벤처기업부",
-      "agencyGroup": "공공기관",
-      "source": "기관 게시판 (중소벤처기업부)",
-      "sourceId": "mss",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "소상공인"
-      ],
-      "applicantType": "기관·기업",
-      "status": "unknown",
-      "registeredAt": "2026-10-20",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": false,
-      "isExportFocus": false,
-      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1071870"
     },
     {
       "id": "rc_4a9080746c5d",
@@ -2508,29 +2179,6 @@
       "url": "https://www.gcgf.or.kr/gcgf/pt/pst/selectPstInfo.do?mi=1024&bbsId=1002&pstSn=51291"
     },
     {
-      "id": "rc_0783796001c8",
-      "title": "2027년 도약(Jump-Up) 프로그램 참여기업 모집 공고",
-      "agency": "중소벤처기업부",
-      "agencyGroup": "공공기관",
-      "source": "기관 게시판 (중소벤처기업부)",
-      "sourceId": "mss",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "기타"
-      ],
-      "applicantType": "기관·기업",
-      "status": "unknown",
-      "registeredAt": "2026-10-15",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": false,
-      "isExportFocus": false,
-      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1071785"
-    },
-    {
       "id": "rc_2283724e9b5f",
       "title": "2026년 10월 찾아가는 현장보증 상담회 일정(1차)",
       "agency": "경기신용보증재단",
@@ -2553,54 +2201,6 @@
       "isNew": false,
       "isExportFocus": false,
       "url": "https://www.gcgf.or.kr/gcgf/pt/pst/selectPstInfo.do?mi=1024&bbsId=1002&pstSn=51289"
-    },
-    {
-      "id": "rc_2923248a67de",
-      "title": "2027년 초격차 스타트업 프로젝트 정부 첫 실증·구매 프로젝트 주관기관 모집공고",
-      "agency": "중소벤처기업부",
-      "agencyGroup": "공공기관",
-      "source": "기관 게시판 (중소벤처기업부)",
-      "sourceId": "mss",
-      "region": "전국",
-      "noticeType": "수행기관 등록",
-      "roles": [
-        "수행기관"
-      ],
-      "fields": [
-        "창업·사업화"
-      ],
-      "applicantType": "기관·기업",
-      "status": "unknown",
-      "registeredAt": "2026-10-08",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": false,
-      "isExportFocus": false,
-      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1071648"
-    },
-    {
-      "id": "rc_6378336d5013",
-      "title": "2026년 납품대금 연동 우수기업 포상 모집 수정공고(연장)",
-      "agency": "중소벤처기업부",
-      "agencyGroup": "공공기관",
-      "source": "기관 게시판 (중소벤처기업부)",
-      "sourceId": "mss",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "기타"
-      ],
-      "applicantType": "기관·기업",
-      "status": "unknown",
-      "registeredAt": "2026-10-08",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": false,
-      "isExportFocus": false,
-      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1071647"
     },
     {
       "id": "rc_32381e91d3b9",
@@ -2652,29 +2252,6 @@
       "isNew": false,
       "isExportFocus": false,
       "url": "https://www.semas.or.kr/web/board/webBoardView.kmdc?bCd=1&pNm=BOA0101&b_idx=57036"
-    },
-    {
-      "id": "rc_2972ae483dee",
-      "title": "2026년 소공인 클린제조환경조성사업 3차 모집 공고",
-      "agency": "중소벤처기업부",
-      "agencyGroup": "공공기관",
-      "source": "기관 게시판 (중소벤처기업부)",
-      "sourceId": "mss",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "소상공인"
-      ],
-      "applicantType": "기관·기업",
-      "status": "unknown",
-      "registeredAt": "2026-10-06",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": false,
-      "isExportFocus": false,
-      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1071619"
     },
     {
       "id": "rc_3b7e440a1a81",
@@ -3131,29 +2708,6 @@
       "url": "https://www.icsp.or.kr/main/pst/view.do?pst_id=notice&pst_sn=183&search=SjZybW5rRmRIWk0yWE1TVjBoWGdxZz09"
     },
     {
-      "id": "rc_f1cc7bcb2ffd",
-      "title": "2026년 공공기관 동반성장 체감도 조사 관련 개인정보 제3자 제공사항 알림",
-      "agency": "소상공인시장진흥공단 (SEMAS)",
-      "agencyGroup": "소상공인",
-      "source": "기관 게시판 (소상공인시장진흥공단)",
-      "sourceId": "semas",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "소상공인"
-      ],
-      "applicantType": "개인 지원 가능",
-      "status": "unknown",
-      "registeredAt": "2026-08-11",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": false,
-      "isExportFocus": false,
-      "url": "https://www.semas.or.kr/web/board/webBoardView.kmdc?bCd=1&pNm=BOA0101&b_idx=56031"
-    },
-    {
       "id": "rc_b8e327ef55fe",
       "title": "'26년 소상공인시장진흥공단 8월 스케줄 달력",
       "agency": "소상공인시장진흥공단 (SEMAS)",
@@ -3556,79 +3110,6 @@
       "isNew": false,
       "isExportFocus": true,
       "url": "https://www.bepa.kr/kor/view.do?no=1504&idx=19626&view=view&pageIndex=1&sv=&sw=&sdate=&edate=&periodState=all&state=end&temporary=0&items=산업인력"
-    },
-    {
-      "id": "rc_ad9727d262b9",
-      "title": "2027년도 초기창업·창업도약 패키지 사업신규 주관기관 모집 수정 공고",
-      "agency": "중소벤처기업부",
-      "agencyGroup": "공공기관",
-      "source": "기관 게시판 (중소벤처기업부)",
-      "sourceId": "mss",
-      "region": "전국",
-      "noticeType": "수행기관 등록",
-      "roles": [
-        "수행기관"
-      ],
-      "fields": [
-        "창업·사업화"
-      ],
-      "applicantType": "기관·기업",
-      "status": "closed",
-      "registeredAt": "2026-11-02",
-      "startDate": "2026-10-30",
-      "deadline": "2026-11-23",
-      "period": "2026-10-30 ~ 2026-11-23",
-      "isNew": false,
-      "isExportFocus": false,
-      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1072214"
-    },
-    {
-      "id": "rc_0b19d38be190",
-      "title": "2027년 서울 창신 의류제조 공동인프라 운영기관 모집공고",
-      "agency": "중소벤처기업부",
-      "agencyGroup": "공공기관",
-      "source": "기관 게시판 (중소벤처기업부)",
-      "sourceId": "mss",
-      "region": "서울",
-      "noticeType": "수행기관 등록",
-      "roles": [
-        "수행기관"
-      ],
-      "fields": [
-        "소상공인"
-      ],
-      "applicantType": "기관·기업",
-      "status": "closed",
-      "registeredAt": "2026-11-12",
-      "startDate": "2026-11-12",
-      "deadline": "2026-11-27",
-      "period": "2026-11-12 ~ 2026-11-27",
-      "isNew": false,
-      "isExportFocus": false,
-      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1072438"
-    },
-    {
-      "id": "rc_1a6f15623b03",
-      "title": "창업도시 조성 프로젝트 창업도시 모집 공고",
-      "agency": "중소벤처기업부",
-      "agencyGroup": "공공기관",
-      "source": "기관 게시판 (중소벤처기업부)",
-      "sourceId": "mss",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "창업·사업화"
-      ],
-      "applicantType": "기관·기업",
-      "status": "closed",
-      "registeredAt": "2026-10-23",
-      "startDate": "2026-10-23",
-      "deadline": "2026-11-30",
-      "period": "2026-10-23 ~ 2026-11-30",
-      "isNew": false,
-      "isExportFocus": false,
-      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1071948"
     },
     {
       "id": "rc_563573a65c57",
