@@ -103,7 +103,9 @@ INSTITUTIONS = [
     {'name': 'KOTRA 채용 공고 (무역투자24)', 'group': '수출·무역', 'region': '전국', 'url': 'https://www.kotra.or.kr/subList/20000005817'},
     {'name': '한국무역협회 (KITA)', 'group': '수출·무역', 'region': '전국', 'url': 'https://www.kita.net/board/notice/noticeList.do'},
     {'name': '한국무역보험공사 (K-SURE)', 'group': '수출·무역', 'region': '전국', 'url': 'https://www.ksure.or.kr/rh-kr/bbs/i-412/list.do'},
+    {'name': '한국농수산식품유통공사 (aT)', 'group': '수출·무역', 'region': '전국', 'url': 'https://www.at.or.kr/article/apko361000/list.action'},
     {'name': '중소벤처기업부 사업공고', 'group': '공공기관', 'region': '전국', 'url': 'https://www.mss.go.kr/site/smba/ex/bbs/List.do?cbIdx=310'},
+    {'name': '중기부 비즈니스지원단', 'group': '공공기관', 'region': '전국', 'url': 'https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/list.do'},
     {'name': '중소벤처기업진흥공단 (KOSME)', 'group': '공공기관', 'region': '전국', 'url': 'https://www.kosmes.or.kr/'},
     {'name': '소상공인시장진흥공단 (SEMAS)', 'group': '소상공인', 'region': '전국', 'url': 'https://www.semas.or.kr/web/board/webBoardList.kmdc?bCd=1&pNm=BOA0101'},
     {'name': '신용보증기금 (KODIT)', 'group': '정책자금·보증', 'region': '전국', 'url': 'https://www.kodit.co.kr/'},
@@ -1084,6 +1086,104 @@ def collect_saramin(today):
     return out
 
 
+def collect_mail_feed(today):
+    """Apps Script(RecruitMailSync.gs)가 Google Drive에 동기화한 메일 알림 피드 JSON 수집.
+
+    환경변수 RECRUIT_MAIL_FEED_URL 또는 RECRUIT_MAIL_FEED_ID 중 하나가 설정되면 활성화된다.
+    """
+    url = (os.environ.get('RECRUIT_MAIL_FEED_URL') or '').strip()
+    if not url:
+        fid = (os.environ.get('RECRUIT_MAIL_FEED_ID') or '').strip()
+        if not fid:
+            return None
+        url = f'https://drive.google.com/uc?export=download&id={fid}'
+
+    raw = http_get(url, headers={'Accept': 'application/json'}, timeout=20)
+    data = json.loads(raw)
+    out = []
+    for it in data.get('items', []) or []:
+        if not isinstance(it, dict):
+            continue
+        title = clean_text(it.get('title', ''))
+        agency = clean_text(it.get('agency', '')) or '공공기관'
+        link = str(it.get('url') or '').strip()
+        deadline = normalize_date_str(it.get('deadline', ''))
+        reg_at = normalize_date_str(it.get('registeredAt', '')) or normalize_date_str(data.get('mailDate', ''))
+        if not title or is_noise_title(title) or not re.match(r'^https?://', link, re.I):
+            continue
+        if re.search(r'원문\s*미확인|제목\s*미확인|직접\s*확인\s*필요', title):
+            continue
+
+        hay = title + ' ' + agency
+        ag = '공공기관'
+        if any(k in hay for k in ('KOTRA', '코트라', '대한무역투자진흥공사', '무역협회', 'KITA', '무역보험', 'K-SURE', 'aT', '농수산식품유통공사')):
+            ag = '수출·무역'
+        elif '신용보증재단' in hay:
+            ag = '지역신보'
+        elif any(k in hay for k in ('신용보증기금', '신보', '서민금융진흥원', '신용회복위원회')):
+            ag = '정책자금·보증'
+        elif any(k in hay for k in ('소상공인', '소진공', 'SEMAS')):
+            ag = '소상공인'
+        elif any(k in hay for k in ('경제진흥원', '테크노파크')):
+            ag = '지역진흥원'
+
+        extra = '메일알림 ' + agency
+        if '수출전문위원회' in title or '위원 모집' in title:
+            extra += ' 전문위원'
+
+        out.append({
+            'title': title,
+            'agency': agency,
+            'agencyGroup': ag,
+            'source': '메일 알림 연동 (KOTRA·공공)',
+            'sourceId': 'mail_feed',
+            'registeredAt': reg_at,
+            'deadline': deadline,
+            'hintOpen': bool(deadline),
+            'extra': extra,
+            'url': link,
+        })
+    return out
+
+
+def load_prev_items_by_source(path):
+    """직전 저장된 JSON에서 출처별 항목을 읽어, 일시 타임아웃 시 기존 공고를 보존한다."""
+    by_src = {}
+    if not path or not os.path.exists(path):
+        return by_src
+    try:
+        with open(path, 'r', encoding='utf-8') as f:
+            prev = json.load(f)
+        for it in prev.get('items', []) or []:
+            if isinstance(it, dict) and it.get('sourceId') and it.get('title'):
+                by_src.setdefault(it['sourceId'], []).append(it)
+    except Exception:
+        pass
+    return by_src
+
+
+def refresh_cached_item(it, today):
+    """이전 캐시 항목의 상태(접수중/마감임박/마감)를 오늘 날짜 기준으로 재계산한다."""
+    copy = dict(it)
+    dl = copy.get('deadline') or ''
+    start_date = copy.get('startDate') or ''
+    if dl:
+        try:
+            d_obj = datetime.strptime(dl, '%Y-%m-%d').date()
+            diff = (d_obj - today).days
+            if diff < 0:
+                copy['status'] = 'closed'
+            elif start_date and start_date > today.isoformat():
+                copy['status'] = 'upcoming'
+            elif diff <= URGENT_DAYS:
+                copy['status'] = 'urgent'
+            else:
+                copy['status'] = 'open'
+        except ValueError:
+            pass
+    return copy
+
+
 def dedupe_and_sort(items, today):
     by_key = {}
     for it in items:
@@ -1116,8 +1216,11 @@ def dedupe_and_sort(items, today):
 def main():
     now_kst = datetime.now(KST)
     today = now_kst.date()
+    prev_by_src = load_prev_items_by_source(OUT)
+    preserve_on_empty = {'bizinfo', 'kotra', 'jobalio', 'mss', 'mail_feed'}
 
     collectors = [
+        ('mail_feed', '메일 알림 연동 (KOTRA·공공)', collect_mail_feed),
         ('bizinfo', '기업마당 API', collect_bizinfo),
         ('kotra', 'KOTRA (무역투자24)', collect_kotra),
         ('jobalio', '잡알리오 (공공기관 채용)', collect_jobalio),
@@ -1145,12 +1248,24 @@ def main():
                 log(f'[{sid}] API 키 미설정 — 건너뜀')
                 continue
             classified = [classify_item(r, today) for r in raws if r.get('title')]
+            if not classified and sid in preserve_on_empty and prev_by_src.get(sid):
+                cached = [refresh_cached_item(x, today) for x in prev_by_src[sid]]
+                all_items.extend(cached)
+                source_stats.append({'id': sid, 'name': sname, 'count': len(cached), 'status': 'cached'})
+                log(f'[{sid}] {sname}: 0건 응답 — 직전 성공 데이터 {len(cached)}건 보존')
+                continue
             all_items.extend(classified)
             source_stats.append({'id': sid, 'name': sname, 'count': len(classified), 'status': 'ok'})
             log(f'[{sid}] {sname}: {len(classified)}건 수집')
         except Exception as e:
-            source_stats.append({'id': sid, 'name': sname, 'count': 0, 'status': 'error'})
-            log(f'[{sid}] {sname} 수집 실패: {type(e).__name__}: {e}')
+            if prev_by_src.get(sid):
+                cached = [refresh_cached_item(x, today) for x in prev_by_src[sid]]
+                all_items.extend(cached)
+                source_stats.append({'id': sid, 'name': sname, 'count': len(cached), 'status': 'cached'})
+                log(f'[{sid}] {sname} 수집 실패({type(e).__name__}) — 직전 성공 데이터 {len(cached)}건 보존')
+            else:
+                source_stats.append({'id': sid, 'name': sname, 'count': 0, 'status': 'error'})
+                log(f'[{sid}] {sname} 수집 실패: {type(e).__name__}: {e}')
 
     final_items = dedupe_and_sort(all_items, today)
     if not final_items:
