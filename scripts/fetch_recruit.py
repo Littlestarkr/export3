@@ -22,6 +22,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 
 KST = timezone(timedelta(hours=9))
@@ -1188,6 +1189,86 @@ def refresh_cached_item(it, today):
     return copy
 
 
+def unwrap_google_redirect(url):
+    """구글 알리미 RSS의 https://www.google.com/url?...&url=... 리다이렉트를 실제 원문 URL로 복원한다."""
+    u = str(url or '').strip()
+    if not u:
+        return ''
+    parsed = urllib.parse.urlparse(u)
+    if 'google.' in (parsed.netloc or '').lower() and parsed.path == '/url':
+        qs = urllib.parse.parse_qs(parsed.query)
+        for k in ('url', 'q'):
+            if qs.get(k) and re.match(r'^https?://', qs[k][0], re.I):
+                return qs[k][0]
+    return u
+
+
+def collect_google_alerts(today):
+    """구글 알리미(Google Alerts) Atom/RSS 피드 수집 (환경변수 GOOGLE_ALERTS_FEEDS).
+
+    전국 지자체·테크노파크·지방공기업·비즈니스지원단 등의 평가위원·자문위원·전문강사 공고를
+    별도 API 키나 해외 IP 차단 없이 무료로 자동 수집한다.
+    """
+    raw_feeds = (os.environ.get('GOOGLE_ALERTS_FEEDS') or '').strip()
+    if not raw_feeds:
+        return None
+    feed_urls = [u.strip() for u in re.split(r'[\s,]+', raw_feeds) if u.strip().startswith('http')]
+    if not feed_urls:
+        return None
+
+    ns = {'a': 'http://www.w3.org/2005/Atom'}
+    bad_hosts = (
+        'blog.', 'cafe.', 'tistory.', 'youtube.', 'youtu.be', 'instagram.', 'facebook.',
+        'brifcenter.', 'namu.wiki', 'dcinside.', 'fmkorea.', 'naver.com', 'daum.net',
+        'news.', 'hankyung.', 'mk.co.kr', 'chosun.', 'joongang.', 'donga.', 'yna.co.kr',
+    )
+    out = []
+    seen_urls = set()
+
+    for feed_url in feed_urls:
+        try:
+            xml_txt = http_get(feed_url, timeout=15)
+            root = ET.fromstring(xml_txt)
+        except Exception as e:
+            log(f'[google_alerts] 피드 실패: {type(e).__name__}: {e}')
+            continue
+
+        feed_title = clean_text(root.findtext('a:title', '', ns) or '')
+        entries = root.findall('a:entry', ns)
+        for entry in entries:
+            title = clean_text(entry.findtext('a:title', '', ns) or '')
+            summary = clean_text(entry.findtext('a:content', '', ns) or entry.findtext('a:summary', '', ns) or '')
+            pub = normalize_date_str(entry.findtext('a:published', '', ns) or entry.findtext('a:updated', '', ns) or '')
+            lk = entry.find('a:link', ns)
+            link = unwrap_google_redirect(lk.attrib.get('href', '') if lk is not None else '')
+            if not title or not re.match(r'^https?://', link, re.I) or link in seen_urls:
+                continue
+
+            host = (urllib.parse.urlparse(link).netloc or '').lower()
+            if not any(host.endswith(suf) for suf in ('.go.kr', '.or.kr', '.re.kr', '.ac.kr', '.kr', 'kita.net')):
+                continue
+            if any(b in host for b in bad_hosts):
+                continue
+            if not is_relevant_notice(title, summary, strict=True):
+                continue
+
+            seen_urls.add(link)
+            agency, grp = guess_agency_from_url_and_title(link, title)
+            out.append({
+                'title': title,
+                'agency': agency,
+                'agencyGroup': grp,
+                'source': '전국 기관 알림 (Google Alerts)',
+                'sourceId': 'google_alerts',
+                'registeredAt': pub or today.isoformat(),
+                'period': summary,
+                'extra': summary,
+                'url': link,
+            })
+        time.sleep(0.15)
+    return out
+
+
 def dedupe_and_sort(items, today):
     by_key = {}
     for it in items:
@@ -1198,7 +1279,7 @@ def dedupe_and_sort(items, today):
             by_key[k] = it
         else:
             # 마감일이 있는 항목이나 더 구체적인 직접 게시판 항목 우선
-            if (not prev['deadline'] and it['deadline']) or (prev['sourceId'] == 'naver_web' and it['sourceId'] != 'naver_web'):
+            if (not prev['deadline'] and it['deadline']) or (prev['sourceId'] in ('naver_web', 'google_alerts') and it['sourceId'] not in ('naver_web', 'google_alerts')):
                 by_key[k] = it
 
     res = list(by_key.values())
@@ -1221,10 +1302,11 @@ def main():
     now_kst = datetime.now(KST)
     today = now_kst.date()
     prev_by_src = load_prev_items_by_source(OUT)
-    preserve_on_empty = {'bizinfo', 'kotra', 'jobalio', 'mss', 'mail_feed'}
+    preserve_on_empty = {'bizinfo', 'kotra', 'jobalio', 'mss', 'mail_feed', 'google_alerts'}
 
     collectors = [
         ('mail_feed', '메일 알림 연동 (KOTRA·공공)', collect_mail_feed),
+        ('google_alerts', '전국 기관 알림 (Google Alerts)', collect_google_alerts),
         ('bizinfo', '기업마당 API', collect_bizinfo),
         ('kotra', 'KOTRA (무역투자24)', collect_kotra),
         ('jobalio', '잡알리오 (공공기관 채용)', collect_jobalio),
@@ -1243,6 +1325,7 @@ def main():
 
     all_items = []
     source_stats = []
+    alert_cutoff = (today - timedelta(days=30)).isoformat()
 
     for sid, sname, fn in collectors:
         try:
@@ -1252,6 +1335,14 @@ def main():
                 log(f'[{sid}] API 키 미설정 — 건너뜀')
                 continue
             classified = [classify_item(r, today) for r in raws if r.get('title')]
+            # 구글 알리미는 최근 1~3일 신규분만 노출하므로 직전 30일 이내 수집분을 누적 병합한다.
+            if sid == 'google_alerts' and prev_by_src.get(sid):
+                prev_keep = [
+                    refresh_cached_item(x, today)
+                    for x in prev_by_src[sid]
+                    if not (x.get('registeredAt') and x['registeredAt'] < alert_cutoff)
+                ]
+                classified = classified + prev_keep
             if not classified and sid in preserve_on_empty and prev_by_src.get(sid):
                 cached = [refresh_cached_item(x, today) for x in prev_by_src[sid]]
                 all_items.extend(cached)
