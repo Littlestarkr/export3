@@ -105,6 +105,12 @@
             copy.roles = Array.isArray(copy.roles) ? copy.roles : [];
             copy.fields = Array.isArray(copy.fields) && copy.fields.length ? copy.fields : ['기타'];
             return copy;
+        }).filter(function (it) {
+            // 일정 미확인 공고는 최초 공고일(registeredAt)로부터 3주(21일) 초과 시 제외
+            if (it.status === 'unknown' && it.registeredAt && dayDiff(it.registeredAt, todayStr) > 21) {
+                return false;
+            }
+            return true;
         });
     }
 
