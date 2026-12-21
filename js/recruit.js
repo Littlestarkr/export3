@@ -461,13 +461,13 @@
     }
 
     function renderSourcesFooter(meta) {
-        var activeSrc = (sourcesMeta || []).filter(function (s) { return s.status === 'ok'; })
+        var activeSrc = (sourcesMeta || []).filter(function (s) { return (s.status === 'ok' || s.status === 'cached') && s.count > 0; })
             .map(function (s) { return s.name + ' ' + s.count + '건'; });
         var txt = '자동 갱신 출처: ' + (activeSrc.length ? activeSrc.join(' · ') : '기관 게시판');
         if (meta && meta.updatedAt) txt += ' | 최근 갱신 ' + String(meta.updatedAt).slice(0, 16).replace('T', ' ') + ' (KST)';
         $('rcSourcesFoot').textContent = txt;
         if (meta && meta.updatedAt) {
-            $('rcUpdated').textContent = '매일 오전 7시 자동 갱신 · 최근 ' + String(meta.updatedAt).slice(0, 16).replace('T', ' ') + ' KST (총 ' + allItems.length + '건)';
+            $('rcUpdated').textContent = '매일 오전 자동 갱신 · 최근 ' + String(meta.updatedAt).slice(0, 16).replace('T', ' ') + ' KST (총 ' + allItems.length + '건)';
         }
     }
 

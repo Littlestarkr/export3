@@ -8,7 +8,8 @@ name: Update recruit notices
 
 on:
   schedule:
-    - cron: '10 22 * * *'   # UTC 22:10 = KST 07:10
+    - cron: '10 22 * * *'   # UTC 22:10 = KST 07:10 (공식 게시판 1차 수집)
+    - cron: '25 23 * * *'   # UTC 23:25 = KST 08:25 (메일 알림 피드 반영 2차 수집)
   workflow_dispatch:
 
 permissions:
@@ -32,6 +33,8 @@ jobs:
       - name: 모집 공고 수집
         env:
           BIZINFO_API_KEY: ${{ secrets.BIZINFO_API_KEY }}
+          RECRUIT_MAIL_FEED_ID: ${{ secrets.RECRUIT_MAIL_FEED_ID }}
+          RECRUIT_MAIL_FEED_URL: ${{ secrets.RECRUIT_MAIL_FEED_URL }}
           NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
           NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
           DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
