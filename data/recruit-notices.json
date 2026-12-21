@@ -1,8 +1,14 @@
 {
-  "updatedAt": "2026-12-21T12:35:15+09:00",
+  "updatedAt": "2026-12-21T13:11:36+09:00",
   "today": "2026-12-21",
-  "totalCount": 147,
+  "totalCount": 149,
   "sources": [
+    {
+      "id": "mail_feed",
+      "name": "메일 알림 연동 (KOTRA·공공)",
+      "count": 2,
+      "status": "ok"
+    },
     {
       "id": "bizinfo",
       "name": "기업마당 API",
@@ -114,10 +120,22 @@
       "url": "https://www.ksure.or.kr/rh-kr/bbs/i-412/list.do"
     },
     {
+      "name": "한국농수산식품유통공사 (aT)",
+      "group": "수출·무역",
+      "region": "전국",
+      "url": "https://www.at.or.kr/article/apko361000/list.action"
+    },
+    {
       "name": "중소벤처기업부 사업공고",
       "group": "공공기관",
       "region": "전국",
       "url": "https://www.mss.go.kr/site/smba/ex/bbs/List.do?cbIdx=310"
+    },
+    {
+      "name": "중기부 비즈니스지원단",
+      "group": "공공기관",
+      "region": "전국",
+      "url": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/list.do"
     },
     {
       "name": "중소벤처기업진흥공단 (KOSME)",
@@ -301,6 +319,56 @@
     }
   ],
   "items": [
+    {
+      "id": "rc_338b8f311424",
+      "title": "[코트라 본사/양재] 물류지원실 수출전문위원 채용 (서울 서초구, 경력 20년 이상, 계약직·파견직)",
+      "agency": "KOTRA(게시: 인트로맨㈜)",
+      "agencyGroup": "수출·무역",
+      "source": "메일 알림 연동 (KOTRA·공공)",
+      "sourceId": "mail_feed",
+      "region": "서울",
+      "noticeType": "위원·전문가",
+      "roles": [
+        "전문위원"
+      ],
+      "fields": [
+        "수출·무역"
+      ],
+      "applicantType": "개인 지원 가능",
+      "status": "open",
+      "registeredAt": "2026-12-21",
+      "startDate": "",
+      "deadline": "2027-01-10",
+      "period": "~ 2027-01-10",
+      "isNew": true,
+      "isExportFocus": true,
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50525208"
+    },
+    {
+      "id": "rc_a5dec5a57164",
+      "title": "[KOTRA] 세계로 향하는 수출전문위원회 위원 모집 (서울 서초구 KOTRA 내 근무, 경력무관·대졸 이상, 파견직)",
+      "agency": "KOTRA(게시: 리드커리어㈜)",
+      "agencyGroup": "수출·무역",
+      "source": "메일 알림 연동 (KOTRA·공공)",
+      "sourceId": "mail_feed",
+      "region": "서울",
+      "noticeType": "위원·전문가",
+      "roles": [
+        "전문위원"
+      ],
+      "fields": [
+        "수출·무역"
+      ],
+      "applicantType": "개인 지원 가능",
+      "status": "open",
+      "registeredAt": "2026-12-21",
+      "startDate": "",
+      "deadline": "2027-02-13",
+      "period": "~ 2027-02-13",
+      "isNew": true,
+      "isExportFocus": true,
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50542490"
+    },
     {
       "id": "rc_a1f4700b064a",
       "title": "[무역아카데미] 쉽게 배우는 신용장 원데이 클래스(고용부환급★1/25) 선착순 수강생 모집",
