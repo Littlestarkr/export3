@@ -34,6 +34,7 @@ BIZINFO_HOME = 'https://www.bizinfo.go.kr'
 NAVER_WEB_API = 'https://openapi.naver.com/v1/search/webkr.json'
 G2B_BID_API = 'https://apis.data.go.kr/1230000/ad/BidPublicInfoService/getBidPblancListInfoServc'
 G2B_PLAN_API = 'https://apis.data.go.kr/1230000/ao/OrderPlanSttusService/getOrderPlanSttusListServc'
+SARAMIN_API_URL = 'https://oapi.saramin.co.kr/job-search'
 
 URGENT_DAYS = 7
 NEW_DAYS = 7
@@ -43,11 +44,11 @@ MAX_ITEMS = 300
 ROLE_RULES = [
     ('평가위원', ['평가위원', '심사위원', '선정위원', '심의위원', '제안서 평가', '제안서평가', '기술평가']),
     ('자문위원', ['자문위원', '기술자문', '경영자문', '수출자문', '자문단', '법률자문']),
-    ('전문위원', ['전문위원', '수출전문위원', '현장전문위원', '글로벌전문위원', '전문인력', '위원 후보자', '후보자 모집']),
+    ('전문위원', ['전문위원', '수출전문위원', '현장전문위원', '글로벌전문위원', '전문인력', '위원 후보자', '후보자 모집', '위촉전문']),
     ('컨설턴트', ['컨설턴트', '컨설팅', '경영지도', '진단위원', '지도위원', '상담사', '코디네이터']),
     ('멘토', ['멘토', '채움멘토', '멘토링', '멘토단', '멘토기관', '코치', '액셀러레이터']),
     ('강사·교육', ['강사', '강의', '특강', '교수', '튜터', '퍼실리테이터', '아카데미']),
-    ('수행기관', ['수행기관', '운영기관', '전담기관', '주관기관', '협력기관', '지원기관', '위탁기관', '수탁기관', '협력물류사', '바우처 수행']),
+    ('수행기관', ['수행기관', '운영기관', '전담기관', '주관기관', '협력기관', '지원기관', '위탁기관', '수탁기관', '협력물류사', '바우처 수행', '위탁사업자']),
     ('용역입찰', ['용역', '입찰', '발주계획', '제안요청', '협상에 의한 계약', '위탁운영', '연구용역']),
 ]
 
@@ -88,16 +89,18 @@ RECRUIT_POSITIVE_WORDS = [
 ]
 
 NOISE_EXCLUDE_WORDS = [
-    '사칭', '주의 안내', '개인정보처리방침', '개인정보의 제 3자', '시스템 점검', '이용약관',
+    '사칭', '주의 안내', '개인정보처리방침', '개인정보의 제 3자', '제3자 제공', '시스템 점검', '이용약관', '약관 일부 변경',
     '종합청렴도', '청렴도 평가', '마일리지 적립 종료', '서명운동', '기부제', '설문조사',
-    '최종합격자', '합격자 발표', '응모결과', '선정결과', '통근버스', '수능', '재난문자',
-    '본인인증 서비스 순단', '금고 지정 결과', '휴무 안내', '연휴 안내', '만족도 조사',
+    '최종합격자', '합격자 발표', '응모결과', '선정결과', '운영 결과', '통근버스', '수능', '재난문자',
+    '서비스 순단', '순단현상', '금고 지정 결과', '휴무 안내', '연휴 안내', '만족도 조사',
+    '서류반환', '성적공개', '필기시험 안내', '인성 및 ncs', '채용 일정안내', '채용 사전공고',
 ]
 
 # 주요 기관 + 전국 17개 지역신용보증재단 공식 바로가기 목록
 INSTITUTIONS = [
     # 수출·무역·공공 핵심 기관
-    {'name': 'KOTRA (무역투자24)', 'group': '수출·무역', 'region': '전국', 'url': 'https://www.kotra.or.kr/subList/41000022001'},
+    {'name': 'KOTRA 공지사항 (무역투자24)', 'group': '수출·무역', 'region': '전국', 'url': 'https://www.kotra.or.kr/subList/41000022001'},
+    {'name': 'KOTRA 채용 공고 (무역투자24)', 'group': '수출·무역', 'region': '전국', 'url': 'https://www.kotra.or.kr/subList/20000005817'},
     {'name': '한국무역협회 (KITA)', 'group': '수출·무역', 'region': '전국', 'url': 'https://www.kita.net/board/notice/noticeList.do'},
     {'name': '한국무역보험공사 (K-SURE)', 'group': '수출·무역', 'region': '전국', 'url': 'https://www.ksure.or.kr/rh-kr/bbs/i-412/list.do'},
     {'name': '중소벤처기업부 사업공고', 'group': '공공기관', 'region': '전국', 'url': 'https://www.mss.go.kr/site/smba/ex/bbs/List.do?cbIdx=310'},
@@ -110,6 +113,9 @@ INSTITUTIONS = [
     {'name': '부산경제진흥원 (BEPA)', 'group': '지역진흥원', 'region': '부산', 'url': 'https://www.bepa.kr/kor/view.do?no=1508'},
     {'name': '기업마당 지원사업', 'group': '통합포털', 'region': '전국', 'url': 'https://www.bizinfo.go.kr/'},
     {'name': '나라장터 (G2B)', 'group': '통합포털', 'region': '전국', 'url': 'https://www.g2b.go.kr/'},
+    {'name': '잡알리오 (공공기관 전문위원·채용)', 'group': '통합포털', 'region': '전국', 'url': 'https://job.alio.go.kr/recruit.do?keyword=%EC%A0%84%EB%AC%B8%EC%9C%84%EC%9B%90&ing=2'},
+    {'name': '잡코리아 (수출전문위원 검색)', 'group': '통합포털', 'region': '전국', 'url': 'https://www.jobkorea.co.kr/Search/?stext=%EC%88%98%EC%B6%9C%EC%A0%84%EB%AC%B8%EC%9C%84%EC%9B%90'},
+    {'name': '사람인 (수출전문위원 검색)', 'group': '통합포털', 'region': '전국', 'url': 'https://www.saramin.co.kr/zf_user/search?searchword=%EC%88%98%EC%B6%9C%EC%A0%84%EB%AC%B8%EC%9C%84%EC%9B%90'},
     # 신용보증재단중앙회 및 전국 지역신용보증재단
     {'name': '신용보증재단중앙회 (보증드림)', 'group': '지역신보', 'region': '전국', 'url': 'https://untact.koreg.or.kr/web/lay1/bbs/S1T19C20/J/25/list.do'},
     {'name': '서울신용보증재단', 'group': '지역신보', 'region': '서울', 'url': 'https://www.seoulshinbo.co.kr/'},
@@ -158,6 +164,26 @@ def http_get(url, headers=None, timeout=15):
     if headers:
         hdrs.update(headers)
     req = urllib.request.Request(url, headers=hdrs)
+    with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
+        raw = r.read()
+        for enc in ('utf-8', 'cp949', 'euc-kr'):
+            try:
+                return raw.decode(enc)
+            except UnicodeDecodeError:
+                continue
+        return raw.decode('utf-8', errors='replace')
+
+
+def http_post(url, form_data, headers=None, timeout=15):
+    hdrs = {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        'Accept-Language': 'ko-KR,ko;q=0.9,en;q=0.5',
+        'X-Requested-With': 'XMLHttpRequest',
+    }
+    if headers:
+        hdrs.update(headers)
+    body = urllib.parse.urlencode(form_data).encode('utf-8')
+    req = urllib.request.Request(url, data=body, headers=hdrs)
     with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
         raw = r.read()
         for enc in ('utf-8', 'cp949', 'euc-kr'):
@@ -861,6 +887,203 @@ def collect_g2b(today):
     return out
 
 
+def collect_kotra(today):
+    """KOTRA (대한무역투자진흥공사) 무역투자24 공지사항·채용공고 직접 수집."""
+    out = []
+    seen = set()
+    cutoff = (today - timedelta(days=180)).isoformat()
+    boards = [
+        ('41000022001', '20000026898', '공지사항', 3),
+        ('20000005817', '20000026831', '채용공고', 2),
+    ]
+    for menu, bbs, tag, max_pages in boards:
+        for page in range(1, max_pages + 1):
+            try:
+                raw = http_post(
+                    'https://www.kotra.or.kr/module/ntt/unity/selectNttListAjax.do',
+                    {
+                        'siteSeq': '20000002134', 'bbsSeq': bbs, 'menuSeq': menu,
+                        'pageIndex': str(page), 'mngrAt': 'N', 'pageMode': 'B',
+                    },
+                    headers={'Referer': f'https://www.kotra.or.kr/subList/{menu}'},
+                    timeout=15,
+                )
+            except Exception as e:
+                log(f'[kotra] {tag} {page}쪽 실패: {e}')
+                break
+            for tr in re.findall(r'<tr[^>]*>.*?</tr>', raw, re.S | re.I):
+                m_id = re.search(r"fnView\('(\d+)'", tr)
+                if not m_id:
+                    continue
+                seq = m_id.group(1)
+                if seq in seen:
+                    continue
+                seen.add(seq)
+                m_a = re.search(r'<a[^>]*fnView[^>]*>(.*?)</a>', tr, re.S | re.I)
+                title = clean_text(m_a.group(1)) if m_a else ''
+                if not title or is_noise_title(title):
+                    continue
+                # 채용공고에서는 인턴/신입/공무직 일반채용 제외하고 전문직·위원·임원·모집 위주 선별
+                if tag == '채용공고' and any(w in title for w in ('청년인턴', '체험형 인턴', '신입사원', '행정직 채용', '공무직 채용')):
+                    continue
+                if not is_relevant_notice(title, tag + ' 수출 무역'):
+                    continue
+                dates = extract_dates(tr)
+                reg_at = dates[0].isoformat() if dates else ''
+                if reg_at and reg_at < cutoff:
+                    continue
+                extra_txt = 'KOTRA 수출 무역 ' + tag
+                if '전문직' in title or '비상임이사' in title:
+                    extra_txt += ' 전문위원'
+                out.append({
+                    'title': title,
+                    'agency': 'KOTRA (대한무역투자진흥공사)',
+                    'agencyGroup': '수출·무역',
+                    'source': f'기관 게시판 (KOTRA·{tag})',
+                    'sourceId': 'kotra',
+                    'region': '전국',
+                    'registeredAt': reg_at,
+                    'extra': extra_txt,
+                    'url': f'https://www.kotra.or.kr/subList/{menu}?pmode=detail&nttSeq={seq}',
+                })
+            time.sleep(0.25)
+    return out
+
+
+def collect_jobalio(today):
+    """기획재정부 잡알리오(job.alio.go.kr) 공공기관 진행중 전문위원·컨설턴트·위촉·수출 공고."""
+    out = []
+    seen = set()
+    keywords = ['전문위원', '컨설턴트', '컨설팅', '자문위원', '평가위원', '멘토', '수출', '위촉']
+    skip_words = ('휴직대체', '대체인력', '조교', '운전', '간호', '의사', '요양', '방사선', '약무', '미화', '경비', '시설관리')
+    short_ymd = re.compile(r'(\d{2})\.(\d{2})\.(\d{2})')
+
+    for kw in keywords:
+        q = urllib.parse.urlencode({
+            'keyword': kw, 'search_type': 'title', 'ing': '2', 'pageSet': '50', 'pageNo': '1',
+        })
+        try:
+            body = http_get('https://job.alio.go.kr/recruit.do?' + q, timeout=12)
+        except Exception as e:
+            log(f'[jobalio] 쿼리 실패({kw}): {e}')
+            continue
+        for tr in re.findall(r'<tr[^>]*>.*?</tr>', body, re.S | re.I):
+            m_id = re.search(r'recruitview\.do\?idx=(\d+)', tr)
+            if not m_id:
+                continue
+            idx = m_id.group(1)
+            if idx in seen:
+                continue
+            tds = [clean_text(td) for td in re.findall(r'<td[^>]*>.*?</td>', tr, re.S | re.I)]
+            if len(tds) < 8:
+                continue
+            title = tds[2]
+            agency = tds[3] or '공공기관'
+            reg_region = tds[4]
+            reg_at = normalize_date_str(tds[6])
+            dl_txt = tds[7]
+            if not title or is_noise_title(title) or any(w in title for w in skip_words):
+                continue
+            if kw == '위촉' and not any(w in title for w in ('전문', '위원', '연구', '컨설팅', '자문', '수출', '무역', '경영')):
+                continue
+            seen.add(idx)
+
+            deadline = normalize_date_str(dl_txt)
+            if not deadline:
+                m_s = short_ymd.search(dl_txt)
+                if m_s:
+                    deadline = f'20{m_s.group(1)}-{m_s.group(2)}-{m_s.group(3)}'
+
+            ag = '공공기관'
+            if any(k in agency for k in ('대한무역투자진흥공사', 'KOTRA', '무역보험', '무역협회')):
+                ag = '수출·무역'
+            elif '신용보증재단' in agency:
+                ag = '지역신보'
+            elif any(k in agency for k in ('신용보증기금', '서민금융진흥원', '신용회복위원회')):
+                ag = '정책자금·보증'
+            elif '소상공인' in agency:
+                ag = '소상공인'
+
+            extra = f'{kw} {agency} {reg_region}'
+            if '위촉' in title:
+                extra += ' 전문위원'
+
+            out.append({
+                'title': title,
+                'agency': agency,
+                'agencyGroup': ag,
+                'source': '잡알리오 (공공기관 채용)',
+                'sourceId': 'jobalio',
+                'region': reg_region.split()[0] if reg_region else '전국',
+                'registeredAt': reg_at,
+                'deadline': deadline,
+                'hintOpen': True,
+                'extra': extra,
+                'url': f'https://job.alio.go.kr/recruitview.do?idx={idx}',
+            })
+        time.sleep(0.2)
+    return out
+
+
+def collect_saramin(today):
+    """사람인 공식 Open API (SARAMIN_ACCESS_KEY 등록 시 활성화 — 위탁운영사 KOTRA 수출전문위원 등 합법 수집)."""
+    key = (os.environ.get('SARAMIN_ACCESS_KEY') or '').strip()
+    if not key:
+        return None
+    out = []
+    seen = set()
+    queries = ['코트라 수출전문위원', '수출전문위원', '경영 컨설턴트', '소상공인 컨설턴트', '평가위원 자문위원']
+    for kw in queries:
+        q = urllib.parse.urlencode({'access-key': key, 'keywords': kw, 'count': 20, 'sort': 'pd'})
+        try:
+            raw = http_get(SARAMIN_API_URL + '?' + q, headers={'Accept': 'application/json'}, timeout=15)
+            data = json.loads(raw)
+        except Exception as e:
+            log(f'[saramin] 쿼리 실패({kw}): {e}')
+            continue
+        jobs = ((data.get('jobs') or {}).get('job')) or []
+        for jb in jobs:
+            jid = str(jb.get('id') or '')
+            if not jid or jid in seen:
+                continue
+            pos = jb.get('position') or {}
+            title = clean_text(pos.get('title', ''))
+            comp = clean_text(((jb.get('company') or {}).get('detail') or {}).get('name', '')) or '채용기업'
+            url = str(jb.get('url') or '').strip()
+            if not title or is_noise_title(title):
+                continue
+            seen.add(jid)
+            exp_ts = jb.get('expiration-timestamp')
+            deadline = ''
+            if exp_ts:
+                try:
+                    deadline = datetime.fromtimestamp(int(exp_ts), KST).date().isoformat()
+                except Exception:
+                    pass
+            post_ts = jb.get('posting-timestamp')
+            reg_at = ''
+            if post_ts:
+                try:
+                    reg_at = datetime.fromtimestamp(int(post_ts), KST).date().isoformat()
+                except Exception:
+                    pass
+            loc = clean_text(((pos.get('location') or {}).get('name', '')))
+            ag = '수출·무역' if any(k in (title + comp) for k in ('코트라', 'KOTRA', '수출', '무역')) else '공공기관'
+            out.append({
+                'title': title,
+                'agency': comp,
+                'agencyGroup': ag,
+                'source': '사람인 Open API',
+                'sourceId': 'saramin',
+                'registeredAt': reg_at,
+                'deadline': deadline,
+                'extra': kw + ' ' + loc,
+                'url': url,
+            })
+        time.sleep(0.2)
+    return out
+
+
 def dedupe_and_sort(items, today):
     by_key = {}
     for it in items:
@@ -896,6 +1119,8 @@ def main():
 
     collectors = [
         ('bizinfo', '기업마당 API', collect_bizinfo),
+        ('kotra', 'KOTRA (무역투자24)', collect_kotra),
+        ('jobalio', '잡알리오 (공공기관 채용)', collect_jobalio),
         ('mss', '중소벤처기업부', collect_mss),
         ('kita', '한국무역협회 (KITA)', collect_kita),
         ('ksure', '한국무역보험공사 (K-SURE)', collect_ksure),
@@ -904,6 +1129,7 @@ def main():
         ('gcgf', '경기신용보증재단', collect_gcgf),
         ('icsp', '인천신용보증재단', collect_icsp),
         ('kinfa', '서민금융진흥원 (KINFA)', collect_kinfa),
+        ('saramin', '사람인 Open API', collect_saramin),
         ('naver_web', '네이버 웹문서 (전국 공공기관)', collect_naver_web),
         ('g2b_bid', '나라장터 (용역 입찰)', collect_g2b),
     ]
