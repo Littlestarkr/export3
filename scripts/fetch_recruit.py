@@ -104,6 +104,8 @@ INSTITUTIONS = [
     {'name': '중소벤처기업진흥공단 (KOSME)', 'group': '공공기관', 'region': '전국', 'url': 'https://www.kosmes.or.kr/'},
     {'name': '소상공인시장진흥공단 (SEMAS)', 'group': '소상공인', 'region': '전국', 'url': 'https://www.semas.or.kr/web/board/webBoardList.kmdc?bCd=1&pNm=BOA0101'},
     {'name': '신용보증기금 (KODIT)', 'group': '정책자금·보증', 'region': '전국', 'url': 'https://www.kodit.co.kr/'},
+    {'name': '서민금융진흥원 (KINFA)', 'group': '정책자금·보증', 'region': '전국', 'url': 'https://www.kinfa.or.kr/'},
+    {'name': '서민금융진흥원 금융교육포털', 'group': '정책자금·보증', 'region': '전국', 'url': 'https://edu.kinfa.or.kr/fnncEduInfo/notice/noticeList.do'},
     {'name': '부산경제진흥원 (BEPA)', 'group': '지역진흥원', 'region': '부산', 'url': 'https://www.bepa.kr/kor/view.do?no=1508'},
     {'name': '기업마당 지원사업', 'group': '통합포털', 'region': '전국', 'url': 'https://www.bizinfo.go.kr/'},
     {'name': '나라장터 (G2B)', 'group': '통합포털', 'region': '전국', 'url': 'https://www.g2b.go.kr/'},
@@ -649,7 +651,7 @@ def collect_bizinfo(today):
                 ag = '수출·무역'
             elif '신용보증재단' in agency:
                 ag = '지역신보'
-            elif '신용보증기금' in agency:
+            elif '신용보증기금' in agency or '서민금융진흥원' in agency:
                 ag = '정책자금·보증'
             elif '소상공인' in agency:
                 ag = '소상공인'
@@ -671,6 +673,37 @@ def collect_bizinfo(today):
     return out
 
 
+def collect_kinfa(today):
+    """서민금융진흥원 금융교육포털 공지사항(위촉강사·컨설턴트 등). 해외 IP 차단 시 안전 스킵."""
+    out = []
+    url = 'https://edu.kinfa.or.kr/fnncEduInfo/notice/noticeList.do'
+    html = http_get(url, timeout=6)
+    for tr in re.findall(r'<tr[^>]*>.*?</tr>', html, re.S | re.I):
+        m_id = re.search(r"nttNo=(\d+)|(?:fnDetail|goDetail|noticeDetail)\(['\"]?(\d+)", tr)
+        m_a = re.search(r'<a[^>]*>(.*?)</a>', tr, re.S | re.I)
+        if not m_a:
+            continue
+        title = clean_text(m_a.group(1))
+        txt = clean_text(tr)
+        if not is_relevant_notice(title, txt + ' 서민금융 컨설턴트 강사'):
+            continue
+        ntt_no = (m_id.group(1) or m_id.group(2)) if m_id else ''
+        dates = extract_dates(txt)
+        reg_at = dates[0].isoformat() if dates else ''
+        out.append({
+            'title': title,
+            'agency': '서민금융진흥원 (KINFA)',
+            'agencyGroup': '정책자금·보증',
+            'source': '기관 게시판 (서민금융진흥원)',
+            'sourceId': 'kinfa',
+            'region': '전국',
+            'registeredAt': reg_at,
+            'extra': '서민금융 자영업 컨설팅 ' + txt,
+            'url': f'https://edu.kinfa.or.kr/fnncEduInfo/notice/noticeDetail.do?nttNo={ntt_no}' if ntt_no else url,
+        })
+    return out
+
+
 # =====================================================================
 # 3. 네이버 웹문서 검색 API (NAVER_CLIENT_ID / NAVER_CLIENT_SECRET)
 #    BRIF 지도사센터 방식: 전국 공공기관·KOTRA·KODIT·KOSME·서울/지역신보 발굴
@@ -685,6 +718,7 @@ NAVER_QUERIES = [
     'KOTRA 평가위원 자문위원 전문위원 모집 공고',
     '한국무역협회 컨설턴트 전문위원 멘토 모집 공고',
     '신용보증기금 컨설턴트 평가위원 자문위원 모집 공고',
+    '서민금융진흥원 컨설턴트 위촉강사 평가위원 모집 공고',
     '서울신용보증재단 컨설턴트 강사 멘토 모집 공고',
     '중소벤처기업진흥공단 컨설턴트 평가위원 전문위원 모집 공고',
     '소상공인시장진흥공단 컨설턴트 멘토 평가위원 모집 공고',
@@ -699,6 +733,7 @@ def guess_agency_from_url_and_title(url, title):
         ('kita.net', '한국무역협회 (KITA)', '수출·무역'),
         ('ksure.or.kr', '한국무역보험공사 (K-SURE)', '수출·무역'),
         ('kodit.co.kr', '신용보증기금 (KODIT)', '정책자금·보증'),
+        ('kinfa.or.kr', '서민금융진흥원 (KINFA)', '정책자금·보증'),
         ('kosmes.or.kr', '중소벤처기업진흥공단 (KOSME)', '공공기관'),
         ('semas.or.kr', '소상공인시장진흥공단 (SEMAS)', '소상공인'),
         ('seoulshinbo.co.kr', '서울신용보증재단', '지역신보'),
@@ -865,6 +900,7 @@ def main():
         ('bepa', '부산경제진흥원 (BEPA)', collect_bepa),
         ('gcgf', '경기신용보증재단', collect_gcgf),
         ('icsp', '인천신용보증재단', collect_icsp),
+        ('kinfa', '서민금융진흥원 (KINFA)', collect_kinfa),
         ('naver_web', '네이버 웹문서 (전국 공공기관)', collect_naver_web),
         ('g2b_bid', '나라장터 (용역 입찰)', collect_g2b),
     ]
