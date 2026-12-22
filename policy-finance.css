@@ -2758,3 +2758,55 @@ button.pf-hero-rate { font-family: inherit; line-height: inherit; cursor: pointe
 
 /* 통합 검색 '내용 일치'로 연 Q&A 질문이 고정 헤더에 가리지 않게(2026-12-15) */
 .qa-item[id] { scroll-margin-top: 80px; }
+
+/* 2027년 수출바우처사업(#voucher) 멀티 카드 간격 및 핵심 요약 KPI (2026-12-22) */
+#voucher .pf-fund + .pf-fund { margin-top: 20px; }
+#voucher .iv-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 14px 0 6px;
+}
+#voucher .iv-kpi {
+    background: #faf8f2;
+    border: 1px solid #e6dec8;
+    border-radius: 10px;
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+#voucher .iv-kpi-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--gold-text, #8a6a1f);
+    letter-spacing: 0.02em;
+}
+#voucher .iv-kpi-val {
+    font-size: 1.04rem;
+    font-weight: 700;
+    color: var(--primary-color, #102d3e);
+    line-height: 1.35;
+    word-break: keep-all;
+}
+#voucher .iv-kpi-note {
+    font-size: 0.8rem;
+    color: #666;
+    line-height: 1.45;
+    word-break: keep-all;
+}
+#voucher .iv-kpi.is-accent {
+    background: linear-gradient(135deg, #102d3e 0%, #155b60 100%);
+    border-color: #102d3e;
+}
+#voucher .iv-kpi.is-accent .iv-kpi-label { color: #f7d78c; }
+#voucher .iv-kpi.is-accent .iv-kpi-val { color: #fff; font-size: 1.12rem; }
+#voucher .iv-kpi.is-accent .iv-kpi-note { color: rgba(255, 255, 255, 0.84); }
+@media (max-width: 900px) {
+    #voucher .iv-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+    #voucher .iv-kpi-grid { grid-template-columns: 1fr; }
+}
+
