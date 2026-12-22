@@ -3,14 +3,14 @@
   "source": "중소벤처기업부·기업마당",
   "api": "공공데이터포털 중소벤처기업부_중소기업 지원사업 공고 조회 서비스",
   "sourceUrl": "https://www.bizinfo.go.kr",
-  "updatedAt": "2026-12-21T10:03:48+09:00",
-  "scanned": 1041,
-  "count": 209,
+  "updatedAt": "2026-12-22T12:13:57+09:00",
+  "scanned": 1056,
+  "count": 214,
   "counts": {
-   "urgent": 28,
-   "new": 19,
+   "urgent": 27,
+   "new": 23,
    "rolling": 100,
-   "open": 62
+   "open": 64
   },
   "keywords": [
    "수출",
@@ -29,63 +29,6 @@
   ]
  },
  "items": [
-  {
-   "id": "PBLN_000000000128218",
-   "source": "기업마당",
-   "title": "[인천] 인천스타트업파크 부스트 스타트업(MWC 2027) 참가기업 모집 공고",
-   "agency": "인천테크노파크",
-   "ministry": "인천광역시",
-   "category": "수출",
-   "target": "창업벤처",
-   "period": "2026-12-01 ~ 2026-12-21",
-   "deadline": "2026-12-21",
-   "status": "urgent",
-   "isNew": false,
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128218",
-   "registeredAt": "2026-12-01",
-   "updatedAt": "2026-12-01",
-   "keywords": [
-    "수출"
-   ]
-  },
-  {
-   "id": "PBLN_000000000128065",
-   "source": "기업마당",
-   "title": "2026년 문화기술 활용 콘텐츠개발ㆍ실증지원사업(글로벌 협력) 사업 공고(아시아문화기술실증센터 운영기반구축)",
-   "agency": "광주정보문화산업진흥원",
-   "ministry": "문화체육관광부",
-   "category": "경영",
-   "target": "중소기업",
-   "period": "2026-11-20 ~ 2026-12-21",
-   "deadline": "2026-12-21",
-   "status": "urgent",
-   "isNew": false,
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128065",
-   "registeredAt": "2026-11-23",
-   "updatedAt": "2026-11-23",
-   "keywords": [
-    "글로벌"
-   ]
-  },
-  {
-   "id": "PBLN_000000000127812",
-   "source": "기업마당",
-   "title": "미래자동차 부품 전문기업 지정 신청 공고",
-   "agency": "한국자동차연구원",
-   "ministry": "산업통상부",
-   "category": "경영",
-   "target": "중소기업",
-   "period": "2026-11-19 ~ 2026-12-21",
-   "deadline": "2026-12-21",
-   "status": "urgent",
-   "isNew": false,
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127812",
-   "registeredAt": "2026-11-10",
-   "updatedAt": "2026-11-18",
-   "keywords": [
-    "인증"
-   ]
-  },
   {
    "id": "PBLN_000000000128444",
    "source": "기업마당",
@@ -208,7 +151,7 @@
   {
    "id": "PBLN_000000000128431",
    "source": "기업마당",
-   "title": "[충남] 천안시 2027년 바로셀로나 MWC 참여기업 모집 공고(글로벌 액셀러레이팅 지원사업)",
+   "title": "[충남] 천안시 2027년 바로셀로나 MWC 참여기업 모집 수정 공고(글로벌 액셀러레이팅 지원사업)",
    "agency": "천안과학산업진흥원",
    "ministry": "충청남도",
    "category": "수출",
@@ -219,7 +162,7 @@
    "isNew": true,
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128431",
    "registeredAt": "2026-12-16",
-   "updatedAt": "2026-12-16",
+   "updatedAt": "2026-12-21",
    "keywords": [
     "수출",
     "글로벌"
@@ -313,7 +256,7 @@
    "period": "2026-12-11 ~ 2026-12-24",
    "deadline": "2026-12-24",
    "status": "urgent",
-   "isNew": true,
+   "isNew": false,
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128403",
    "registeredAt": "2026-12-15",
    "updatedAt": "2026-12-15",
@@ -413,7 +356,7 @@
    "period": "2026-12-14 ~ 2026-12-27",
    "deadline": "2026-12-27",
    "status": "urgent",
-   "isNew": true,
+   "isNew": false,
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128396",
    "registeredAt": "2026-12-15",
    "updatedAt": "2026-12-15",
@@ -456,7 +399,7 @@
    "period": "2026-12-15 ~ 2026-12-28",
    "deadline": "2026-12-28",
    "status": "urgent",
-   "isNew": true,
+   "isNew": false,
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128407",
    "registeredAt": "2026-12-15",
    "updatedAt": "2026-12-15",
@@ -477,7 +420,7 @@
    "period": "2026-12-14 ~ 2026-12-28",
    "deadline": "2026-12-28",
    "status": "urgent",
-   "isNew": true,
+   "isNew": false,
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128397",
    "registeredAt": "2026-12-15",
    "updatedAt": "2026-12-15",
@@ -497,7 +440,7 @@
    "period": "2026-12-14 ~ 2026-12-28",
    "deadline": "2026-12-28",
    "status": "urgent",
-   "isNew": true,
+   "isNew": false,
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128394",
    "registeredAt": "2026-12-15",
    "updatedAt": "2026-12-15",
@@ -582,6 +525,234 @@
    "keywords": [
     "수출",
     "무역"
+   ]
+  },
+  {
+   "id": "PBLN_000000000128402",
+   "source": "기업마당",
+   "title": "[전남광주] 2027년 친환경 HDPE 소형어선 규제자유특구 특구사업자 기술사업화를 위한 기업지원 프로그램 공고",
+   "agency": "전남테크노파크",
+   "ministry": "전남광주통합특별시",
+   "category": "기술",
+   "target": "중소기업",
+   "period": "2026-12-14 ~ 2026-12-29",
+   "deadline": "2026-12-29",
+   "status": "urgent",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128402",
+   "registeredAt": "2026-12-15",
+   "updatedAt": "2026-12-15",
+   "keywords": [
+    "수출"
+   ]
+  },
+  {
+   "id": "PBLN_000000000128330",
+   "source": "기업마당",
+   "title": "2027년 튀르키예 이스탄불 자동차부품 전시회 (Automechanika Istanbul 2027) 한국관 참가기업 모집 공고",
+   "agency": "대한무역투자진흥공사",
+   "ministry": "산업통상부",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "2026-12-09 ~ 2026-12-29",
+   "deadline": "2026-12-29",
+   "status": "urgent",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128330",
+   "registeredAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "keywords": [
+    "수출",
+    "무역",
+    "전시회"
+   ]
+  },
+  {
+   "id": "PBLN_000000000128488",
+   "source": "기업마당",
+   "title": "[부산] 2027년 마을기업 모집 공고",
+   "agency": "부산광역시",
+   "ministry": "부산광역시",
+   "category": "경영",
+   "target": "마을기업",
+   "period": "2027-01-04 ~ 2027-01-08",
+   "deadline": "2027-01-08",
+   "status": "new",
+   "isNew": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128488",
+   "registeredAt": "2026-12-21",
+   "updatedAt": "2026-12-21",
+   "keywords": [
+    "판로"
+   ]
+  },
+  {
+   "id": "PBLN_000000000128485",
+   "source": "기업마당",
+   "title": "2027년 수출지원기반활용사업 참여기업 모집 공고(산업통상부 소관 산업(패키지)바우처)",
+   "agency": "대한무역투자진흥공사",
+   "ministry": "산업통상부",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "2026-12-21 ~ 2027-01-08",
+   "deadline": "2027-01-08",
+   "status": "new",
+   "isNew": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128485",
+   "registeredAt": "2026-12-21",
+   "updatedAt": "2026-12-21",
+   "keywords": [
+    "수출",
+    "무역",
+    "바우처",
+    "인증",
+    "전시회"
+   ]
+  },
+  {
+   "id": "PBLN_000000000128484",
+   "source": "기업마당",
+   "title": "2027년 수출지원기반활용사업 참여기업 모집 공고(산업통상부 소관 긴급대응바우처 1차)",
+   "agency": "대한무역투자진흥공사",
+   "ministry": "산업통상부",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "2026-12-21 ~ 2027-01-08",
+   "deadline": "2027-01-08",
+   "status": "new",
+   "isNew": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128484",
+   "registeredAt": "2026-12-21",
+   "updatedAt": "2026-12-21",
+   "keywords": [
+    "수출",
+    "무역",
+    "바우처",
+    "인증",
+    "전시회"
+   ]
+  },
+  {
+   "id": "PBLN_000000000128481",
+   "source": "기업마당",
+   "title": "2027년 중국 광저우 국제 반려동물 및 수족관용품 전시회 (CIPS) 수출컨소시엄 모집 공고",
+   "agency": "한국펫산업수출협회",
+   "ministry": "중소벤처기업부",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "모집 완료시까지",
+   "deadline": "",
+   "status": "new",
+   "isNew": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128481",
+   "registeredAt": "2026-12-21",
+   "updatedAt": "2026-12-21",
+   "keywords": [
+    "수출",
+    "해외",
+    "전시회"
+   ]
+  },
+  {
+   "id": "PBLN_000000000128475",
+   "source": "기업마당",
+   "title": "2027년 이집트 카이로 뷰티 전시회(Egy Beauty Africa 2027) 한국관 참가기업 모집 공고",
+   "agency": "대한무역투자진흥공사",
+   "ministry": "산업통상부",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "2026-12-21 ~ 2027-01-06",
+   "deadline": "2027-01-06",
+   "status": "new",
+   "isNew": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128475",
+   "registeredAt": "2026-12-21",
+   "updatedAt": "2026-12-21",
+   "keywords": [
+    "수출",
+    "무역",
+    "해외",
+    "전시회"
+   ]
+  },
+  {
+   "id": "PBLN_000000000128474",
+   "source": "기업마당",
+   "title": "2027년 이탈리아 볼로냐 반려동물용품 전시회(ZOOMARK) 한국관 참가기업 모집 공고",
+   "agency": "대한무역투자진흥공사",
+   "ministry": "산업통상부",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "2026-12-21 ~ 2027-01-08",
+   "deadline": "2027-01-08",
+   "status": "new",
+   "isNew": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128474",
+   "registeredAt": "2026-12-21",
+   "updatedAt": "2026-12-21",
+   "keywords": [
+    "수출",
+    "무역",
+    "해외",
+    "전시회"
+   ]
+  },
+  {
+   "id": "PBLN_000000000128473",
+   "source": "기업마당",
+   "title": "2027년 1차 요소 수급 안정화 지원사업 공고",
+   "agency": "대한무역투자진흥공사",
+   "ministry": "산업통상부",
+   "category": "경영",
+   "target": "중소기업",
+   "period": "2026-12-18 ~ 2026-12-31",
+   "deadline": "2026-12-31",
+   "status": "new",
+   "isNew": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128473",
+   "registeredAt": "2026-12-21",
+   "updatedAt": "2026-12-21",
+   "keywords": [
+    "무역"
+   ]
+  },
+  {
+   "id": "PBLN_000000000128472",
+   "source": "기업마당",
+   "title": "[서울] 2027년 1차 서울어워드 우수제품 모집 공고",
+   "agency": "서울경제진흥원",
+   "ministry": "서울특별시",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "2026-12-21 ~ 2027-01-15",
+   "deadline": "2027-01-15",
+   "status": "new",
+   "isNew": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128472",
+   "registeredAt": "2026-12-21",
+   "updatedAt": "2026-12-21",
+   "keywords": [
+    "수출",
+    "해외"
+   ]
+  },
+  {
+   "id": "PBLN_000000000128468",
+   "source": "기업마당",
+   "title": "2027년 K-브랜드분쟁 대응전략 지원사업 사전신청제 공고",
+   "agency": "한국지식재산보호원",
+   "ministry": "지식재산처",
+   "category": "기술",
+   "target": "중소기업",
+   "period": "2026-12-21 ~ 2027-01-20",
+   "deadline": "2027-01-20",
+   "status": "new",
+   "isNew": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128468",
+   "registeredAt": "2026-12-21",
+   "updatedAt": "2026-12-21",
+   "keywords": [
+    "수출"
    ]
   },
   {
@@ -859,44 +1030,6 @@
    ]
   },
   {
-   "id": "PBLN_000000000128402",
-   "source": "기업마당",
-   "title": "[전남광주] 2027년 친환경 HDPE 소형어선 규제자유특구 특구사업자 기술사업화를 위한 기업지원 프로그램 공고",
-   "agency": "전남테크노파크",
-   "ministry": "전남광주통합특별시",
-   "category": "기술",
-   "target": "중소기업",
-   "period": "2026-12-14 ~ 2026-12-29",
-   "deadline": "2026-12-29",
-   "status": "new",
-   "isNew": true,
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128402",
-   "registeredAt": "2026-12-15",
-   "updatedAt": "2026-12-15",
-   "keywords": [
-    "수출"
-   ]
-  },
-  {
-   "id": "PBLN_000000000128400",
-   "source": "기업마당",
-   "title": "[경남] 2027년 키르키즈스탄 메디엑스포 참가 업체 모집 공고",
-   "agency": "경남테크노파크",
-   "ministry": "경상남도",
-   "category": "수출",
-   "target": "중소기업",
-   "period": "2026-12-14 ~ 2027-01-08",
-   "deadline": "2027-01-08",
-   "status": "new",
-   "isNew": true,
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128400",
-   "registeredAt": "2026-12-15",
-   "updatedAt": "2026-12-15",
-   "keywords": [
-    "수출"
-   ]
-  },
-  {
    "id": "PBLN_000000000128398",
    "source": "기업마당",
    "title": "소상공인 경영안정 바우처 지원사업 시행 수정 공고",
@@ -906,53 +1039,13 @@
    "target": "소상공인",
    "period": "예산 소진시까지",
    "deadline": "",
-   "status": "new",
-   "isNew": true,
+   "status": "rolling",
+   "isNew": false,
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128398",
    "registeredAt": "2026-12-15",
    "updatedAt": "2026-12-15",
    "keywords": [
     "바우처"
-   ]
-  },
-  {
-   "id": "PBLN_000000000128393",
-   "source": "기업마당",
-   "title": "2027년 홍콩 춘계 보석박람회 한국관 참가업체 모집 공고",
-   "agency": "한국주얼리산업협동조합연합회",
-   "ministry": "중소벤처기업부",
-   "category": "수출",
-   "target": "중소기업",
-   "period": "2026-12-14 ~ 2026-12-31",
-   "deadline": "2026-12-31",
-   "status": "new",
-   "isNew": true,
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128393",
-   "registeredAt": "2026-12-15",
-   "updatedAt": "2026-12-15",
-   "keywords": [
-    "수출",
-    "해외"
-   ]
-  },
-  {
-   "id": "PBLN_000000000128388",
-   "source": "기업마당",
-   "title": "[전북] 2027년 전략기술지역혁신엔진 첨단바이오 부스트업 플랫폼 구축 기업지원 바우처 서비스 공고",
-   "agency": "전북테크노파크",
-   "ministry": "전북특별자치도",
-   "category": "기술",
-   "target": "중소기업",
-   "period": "2026-12-10 ~ 2026-12-31",
-   "deadline": "2026-12-31",
-   "status": "new",
-   "isNew": true,
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128388",
-   "registeredAt": "2026-12-15",
-   "updatedAt": "2026-12-15",
-   "keywords": [
-    "바우처",
-    "글로벌"
    ]
   },
   {
@@ -2881,44 +2974,43 @@
    ]
   },
   {
-   "id": "PBLN_000000000124648",
+   "id": "PBLN_000000000128393",
    "source": "기업마당",
-   "title": "[강원] 정선군 2026년 수출기업 해외 물류비 지원 참여기업 모집 공고",
-   "agency": "강원특별자치도경제진흥원",
-   "ministry": "강원특별자치도",
+   "title": "2027년 홍콩 춘계 보석박람회 한국관 참가업체 모집 공고",
+   "agency": "한국주얼리산업협동조합연합회",
+   "ministry": "중소벤처기업부",
    "category": "수출",
    "target": "중소기업",
-   "period": "예산 소진시까지",
-   "deadline": "",
-   "status": "rolling",
+   "period": "2026-12-14 ~ 2026-12-31",
+   "deadline": "2026-12-31",
+   "status": "open",
    "isNew": false,
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000124648",
-   "registeredAt": "2026-07-23",
-   "updatedAt": "2026-07-23",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128393",
+   "registeredAt": "2026-12-15",
+   "updatedAt": "2026-12-15",
    "keywords": [
     "수출",
     "해외"
    ]
   },
   {
-   "id": "PBLN_000000000128330",
+   "id": "PBLN_000000000128388",
    "source": "기업마당",
-   "title": "2027년 튀르키예 이스탄불 자동차부품 전시회 (Automechanika Istanbul 2027) 한국관 참가기업 모집 공고",
-   "agency": "대한무역투자진흥공사",
-   "ministry": "산업통상부",
-   "category": "수출",
+   "title": "[전북] 2027년 전략기술지역혁신엔진 첨단바이오 부스트업 플랫폼 구축 기업지원 바우처 서비스 공고",
+   "agency": "전북테크노파크",
+   "ministry": "전북특별자치도",
+   "category": "기술",
    "target": "중소기업",
-   "period": "2026-12-09 ~ 2026-12-29",
-   "deadline": "2026-12-29",
+   "period": "2026-12-10 ~ 2026-12-31",
+   "deadline": "2026-12-31",
    "status": "open",
    "isNew": false,
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128330",
-   "registeredAt": "2026-12-10",
-   "updatedAt": "2026-12-10",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128388",
+   "registeredAt": "2026-12-15",
+   "updatedAt": "2026-12-15",
    "keywords": [
-    "수출",
-    "무역",
-    "전시회"
+    "바우처",
+    "글로벌"
    ]
   },
   {
@@ -3622,6 +3714,25 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128312",
    "registeredAt": "2026-12-09",
    "updatedAt": "2026-12-09",
+   "keywords": [
+    "수출"
+   ]
+  },
+  {
+   "id": "PBLN_000000000128400",
+   "source": "기업마당",
+   "title": "[경남] 2027년 키르키즈스탄 메디엑스포 참가 업체 모집 공고",
+   "agency": "경남테크노파크",
+   "ministry": "경상남도",
+   "category": "수출",
+   "target": "중소기업",
+   "period": "2026-12-14 ~ 2027-01-08",
+   "deadline": "2027-01-08",
+   "status": "open",
+   "isNew": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128400",
+   "registeredAt": "2026-12-15",
+   "updatedAt": "2026-12-15",
    "keywords": [
     "수출"
    ]
