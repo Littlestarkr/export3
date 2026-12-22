@@ -46,13 +46,36 @@ MAX_ITEMS = 300
 ROLE_RULES = [
     ('평가위원', ['평가위원', '심사위원', '선정위원', '심의위원', '제안서 평가', '제안서평가', '기술평가']),
     ('자문위원', ['자문위원', '기술자문', '경영자문', '수출자문', '자문단', '법률자문']),
-    ('전문위원', ['전문위원', '수출전문위원', '현장전문위원', '글로벌전문위원', '전문인력', '위원 후보자', '후보자 모집', '위촉전문']),
-    ('컨설턴트', ['컨설턴트', '컨설팅', '경영지도', '진단위원', '지도위원', '상담사', '코디네이터']),
-    ('멘토', ['멘토', '채움멘토', '멘토링', '멘토단', '멘토기관', '코치', '액셀러레이터']),
+    ('전문위원', ['전문위원', '수출전문위원', '현장전문위원', '글로벌전문위원', '전문인력 모집', '전문인력 위촉', '전문인력 채용', '위원 후보자', '위촉전문']),
+    ('컨설턴트', ['컨설턴트', '경영지도사', '진단위원', '지도위원', '상담사', '코디네이터']),
+    ('멘토', ['멘토단', '멘토기관', '채움멘토', '멘토 모집', '멘토모집', '멘토 위촉', '멘토 선발', '멘토', '코치', '액셀러레이터']),
     ('강사·교육', ['강사', '강의', '교수', '튜터', '퍼실리테이터', '위촉강사']),
     ('수행기관', ['수행기관', '운영기관', '전담기관', '주관기관', '협력기관', '지원기관', '위탁기관', '수탁기관', '협력물류사', '바우처 수행', '위탁사업자']),
     ('용역입찰', ['용역', '입찰', '발주계획', '제안요청', '협상에 의한 계약', '위탁운영', '연구용역']),
 ]
+
+# 지원사업 수혜기업·참가기업·포상 후보자 등 전문가/위원 모집이 아닌 제목 패턴
+NON_EXPERT_TITLE_RE = re.compile(
+    r'수요\s*기업|참여\s*기업|참가\s*기업|수혜\s*기업|지원\s*기업|대상\s*기업'
+    r'|참여\s*업체|참가\s*업체|참여\s*농가|참여기업ㆍ팀|대상자\s*모집'
+    r'|지원사업|컨설팅\s*사업|멘토링\s*사업|신청\s*공고|접수\s*공고|운영\s*공고|수행기업'
+    r'|유공\s*포상|포상\s*후보자|표창\s*후보자|수상\s*후보자'
+)
+
+# 명확한 전문가/위원 직접 모집 표현 (NON_EXPERT_TITLE_RE보다 우선)
+STRONG_EXPERT_TITLE_RE = re.compile(
+    r'평가위원|심사위원|선정위원|심의위원|자문위원|전문위원|위원\s*후보자|위원\s*모집'
+    r'|컨설턴트|경영지도사|진단위원|지도위원|상담사|코디네이터'
+    r'|멘토단|멘토기관|채움멘토|멘토\s*모집|멘토\s*위촉|멘토\s*선발'
+    r'|위촉강사|강사\s*모집|전문강사|튜터|퍼실리테이터'
+)
+
+# 서비스명(컨설팅/멘토링/경영지도)은 제목에 수혜기업·지원사업 패턴이 없을 때만 전문가 역할로 추정
+AMBIGUOUS_ROLE_RULES = [
+    ('컨설턴트', ['컨설팅', '경영지도']),
+    ('멘토', ['멘토링']),
+]
+
 
 FIELD_RULES = [
     ('수출·무역', ['수출', '무역', '해외', '글로벌', '바이어', 'FTA', 'fta', '관세', '통상', '전시회', '수출바우처', '무역보험', '환변동', '코트라', 'KOTRA', 'KITA', 'K-SURE', '비관세']),
@@ -249,9 +272,25 @@ def classify_item(raw, today):
     hay = title + ' ' + agency + ' ' + extra
 
     roles = []
+    source_id = raw.get('sourceId') or ''
+    # 기업마당 API는 hashtags/분야/대상 메타데이터에 '컨설팅·멘토링' 등이 범용으로 붙어
+    # 지원사업(참여기업 모집)이 컨설턴트·멘토로 오분류되므로 역할 판별은 제목 기준으로 제한한다.
+    role_hay = title if source_id == 'bizinfo' else hay
+    role_hay_low = role_hay.lower()
+    # '멘토링'은 별도 애매 키워드로 처리하므로 '멘토' 부분문자열 오탐을 막는다.
+    role_hay_no_mentoring = role_hay_low.replace('멘토링', '')
+    is_non_expert_title = bool(NON_EXPERT_TITLE_RE.search(title)) and not bool(STRONG_EXPERT_TITLE_RE.search(title))
+
     for label, kws in ROLE_RULES:
-        if any(k.lower() in hay.lower() for k in kws):
+        target_hay = role_hay_no_mentoring if label == '멘토' else role_hay_low
+        if any(k.lower() in target_hay for k in kws):
             roles.append(label)
+
+    if not is_non_expert_title:
+        title_low = title.lower()
+        for label, kws in AMBIGUOUS_ROLE_RULES:
+            if label not in roles and any(k.lower() in title_low for k in kws):
+                roles.append(label)
 
     fields = []
     for label, kws in FIELD_RULES:
@@ -1296,9 +1335,13 @@ def dedupe_and_sort(items, today):
     ]
 
     # 정렬: 수출·무역 + 접수중/임박 우선, 그다음 등록일 최신순
+    # 기업마당 지원사업이 대량 유입돼도 위원·전문가·타 기관 공고가 MAX_ITEMS 컷에 잘리지 않도록 우선순위를 둔다.
     status_rank = {'urgent': 0, 'open': 1, 'upcoming': 2, 'rolling': 3, 'unknown': 4, 'closed': 5}
+    type_rank = {'위원·전문가': 0, '수행기관 등록': 1, '용역 입찰': 2, '지원사업·모집': 3}
     res.sort(key=lambda x: (
+        0 if x.get('noticeType') == '위원·전문가' else (1 if x.get('sourceId') != 'bizinfo' else 2),
         status_rank.get(x['status'], 4),
+        type_rank.get(x.get('noticeType'), 3),
         0 if x['isExportFocus'] else 1,
         x['deadline'] or '9999-99-99',
         '' if not x['registeredAt'] else ''.join(chr(255 - ord(c)) for c in x['registeredAt'][:10]),

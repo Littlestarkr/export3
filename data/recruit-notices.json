@@ -387,7 +387,7 @@
         "마케팅·판로",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "urgent",
       "registeredAt": "2026-12-11",
       "startDate": "2026-11-09",
@@ -477,10 +477,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "소상공인",
@@ -560,7 +558,7 @@
       "fields": [
         "수출·무역"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "urgent",
       "registeredAt": "2026-11-26",
       "startDate": "2026-12-15",
@@ -584,7 +582,7 @@
         "수출·무역",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "urgent",
       "registeredAt": "2026-11-11",
       "startDate": "2026-11-25",
@@ -602,10 +600,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "충북",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "디지털·AI"
@@ -634,7 +630,7 @@
         "수출·무역",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "urgent",
       "registeredAt": "2026-11-10",
       "startDate": "2026-11-09",
@@ -732,7 +728,7 @@
         "마케팅·판로",
         "디지털·AI"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "urgent",
       "registeredAt": "2026-12-15",
       "startDate": "2026-12-15",
@@ -756,7 +752,7 @@
         "수출·무역",
         "정책자금·보증"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "urgent",
       "registeredAt": "2026-12-15",
       "startDate": "2026-12-14",
@@ -804,7 +800,7 @@
         "수출·무역",
         "마케팅·판로"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "urgent",
       "registeredAt": "2026-12-10",
       "startDate": "2026-12-09",
@@ -846,10 +842,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "광주",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "창업·사업화",
@@ -924,16 +918,14 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "멘토"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "소상공인",
         "창업·사업화",
         "전략·경영"
       ],
-      "applicantType": "개인 지원 가능",
+      "applicantType": "공통",
       "status": "urgent",
       "registeredAt": "2026-12-10",
       "startDate": "2026-12-09",
@@ -951,10 +943,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경기",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "전략·경영"
       ],
@@ -976,10 +966,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "인천",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "마케팅·판로",
         "전략·경영"
@@ -1002,10 +990,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "인천",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "마케팅·판로",
         "전략·경영"
@@ -1086,7 +1072,7 @@
         "창업·사업화",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "urgent",
       "registeredAt": "2026-12-02",
       "startDate": "2026-12-02",
@@ -1104,14 +1090,12 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경북",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "멘토"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "기타"
       ],
-      "applicantType": "개인 지원 가능",
+      "applicantType": "기관·기업",
       "status": "urgent",
       "registeredAt": "2026-12-21",
       "startDate": "2026-12-18",
@@ -1153,10 +1137,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "울산",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "소상공인",
         "정책자금·보증",
@@ -1181,14 +1163,12 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "충남",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "urgent",
       "registeredAt": "2026-11-10",
       "startDate": "2026-11-03",
@@ -1206,14 +1186,12 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경남",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "urgent",
       "registeredAt": "2026-11-09",
       "startDate": "2026-11-03",
@@ -1254,10 +1232,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "세종",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "전략·경영"
       ],
@@ -1304,10 +1280,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "울산",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "마케팅·판로",
         "전략·경영"
@@ -1380,10 +1354,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "대구",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "마케팅·판로",
         "전략·경영"
@@ -1406,14 +1378,12 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경남",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "urgent",
       "registeredAt": "2026-11-17",
       "startDate": "2026-11-10",
@@ -1431,14 +1401,12 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경남",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "urgent",
       "registeredAt": "2026-11-09",
       "startDate": "2026-11-02",
@@ -1462,7 +1430,7 @@
         "수출·무역",
         "마케팅·판로"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-12-16",
       "startDate": "2026-12-15",
@@ -1480,10 +1448,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "디지털·AI"
@@ -1513,7 +1479,7 @@
         "정책자금·보증",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-12-21",
       "startDate": "2026-12-18",
@@ -1606,10 +1572,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "정책자금·보증",
@@ -1634,10 +1598,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "마케팅·판로",
@@ -1662,10 +1624,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "인천",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "마케팅·판로",
@@ -1698,7 +1658,7 @@
         "마케팅·판로",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-12-01",
       "startDate": "2026-12-01",
@@ -1770,7 +1730,7 @@
         "수출·무역",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-09-10",
       "startDate": "2026-09-09",
@@ -1796,7 +1756,7 @@
         "정책자금·보증",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-09-08",
       "startDate": "2026-09-01",
@@ -1871,7 +1831,7 @@
         "수출·무역",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-08-12",
       "startDate": "2026-03-20",
@@ -1889,16 +1849,14 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "부산",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "정책자금·보증",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-08-12",
       "startDate": "2026-04-22",
@@ -1939,15 +1897,13 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-07-15",
       "startDate": "2026-05-01",
@@ -1965,10 +1921,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "전략·경영"
@@ -1998,7 +1952,7 @@
         "정책자금·보증",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-04-01",
       "startDate": "2026-03-24",
@@ -2046,7 +2000,7 @@
         "수출·무역",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-03-17",
       "startDate": "2026-02-11",
@@ -2064,15 +2018,13 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "전략·경영"
       ],
-      "applicantType": "개인 지원 가능",
+      "applicantType": "기관·기업",
       "status": "open",
       "registeredAt": "2026-03-10",
       "startDate": "2026-03-03",
@@ -2120,7 +2072,7 @@
         "디지털·AI",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-12-08",
       "startDate": "2026-12-07",
@@ -2210,10 +2162,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "평가위원"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "디지털·AI"
@@ -2319,7 +2269,7 @@
         "수출·무역",
         "창업·사업화"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-12-21",
       "startDate": "2026-12-16",
@@ -2385,10 +2335,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "전략·경영"
@@ -2440,7 +2388,7 @@
         "수출·무역",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-12-21",
       "startDate": "2026-12-21",
@@ -2465,7 +2413,7 @@
         "마케팅·판로",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-12-21",
       "startDate": "2026-12-21",
@@ -2514,7 +2462,7 @@
         "수출·무역",
         "창업·사업화"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-09-22",
       "startDate": "2026-09-21",
@@ -2587,7 +2535,7 @@
       "fields": [
         "수출·무역"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-12-11",
       "startDate": "2026-12-11",
@@ -2605,14 +2553,12 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "부산",
-      "noticeType": "용역 입찰",
-      "roles": [
-        "용역입찰"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "기타"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-12-21",
       "startDate": "2026-12-15",
@@ -2630,10 +2576,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "창업·사업화",
         "디지털·AI",
@@ -2680,10 +2624,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "전문위원"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "창업·사업화",
         "전략·경영"
@@ -2802,14 +2744,12 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "제주",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-12-04",
       "startDate": "2026-11-02",
@@ -2827,10 +2767,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "울산",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "창업·사업화",
         "전략·경영"
@@ -2853,10 +2791,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "울산",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "창업·사업화",
         "디지털·AI"
@@ -2879,14 +2815,12 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경기",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-11-19",
       "startDate": "2026-11-18",
@@ -2904,14 +2838,12 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "인천",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-11-19",
       "startDate": "2026-11-12",
@@ -2929,14 +2861,12 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경기",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-11-12",
       "startDate": "2026-11-09",
@@ -2954,14 +2884,12 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경북",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-11-09",
       "startDate": "2026-11-01",
@@ -2979,14 +2907,12 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "대전",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "멘토"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "기타"
       ],
-      "applicantType": "개인 지원 가능",
+      "applicantType": "기관·기업",
       "status": "open",
       "registeredAt": "2026-11-09",
       "startDate": "2026-11-05",
@@ -3004,15 +2930,12 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트",
-        "강사·교육"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "전략·경영"
       ],
-      "applicantType": "개인 지원 가능",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-11-06",
       "startDate": "2026-06-01",
@@ -3030,14 +2953,12 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경기",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-11-04",
       "startDate": "2026-11-02",
@@ -3055,14 +2976,12 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경기",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-11-04",
       "startDate": "2026-11-03",
@@ -3080,10 +2999,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경북",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "기타"
       ],
@@ -3105,14 +3022,12 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "정책자금·보증"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-08-19",
       "startDate": "2026-08-11",
@@ -3130,10 +3045,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "서울",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "소상공인",
         "마케팅·판로"
@@ -3156,10 +3069,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경기",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "창업·사업화",
         "디지털·AI",
@@ -3183,10 +3094,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경북",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "창업·사업화",
         "마케팅·판로",
@@ -3210,10 +3119,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "서울",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "전략·경영"
       ],
@@ -3235,10 +3142,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "부산",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "전략·경영"
       ],
@@ -3260,16 +3165,14 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "전북",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "소상공인",
         "마케팅·판로",
         "디지털·AI"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-04-30",
       "startDate": "2026-04-29",
@@ -3287,11 +3190,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트",
-        "멘토"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "전략·경영"
       ],
@@ -3319,7 +3219,7 @@
         "소상공인",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-04-03",
       "startDate": "2026-03-23",
@@ -3361,16 +3261,14 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "정책자금·보증",
         "창업·사업화",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-03-17",
       "startDate": "2026-02-03",
@@ -3413,14 +3311,12 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "광주",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-12-16",
       "startDate": "2026-12-15",
@@ -3438,10 +3334,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경남",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "자문위원"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "마케팅·판로",
         "전략·경영"
@@ -3464,10 +3358,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "광주",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "마케팅·판로",
         "디지털·AI"
@@ -3541,10 +3433,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경북",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "창업·사업화",
         "마케팅·판로",
@@ -3591,15 +3481,13 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "디지털·AI",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-12-11",
       "startDate": "2026-12-11",
@@ -3669,7 +3557,7 @@
         "소상공인",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-12-21",
       "startDate": "2026-12-21",
@@ -3711,14 +3599,12 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "평가위원"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "기타"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "open",
       "registeredAt": "2026-11-26",
       "startDate": "2026-12-03",
@@ -3853,10 +3739,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "부산",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "마케팅·판로",
         "전략·경영"
@@ -3904,14 +3788,12 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "upcoming",
       "registeredAt": "2026-12-14",
       "startDate": "2026-12-31",
@@ -3957,7 +3839,7 @@
       "fields": [
         "수출·무역"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-12-16",
       "startDate": "",
@@ -3981,7 +3863,7 @@
         "수출·무역",
         "정책자금·보증"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-12-11",
       "startDate": "",
@@ -4027,7 +3909,7 @@
       "fields": [
         "수출·무역"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-11-25",
       "startDate": "",
@@ -4100,7 +3982,7 @@
         "수출·무역",
         "디지털·AI"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-11-19",
       "startDate": "",
@@ -4227,7 +4109,7 @@
         "디지털·AI",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-10-28",
       "startDate": "",
@@ -4274,7 +4156,7 @@
         "수출·무역",
         "마케팅·판로"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-10-23",
       "startDate": "",
@@ -4292,10 +4174,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "자문위원"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "디지털·AI",
@@ -4319,10 +4199,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경기",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "디지털·AI"
@@ -4379,7 +4257,7 @@
         "마케팅·판로",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-09-21",
       "startDate": "",
@@ -4403,7 +4281,7 @@
         "수출·무역",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-09-18",
       "startDate": "",
@@ -4427,7 +4305,7 @@
         "수출·무역",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-09-18",
       "startDate": "",
@@ -4550,7 +4428,7 @@
         "수출·무역",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-09-16",
       "startDate": "",
@@ -4599,7 +4477,7 @@
         "수출·무역",
         "디지털·AI"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-09-08",
       "startDate": "",
@@ -4624,7 +4502,7 @@
         "디지털·AI",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-09-07",
       "startDate": "",
@@ -4810,10 +4688,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역"
       ],
@@ -4915,7 +4791,7 @@
       "fields": [
         "수출·무역"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-08-10",
       "startDate": "",
@@ -4959,10 +4835,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "대구",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "마케팅·판로",
@@ -5059,10 +4933,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "서울",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역"
       ],
@@ -5130,15 +5002,13 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "전북",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "전략·경영"
       ],
-      "applicantType": "개인 지원 가능",
+      "applicantType": "기관·기업",
       "status": "rolling",
       "registeredAt": "2026-07-20",
       "startDate": "",
@@ -5251,10 +5121,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "인천",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "마케팅·판로",
@@ -5304,10 +5172,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "충북",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "전략·경영"
@@ -5354,15 +5220,13 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경북",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-06-16",
       "startDate": "",
@@ -5380,10 +5244,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "부산",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "정책자금·보증",
@@ -5415,7 +5277,7 @@
         "수출·무역",
         "마케팅·판로"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-06-12",
       "startDate": "",
@@ -5433,10 +5295,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "제주",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "정책자금·보증",
@@ -5468,7 +5328,7 @@
         "수출·무역",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-06-10",
       "startDate": "",
@@ -5561,7 +5421,7 @@
         "수출·무역",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-05-21",
       "startDate": "",
@@ -5609,7 +5469,7 @@
         "마케팅·판로",
         "디지털·AI"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-05-20",
       "startDate": "",
@@ -5627,10 +5487,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "울산",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "창업·사업화",
@@ -5679,10 +5537,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "전략·경영"
@@ -5734,7 +5590,7 @@
       "fields": [
         "수출·무역"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-04-24",
       "startDate": "",
@@ -5752,10 +5608,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "부산",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "전문위원"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "전략·경영"
@@ -5802,10 +5656,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "광주",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "자문위원"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "마케팅·판로"
@@ -5852,10 +5704,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경남",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "전략·경영"
@@ -5901,10 +5751,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "정책자금·보증",
@@ -5959,7 +5807,7 @@
         "마케팅·판로",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-04-10",
       "startDate": "",
@@ -6007,7 +5855,7 @@
         "수출·무역",
         "마케팅·판로"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-04-06",
       "startDate": "",
@@ -6025,11 +5873,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "자문위원",
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "전략·경영"
@@ -6052,10 +5897,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경남",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "멘토"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "창업·사업화",
@@ -6080,15 +5923,13 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경기",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-04-03",
       "startDate": "",
@@ -6129,10 +5970,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경북",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역"
       ],
@@ -6160,7 +5999,7 @@
         "수출·무역",
         "정책자금·보증"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-04-02",
       "startDate": "",
@@ -6259,7 +6098,7 @@
         "수출·무역",
         "정책자금·보증"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-03-31",
       "startDate": "",
@@ -6302,10 +6141,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "전북",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "전략·경영"
@@ -6359,7 +6196,7 @@
         "수출·무역",
         "정책자금·보증"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-03-27",
       "startDate": "",
@@ -6377,15 +6214,13 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경북",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-03-26",
       "startDate": "",
@@ -6430,15 +6265,13 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경북",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-03-26",
       "startDate": "",
@@ -6461,7 +6294,7 @@
       "fields": [
         "수출·무역"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-03-26",
       "startDate": "",
@@ -6532,7 +6365,7 @@
       "fields": [
         "수출·무역"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-03-23",
       "startDate": "",
@@ -6598,14 +6431,12 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경북",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-03-18",
       "startDate": "",
@@ -6623,15 +6454,13 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경북",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "수출·무역",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-03-18",
       "startDate": "",
@@ -6654,7 +6483,7 @@
       "fields": [
         "수출·무역"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-03-13",
       "startDate": "",
@@ -6827,7 +6656,7 @@
         "수출·무역",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-03-09",
       "startDate": "",
@@ -6876,7 +6705,7 @@
         "소상공인",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-12-15",
       "startDate": "",
@@ -6967,14 +6796,12 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경북",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-12-07",
       "startDate": "",
@@ -7091,10 +6918,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "강원",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "디지털·AI",
         "전략·경영"
@@ -7117,10 +6942,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "제주",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "소상공인",
         "정책자금·보증",
@@ -7145,11 +6968,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경기",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "자문위원",
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "디지털·AI"
       ],
@@ -7178,7 +6998,7 @@
         "정책자금·보증",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-11-11",
       "startDate": "",
@@ -7220,10 +7040,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "전략·경영"
       ],
@@ -7245,16 +7063,13 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "전국",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트",
-        "멘토"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "창업·사업화",
         "마케팅·판로"
       ],
-      "applicantType": "개인 지원 가능",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-10-26",
       "startDate": "",
@@ -7272,14 +7087,12 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경남",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-10-19",
       "startDate": "",
@@ -7297,10 +7110,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경기",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "기타"
       ],
@@ -7322,10 +7133,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "대전",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "정책자금·보증",
         "창업·사업화"
@@ -7371,10 +7180,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "충남",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "전략·경영"
       ],
@@ -7420,15 +7227,13 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경남",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "멘토"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "디지털·AI",
         "전략·경영"
       ],
-      "applicantType": "개인 지원 가능",
+      "applicantType": "공통",
       "status": "rolling",
       "registeredAt": "2026-09-30",
       "startDate": "",
@@ -7472,10 +7277,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "전북",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "디지털·AI",
         "전략·경영"
@@ -7498,11 +7301,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경기",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트",
-        "멘토"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "창업·사업화"
       ],
@@ -7524,10 +7324,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "경남",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "전략·경영"
       ],
@@ -7549,17 +7347,15 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "대구",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "멘토"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "정책자금·보증",
         "마케팅·판로",
         "디지털·AI",
         "전략·경영"
       ],
-      "applicantType": "개인 지원 가능",
+      "applicantType": "기관·기업",
       "status": "rolling",
       "registeredAt": "2026-09-23",
       "startDate": "",
@@ -7626,9 +7422,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "전북",
-      "noticeType": "위원·전문가",
+      "noticeType": "용역 입찰",
       "roles": [
-        "컨설턴트",
         "용역입찰"
       ],
       "fields": [
@@ -7726,10 +7521,8 @@
       "source": "기업마당 API",
       "sourceId": "bizinfo",
       "region": "울산",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "컨설턴트"
-      ],
+      "noticeType": "지원사업·모집",
+      "roles": [],
       "fields": [
         "전략·경영"
       ],
