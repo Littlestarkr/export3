@@ -556,7 +556,7 @@
             more.forEach(function (o) { moreBox.appendChild(optBtn(q, o)); });
         }
         if (q.followOne && q.type === 'multi') {
-            var fwM = el('div', 'eg-follow');
+            var fwM = el('div', 'eg-follow eg-follow-inline');
             fwM.id = 'egFollowMulti';
             fwM.hidden = !followOn(q);
             var fhM = el('p', 'eg-grp-h', q.followOne.label);
@@ -569,8 +569,7 @@
             var qFM = { id: q.followOne.id, type: 'one', options: q.followOne.options };
             q.followOne.options.forEach(function (o) { fsubM.appendChild(optBtn(qFM, o)); });
             fwM.appendChild(fsubM);
-            var msgEl = $('egMsg');
-            if (msgEl && msgEl.parentNode) msgEl.parentNode.insertBefore(fwM, msgEl);
+            placeMultiFollow(q, fwM, '');
         }
 
         $('egPrev').disabled = step === 0;
@@ -647,6 +646,7 @@
         if (q.followOne && !q.followOne.when(a)) delete a[q.followOne.id];
         var fwM = $('egFollowMulti');
         var wasHiddenM = fwM ? fwM.hidden : true;
+        if (q.followOne && fwM) placeMultiFollow(q, fwM, i < 0 ? v : '');
         refreshOpts(stepQ);
         updateNext(stepQ);
         if (fwM && wasHiddenM && !fwM.hidden && fwM.scrollIntoView) {
@@ -655,6 +655,35 @@
         if (addedPrefEtc) {
             var q2inp = $('egQ2Etc');
             if (q2inp) q2inp.focus();
+        }
+    }
+    function placeMultiFollow(q, fwM, preferredVal) {
+        if (!q || !q.followOne || !fwM) return;
+        var selected = arr(a[q.id]);
+        var btns = Array.prototype.slice.call(vQ.querySelectorAll('.eg-opt')).filter(function (b) {
+            return (b.dataset.qid || q.id) === q.id;
+        });
+        var anchor = null;
+        if (preferredVal && selected.indexOf(preferredVal) >= 0) {
+            var testA = {}; testA[q.id] = [preferredVal];
+            if (q.followOne.when(testA)) {
+                anchor = btns.find(function (b) { return b.dataset.v === preferredVal; }) || null;
+            }
+        }
+        if (!anchor) {
+            anchor = btns.find(function (b) {
+                if (selected.indexOf(b.dataset.v) < 0) return false;
+                var testA = {}; testA[q.id] = [b.dataset.v];
+                return q.followOne.when(testA);
+            }) || null;
+        }
+        if (anchor && anchor.parentNode) {
+            if (anchor.nextSibling !== fwM) anchor.parentNode.insertBefore(fwM, anchor.nextSibling);
+        } else {
+            var msgEl = $('egMsg');
+            if (msgEl && msgEl.parentNode && fwM.parentNode !== msgEl.parentNode) {
+                msgEl.parentNode.insertBefore(fwM, msgEl);
+            }
         }
     }
     // 전체 선택이 고르는 값(Q6 '기타'는 직접 적는 칸이라 빼고)
