@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T04:06:21+09:00",
+  "updatedAt": "2026-12-23T11:16:55+09:00",
   "today": "2026-12-23",
   "totalCount": 300,
   "sources": [
@@ -12,7 +12,7 @@
     {
       "id": "google_alerts",
       "name": "전국 기관 알림 (Google Alerts)",
-      "count": 2,
+      "count": 4,
       "status": "ok"
     },
     {
@@ -79,7 +79,7 @@
       "id": "kinfa",
       "name": "서민금융진흥원 (KINFA)",
       "count": 0,
-      "status": "error"
+      "status": "ok"
     },
     {
       "id": "saramin",
@@ -442,7 +442,7 @@
       ],
       "applicantType": "개인 지원 가능",
       "status": "open",
-      "registeredAt": "2026-12-22",
+      "registeredAt": "2026-12-23",
       "startDate": "",
       "deadline": "2027-01-10",
       "period": "~ 2027-01-10",
@@ -467,7 +467,7 @@
       ],
       "applicantType": "개인 지원 가능",
       "status": "open",
-      "registeredAt": "2026-12-22",
+      "registeredAt": "2026-12-23",
       "startDate": "",
       "deadline": "2027-02-13",
       "period": "~ 2027-02-13",
