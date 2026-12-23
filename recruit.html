@@ -4,11 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>모집 공고 보드 | 수출·공공기관·전문위원·컨설턴트·멘토 | 리틀스타</title>
-    <meta name="description" content="수출·소상공인·공공기관(KOTRA, 무역협회, K-SURE, 신용보증기금, 서민금융진흥원, 신용회복위원회, 중진공, 소진공, 지역신용보증재단 등)의 컨설턴트·전문위원·자문위원·평가위원·멘토·수행기관·지원사업 모집 공고를 로그인 없이 매일 자동 갱신해 조회합니다.">
+    <title>모집 공고 보드 | 지원사업(수출분야)·컨설턴트·위원·멘토 | 리틀스타</title>
+    <meta name="description" content="기업마당·KOTRA·무역협회·K-SURE·신용보증기금·중진공·소진공·지역신용보증재단 등 수출 지원사업과 컨설턴트·전문위원·자문위원·평가위원·멘토 모집 공고를 로그인 없이 매일 자동 갱신해 조회합니다.">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="모집 공고 보드 | 수출·공공기관·전문위원·컨설턴트·멘토 | 리틀스타">
-    <meta property="og:description" content="수출·소상공인·공공기관의 전문위원·자문위원·평가위원·컨설턴트·멘토 모집 공고를 매일 자동으로 모아 로그인 없이 제공합니다.">
+    <meta property="og:title" content="모집 공고 보드 | 지원사업(수출분야)·컨설턴트·위원·멘토 | 리틀스타">
+    <meta property="og:description" content="기업마당·수출·공공기관의 수출 지원사업과 컨설턴트·전문위원·평가위원·멘토 모집 공고를 매일 자동으로 모아 로그인 없이 제공합니다.">
     <meta property="og:image" content="https://www.littlestar.co.kr/og-image.jpg?v=5">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -25,8 +25,8 @@
     <link rel="stylesheet" href="styles.css?v=89">
     <link rel="stylesheet" href="css/site-search.css?v=8">
     <link rel="stylesheet" href="policy-finance.css?v=42">
-    <link rel="stylesheet" href="notices.css?v=10">
-    <link rel="stylesheet" href="css/recruit.css?v=4">
+    <link rel="stylesheet" href="notices.css?v=11">
+    <link rel="stylesheet" href="css/recruit.css?v=5">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
@@ -70,7 +70,7 @@
         <div class="container">
             <span class="section-subtitle">Opportunity Board</span>
             <h2>모집 공고</h2>
-            <p>수출·소상공인·공공기관의 컨설턴트·전문위원·자문위원·평가위원·멘토·수행기관·지원사업 모집 공고를 <br class="pf-br">매일 자동으로 수집해 로그인 없이 바로 탐색할 수 있습니다.</p>
+            <p>기업마당·수출·소상공인·공공기관의 지원사업과 컨설턴트·전문위원·자문위원·평가위원·멘토 모집 공고를 <br class="pf-br">매일 자동으로 수집해 로그인 없이 바로 탐색할 수 있습니다.</p>
         </div>
     </section>
 
@@ -79,28 +79,29 @@
             <div class="rc-top-bar">
                 <nav class="nt-subnav" aria-label="핫뉴스·공고 전환">
                     <a class="nt-subnav-item" href="notices.html">리틀스타 핫뉴스</a>
-                    <a class="nt-subnav-item" href="notices.html#bizinfo">기업마당 수출지원 공고</a>
-                    <a class="nt-subnav-item is-active" href="recruit.html" aria-current="page">모집 공고 (위원·컨설턴트·멘토)</a>
+                    <a class="nt-subnav-item is-active" href="recruit.html" aria-current="page">모집 공고 (지원사업·컨설턴트)</a>
                 </nav>
                 <span class="rc-updated" id="rcUpdated">모집 공고를 불러오는 중…</span>
             </div>
 
+            <p class="rc-gone" id="rcGone" role="status" hidden>찾으신 공고는 마감되었거나 목록에서 빠져 지금은 보여 드릴 수 없습니다. 아래 최신 공고를 확인해 주세요.</p>
+
             <!-- 1. 리틀스타 4열 인사이트 프리셋 타일 (클릭으로 즉시 필터) -->
             <div class="rc-kpi-grid" role="group" aria-label="빠른 보기 프리셋">
                 <button type="button" class="rc-kpi is-export" id="kpiExport" data-preset="export">
-                    <span class="rc-kpi-eyebrow">수출 · 무역 집중</span>
+                    <span class="rc-kpi-eyebrow">지원사업 (수출분야)</span>
                     <span class="rc-kpi-val" id="kpiExportVal">-</span>
-                    <span class="rc-kpi-sub">KOTRA·KITA·K-SURE 등 수출 공고</span>
+                    <span class="rc-kpi-sub">기업마당·KOTRA·KITA·K-SURE 수출 지원사업</span>
+                </button>
+                <button type="button" class="rc-kpi is-expert" id="kpiExpert" data-preset="expert">
+                    <span class="rc-kpi-eyebrow">컨설턴트 · 위원</span>
+                    <span class="rc-kpi-val" id="kpiExpertVal">-</span>
+                    <span class="rc-kpi-sub">전문가·평가·자문·멘토·강사 모집</span>
                 </button>
                 <button type="button" class="rc-kpi is-urgent" id="kpiUrgent" data-preset="urgent">
                     <span class="rc-kpi-eyebrow">마감 임박 (D-7)</span>
                     <span class="rc-kpi-val" id="kpiUrgentVal">-</span>
                     <span class="rc-kpi-sub">일주일 이내 접수 마감</span>
-                </button>
-                <button type="button" class="rc-kpi is-expert" id="kpiExpert" data-preset="expert">
-                    <span class="rc-kpi-eyebrow">위원 · 컨설턴트 · 멘토</span>
-                    <span class="rc-kpi-val" id="kpiExpertVal">-</span>
-                    <span class="rc-kpi-sub">전문가·평가·자문·강사 모집</span>
                 </button>
                 <button type="button" class="rc-kpi is-scrap" id="kpiScrap" data-preset="scrap">
                     <span class="rc-kpi-eyebrow">내 스크랩함 ★</span>
@@ -260,7 +261,7 @@
         </div>
     </footer>
 
-    <script src="js/recruit.js?v=6"></script>
+    <script src="js/recruit.js?v=7"></script>
     <script src="back-nav.js?v=6"></script>
     <script src="js/site-search.js?v=38"></script>
 </body>

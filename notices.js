@@ -2,6 +2,12 @@
 (function () {
     'use strict';
 
+    // 기존 기업마당 수출지원 공고(#bizinfo, #hn-…) 링크로 들어오면 통합된 모집 공고 보드로 이동한다.
+    if (location.hash === '#bizinfo' || location.hash.indexOf('#hn-') === 0) {
+        location.replace('recruit.html');
+        return;
+    }
+
     // 앱스 스크립트 배포 후 나온 웹 앱 URL(…/exec)을 여기에 넣는다. 비어 있으면 '곧 문을 엽니다'가 보인다.
     var NOTICES_URL = 'https://script.google.com/macros/s/AKfycbyfAkcUcnUlin7t66UgXG9wncEeKxPQEFAv8t2R94KIDtNzxmlaLAxOHWDVHGPzYNXu/exec';
 

@@ -31,7 +31,7 @@
     ];
 
     var state = {
-        preset: 'expert',  // '', 'export', 'urgent', 'expert', 'scrap' (초기 진입 시 위원·컨설턴트·멘토 기본 선택)
+        preset: 'export',  // '', 'export', 'expert', 'urgent', 'scrap' (초기 진입 시 지원사업(수출분야) 기본 선택)
         deadlineDate: '',  // 타임라인 날짜 필터 YYYY-MM-DD
         q: '',
         role: '',
@@ -47,6 +47,11 @@
 
     var bookmarks = loadSet(BM_KEY);
     var readSet = loadSet(READ_KEY);
+    var hitCardId = '';
+
+    function cardId(id) {
+        return String(id || '').replace(/[^A-Za-z0-9_-]/g, '');
+    }
 
     function el(tag, cls, text) {
         var e = document.createElement(tag);
@@ -120,6 +125,10 @@
         });
     }
 
+    function isExportSupportItem(it) {
+        return !!it.isExportFocus && !isExpertItem(it);
+    }
+
     function hasRole(it, r) {
         if (r === '지원사업') return it.noticeType === '지원사업·모집' || !it.roles.length;
         return it.roles.indexOf(r) >= 0;
@@ -128,17 +137,17 @@
     // ---- 1. 상단 KPI 프리셋 타일 ----
     function renderKpis() {
         var active = allItems.filter(function (it) { return it.status !== 'closed'; });
-        var expCnt = active.filter(function (it) { return it.isExportFocus; }).length;
-        var urgCnt = active.filter(function (it) { return it.status === 'urgent'; }).length;
+        var expCnt = active.filter(isExportSupportItem).length;
         var expertCnt = active.filter(isExpertItem).length;
+        var urgCnt = active.filter(function (it) { return it.status === 'urgent'; }).length;
         var scrapCnt = allItems.filter(function (it) { return !!bookmarks[it.id]; }).length;
 
         $('kpiExportVal').textContent = expCnt + '건';
-        $('kpiUrgentVal').textContent = urgCnt + '건';
         $('kpiExpertVal').textContent = expertCnt + '건';
+        $('kpiUrgentVal').textContent = urgCnt + '건';
         $('kpiScrapVal').textContent = scrapCnt + '건';
 
-        ['kpiExport', 'kpiUrgent', 'kpiExpert', 'kpiScrap'].forEach(function (id) {
+        ['kpiExport', 'kpiExpert', 'kpiUrgent', 'kpiScrap'].forEach(function (id) {
             var b = $(id);
             var on = state.preset === b.getAttribute('data-preset');
             b.classList.toggle('is-on', on);
@@ -195,7 +204,7 @@
             btn.appendChild(el('span', 'n', String(cnt)));
             btn.addEventListener('click', function () {
                 state.role = state.role === r ? '' : r;
-                if (state.preset === 'expert') state.preset = '';
+                if (state.preset === 'expert' || (state.preset === 'export' && r !== '지원사업')) state.preset = '';
                 state.shown = PAGE_SIZE;
                 renderAll();
             });
@@ -250,7 +259,7 @@
     }
 
     function matches(it) {
-        if (state.preset === 'export' && (!it.isExportFocus || it.status === 'closed')) return false;
+        if (state.preset === 'export' && (!isExportSupportItem(it) || it.status === 'closed')) return false;
         if (state.preset === 'urgent' && it.status !== 'urgent') return false;
         if (state.preset === 'expert' && (!isExpertItem(it) || it.status === 'closed')) return false;
         if (state.preset === 'scrap' && !bookmarks[it.id]) return false;
@@ -309,7 +318,7 @@
         var box = $('rcActivePills');
         box.textContent = '';
         var pills = [];
-        var presetNames = { export: '수출·무역 집중', urgent: '마감 임박(D-7)', expert: '위원·컨설턴트·멘토', scrap: '내 스크랩함 ★' };
+        var presetNames = { export: '지원사업 (수출분야)', expert: '컨설턴트 · 위원', urgent: '마감 임박(D-7)', scrap: '내 스크랩함 ★' };
         if (state.preset) pills.push({ label: presetNames[state.preset], clear: function () { state.preset = ''; } });
         if (state.deadlineDate) pills.push({ label: '마감일 ' + state.deadlineDate.replace(/-/g, '.'), clear: function () { state.deadlineDate = ''; } });
         if (state.q) pills.push({ label: '검색: ' + state.q, clear: function () { state.q = ''; } });
@@ -362,11 +371,14 @@
         }
 
         rows.slice(0, state.shown).forEach(function (it) {
+            var cid = cardId(it.id);
             var cls = 'rc-item-card'
                 + (it.isExportFocus ? ' is-export' : '')
                 + (it.status === 'urgent' ? ' is-urgent' : '')
-                + (readSet[it.id] ? ' is-read' : '');
+                + (readSet[it.id] ? ' is-read' : '')
+                + (hitCardId && cid === hitCardId ? ' is-hit' : '');
             var card = el('article', cls);
+            if (cid) card.id = cid;
 
             // 상단 바: 상태 + NEW + 수출 배지 + 스크랩 버튼
             var top = el('div', 'rc-card-top');
@@ -485,6 +497,54 @@
         renderCards();
     }
 
+    // 통합 검색(#rc_...)으로 진입 시 해당 공고 카드로 이동하고 강조 표시한다.
+    function focusHashCard() {
+        var gone = $('rcGone');
+        var raw = (location.hash || '').replace(/^#/, '');
+        if (!/^rc_[A-Za-z0-9_-]+$/.test(raw)) {
+            if (gone) gone.hidden = true;
+            return;
+        }
+        var found = null;
+        for (var i = 0; i < allItems.length; i++) {
+            if (cardId(allItems[i].id) === raw) { found = allItems[i]; break; }
+        }
+        if (!found) {
+            hitCardId = '';
+            if (gone) gone.hidden = false;
+            return;
+        }
+        if (gone) gone.hidden = true;
+        hitCardId = raw;
+
+        if (!matches(found)) {
+            state.deadlineDate = '';
+            state.q = '';
+            state.role = '';
+            state.field = '';
+            state.status = '';
+            state.agencyGroup = '';
+            state.region = '';
+            state.onlyUnread = false;
+            state.onlyPerson = false;
+            if (found.status !== 'closed' && isExportSupportItem(found)) state.preset = 'export';
+            else if (found.status !== 'closed' && isExpertItem(found)) state.preset = 'expert';
+            else state.preset = '';
+        }
+
+        var rows = sortRows(allItems.filter(matches));
+        var idx = -1;
+        for (var j = 0; j < rows.length; j++) {
+            if (cardId(rows[j].id) === raw) { idx = j; break; }
+        }
+        if (idx >= state.shown) state.shown = idx + 1;
+        renderAll();
+        var target = $(raw);
+        if (target && target.scrollIntoView) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    }
+
     function resetFilters() {
         state.preset = '';
         state.deadlineDate = '';
@@ -498,11 +558,12 @@
         state.onlyPerson = false;
         state.sort = 'recommend';
         state.shown = PAGE_SIZE;
+        hitCardId = '';
         renderAll();
     }
 
     function wireEvents() {
-        ['kpiExport', 'kpiUrgent', 'kpiExpert', 'kpiScrap'].forEach(function (id) {
+        ['kpiExport', 'kpiExpert', 'kpiUrgent', 'kpiScrap'].forEach(function (id) {
             $(id).addEventListener('click', function () {
                 var p = $(id).getAttribute('data-preset');
                 state.preset = state.preset === p ? '' : p;
@@ -518,6 +579,7 @@
         $('rcPersonToggle').addEventListener('click', function () { state.onlyPerson = !state.onlyPerson; state.shown = PAGE_SIZE; renderAll(); });
         $('rcResetBtn').addEventListener('click', resetFilters);
         $('rcMoreBtn').addEventListener('click', function () { state.shown += PAGE_SIZE; renderCards(); });
+        window.addEventListener('hashchange', function () { if (allItems.length) focusHashCard(); });
 
         // 모바일 필터 접기/펼치기
         if (window.innerWidth <= 980) $('rcSidebar').classList.add('is-collapsed');
@@ -538,6 +600,7 @@
             renderAll();
             renderHub();
             renderSourcesFooter(data);
+            focusHashCard();
         })
         .catch(function () {
             $('rcCardGrid').textContent = '';

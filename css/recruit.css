@@ -156,12 +156,15 @@
     background: #fff; border: 1px solid #e6e1d4; border-radius: 14px;
     padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;
     transition: transform .14s, box-shadow .14s, border-color .14s;
-    position: relative;
+    position: relative; scroll-margin-top: 96px;
 }
 .rc-item-card:hover { transform: translateY(-2px); border-color: #d6c598; box-shadow: 0 8px 20px rgba(16, 45, 62, 0.06); }
 .rc-item-card.is-export { border-top: 3px solid var(--gold, #d8b45c); }
 .rc-item-card.is-urgent { border-left: 4px solid #c62828; }
 .rc-item-card.is-read { opacity: 0.82; background: #fcfbf8; }
+.rc-item-card.is-hit { box-shadow: 0 0 0 2px #d8b45c, 0 8px 20px rgba(16, 45, 62, 0.08); border-color: #d8b45c; }
+.rc-gone { margin: 0 0 14px; padding: 10px 14px; border-radius: 10px; background: #fff8e6; border: 1px solid #f0d79a; color: #5b4a1c; font-size: 0.9rem; line-height: 1.6; }
+.rc-gone[hidden] { display: none; }
 
 .rc-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .rc-card-badges { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }

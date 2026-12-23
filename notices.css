@@ -74,7 +74,7 @@
     .nt-skel-bar { animation: none; background: #efeae0; }
 }
 
-/* 상단 1줄 3단 통합 서브탭 (리틀스타 핫뉴스 · 기업마당 공고 · 모집 공고) */
+/* 상단 1줄 2단 통합 서브탭 (리틀스타 핫뉴스 · 모집 공고) */
 .nt-subnav {
     display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px;
     padding: 5px; margin: 0 0 18px;
@@ -92,56 +92,10 @@
     background: var(--navy, #102d3e); color: #fff;
     box-shadow: 0 2px 6px rgba(16, 45, 62, 0.16);
 }
-.nt-subnav-cnt {
-    font-size: 0.74rem; font-weight: 700; padding: 1px 7px; border-radius: 999px;
-    background: rgba(16, 45, 62, 0.08); color: #52636b;
-}
-.nt-subnav-item.is-active .nt-subnav-cnt { background: rgba(255, 255, 255, 0.2); color: #f6e3a8; }
 .rc-top-bar .nt-subnav { margin: 0; }
 @media (max-width: 680px) {
     .nt-subnav { display: flex; width: 100%; }
     .nt-subnav-item { flex: 1 1 auto; justify-content: center; padding: 8px 10px; font-size: 0.84rem; }
 }
 
-/* 기업마당 수출지원 공고 (js/hotnews.js) */
-.nt-jump { margin: 0 0 12px; text-align: right; font-size: 0.9rem; }
-.nt-jump a { color: var(--navy, #102d3e); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--gold, #d8b45c); }
-.nt-jump-bar { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px 16px; align-items: center; margin: 0 0 14px; font-size: 0.9rem; }
-.nt-jump-link { color: var(--navy, #102d3e); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--gold, #d8b45c); padding-bottom: 1px; }
-.nt-jump-link:hover { color: #7a6221; }
-.nt-jump-link.is-recruit { background: var(--navy, #102d3e); color: #fff; border-bottom: 0; border-radius: 999px; padding: 6px 14px; font-size: 0.86rem; }
-.nt-jump-link.is-recruit:hover { background: #17495c; color: #f6e3a8; }
-.hn-panel[hidden], #ntPanelNews[hidden] { display: none; }
-.hn-section { padding-top: 0; }
-.hn-head { text-align: center; margin: 0 0 22px; padding-top: 8px; }
-.hn-h { margin: 6px 0 10px; font-size: 1.5rem; color: var(--navy, #102d3e); }
-.hn-desc { margin: 0; color: #555; font-size: 0.95rem; line-height: 1.7; word-break: keep-all; }
-.hn-tabs { margin: 0 0 14px; }
-.hn-tab-n { display: inline-block; min-width: 1.6em; padding: 0 6px; border-radius: 10px; background: #f3efe3; color: #7a6221; font-size: 0.78rem; font-weight: 700; }
-.nt-filter button.is-active .hn-tab-n { background: rgba(255, 255, 255, 0.2); color: #fff; }
-.hn-item.is-urgent { border-left: 4px solid #c62828; }
-.nt-chip.hn-urgent { background: #c62828; color: #fff; }
-.nt-chip.hn-rolling { background: #e4f0eb; color: #17665e; }
-.hn-agency { color: #777; }
-.hn-sub { margin: 6px 0 0; font-size: 0.86rem; color: #777; }
-.hn-row { display: flex; gap: 12px; margin: 0 0 6px; font-size: 0.93rem; line-height: 1.6; }
-.hn-row-k { flex: 0 0 70px; color: #888; }
-.hn-row-v { flex: 1; color: #333; word-break: break-word; }
-.hn-foot { margin: 22px 0 0; text-align: center; font-size: 0.86rem; color: #666; line-height: 1.6; }
-.hn-foot a { color: var(--navy, #102d3e); font-weight: 700; }
-@media (max-width: 768px) {
-    .nt-jump { text-align: left; }
-    .hn-h { font-size: 1.3rem; }
-    .hn-row { flex-direction: column; gap: 0; }
-    .hn-row-k { flex-basis: auto; font-size: 0.84rem; }
-}
 .nt-more[hidden] { display: none; }
-
-/* 통합 검색에서 공고(#hn-…)로 왔을 때: 고정 헤더 아래로 맞추고 금색 테두리로 표시, 목록에서 빠진 공고 안내 (2026-12-19) */
-.hn-item { scroll-margin-top: 96px; }
-.hn-item.is-hit { box-shadow: 0 0 0 2px #d8b45c; }
-.hn-gone { margin: 0 0 14px; padding: 10px 14px; border-radius: 8px; background: #fff8e6; border: 1px solid #f0d79a; color: #5b4a1c; font-size: 0.92rem; line-height: 1.6; }
-.hn-gone[hidden] { display: none; }
-@media (max-width: 768px) {
-    .hn-item { scroll-margin-top: 12px; }
-}

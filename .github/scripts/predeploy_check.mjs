@@ -89,10 +89,10 @@ function checkLocalRef(sourceLabel, rawUrl, currentHtml = '') {
   if (hash && targetHtml && targetHtml.endsWith('.html')) {
     const ids = htmlIds.get(targetHtml);
     const dyn = DYNAMIC_HASHES[targetHtml];
-    // 핫뉴스 기업마당 공고 카드(#hn-<공고ID>)는 js/hotnews.js가 data/hotnews.json으로 그린다. 공고는 매일 바뀌고,
-    // 목록에서 빠진 공고는 화면이 안내 문구(#hnGone)로 처리하므로 모양만 확인한다(2026-12-19).
-    const hnCard = targetHtml === 'notices.html' && /^hn-[A-Za-z0-9_-]+$/.test(hash);
-    if (ids && !ids.has(hash) && !(dyn && dyn.has(hash)) && !hnCard) {
+    // 모집 공고 카드(#rc_<공고ID>)는 js/recruit.js가 data/recruit-notices.json으로 그린다. 공고는 매일 바뀌고,
+    // 목록에서 빠진 공고는 화면이 안내 문구(#rcGone)로 처리하므로 모양만 확인한다.
+    const rcCard = targetHtml === 'recruit.html' && /^rc_[A-Za-z0-9_-]+$/.test(hash);
+    if (ids && !ids.has(hash) && !(dyn && dyn.has(hash)) && !rcCard) {
       fail(`[없는 앵커] ${sourceLabel} → ${targetHtml}#${hash}`);
     }
   }
