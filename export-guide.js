@@ -378,6 +378,8 @@
             more.push({ v: 'etc', label: M.issues.etc });
             opts = first;
         }
+        var oldFollowM = $('egFollowMulti');
+        if (oldFollowM && oldFollowM.parentNode) oldFollowM.parentNode.removeChild(oldFollowM);
         var box = $('egOpts');
         box.textContent = '';
         box.classList.toggle('eg-opts-grid2', !!q.grid2);
@@ -403,7 +405,7 @@
             var qSub = { id: q.extraOne.id, type: 'one', options: q.extraOne.options };
             q.extraOne.options.forEach(function (o) { sub2.appendChild(optBtn(qSub, o)); });
             box.appendChild(sub2);
-        } else if (q.followOne) {
+        } else if (q.followOne && q.type === 'one') {
             // 꼬리 질문이 있는 질문(Q1 보조 '진행 거래'): 위 보기 + 아래 꼬리 질문(조건이 맞을 때만 보임)
             box.removeAttribute('role');
             box.removeAttribute('aria-labelledby');
@@ -553,6 +555,23 @@
             moreWrap.open = anyMoreSel || moreViewed;
             more.forEach(function (o) { moreBox.appendChild(optBtn(q, o)); });
         }
+        if (q.followOne && q.type === 'multi') {
+            var fwM = el('div', 'eg-follow');
+            fwM.id = 'egFollowMulti';
+            fwM.hidden = !followOn(q);
+            var fhM = el('p', 'eg-grp-h', q.followOne.label);
+            fhM.id = 'egGrpFM';
+            fwM.appendChild(fhM);
+            if (q.followOne.help) fwM.appendChild(el('p', 'eg-follow-help', q.followOne.help));
+            var fsubM = el('div', 'eg-opts');
+            fsubM.setAttribute('role', 'radiogroup');
+            fsubM.setAttribute('aria-labelledby', 'egGrpFM');
+            var qFM = { id: q.followOne.id, type: 'one', options: q.followOne.options };
+            q.followOne.options.forEach(function (o) { fsubM.appendChild(optBtn(qFM, o)); });
+            fwM.appendChild(fsubM);
+            var msgEl = $('egMsg');
+            if (msgEl && msgEl.parentNode) msgEl.parentNode.insertBefore(fwM, msgEl);
+        }
 
         $('egPrev').disabled = step === 0;
         refreshOpts(q);
@@ -625,8 +644,14 @@
             if (q.id === 'q2' && v === 'pref_etc') addedPrefEtc = true;
         }
         a[q.id] = cur;
+        if (q.followOne && !q.followOne.when(a)) delete a[q.followOne.id];
+        var fwM = $('egFollowMulti');
+        var wasHiddenM = fwM ? fwM.hidden : true;
         refreshOpts(stepQ);
         updateNext(stepQ);
+        if (fwM && wasHiddenM && !fwM.hidden && fwM.scrollIntoView) {
+            fwM.scrollIntoView({ block: 'nearest', behavior: (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth' });
+        }
         if (addedPrefEtc) {
             var q2inp = $('egQ2Etc');
             if (q2inp) q2inp.focus();
@@ -638,7 +663,7 @@
         var all = $('egAll');
         if (all && q.selectAll) all.checked = allVals(q).every(function (v) { return isSel(q, v); });
         // '기타' 입력칸(Q6) · Q2 우대 조건 세부/기타 입력칸
-        var fw = $('egFollow');
+        var fw = $('egFollow') || $('egFollowMulti');
         if (fw) fw.hidden = !followOn(q);
         var eb = $('egEtcBox');
         if (eb) {
@@ -1087,7 +1112,9 @@
             // 2026-11-30 작가님: '재창업기업'(restart)·'중장년기업'(senior)으로 나눔. 재창업기업은 예전 추천 그대로,
             // 중장년기업은 신보 신중년행복드림보증만(재창업자금·재기지원보증 등 재창업 쪽 추천은 걸지 않음)
             restart: has2('restart'),
+            smart: has2('smart'),
             senior: has2('senior'),
+            fundUse: a.q6fund || '',
             esg: has2('esg_local') || procGreen || !!q2Flags.esg,
             esgNeed: has2('esg_local') || procGreen || !!q2Flags.esg || issues.indexOf('esg') >= 0,
             localBiz: !!q2Flags.localBiz || !!(reg && reg.nonCapital),
@@ -2069,7 +2096,7 @@
         plA.addEventListener('click', function () {
             try {
                 var keep = {};
-                ['q1', 'q1b', 'q1c', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'sc'].forEach(function (k) { if (a[k] != null) keep[k] = a[k]; });
+                ['q1', 'q1b', 'q1c', 'q2', 'q3', 'q4', 'q5', 'q6', 'q6fund', 'q7', 'sc'].forEach(function (k) { if (a[k] != null) keep[k] = a[k]; });
                 // '기타'에 적은 글은 90일 계획 쪽에서 과제로만 바꾸고 바로 지운다(계획·시트에 글은 남기지 않음, 2026-12-11)
                 if (arr(a.q6).indexOf('etc') >= 0 && etcValue()) keep.q6etc = etcValue();
                 sessionStorage.setItem('xpFromGuide', JSON.stringify({ a: keep, sum: (lastSummary || '').split('\n')[0].slice(0, 300) }));

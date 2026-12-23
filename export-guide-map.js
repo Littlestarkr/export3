@@ -438,6 +438,7 @@
         // 2026-12-15 평가서: 규칙(export-guide.js I.indirect·90일 계획 local 과제)·시트(L.q6)는 남아 있는데 보기가 빠져 있어 되살렸다
         indirect: '구매확인서·부가세 영세율·수출실적 인정이 어렵다',
         esg:     'ESG 대응',
+        trouble: '경영애로(매출 급감·관세·환율 피해·거래처 도산 등)',
         etc:     '기타(찾는 서비스 직접 적기)'
     };
     // '기타'(2026-11-22 작가님): '더 보기' 목록 맨 끝에 있고(2026-11-24), 고르면 입력칸(100자)이 열린다. 전체 선택에는 넣지 않는다.
@@ -602,8 +603,8 @@
     // '재창업·중장년 기업'(restart)은 '재창업기업'(restart)·'중장년기업'(senior)으로 나눴다.
     // 중장년기업은 신보 신중년행복드림보증(kodit-senior)만 추천한다(작가님 같은 날 확정).
     // 옛 결과의 disabled·social 값은 그대로 읽는다(LEGACY_PREF_VALS, 화면에는 보이지 않음).
-    var PREF_VALS = ['youth', 'women', 'dis_social', 'venture', 'innobiz', 'mainbiz', 'lab', 'mfg', 'restart', 'senior', 'proc_cert', 'pref_etc'];
-    var LEGACY_PREF_VALS = ['disabled', 'social'];
+    var PREF_VALS = ['youth', 'women', 'dis_social', 'venture', 'innobiz', 'mainbiz', 'lab', 'mfg', 'restart', 'smart', 'proc_cert', 'pref_etc'];
+    var LEGACY_PREF_VALS = ['disabled', 'social', 'senior'];
 
     // 2026-11-30 작가님: 품목 8개 → 10개. 옛 묶음 코드 → 새 코드. 옛 묶음 코드를 묻는 추천 규칙(hasItem('consumer') 등)은
     // 새 두 코드 중 하나만 골라도 그대로 걸리고, 이전 결과의 옛 코드는 새 두 코드로 펼쳐 읽는다.
@@ -671,8 +672,8 @@
                 { v: 'mainbiz', label: '메인비즈' },
                 { v: 'lab', label: '기업부설연구소·전담부서' },
                 { v: 'mfg', label: '제조업' },
-                { v: 'restart', label: '재창업기업' },
-                { v: 'senior', label: '중장년기업' },
+                { v: 'restart', label: '재창업기업(과거 폐업 이력 있음)' },
+                { v: 'smart', label: '스마트공장(도입·고도화)' },
                 { v: 'proc_cert', label: '혁신·녹색·우수조달제품' },
                 { v: 'pref_etc', label: '기타 우대조건(직접 입력)' },
                 { v: 'smallbiz', label: '소상공인' },
@@ -681,9 +682,10 @@
                 { v: 'mid', label: '중견기업' },
                 { v: 'large', label: '대기업' },
                 { v: 'etc', label: '기타(비영리·협동조합 등)' },
-                // 옛 결과용(2026-11-30 묶기 전 값). groups에 없어 화면에는 나오지 않는다
+                // 옛 결과용(화면에 나오지 않는다)
                 { v: 'disabled', label: '장애인기업' },
-                { v: 'social', label: '사회적기업' }
+                { v: 'social', label: '사회적기업' },
+                { v: 'senior', label: '중장년기업' }
             ]
         },
         {
@@ -730,7 +732,21 @@
         },
         {
             id: 'q6', type: 'multi', title: '지금 어려운 점은 무엇인가요? (복수 선택 가능)', help: '해당하는 것을 모두 골라 주세요.',
-            options: Object.keys(ISSUES).map(function (k) { return { v: k, label: ISSUES[k] }; })
+            options: Object.keys(ISSUES).map(function (k) { return { v: k, label: ISSUES[k] }; }),
+            followOne: {
+                id: 'q6fund',
+                label: '필요한 자금의 용도는 무엇인가요?',
+                help: '정책자금·보증은 운전자금과 시설자금의 한도·만기·가능 상품이 다릅니다.',
+                when: function (a) {
+                    var q6 = Array.isArray(a.q6) ? a.q6 : [];
+                    return q6.indexOf('fund') >= 0 || q6.indexOf('factoring') >= 0 || q6.indexOf('trouble') >= 0;
+                },
+                options: [
+                    { v: 'working', label: '운전자금(원자재·인건비·수출이행·운영비)' },
+                    { v: 'facility', label: '시설자금(공장·설비·기계·스마트공장 구축)' },
+                    { v: 'both', label: '둘 다 필요' }
+                ]
+            }
         },
         {
             id: 'q7', type: 'multi', title: '대금은 어떤 방식으로 받나요?', titlePlan: '계획 중인 대금 결제 방식은 무엇인가요?',
@@ -1079,18 +1095,26 @@
                 : '창업 7년 이상 중소기업이라서';
         }},
         { id: 'kosmes-smart', pri: 2, match: function (c) {
-            return (c.esg && c.sme) ? '소부장·스마트공장·ESG 우대조건이라서' : '';
+            if (!c.sme) return '';
+            if (c.smart) return (c.fundUse === 'facility' || c.fundUse === 'both')
+                ? '스마트공장(시설자금) 추진 중소기업이라서(연 100억 원 이내)'
+                : '스마트공장(도입·고도화) 추진 중소기업이라서';
+            return c.esg ? '소부장·스마트공장·ESG 우대조건이라서' : '';
         }},
         { id: 'kosmes-restart', pri: 2, match: function (c) {
             return (c.restart && c.sme) ? '재도전·재창업 중소기업이라서' : '';
         }},
         { id: 'kosmes-trade', pri: 3, match: function (c) {
-            return ((c.issues.indexOf('fx') >= 0 || c.wantsFund) && c.sme && (c.mfg || c.service) && c.st >= 1)
+            var hit = c.issues.indexOf('trouble') >= 0 || c.issues.indexOf('fx') >= 0 || c.wantsFund;
+            return (hit && c.sme && (c.mfg || c.service) && c.st >= 1)
                 ? '통상조약·관세·무역환경 변화 영향 검토 대상 제조·서비스 중소기업이라서(연 2.0% 고정금리 융자·혁신지원)' : '';
         }},
         { id: 'kosmes-urgent', pri: 3, match: function (c) {
-            return ((c.issues.indexOf('fx') >= 0 || c.wantsFund) && c.sme && c.st >= 1)
-                ? '환율 피해·일시적 경영애로 긴급자금 검토 대상이라서' : '';
+            var hasTrouble = c.issues.indexOf('trouble') >= 0;
+            if (!(c.sme && c.st >= 1 && (hasTrouble || c.issues.indexOf('fx') >= 0 || c.wantsFund))) return '';
+            return hasTrouble
+                ? '경영애로(매출 급감·관세·환율 피해·거래처 도산 등) 긴급경영안정자금 검토 대상이라서'
+                : '환율 피해·일시적 경영애로 긴급자금 검토 대상이라서';
         }},
 
         // ── 기업 금융 우대조건 종합 매칭 ──
@@ -1330,6 +1354,7 @@
         { id: 'kodit-senior', pri: 2, match: function (c) {
             if (c.senior && c.sme) return '중장년기업이라서';
             if (c.restart && c.sme) return '재도전·재창업 기업이라서';
+            if (!c.youth && c.under7 && !c.pre && c.sme) return '청년 외 창업 7년 이내 기업(대표자 만 49세 이상 시) 검토 대상이라서';
             if (c.over7 && c.sme) return '창업 7년 이상·중장년 기업 검토 대상이라서';
             return '';
         }},
@@ -1396,7 +1421,9 @@
             return '';
         }},
         { id: 'kibo-smart', pri: 2, match: function (c) {
-            return (c.mfg && c.esg && c.sme)
+            if (!c.sme) return '';
+            if (c.smart) return '스마트공장(도입·고도화) 추진 기업(기보 스마트제조서비스보증)이라서';
+            return (c.mfg && c.esg)
                 ? '제조업 + 스마트공장·소부장·ESG 우대조건(기보 스마트제조서비스보증)이라서' : '';
         }},
         { id: 'kibo-custom', pri: 3, match: function (c) {
@@ -1957,7 +1984,7 @@
     };
 
     var SHORT = {
-        q2: { pre: '예비창업', startup: '창업 3년 이내', y7: '창업 3년 초과~7년 이내', y7p: '창업 7년 초과', youth: '청년', women: '여성', dis_social: '장애인·사회적', disabled: '장애인', social: '사회적', venture: '벤처', innobiz: '이노비즈', mainbiz: '메인비즈', lab: '연구소 보유', mfg: '제조업', restart: '재창업', senior: '중장년', proc_cert: '혁신·녹색·우수조달제품', pref_etc: '', esg_local: '소부장·ESG·비수도권', smallbiz: '소상공인', small: '소기업(소상공인 제외)', medium: '중기업', mid: '중견기업', large: '대기업', etc: '' },
+        q2: { pre: '예비창업', startup: '창업 3년 이내', y7: '창업 3년 초과~7년 이내', y7p: '창업 7년 초과', youth: '청년', women: '여성', dis_social: '장애인·사회적', disabled: '장애인', social: '사회적', venture: '벤처', innobiz: '이노비즈', mainbiz: '메인비즈', lab: '연구소 보유', mfg: '제조업', restart: '재창업', smart: '스마트공장', senior: '중장년', proc_cert: '혁신·녹색·우수조달제품', pref_etc: '', esg_local: '소부장·ESG·비수도권', smallbiz: '소상공인', small: '소기업(소상공인 제외)', medium: '중기업', mid: '중견기업', large: '대기업', etc: '' },
         q1b: { prep: '준비 중', nego: '협상·샘플 진행 중', order: '첫 주문 받음' }
     };
 
