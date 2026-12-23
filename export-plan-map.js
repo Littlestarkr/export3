@@ -17,7 +17,7 @@
         // 3단계 수출 실무 준비
         hs:        { s: 3, p: 1, t: '우리 제품 HS코드(품목번호) 조회 및 관세사 확인', l: [['무역통계·HS코드 길잡이', 'https://www.littlestar.co.kr/lawsearch/trade/'], ['전문가에게 묻기', 'export-roadmap.html#ask-expert']] },
         cert:      { s: 3, p: 1, t: '목표 시장·품목의 필수 해외인증·라벨·위생·통관 규제 확인', l: [['해외인증 조회 가이드', 'cert-guide.html'], ['수출 가이드', 'export-guide.html']] },
-        price:     { s: 3, p: 1, t: '원가·포장·물류비를 반영한 수출 견적 기준(EXW·FOB·CIF) 잡기', l: [['수출 단가 계산기', 'export-tools.html#calc'], ['수출서류 작성기', 'doc-builder.html']] },
+        price:     { s: 3, p: 1, t: '원가·포장·물류비를 반영한 수출 견적 기준(FOB·CIF) 잡기', l: [['수출 단가 계산기', 'export-tools.html#calc'], ['수출서류 작성기', 'doc-builder.html']] },
         control:   { s: 3, p: 2, t: '전략물자·제재 대상국·상표 선점 등 법령·거래 리스크 점검', l: [['법령 길잡이', 'https://www.littlestar.co.kr/lawsearch/'], ['통관·FTA·수출통제', 'global-expansion.html#customs']] },
         account:   { s: 3, p: 1, t: '외화 수령 계좌 개설 및 담당자·영문 소통 창구 정하기', l: [['로드맵 3단계', 'export-roadmap.html#step3'], ['영문 바이어 메일', 'export-tools.html#mail']] },
         forwarder: { s: 3, p: 2, t: '포워더 2~3곳 운임·물류 조건 견적 비교', l: [['물류·통관·결제', 'global-expansion.html#c-logi'], ['전문가에게 묻기', 'export-roadmap.html#ask-expert']] },
