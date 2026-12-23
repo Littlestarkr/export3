@@ -420,7 +420,7 @@
         buyer:   '바이어를 못 찾겠다',
         docs:    '수출서류·계약서가 어렵다',
         collect: '대금을 못 받을까 걱정된다',
-        fund:    '생산·선적 전 자금이 부족하다',
+        fund:    '자금조달이 필요하다',
         factoring: '수출채권 유동화(선적 후 대금 조기 현금화)가 필요하다',
         fx:      '환율 변동이 부담된다',
         importer: '수입자 신용조사가 필요하다',
@@ -739,7 +739,7 @@
                 help: '정책자금·보증은 운전자금과 시설자금의 한도·만기·가능 상품이 다릅니다.',
                 when: function (a) {
                     var q6 = Array.isArray(a.q6) ? a.q6 : [];
-                    return q6.indexOf('fund') >= 0 || q6.indexOf('factoring') >= 0 || q6.indexOf('trouble') >= 0;
+                    return q6.indexOf('fund') >= 0;
                 },
                 options: [
                     { v: 'working', label: '운전자금(원자재·인건비·수출이행·운영비)' },
