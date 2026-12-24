@@ -1718,3 +1718,26 @@ body.eg-res-open .eg-faq-section { display: none; }
     .eg-sc-flow li:not(:last-child)::after { right: -14px; }
     .eg-sc-go { width: 100%; justify-content: center; }
 }
+
+/* 내수 전용 체크박스(수출실적·향후 수출계획 없음) */
+.eg-no-export-box {
+    margin: 4px 0 14px;
+    padding: 14px 16px;
+    background: #f4f7f9;
+    border: 1.5px solid #c5d4df;
+    border-radius: 12px;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.eg-no-export-box.is-on {
+    background: #eef7f3;
+    border-color: #17665e;
+    box-shadow: 0 3px 10px rgba(23, 102, 94, 0.12);
+}
+.eg-no-export-check { gap: 12px; align-items: flex-start; font-size: 0.96rem; color: var(--primary-color, #102d3e); }
+.eg-no-export-check input { width: 19px; height: 19px; margin-top: 3px; accent-color: #17665e; }
+.eg-no-export-check strong { display: block; font-size: 1rem; line-height: 1.45; word-break: keep-all; }
+.eg-no-export-sub { display: block; margin-top: 5px; font-size: 0.85rem; line-height: 1.55; color: #475569; word-break: keep-all; }
+.eg-no-export-box.is-on .eg-no-export-sub { color: #24433d; }
+.eg-no-export-qnote { margin: 4px 0 10px; font-size: 0.88rem; color: #17665e; background: #eef7f3; border: 1px solid #9fd3c1; border-radius: 8px; padding: 8px 12px; line-height: 1.5; word-break: keep-all; }
+.eg-opt.is-locked { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+

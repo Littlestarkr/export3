@@ -162,12 +162,24 @@
         if (a.q1 !== 's0') return ({ prep: '진행 중 새 거래 없음', nego: '협상·샘플 진행 중', order: '새 주문 받음' })[a.q1b] || '';
         return M.short.q1b[a.q1b] || '';
     }
-    function dealFundOn() { return !!(M.dealFund && M.dealFund.when(a)); }
+    var NO_EXPORT_SKIP_QS = ['q1b', 'q4', 'q5', 'q7']; // 2번, 5번, 6번, 8번 문항
+    function isNoExport() { return !!a.noExport; }
+    function dealFundOn() { return !isNoExport() && !!(M.dealFund && M.dealFund.when(a)); }
     function isPlan() { return a.q1 === 's0' && a.q1b === 'prep'; }
     function canUnknownPay() { return a.q1 === 's0' || a.q1b === 'prep' || a.q1b === 'nego'; }
-    function mainCount() { return M.questions.filter(function (q) { return !q.sub && !q.retired; }).length; }
+    function mainCount() {
+        return M.questions.filter(function (q) {
+            if (q.sub || q.retired) return false;
+            if (isNoExport() && NO_EXPORT_SKIP_QS.indexOf(q.id) >= 0) return false;
+            return true;
+        }).length;
+    }
     function visible() {
-        return M.questions.filter(function (q) { return !q.retired && (!q.when || q.when(a)); });
+        return M.questions.filter(function (q) {
+            if (q.retired) return false;
+            if (isNoExport() && NO_EXPORT_SKIP_QS.indexOf(q.id) >= 0) return false;
+            return !q.when || q.when(a);
+        });
     }
     // 시작 화면·제목의 '현황 N가지'를 실제 질문 수로 맞춘다(HTML 숫자는 JS가 꺼졌을 때·검색 설명용)
     [].forEach.call(document.querySelectorAll('[data-eg-count]'), function (n) { n.textContent = mainCount(); });
@@ -210,22 +222,35 @@
     }
 
     /* ---------- 시작 화면 ---------- */
-    function renderStart() {
-        show(vStart);
-        var consentBox = $('egConsentBox');
-        consentBox.hidden = !GUIDE_URL;
-        var scNote = $('egScNote'), scs = scStored();
+    function syncNoExportUI() {
+        var cb = $('egNoExport'), box = $('egNoExportBox');
+        var noExp = !!(cb && cb.checked);
+        if (box) box.classList.toggle('is-on', noExp);
+        var scs = scStored();
+        var scNote = $('egScNote');
         if (scNote) {
-            scNote.hidden = !scs;
-            if ($('egScInvite')) $('egScInvite').hidden = !!scs;   // 체크한 기기는 '다시 체크' 안내가 대신 나온다
+            scNote.hidden = noExp || !scs;
+            if ($('egScInvite')) $('egScInvite').hidden = noExp || !!scs;   // 체크한 기기는 '다시 체크' 안내가 대신 나온다
             if (scs) $('egScNoteText').textContent = '체크 결과 ‘예’ ' + (10 - scs.no.length) + ' / 전체 10문항' + (scs.no.length ? ' (‘아직’ ' + scs.no.length + '개)' : '') + (scs.t ? ' · ' + scs.t + ' 체크' : '') + '. 아래 ‘시작하기’를 누르면 이 결과가 추천에 함께 반영됩니다.';
         }
         var wantNote = $('egPlanWant');
         if (wantNote) {
             var w = false;
             try { w = sessionStorage.getItem('xpWant') === '1'; } catch (e) {}
-            wantNote.hidden = !w;
+            wantNote.hidden = noExp || !w;
         }
+        var cnt = M.questions.filter(function (q) {
+            if (q.sub || q.retired) return false;
+            if (noExp && NO_EXPORT_SKIP_QS.indexOf(q.id) >= 0) return false;
+            return true;
+        }).length;
+        [].forEach.call(document.querySelectorAll('[data-eg-count]'), function (n) { n.textContent = cnt; });
+    }
+    function renderStart() {
+        show(vStart);
+        var consentBox = $('egConsentBox');
+        consentBox.hidden = !GUIDE_URL;
+        syncNoExportUI();
         var presetNote = $('egPresetNote');
         if (presetNote) presetNote.hidden = !urlPreset;
         var hist = arr(lsGet(HIST_KEY));
@@ -285,11 +310,18 @@
         try { localStorage.removeItem(HIST_KEY); localStorage.removeItem(LAST_REPORT_KEY); } catch (e) {}
         renderStart();
     });
+    if ($('egNoExport')) $('egNoExport').addEventListener('change', syncNoExportUI);
     $('egBegin').addEventListener('click', function () {
         if ($('egAiText')) { $('egAiText').value = ''; $('egAiMsg').textContent = ''; $('egAiPreview').open = false; }
         a = {}; step = 0; moreViewed = false; saved = null; viewMode = 'summary'; nowClear();
-        var scs = scStored();
-        if (scs) { a.sc = scs.no; a.scT = scs.t; }
+        var noExp = !!($('egNoExport') && $('egNoExport').checked);
+        if (noExp) {
+            a.noExport = true;
+            a.q1 = 's0';
+        } else {
+            var scs = scStored();
+            if (scs) { a.sc = scs.no; a.scT = scs.t; }
+        }
         if ($('egClientName')) $('egClientName').value = '';
         if ($('egClientMemo')) $('egClientMemo').value = '';
         if (!started) { started = true; ga('guide_start'); }
@@ -393,7 +425,19 @@
             var sub1 = el('div', 'eg-opts');
             sub1.setAttribute('role', 'radiogroup');
             sub1.setAttribute('aria-labelledby', 'egGrp1');
-            opts.forEach(function (o) { sub1.appendChild(optBtn(q, o)); });
+            var lockQ1 = q.id === 'q1' && isNoExport();
+            if (lockQ1) {
+                a.q1 = 's0';
+                box.appendChild(el('p', 'eg-no-export-qnote', '수출실적은 ‘없음’으로 자동 선택되었습니다. 아래 매출실적만 골라 주세요.'));
+            }
+            opts.forEach(function (o) {
+                var b = optBtn(q, o);
+                if (lockQ1 && o.v !== 's0') {
+                    b.classList.add('is-locked');
+                    b.disabled = true;
+                }
+                sub1.appendChild(b);
+            });
             box.appendChild(sub1);
 
             var h2 = el('p', 'eg-grp-h', q.extraOne.label);
@@ -829,6 +873,57 @@
         if (has2('mid') && isSmeOnlyId(id)) return true;
         return false;
     }
+    // 수출실적·향후 수출계획 없음(내수 전용) 체크 시 제외할 모든 수출·무역 관련 상품/제도
+    // (무역보험공사·수출입은행·KOTRA 전체, 무역협회자금, 중진공 신시장진출지원자금, 무역금융·수출관련 상품·지원제도 전반)
+    var NO_EXPORT_EXCL_IDS = [
+        // 중진공 신시장진출지원자금
+        'kosmes-dom', 'kosmes-glb',
+        // 무역보험공사(K-SURE) 전체
+        'guarantee', 'fx', 'fx-option', 'fxinfo', 'credit', 'debt-collect', 'debt-writeoff',
+        'claim', 'claim-exempt', 'nationgrade', 'ins-support', 'kon', 'qna-f', 'qna-fx',
+        'import-ins', 'ins-cases', 'trade-sure',
+        // 수출입은행(KEXIM) 전체
+        'exim', 'exim-promo', 'exim-growth', 'exim-perform',
+        // KOTRA 전체
+        'k-domestic', 'k-market', 'k-branch', 'k-exhib', 'k-bts', 'k-aitc', 'k-cases',
+        'kotra-ai', 'kotra-dream', 'buykorea', 'buykorea-portal', 'tribig', 'tribig-mkt',
+        'tribig-nation', 'dream-nation', 'ksight', 'b-potential', 'c-more',
+        // 무역협회 자금 및 무역/수출 전용 서비스
+        'kita-fund', 'kita-perf', 'kita-portal', 'utradehub',
+        // 한국은행·IBK 무역금융, 신보·기보 수출보증, aT·수협 농수산 수출자금/보험
+        'bok-tf', 'bok-local', 'ibk-export', 'kodit-export', 'kodit-service', 'kibo',
+        'at', 'at-ops', 'at-facility', 'at-ins', 'at-pkg', 'kfta-ins', 'agri', 'kati',
+        // 수출바우처·중기부 글로벌/수출 지원사업
+        'voucher', 'voucher-portal', 'mss-1000plus', 'mss-consortium', 'mss-winwin',
+        'mss-kstrategic', 'mss-gbc', 'mss-sth', 'mss-startup-expo', 'mss-aroundx',
+        'mss-accel', 'mss-ksc', 'mss-smb-global', 'women-accel',
+        // 해외전시·역직구·글로벌 쇼핑몰·소진공 해외플랫폼·해외마케팅/물류
+        'smb-strategy', 'c-amazon', 'gm-kosmes', 'gobizkorea', 'c-perf', 'op-semas',
+        'op-semas-logi', 'sba-ecommerce', 'b2c', 'b-data', 'b-b2b', 'buyer', 'akei',
+        'cosmetic', 'kocei', 'kcii', 'logi-support', 'c-logi',
+        // 해외인증·IP·통관·FTA·수출서류·무역클레임·무역도구·수출 로드맵·협력사
+        'cert', 'cert-medical', 'cert-elec', 'ip-help', 'ip-desk', 'doc-builder',
+        'contract', 'export-docs', 'fraud', 'trade-claim', 'kcab', 'law-adr',
+        'trade-stats', 'customs', 'fta-portal', 'trade-navi', 'export-calc',
+        'export-mail', 'export-glossary', 'roadmap', 'roadmap-must', 'p-tradeit', 'p-globalep'
+    ];
+    var NO_EXPORT_EXCL_URL_PARTS = [
+        'trade-insurance.html', 'org=ksure', 'org=exim', 'org=kita', 'org=bok', 'org=at',
+        'global-expansion.html', 'global-mall.html', 'overseas-platform.html',
+        'cert-guide.html', 'export-docs.html', 'doc-builder.html', 'contract-builder.html',
+        'trade-claim.html', 'export-tools.html', 'export-roadmap.html',
+        'kotra.or.kr', 'ksure.or.kr', 'kita.net', 'exportvoucher.com', 'utradehub.or.kr',
+        'fta.go.kr', 'kati.net', 'ip-navi.or.kr', 'kcii.re.kr', 'gobizkorea.com',
+        'buykorea.org', 'kcab.or.kr', 'lawsearch/trade'
+    ];
+    function noExportBlocked(id) {
+        if (!isNoExport() || !id) return false;
+        if (id.indexOf('ksure-') === 0 || id.indexOf('exim-') === 0 || id.indexOf('kita-') === 0 ||
+            id.indexOf('bok-') === 0 || id.indexOf('at-') === 0 || id.indexOf('mss-') === 0) return true;
+        if (NO_EXPORT_EXCL_IDS.indexOf(id) >= 0) return true;
+        var u = (M.links[id] && M.links[id].u) || '';
+        return u ? NO_EXPORT_EXCL_URL_PARTS.some(function (p) { return u.indexOf(p) >= 0; }) : false;
+    }
 
     function recommend() {
         var st = stageIdx(a.q1);
@@ -984,7 +1079,7 @@
         } else if (issues.indexOf('etc') >= 0) consultTop = true;
 
         // 로드맵 1단계 수출 역량 진단 체크리스트에서 '아직'으로 고른 항목(2026-12-10 작가님)
-        scNo().forEach(function (n) {
+        if (!isNoExport()) scNo().forEach(function (n) {
             var recs = (M.selfCheck.recs || {})[n] || [];
             recs.forEach(function (x) {
                 add(x[0] === '$ins' ? ins : x[0], x[1], "1단계 역량 진단에서 '" + M.selfCheck.names[n] + "' 항목을 ‘아직’으로 체크해서");
@@ -1331,6 +1426,7 @@
         var KOSMES_SMALL_OK = ['kosmes-dom', 'kosmes-glb'];
         var smallKosmesExc = has2('mfg') || has2('social') || has2('dis_social');
         var sizeSkip = function (id) {
+            if (noExportBlocked(id)) return true;
             if (has2('smallbiz') && id.indexOf('kosmes-') === 0 && KOSMES_SMALL_OK.indexOf(id) < 0 && !smallKosmesExc) return true;
             if (sizeBlocked(id)) return true;
             return false;
@@ -1823,11 +1919,13 @@
         var who = (rg ? rg.short + ' 소재 ' : '') + (q2Short() || '기업');
         var bits = [listLabels('q3', items()), listLabels('q4', a.q4), listLabels('q5', a.q5)].filter(Boolean).join(' · ');
         var rvTxt = rv ? (rv.v === 'r0' ? '매출 없음' : '매출 ' + rv.short) : '';
-        var s = '최근 1년(또는 전년도) 수출실적 ' + st.short + (rvTxt ? ' · ' + rvTxt : '') + ' 단계';
+        var s = isNoExport()
+            ? ('수출실적(로컬수출 포함)·향후 수출계획 없음(내수기업' + (rvTxt ? ' · ' + rvTxt : '') + ')')
+            : ('최근 1년(또는 전년도) 수출실적 ' + st.short + (rvTxt ? ' · ' + rvTxt : '') + ' 단계');
         var dl = dealObj();
         var paren = [dl ? '이번 건 계약금액 ' + dl.short : '', rvTxt].filter(Boolean).join(', ');
-        if (a.q1 !== 's0' && a.q1b && a.q1b !== 'prep') s += '(진행 거래: ' + q1bShort() + (dl ? ', 이번 건 계약금액 ' + dl.short : '') + ')';
-        if (a.q1 === 's0' && a.q1b) s = '수출실적이 아직 없고 ' + M.short.q1b[a.q1b] + (paren ? '(' + paren + ')' : '') + '인 단계';
+        if (!isNoExport() && a.q1 !== 's0' && a.q1b && a.q1b !== 'prep') s += '(진행 거래: ' + q1bShort() + (dl ? ', 이번 건 계약금액 ' + dl.short : '') + ')';
+        if (!isNoExport() && a.q1 === 's0' && a.q1b) s = '수출실적이 아직 없고 ' + M.short.q1b[a.q1b] + (paren ? '(' + paren + ')' : '') + '인 단계';
         s += '의 ' + who + (bits ? '(' + bits + ')' : '') + '이고, ';
         var iss = arr(a.q6).map(function (k) { return k === 'etc' ? '기타' : M.issues[k]; });
         s += iss.length ? '가장 큰 어려움은 ' + iss.join(' / ') + '입니다.' : '어려운 점은 고르지 않았습니다.';
@@ -1838,15 +1936,17 @@
         var rg = regionObj();
         var L = [];
         L.push('[수출 가이드 결과]' + (withId && saved && saved.id ? ' 접수번호 ' + saved.id : ''));
-        var s1 = '수출실적(최근 1년 또는 전년도): ' + st.label;
-        if (a.q1b) s1 += ' / 진행 거래: ' + q1bShort();
-        if (dealObj()) s1 += ' / 이번 건 계약금액: ' + dealObj().label;
+        var s1 = isNoExport()
+            ? '수출 여부: 수출실적(로컬수출 포함)·향후 수출계획 없음(내수기업)'
+            : '수출실적(최근 1년 또는 전년도): ' + st.label;
+        if (!isNoExport() && a.q1b) s1 += ' / 진행 거래: ' + q1bShort();
+        if (!isNoExport() && dealObj()) s1 += ' / 이번 건 계약금액: ' + dealObj().label;
         L.push(s1);
         if (a.q1r) L.push('매출실적(최근 1년 또는 전년도): ' + label('q1r', a.q1r));
         if (rg) L.push('사업장 소재지: ' + rg.label + ' (' + rg.shinbo + (rg.nonCapital ? ' · 비수도권 지역우대 대상' : '') + ')');
         if (dealFundOn()) L.push('안내: 수출실적 0 + 수출계약 보유 기업 자금 안내 대상(무보 보증 제외·단기수출보험 포함, ' + (has2('smallbiz') ? '소상공인 경로' : '일반 중소기업 경로') + ')');
-        L.push('거래 형태(희망 포함): ' + (listLabels('q4', a.q4) || '-'));
-        L.push('창업 연차·우대 조건·규모: ' + (listLabels('q2', Array.isArray(a.q2) ? a.q2 : (a.q2 ? [a.q2] : [])) || '-') + ' / 품목: ' + (listLabels('q3', items()) || '-') + ' / 시장: ' + (listLabels('q5', a.q5) || '-'));
+        if (!isNoExport()) L.push('거래 형태(희망 포함): ' + (listLabels('q4', a.q4) || '-'));
+        L.push('창업 연차·우대 조건·규모: ' + (listLabels('q2', Array.isArray(a.q2) ? a.q2 : (a.q2 ? [a.q2] : [])) || '-') + ' / 품목: ' + (listLabels('q3', items()) || '-') + (isNoExport() ? '' : (' / 시장: ' + (listLabels('q5', a.q5) || '-'))));
         if (has2('proc_cert') && arr(a.q2proc).length) {
             var pNames = (M.q2ProcOpts || []).filter(function (o) { return arr(a.q2proc).indexOf(o.v) >= 0; }).map(function (o) { return o.label; });
             if (pNames.length) L.push('공공조달 제품 세부: ' + pNames.join(', '));
@@ -1915,7 +2015,7 @@
         orderedRows.forEach(function (r) {
             if (r.small && nonSmallBiz) return;
             if (r.directOnly && !dfDirect) return;
-            if (r.link && sizeBlocked(r.link)) return; // 중견·대기업에게 중소 전용 기관 카드는 빼기(2026-12-17)
+            if (r.link && (sizeBlocked(r.link) || noExportBlocked(r.link))) return; // 중견·대기업에게 중소 전용 기관 카드는 빼기(2026-12-17)
             var card = el('article', 'eg-df-card is-' + r.st);
             if ((r.tech && tech) || (r.small && small) || (r.regional && (rg || isSmallOrBiz)) || (r.ins && dfInsFit)) card.classList.add('is-fit');
             var top = el('div', 'eg-df-card-top');
@@ -2060,6 +2160,8 @@
         var box = $('egRoadmap'), R = M.roadmap;
         if (!box || !R) return null;
         box.textContent = '';
+        if (isNoExport()) { box.hidden = true; return null; }
+        box.hidden = false;
         var main = R.stage[a.q1] || 1;
         if (a.q1 === 's0' && R.s0Deal[a.q1b]) main = R.s0Deal[a.q1b];
         function stepLink(n, cls, text) {
@@ -3103,7 +3205,7 @@
         function pushTodo(title, desc, id, customHref, customLabel, isExt) {
             if (todos.length >= 3) return;
             if (id && usedIds[id]) return;
-            if (id && sizeBlocked(id)) return; // 규모상 대상이 아닌 상품은 할 일에도 넣지 않는다(2026-12-17)
+            if (id && (sizeBlocked(id) || noExportBlocked(id))) return; // 규모상 대상이 아닌 상품·내수 제외 상품은 할 일에도 넣지 않는다
             if (id) usedIds[id] = true;
             todos.push({ title: title, desc: desc, id: id || '', href: customHref || '', label: customLabel || '', ext: !!isExt });
         }
@@ -3572,7 +3674,7 @@
                 if (!M.links[id]) return false;
                 if (id === 'k-domestic' && (has2('large') || stForm > 3)) return false;
                 if (nonSmallForm && isSmallbizOnlyId(id)) return false;
-                if (sizeBlocked(id)) return false;
+                if (sizeBlocked(id) || noExportBlocked(id)) return false;
                 return true;
             });
             if (!ids.length) return;
