@@ -5,7 +5,7 @@
 (function () {
     'use strict';
 
-    var DATA_URL = 'data/support-calendar.json?v=13';
+    var DATA_URL = 'data/support-calendar.json?v=14';
     var CONSULT_DEFAULT = 'index.html#contact';
     var PINNED_LIMIT = 4;
 
