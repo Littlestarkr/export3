@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-24T11:35:42+09:00",
+  "updatedAt": "2026-12-24T12:27:45+09:00",
   "today": "2026-12-24",
-  "totalCount": 297,
+  "totalCount": 298,
   "sources": [
     {
       "id": "mail_feed",
@@ -36,13 +36,13 @@
     {
       "id": "mss",
       "name": "중소벤처기업부",
-      "count": 15,
+      "count": 13,
       "status": "cached"
     },
     {
       "id": "kita",
       "name": "한국무역협회 (KITA)",
-      "count": 11,
+      "count": 12,
       "status": "ok"
     },
     {
@@ -1175,6 +1175,29 @@
       "isNew": false,
       "isExportFocus": true,
       "url": "https://www.ksure.or.kr/rh-kr/bbs/i-412/detail.do?ntt_sn=625147"
+    },
+    {
+      "id": "rc_8a3b54f2fb44",
+      "title": "한-에콰도르 SECA 발효에 따른 관세행정 운영지침 (12/28 발효)",
+      "agency": "한국무역협회 (KITA)",
+      "agencyGroup": "수출·무역",
+      "source": "기관 게시판 (한국무역협회)",
+      "sourceId": "kita",
+      "region": "전국",
+      "noticeType": "지원사업·모집",
+      "roles": [],
+      "fields": [
+        "수출·무역"
+      ],
+      "applicantType": "공통",
+      "status": "unknown",
+      "registeredAt": "2026-12-24",
+      "startDate": "",
+      "deadline": "",
+      "period": "",
+      "isNew": true,
+      "isExportFocus": true,
+      "url": "https://www.kita.net/board/notice/noticeDetail.do?postIndex=1875750"
     },
     {
       "id": "rc_393e878c181a",
