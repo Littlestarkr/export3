@@ -66,7 +66,7 @@
        공고가 90일 안에 다가오는 지원사업 관련 과제(support·fund·mall)를 그 구간 이전으로 당기고 과제 아래에 공고 예정 사업을 보여 준다.
        시기는 통상 시기(예정)이므로 화면에 '공고 확인'을 함께 적는다. 데이터를 못 불러오면 예전 그대로 둔다. */
     var CAL = null;
-    var CAL_URL = 'data/support-calendar.json?v=12';
+    var CAL_URL = 'data/support-calendar.json?v=13';
     var CAL_TASK = {
         support: function (p) { return !(p.categories.length === 1 && p.categories[0] === '금융·무역보험'); },
         fund: function (p) { return p.categories.indexOf('금융·무역보험') >= 0 && !/보험/.test(p.title); },

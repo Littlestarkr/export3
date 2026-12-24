@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 103;
+    var MAP_VERSION = 104;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -406,7 +406,6 @@
         'sba-ecommerce':      '통상 3~4월 공고 (2026년 3.25~4.8)',
         'ip-help':            '통상 2~3월 공고',
         'ip-desk':            '통상 2~3월 공고',
-        'rnd-pre':            '통상 1~2월 공고',
         'rnd-early':          '통상 12~2월 공고',
         'rnd-leap':           '통상 12~1월 공고',
         'rnd':                '통상 1~2월 공고',
@@ -470,10 +469,9 @@
         { k: ['클레임', '분쟁', '중재', '조정'], ids: ['trade-claim', 'kcab'] },
         { k: ['혁신바우처', '중대재해', '탄소바우처', '탄소중립'], ids: ['innovation-voucher', 'kibo-green'] },
         { k: ['바우처'], ids: ['voucher', 'innovation-voucher'] },
-        { k: ['예비창업패키지', '예창패'], ids: ['rnd-pre', 'rnd'] },
         { k: ['초기창업패키지', '초창패'], ids: ['rnd-early', 'rnd'] },
         { k: ['창업도약패키지', '창도패'], ids: ['rnd-leap', 'rnd'] },
-        { k: ['창진원', '창업진흥원', 'k-startup'], ids: ['rnd-pre', 'rnd-early', 'rnd-leap', 'rnd'] },
+        { k: ['창진원', '창업진흥원', 'k-startup'], ids: ['rnd-early', 'rnd-leap', 'rnd'] },
         { k: ['창업', 'r&d', '연구개발', '팁스', 'tips'], ids: ['rnd', 'rnd-early', 'rnd-leap', 'kibo-rnd'] },
         { k: ['재기', '재도전', '재창업', '채무조정'], ids: ['kibo-retry', 'kodit-retry', 'kosmes-restart', 'semas-retry'] },
         { k: ['기보', '기술보증'], ids: ['kibo', 'kibo-rnd', 'kibo-ip', 'kibo-green', 'kibo-retry'] },
@@ -881,7 +879,6 @@
         'customs':     { t: '통관·FTA·원산지증명(C/O)·전략물자 안내', u: 'global-expansion.html#customs', d: '관세청 유니패스(수출입 통관·HS코드 품목분류), FTA강국 KOREA(협정별 관세율·원산지증명 C/O 활용), Trade NAVI(품목별 관세·규제), uTradeHub·전략물자(YesTrade)를 안내합니다.' },
         'fta-portal':  { t: 'FTA강국 KOREA (협정별 관세혜택·원산지증명 C/O 안내)', u: 'https://www.fta.go.kr', ext: true, d: '정부 FTA 종합 포털입니다. 수출국별 체결 FTA 현황, HS코드별 협정관세율, 원산지 결정기준 및 원산지증명서(C/O) 발급·활용 절차를 확인할 수 있습니다.' },
         'trade-navi':  { t: 'Trade NAVI (국가·HS코드별 관세율·FTA·규제 조회)', u: 'https://www.kita.net/tradeNavi/tariffRegulation/main.do', ext: true, d: '한국무역협회 Trade NAVI에서 수출 대상국의 품목(HS코드)별 기본·FTA 협정 관세율, 원산지 기준과 통관·비관세 규제를 조회합니다.' },
-        'rnd-pre':     { t: '창진원 예비창업패키지', u: 'government-support.html#rnd-pre', d: '혁신적인 기술창업 아이디어를 가진 예비창업자의 시제품(MVP)·마케팅·지재권 출원 등 사업화 자금(최대 8,000만 원, 평균 5,000만 원)과 창업 프로그램을 지원합니다(2026년 공고 기준, 차년도 일정 공고 확인).' },
         'rnd-early':   { t: '창진원 초기창업패키지', u: 'government-support.html#rnd-early', d: '창업 3년 이내 초기창업기업의 시제품 제작·마케팅·지재권 출원 등 사업화 자금(일반형·투자연계형 최대 1억 원, 딥테크 최대 1.5억 원)과 시장진입·초기 투자유치·실증검증 프로그램을 지원합니다(2026년도 기준, 최신 공고 확인).' },
         'rnd-leap':    { t: '창진원 창업도약패키지', u: 'government-support.html#rnd-leap', d: '창업 3년 초과~7년 이내 도약기 기업의 사업모델·제품 고도화 사업화 자금(최대 3억 원)과 후속투자 연계·글로벌 시장 확대 맞춤형 프로그램을 지원합니다(2026년도 기준, 최신 공고 확인).' },
         'rnd':         { t: '창업·R&D 지원사업 (디딤돌·TIPS·딥테크 팁스)', u: 'government-support.html#rnd-f', d: '창업 초기 기술기업의 연구개발비를 지원하는 디딤돌 R&D·TIPS·딥테크 팁스 등 창업·R&D 대표 사업을 비교했습니다(공고·한도 최신 확인).' },
@@ -1680,10 +1677,6 @@
             if (c.hasAny(['buyer', 'market', 'need:market'])) return c.whyTags(['buyer', 'market', 'need:market']);
             if (c.rev === 4) return '매출 20억~100억 원 미만 본격 성장 중소기업(KOTRA 지사화사업)이라서';
             return '';
-        }},
-        { id: 'rnd-pre', pri: 2, match: function (c) {
-            return c.pre
-                ? '예비창업자라서(창진원 예비창업패키지 최대 8,000만 원 · 시제품·마케팅·지재권 출원 지원)' : '';
         }},
         { id: 'rnd-early', pri: 2, match: function (c) {
             return (c.has2('startup') && c.sme)

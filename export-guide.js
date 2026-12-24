@@ -1003,8 +1003,7 @@
             support: function (w) {
                 add('voucher', 3, w);
                 if (kDomOk) add('k-domestic', 3, w);
-                if (has2('pre')) add('rnd-pre', 3, w);
-                else if (has2('startup')) add('rnd-early', 3, w);
+                if (has2('startup')) add('rnd-early', 3, w);
                 else if (has2('y7')) add('rnd-leap', 3, w);
                 if (has2('pre') || has2('startup') || has2('y7')) add('rnd', 2, w);
             },
@@ -1101,7 +1100,7 @@
         });
 
         // 4) 규모·우대 조건(Q2)·품목(Q3)
-        if (has2('pre')) { add('rnd-pre', 3, '예비창업자(창진원 예비창업패키지)라서'); add('rnd', 1, '예비창업자(창업·R&D 지원사업)라서'); }
+        if (has2('pre')) { add('rnd', 1, '예비창업자(창업·R&D 지원사업)라서'); }
         if (has2('startup')) { add('rnd-early', 3, '창업 3년 이내 기업(창진원 초기창업패키지)이라서'); add('rnd', 1, '창업 3년 이내 기업(디딤돌·TIPS R&D)이라서'); }
         if (has2('y7')) { add('rnd-leap', 3, '창업 3년 초과~7년 이내 기업(창진원 창업도약패키지·글로벌 시장 확대)이라서'); add('rnd', 1, '창업 7년 이내 기업(디딤돌·TIPS R&D)이라서'); }
         if (has2('smallbiz')) { add('semas-innov', 3, '최근 1년 직·간접 수출실적 1천 달러 이상 소상공인이라서'); add('hope', 1, '소상공인이라서'); }
@@ -1524,7 +1523,7 @@
                 'semas-retry': 87, 'kosmes-restart': 87, 'kodit-retry': 87, 'kibo-retry': 87, 'voucher': 87,
                 'ksure-direct': 86, 'gm-kosmes': 86, 'op-semas': 86, 'c-amazon': 86,
                 'semas-youth': 85, 'kodit-youth': 85, 'kibo-youth': 85, 'kibo-pre': 85, 'kibo-social': 85,
-                'rnd-pre': 85, 'rnd-early': 84, 'rnd-leap': 85,
+                'rnd-early': 84, 'rnd-leap': 85,
                 'kibo-green': 84, 'kibo-content': 83, 'kibo-ip': 82, 'kibo-smart': 81,
                 'ip-help': 85, 'ip-desk': 85, 'logi-support': 85, 'op-semas-logi': 85,
                 'utradehub': 85, 'bok-local': 85, 'kita-perf': 85, 'customs': 85, 'fta-portal': 85,
@@ -3395,7 +3394,7 @@
     // 결과 맨 위 '임박한 수출지원사업'(2026-12-16 작가님): 답과 상관없이 모든 사용자에게
     // 이번 달+다음 달(한국 시간) 수출캘린더 공유 보기(support-calendar.html?view=M-N)로 연결한다.
     // 건수·사업명은 수출캘린더와 같은 JSON에서 읽고, 못 읽으면 링크만 보여 준다.
-    var CAL_SOON_URL = 'data/support-calendar.json?v=12';
+    var CAL_SOON_URL = 'data/support-calendar.json?v=13';
     var calSoonData = null, calSoonLoading = false;
     function kstMonthNow() {
         try {
