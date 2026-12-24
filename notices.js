@@ -77,11 +77,16 @@
             card.appendChild(sum);
             var det = el('div', 'nt-detail');
             if (it.body) det.appendChild(el('div', 'nt-body', it.body));
-            if (/^https?:\/\//i.test(it.url || '')) {
-                var a = el('a', 'nt-link', (it.urlLabel || '원문 보기') + ' ↗');
-                a.href = it.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+            // 링크·링크이름 칸에 줄을 바꿔 여러 개를 적으면 바로가기 버튼이 그 순서대로 여러 개 생긴다.
+            var urls = String(it.url || '').split(/\r?\n/);
+            var labels = String(it.urlLabel || '').split(/\r?\n/);
+            urls.forEach(function (u, i) {
+                u = u.trim();
+                if (!/^https?:\/\//i.test(u)) return;
+                var a = el('a', 'nt-link', ((labels[i] || '').trim() || '원문 보기') + ' ↗');
+                a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer';
                 det.appendChild(a);
-            }
+            });
             card.appendChild(det);
             list.appendChild(card);
         });
