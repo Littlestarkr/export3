@@ -3003,6 +3003,737 @@
         "재창업",
         "신규"
       ]
+    },
+    {
+      "id": "rnd-intl-coop-2027",
+      "isActive": true,
+      "title": "국제협력기술개발 (본연구·사전연구)",
+      "agency": "중기부·기정원",
+      "agencyGroup": "중기부·중진공",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        12,
+        5
+      ],
+      "periodLabel": "본연구 '26.12월 공고(접수 2월, 15~25억) / 사전연구 '27.5월(1.1억)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "수출 초보·유망",
+        "성장·중견"
+      ],
+      "target": "해외 선도기관과 공동 개발하는 중소기업",
+      "summary": "신규 예산 본연구 263억·사전연구 66억 원 (정부지원 최대 75%)",
+      "tip": "해외 공동연구 기관과의 사전 협의서 및 IP 배분 조건을 준비하세요.",
+      "applyUrl": "https://www.iris.go.kr",
+      "applyLabel": "IRIS 바로가기",
+      "contact": "1357",
+      "tags": [
+        "국제협력",
+        "R&D",
+        "해외공동개발"
+      ]
+    },
+    {
+      "id": "rnd-tech-transfer-2027",
+      "isActive": true,
+      "title": "기술이전사업화 · TRL점프업 (1·2단계)",
+      "agency": "중기부·기정원",
+      "agencyGroup": "중기부·중진공",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        12,
+        3
+      ],
+      "periodLabel": "1단계 '26.12월(최대 1억) / 2단계 '27.3월(최대 10억)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "예비·내수",
+        "수출 초보·유망",
+        "성장·중견"
+      ],
+      "target": "대학·출연연 기술을 이전받는 중소기업",
+      "summary": "신규 예산 기술이전 233억·TRL점프업 117억 원 (정부지원 최대 75%)",
+      "tip": "이전받을 공공기술의 권리관계와 기술이전 계약을 사전에 확인하세요.",
+      "applyUrl": "https://www.iris.go.kr",
+      "applyLabel": "IRIS 바로가기",
+      "contact": "1357",
+      "tags": [
+        "기술이전",
+        "TRL점프업",
+        "R&D"
+      ]
+    },
+    {
+      "id": "rnd-purchase-link-2027",
+      "isActive": true,
+      "title": "구매연계·상생협력 R&D",
+      "agency": "중기부·기정원",
+      "agencyGroup": "중기부·중진공",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        12,
+        5
+      ],
+      "periodLabel": "'26.12·'27.5월 공고 예정 (접수 1·6월, 최대 6억·2년)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "예비·내수",
+        "수출 초보·유망",
+        "성장·중견"
+      ],
+      "target": "수요처·투자기업이 구매 또는 투자 의사를 밝힌 중소기업",
+      "summary": "신규 예산 85억 원 (정부지원 최대 75%)",
+      "tip": "수요기업의 구매의향서·동의서가 핵심 요건입니다.",
+      "applyUrl": "https://www.iris.go.kr",
+      "applyLabel": "IRIS 바로가기",
+      "contact": "1357",
+      "tags": [
+        "구매연계",
+        "상생협력",
+        "R&D"
+      ]
+    },
+    {
+      "id": "tips-biz-mkt-2027",
+      "isActive": true,
+      "title": "팁스 창업사업화·해외마케팅 / 포스트팁스",
+      "agency": "중기부·창진원",
+      "agencyGroup": "중기부·중진공",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        1
+      ],
+      "periodLabel": "'27.1월 공고 예정 (비R&D 732억 / 포스트팁스 132억)",
+      "categories": [
+        "스타트업·조달",
+        "바우처·마케팅"
+      ],
+      "stages": [
+        "수출 초보·유망",
+        "성장·중견"
+      ],
+      "target": "'26년까지 팁스 R&D 협약 완료 또는 성공 판정 기업(7년/신산업 10년)",
+      "summary": "창업사업화·해외마케팅 자금 및 포스트팁스 집중 스케일업 지원",
+      "tip": "팁스 협약 완료·성공 판정 증빙을 준비하세요.",
+      "applyUrl": "https://www.k-startup.go.kr",
+      "applyLabel": "K-Startup 바로가기",
+      "contact": "1357",
+      "tags": [
+        "팁스",
+        "포스트팁스",
+        "해외마케팅"
+      ]
+    },
+    {
+      "id": "global-tips-biz-2027",
+      "isActive": true,
+      "title": "글로벌팁스 (창업사업화)",
+      "agency": "중기부·창진원",
+      "agencyGroup": "중기부·중진공",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        1
+      ],
+      "periodLabel": "'27.1월 공고 예정 (신규 178억 원)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "수출 초보·유망",
+        "성장·중견"
+      ],
+      "target": "해외투자 유치 업력 7년 이내(신산업 10년) 창업기업",
+      "summary": "해외 진출 사업화 자금, 시장진입·투자유치 지원",
+      "tip": "해외 VC 투자계약서 등 증빙 요건을 미리 준비하세요.",
+      "applyUrl": "https://www.k-startup.go.kr",
+      "applyLabel": "K-Startup 바로가기",
+      "contact": "1357",
+      "tags": [
+        "글로벌팁스",
+        "해외투자"
+      ]
+    },
+    {
+      "id": "agri-startup-pkg-2027",
+      "isActive": true,
+      "title": "농식품 벤처육성·스케일업·K-푸드 창업지원",
+      "agency": "농식품부·농진원",
+      "agencyGroup": "기타 유관기관",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        1
+      ],
+      "periodLabel": "'27.1월 공고 예정 (벤처육성 114억 / 스케일업 55억 / K-푸드 22.3억)",
+      "categories": [
+        "농식품(K-푸드)",
+        "스타트업·조달"
+      ],
+      "stages": [
+        "예비·내수",
+        "수출 초보·유망"
+      ],
+      "target": "농식품 예비창업자·창업기업 (K-푸드는 만 19~39세)",
+      "summary": "사업화 자금, 민간투자 1:1 매칭 스케일업, 액셀러레이팅, 시제품·판로 지원",
+      "tip": "농식품 분야 기업은 일반 창업패키지와 병행해 특화 트랙을 적극 검토하세요.",
+      "applyUrl": "https://www.k-startup.go.kr",
+      "applyLabel": "K-Startup 바로가기",
+      "contact": "1357",
+      "tags": [
+        "농식품",
+        "K-푸드",
+        "벤처육성"
+      ]
+    },
+    {
+      "id": "future-env-startup-2027",
+      "isActive": true,
+      "title": "미래환경기업 육성지원 (신규)",
+      "agency": "기후부·환경산업기술원",
+      "agencyGroup": "기타 유관기관",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        1
+      ],
+      "periodLabel": "'27.1월 공고 예정 (신규 165억 원)",
+      "categories": [
+        "스타트업·조달",
+        "인증·지재권·규제"
+      ],
+      "stages": [
+        "예비·내수",
+        "수출 초보·유망"
+      ],
+      "target": "씨앗(예비)·도약(7년 이내) 기후·에너지 창업기업",
+      "summary": "기후·에너지 분야 창업자금 및 육성 프로그램 신규 지원",
+      "tip": "탄소중립·에너지·환경 분야 기술 창업기업의 핵심 신규 트랙입니다.",
+      "applyUrl": "https://www.k-startup.go.kr",
+      "applyLabel": "K-Startup 바로가기",
+      "contact": "1357",
+      "tags": [
+        "기후",
+        "환경",
+        "신규",
+        "창업"
+      ]
+    },
+    {
+      "id": "arts-startup-2027",
+      "isActive": true,
+      "title": "예술기업 지원 (초기·도약·성장)",
+      "agency": "문체부·예술경영지원센터",
+      "agencyGroup": "기타 유관기관",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        1
+      ],
+      "periodLabel": "'27.1월 공고 예정 (신규 65.19억 원)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "예비·내수",
+        "수출 초보·유망"
+      ],
+      "target": "예술 분야 7년 이내 기업",
+      "summary": "초기창업·창업도약·성장도약 단계별 사업화 자금 및 투자 연계",
+      "tip": "문화·예술 기반 콘텐츠/플랫폼 기업에 적합합니다.",
+      "applyUrl": "https://www.k-startup.go.kr",
+      "applyLabel": "K-Startup 바로가기",
+      "contact": "1357",
+      "tags": [
+        "예술기업",
+        "문체부",
+        "창업"
+      ]
+    },
+    {
+      "id": "rnd-region-2027",
+      "isActive": true,
+      "title": "지역 주력산업 생태계 구축·역량강화 R&D",
+      "agency": "중기부·기정원",
+      "agencyGroup": "중기부·중진공",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        1,
+        4
+      ],
+      "periodLabel": "'27.1월 공고(접수 3월) / 지역자율형 '27.4월",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "예비·내수",
+        "수출 초보·유망",
+        "성장·중견"
+      ],
+      "target": "비수도권 지역 주력산업 중소기업",
+      "summary": "생태계 구축(연 7억, 189억), 역량강화(연 2억, 61.5억), 지역자율형(40억, 140억)",
+      "tip": "비수도권 소재 및 대학·컨소시엄 참여 요건을 확인하세요.",
+      "applyUrl": "https://www.iris.go.kr",
+      "applyLabel": "IRIS 바로가기",
+      "contact": "1357",
+      "tags": [
+        "지역R&D",
+        "비수도권",
+        "주력산업"
+      ]
+    },
+    {
+      "id": "startup-onestop-2027",
+      "isActive": true,
+      "title": "스타트업 원스톱 지원 서비스",
+      "agency": "중기부·창진원",
+      "agencyGroup": "중기부·중진공",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        1
+      ],
+      "periodLabel": "'27.1월 공고 예정 (신규 70억 원)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "예비·내수",
+        "수출 초보·유망"
+      ],
+      "target": "예비창업자 및 창업기업",
+      "summary": "변호사·세무사 등 전문가 멘토링·법률·세무 자문 지원",
+      "tip": "법인설립·계약·세무 초기 리스크를 무료·저비용으로 점검할 수 있습니다.",
+      "applyUrl": "https://www.k-startup.go.kr",
+      "applyLabel": "K-Startup 바로가기",
+      "contact": "1357",
+      "tags": [
+        "원스톱",
+        "멘토링",
+        "법률",
+        "세무"
+      ]
+    },
+    {
+      "id": "ict-global-2027",
+      "isActive": true,
+      "title": "K-Global 해외진출 · 글로벌 ICT 미래유니콘",
+      "agency": "과기정통부·GDIN·NIPA",
+      "agencyGroup": "기타 유관기관",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        2
+      ],
+      "periodLabel": "'27.2월 공고 예정 (K-Global 22.43억 / 미래유니콘 18억)",
+      "categories": [
+        "스타트업·조달",
+        "바우처·마케팅"
+      ],
+      "stages": [
+        "수출 초보·유망",
+        "성장·중견"
+      ],
+      "target": "글로벌 역량을 갖춘 ICT 중소기업",
+      "summary": "해외진출 컨설팅·기술 매칭·네트워킹 및 금융지원 연계",
+      "tip": "SW·AI·플랫폼 등 ICT 기업의 해외 판로 개척용 특화 사업입니다.",
+      "applyUrl": "https://www.k-startup.go.kr",
+      "applyLabel": "K-Startup 바로가기",
+      "contact": "1357",
+      "tags": [
+        "ICT",
+        "K-Global",
+        "미래유니콘"
+      ]
+    },
+    {
+      "id": "culture-sports-tour-2027",
+      "isActive": true,
+      "title": "스포츠·관광벤처 창업지원 · 관광 오픈이노베이션",
+      "agency": "문체부·KSPO·관광공사",
+      "agencyGroup": "기타 유관기관",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        2
+      ],
+      "periodLabel": "'27.2월 공고 예정 (스포츠 105.57억 / 관광 81억)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "예비·내수",
+        "수출 초보·유망"
+      ],
+      "target": "스포츠·관광 분야 예비 및 3~7년 이내 기업",
+      "summary": "사업화 자금, 시제품 제작, AC 연계 투자 및 실증 지원",
+      "tip": "관광·스포츠 테크 및 체험형 비즈니스 기업에 유리합니다.",
+      "applyUrl": "https://www.k-startup.go.kr",
+      "applyLabel": "K-Startup 바로가기",
+      "contact": "1357",
+      "tags": [
+        "스포츠",
+        "관광벤처",
+        "오픈이노베이션"
+      ]
+    },
+    {
+      "id": "marine-startup-2027",
+      "isActive": true,
+      "title": "블루스타트업 · 해양수산 액셀러레이터",
+      "agency": "해수부·KIMST",
+      "agencyGroup": "기타 유관기관",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        2
+      ],
+      "periodLabel": "'27.2월 공고 예정 (액셀 18억 / 블루 11.5억)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "예비·내수",
+        "수출 초보·유망"
+      ],
+      "target": "해양수산 분야 예비·창업기업(3년/7년 이내)",
+      "summary": "초기자금, 사업화 자금, 컨설팅 및 직접·연계 투자 지원",
+      "tip": "수산가공·해양레저·친환경 선박·물류 분야 기업에 적합합니다.",
+      "applyUrl": "https://www.k-startup.go.kr",
+      "applyLabel": "K-Startup 바로가기",
+      "contact": "1357",
+      "tags": [
+        "해양수산",
+        "블루스타트업"
+      ]
+    },
+    {
+      "id": "bio-ip-consult-2027",
+      "isActive": true,
+      "title": "바이오헬스 특허·인허가 컨설팅",
+      "agency": "복지부·보건산업진흥원",
+      "agencyGroup": "기타 유관기관",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        2
+      ],
+      "periodLabel": "'27.2월 공고 예정 (신규 18억 · 전체 26.85억)",
+      "categories": [
+        "인증·지재권·규제",
+        "스타트업·조달"
+      ],
+      "stages": [
+        "예비·내수",
+        "수출 초보·유망"
+      ],
+      "target": "바이오헬스 업력 10년 이내 기업",
+      "summary": "특허 확보, 국내외 인허가 컨설팅, 해외시장보고서 지원",
+      "tip": "의료기기·바이오 수출 전 FDA/CE 등 인허가 전략 수립에 활용하세요.",
+      "applyUrl": "https://www.k-startup.go.kr",
+      "applyLabel": "K-Startup 바로가기",
+      "contact": "1357",
+      "tags": [
+        "바이오헬스",
+        "인허가",
+        "특허"
+      ]
+    },
+    {
+      "id": "fintech-ai-2027",
+      "isActive": true,
+      "title": "금융 AI 실증·매칭 (신규)",
+      "agency": "금융위원회",
+      "agencyGroup": "기타 유관기관",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        2
+      ],
+      "periodLabel": "'27.2월 공고 예정 (신규 30억 원)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "예비·내수",
+        "수출 초보·유망"
+      ],
+      "target": "만 39세 이하 핀테크기업",
+      "summary": "합성데이터 검증, 금융회사 실증 및 사업화 지원",
+      "tip": "금융권 PoC 레퍼런스를 확보하려는 청년 핀테크 스타트업에 유리합니다.",
+      "applyUrl": "https://www.k-startup.go.kr",
+      "applyLabel": "K-Startup 바로가기",
+      "contact": "1357",
+      "tags": [
+        "핀테크",
+        "금융AI",
+        "신규"
+      ]
+    },
+    {
+      "id": "rnd-mfg-ai-2027",
+      "isActive": true,
+      "title": "중소제조특화 Multi AI Agent PoC (R&D)",
+      "agency": "중기부·기정원",
+      "agencyGroup": "중기부·중진공",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        2
+      ],
+      "periodLabel": "'27.2월 공고 예정 (접수 3월, 최대 3억·6개월)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "예비·내수",
+        "수출 초보·유망",
+        "성장·중견"
+      ],
+      "target": "중소 제조기업 등 (신규 36억 원)",
+      "summary": "제조 현장 문제를 푸는 AI 에이전트 실증(PoC) 개발 지원",
+      "tip": "단기(6개월) 실증 과제이므로 현장 적용 시나리오와 KPI를 명확히 제시하세요.",
+      "applyUrl": "https://www.iris.go.kr",
+      "applyLabel": "IRIS 바로가기",
+      "contact": "1357",
+      "tags": [
+        "제조AI",
+        "PoC",
+        "R&D"
+      ]
+    },
+    {
+      "id": "rnd-researcher-2027",
+      "isActive": true,
+      "title": "신진·고경력 연구인력 채용 · 공공연 파견지원",
+      "agency": "중기부·기정원",
+      "agencyGroup": "중기부·중진공",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        2,
+        3
+      ],
+      "periodLabel": "'27.2~3월 공고 예정 (신규 78.5억, 인건비 45~55%·3년)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "예비·내수",
+        "수출 초보·유망",
+        "성장·중견"
+      ],
+      "target": "기업부설연구소·연구전담부서 보유 중소기업",
+      "summary": "고경력(연봉 45%, 32억)·신진(기준연봉 55%, 29억)·공공연 파견(50%, 17.5억)",
+      "tip": "연구인력 지원사업은 R&D 졸업제 적용 제외 대상입니다.",
+      "applyUrl": "https://www.iris.go.kr",
+      "applyLabel": "IRIS 바로가기",
+      "contact": "1357",
+      "tags": [
+        "연구인력",
+        "인건비",
+        "R&D"
+      ]
+    },
+    {
+      "id": "digital-global-voucher-2027",
+      "isActive": true,
+      "title": "AI·디지털전환 해외실증 · 글로벌 성장 바우처",
+      "agency": "과기정통부·NIPA·GDIN",
+      "agencyGroup": "기타 유관기관",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        3
+      ],
+      "periodLabel": "'27.3월 공고 예정 (해외실증 34억 / 성장바우처 26억 / JV 9.23억)",
+      "categories": [
+        "바우처·마케팅",
+        "스타트업·조달"
+      ],
+      "stages": [
+        "수출 초보·유망",
+        "성장·중견"
+      ],
+      "target": "국내 AI·디지털 혁신기업(창업·벤처·중소)",
+      "summary": "해외 현지 실증·판로개척, 제품 고도화(S)·레퍼런스(R) 바우처, JV 설립 컨설팅",
+      "tip": "SaaS·AI·디지털 기업이 해외 레퍼런스를 확보하는 핵심 경로입니다.",
+      "applyUrl": "https://www.k-startup.go.kr",
+      "applyLabel": "K-Startup 바로가기",
+      "contact": "1357",
+      "tags": [
+        "디지털",
+        "AI",
+        "해외실증",
+        "바우처"
+      ]
+    },
+    {
+      "id": "women-global-accel-2027",
+      "isActive": true,
+      "title": "여성창업 글로벌 액셀러레이팅",
+      "agency": "중기부·여성기업종합지원센터",
+      "agencyGroup": "기타 유관기관",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        3
+      ],
+      "periodLabel": "'27.3월 공고 예정 (신규 2억 원)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "수출 초보·유망"
+      ],
+      "target": "창업 7년 미만 여성기업",
+      "summary": "여성 창업기업 대상 수출 교육 및 컨설팅 지원",
+      "tip": "여성기업 확인서 보유 및 업력 7년 미만 요건을 확인하세요.",
+      "applyUrl": "government-support.html#women-accel",
+      "applyLabel": "상세 안내",
+      "contact": "1357",
+      "tags": [
+        "여성기업",
+        "글로벌",
+        "액셀러레이팅"
+      ]
+    },
+    {
+      "id": "k-defense-startup-2027",
+      "isActive": true,
+      "title": "K-방산 스타트업 육성",
+      "agency": "방사청·국방기술진흥연구소",
+      "agencyGroup": "기타 유관기관",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        3
+      ],
+      "periodLabel": "'27.3월 공고 예정 (신규 45억 · 전체 120억)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "예비·내수",
+        "수출 초보·유망"
+      ],
+      "target": "7년 이내 스타트업 등 (지역별 방산 특화 1~2월 별도)",
+      "summary": "방산 교육, 시작품 제작, 전시회·판로 지원",
+      "tip": "충남·경북·전북·인천 소재 기업은 1~2월 지역 특화 방산 공고도 함께 확인하세요.",
+      "applyUrl": "https://www.k-startup.go.kr",
+      "applyLabel": "K-Startup 바로가기",
+      "contact": "1357",
+      "tags": [
+        "방산",
+        "스타트업",
+        "K-방산"
+      ]
+    },
+    {
+      "id": "govtech-ai-2027",
+      "isActive": true,
+      "title": "GovTech AI 실증·사업화",
+      "agency": "과기정통부·NIPA",
+      "agencyGroup": "기타 유관기관",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        3
+      ],
+      "periodLabel": "'27.3월 공고 예정 (신규 27억 원)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "예비·내수",
+        "수출 초보·유망"
+      ],
+      "target": "GovTech 창업기업 및 공공 수요기관",
+      "summary": "공공분야 AI 개발·실증 사업화 자금 지원",
+      "tip": "공공조달(혁신제품·수의계약) 트랙과 연계해 판로를 넓히기 좋습니다.",
+      "applyUrl": "https://www.k-startup.go.kr",
+      "applyLabel": "K-Startup 바로가기",
+      "contact": "1357",
+      "tags": [
+        "GovTech",
+        "AI",
+        "공공실증"
+      ]
+    },
+    {
+      "id": "rnd-robot-auto-2027",
+      "isActive": true,
+      "title": "현장 수요기반 고난도공정 로봇자동화 (R&D)",
+      "agency": "중기부·기정원",
+      "agencyGroup": "중기부·중진공",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        3
+      ],
+      "periodLabel": "'27.3월 공고 예정 (접수 4~5월, 신규 60억)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "수출 초보·유망",
+        "성장·중견"
+      ],
+      "target": "중소 제조기업 등",
+      "summary": "고난도 제조공정 로봇자동화 기술개발 (과제당 최대 288억·4년, 정부 75%)",
+      "tip": "제조현장스마트화 정책자금과 병행 검토할 수 있습니다.",
+      "applyUrl": "https://www.iris.go.kr",
+      "applyLabel": "IRIS 바로가기",
+      "contact": "1357",
+      "tags": [
+        "로봇자동화",
+        "제조",
+        "R&D"
+      ]
+    },
+    {
+      "id": "rnd-biz-transition-2027",
+      "isActive": true,
+      "title": "표준공정 공정최적화(4월) · 사업전환촉진(5월) R&D",
+      "agency": "중기부·기정원",
+      "agencyGroup": "중기부·중진공",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        4,
+        5
+      ],
+      "periodLabel": "공정최적화 '27.4월(10억) / 사업전환촉진 '27.5월(8억)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "예비·내수",
+        "수출 초보·유망",
+        "성장·중견"
+      ],
+      "target": "중소 제조기업 / 사업전환계획 승인 중소기업",
+      "summary": "공정최적화(19억·2년) 및 사업전환촉진기술개발(23억·2년)",
+      "tip": "사업전환촉진 R&D는 중진공 사업전환계획 승인이 선행 요건입니다.",
+      "applyUrl": "https://www.iris.go.kr",
+      "applyLabel": "IRIS 바로가기",
+      "contact": "1357",
+      "tags": [
+        "공정최적화",
+        "사업전환",
+        "R&D"
+      ]
     }
   ]
 }
