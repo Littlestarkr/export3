@@ -1,7 +1,7 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-21",
-    "notice": "본 캘린더는 중소벤처기업부 2027년 중소기업 수출지원사업 통합공고(공고 제2026-667호, 2026.12.11.) 및 매년 반복되는 주요 수출지원사업의 통상 공고 시기를 정리한 참고 안내입니다. 기관별 세부 일정·지원한도·기업부담금·중복수혜 제한은 2027년 각 기관 개별 공고(기업마당, 고비즈코리아, K-Startup, 소상공인24, KOTRA, 중진공, aT, K-SURE 등)에서 반드시 최종 확인하시기 바랍니다.",
+    "lastUpdated": "2026-12-24",
+    "notice": "본 캘린더는 중소벤처기업부 2027년 중소기업 수출지원사업 통합공고(공고 제2026-667호, 2026.12.11.), 2027년 중앙부처·지방정부 창업지원사업 통합공고(제2026-693호, 2026.12.24.), 2027년 중소기업 기술개발(R&D) 지원사업 통합공고(제2026-681호, 2026.12.23.) 및 매년 반복되는 주요 수출지원사업의 통상 공고 시기를 정리한 참고 안내입니다. 기관별 세부 일정·지원한도·기업부담금·중복수혜 제한은 2027년 각 기관 개별 공고(기업마당, 고비즈코리아, K-Startup, 소상공인24, KOTRA, 중진공, aT, K-SURE 등)에서 반드시 최종 확인하시기 바랍니다.",
     "consultingUrl": "index.html#contact"
   },
   "monthGuides": {
@@ -743,8 +743,8 @@
       ],
       "year": 2027,
       "monthYears": {
-        "12": 2026,
-        "1": 2027
+        "1": 2027,
+        "12": 2026
       },
       "deadline": "2027-01-08",
       "periodLabel": "2026.12.21 ~ 2027.01.08 18:00 마감",
@@ -2299,6 +2299,709 @@
         "스타트업",
         "Slush",
         "유럽진출"
+      ]
+    },
+    {
+      "id": "startup-integrated-notice-2027",
+      "isActive": true,
+      "isPinned": false,
+      "title": "2027년 중앙부처·지방정부 창업지원사업 통합공고 (제2026-693호)",
+      "agency": "중기부·창진원",
+      "agencyGroup": "중기부·중진공",
+      "scheduleType": "fixed",
+      "status": "open",
+      "months": [
+        12
+      ],
+      "periodLabel": "2026.12.24 공고 · 112개 기관 521개 사업 (1~3월 68% 집중)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "예비·내수",
+        "수출 초보·유망"
+      ],
+      "target": "예비창업자, 업력 7년 이내(신산업 10년) 창업기업, 재창업기업",
+      "summary": "전체 예산 4조 6,943억 원(신규 모집 3조 7,544억 원). 융자·보증 1조 8,255억, 사업화 1조 5,292억, R&D 8,929억 원 규모",
+      "tip": "월 표기는 접수 마감이 아니라 공고 예정월입니다. 업력 7년/10년 적용 여부와 선행조건을 반드시 확인하세요.",
+      "applyUrl": "government-support.html#rnd-2027-matrix",
+      "applyLabel": "17선 한눈에 보기",
+      "contact": "1357",
+      "tags": [
+        "2027",
+        "통합공고",
+        "창업지원",
+        "제2026-693호"
+      ]
+    },
+    {
+      "id": "mss-rnd-integrated-notice-2027",
+      "isActive": true,
+      "isPinned": false,
+      "title": "2027년 중소기업 기술개발(R&D) 지원사업 통합공고 (제2026-681호)",
+      "agency": "중기부·기정원",
+      "agencyGroup": "중기부·중진공",
+      "scheduleType": "fixed",
+      "status": "open",
+      "months": [
+        12
+      ],
+      "periodLabel": "2026.12.23 공고 · 34개 사업 (1~3월 27개 공고 예정)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "예비·내수",
+        "수출 초보·유망",
+        "성장·중견"
+      ],
+      "target": "중소벤처기업 (졸업제·동시수행·부채비율 1,000% 등 제한 기준 적용)",
+      "summary": "신규 예산 5,168억 원. 투자연계 2,650억, 기술혁신개발 1,030억, 개방협력 839억, 지역 390.5억, 제조·탄소·사업전환 180억 원",
+      "tip": "연구원 국가연구자번호·법인 범용 공동인증서·IRIS(iris.go.kr) 가입을 미리 준비하세요.",
+      "applyUrl": "https://www.iris.go.kr",
+      "applyLabel": "IRIS 바로가기",
+      "contact": "1357",
+      "tags": [
+        "2027",
+        "R&D",
+        "통합공고",
+        "제2026-681호"
+      ]
+    },
+    {
+      "id": "kised-dips-2027",
+      "isActive": true,
+      "title": "초격차 스타트업 프로젝트 (DIPS)",
+      "agency": "중기부·창진원",
+      "agencyGroup": "중기부·중진공",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        1
+      ],
+      "periodLabel": "'27.1월 공고 예정 (신규 1,563.2억 원)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "수출 초보·유망",
+        "성장·중견"
+      ],
+      "target": "전략 신산업 딥테크 분야 업력 10년 이내 스타트업",
+      "summary": "사업화 자금, R&D·투자유치 프로그램 지원",
+      "tip": "초격차 10대 신산업 분야 해당 여부를 사전 점검하고 기술·사업화 로드맵을 준비하세요.",
+      "applyUrl": "https://www.k-startup.go.kr",
+      "applyLabel": "K-Startup 바로가기",
+      "contact": "1357",
+      "tags": [
+        "초격차",
+        "DIPS",
+        "딥테크",
+        "창업"
+      ]
+    },
+    {
+      "id": "kised-early-2027",
+      "isActive": true,
+      "title": "초기창업패키지",
+      "agency": "중기부·창진원",
+      "agencyGroup": "중기부·중진공",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        1
+      ],
+      "periodLabel": "'27.1월 공고 예정 (신규 469.2억 원)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "예비·내수",
+        "수출 초보·유망"
+      ],
+      "target": "창업 3년 이내 초기 창업기업",
+      "summary": "사업화 자금 및 시장진입·투자유치 프로그램 지원",
+      "tip": "전년도 사업계획서 평가 기준(PSST)에 맞춰 고객 검증 근거와 초기 매출/실증 지표를 준비하세요.",
+      "applyUrl": "government-support.html#rnd-early",
+      "applyLabel": "상세 안내",
+      "contact": "1357",
+      "tags": [
+        "초기창업패키지",
+        "창진원",
+        "창업"
+      ]
+    },
+    {
+      "id": "kised-leap-2027",
+      "isActive": true,
+      "title": "창업도약패키지",
+      "agency": "중기부·창진원",
+      "agencyGroup": "중기부·중진공",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        1
+      ],
+      "periodLabel": "'27.1월 공고 예정 (신규 585억 원)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "예비·내수",
+        "수출 초보·유망"
+      ],
+      "target": "창업 3년 초과 ~ 7년 이내 기업 (공고상 신산업 10년 연장 문구 없음 유의)",
+      "summary": "사업화 자금 및 시장진입·투자유치 프로그램 지원",
+      "tip": "업력 기준이 3~7년으로 엄격하므로 신산업 기업도 7년 초과 여부를 먼저 확인하세요.",
+      "applyUrl": "government-support.html#rnd-leap",
+      "applyLabel": "상세 안내",
+      "contact": "1357",
+      "tags": [
+        "창업도약패키지",
+        "창진원",
+        "창업"
+      ]
+    },
+    {
+      "id": "kised-unicorn-bridge-2027",
+      "isActive": true,
+      "title": "유니콘브릿지",
+      "agency": "기보·벤처기업협회",
+      "agencyGroup": "기타 유관기관",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        1
+      ],
+      "periodLabel": "'27.1월 공고 예정 (신규 520억 원)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "성장·중견",
+        "수출 초보·유망"
+      ],
+      "target": "최근 5년 누적 투자 50억 원 이상 창업벤처기업",
+      "summary": "사업화 자금, 기술보증기금 특례보증, 투자유치 연계 지원",
+      "tip": "선행 투자실적(누적 50억 원 이상) 증빙을 미리 정리해 두세요.",
+      "applyUrl": "https://www.k-startup.go.kr",
+      "applyLabel": "K-Startup 바로가기",
+      "contact": "1357",
+      "tags": [
+        "유니콘브릿지",
+        "투자유치",
+        "기보"
+      ]
+    },
+    {
+      "id": "kosmes-restart-pkg-2027",
+      "isActive": true,
+      "title": "재도전성공패키지",
+      "agency": "중기부·중진공",
+      "agencyGroup": "중기부·중진공",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        1
+      ],
+      "periodLabel": "'27.1월 공고 예정 (신규 469억 원)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "예비·내수",
+        "수출 초보·유망"
+      ],
+      "target": "재창업 7년 이내 기업",
+      "summary": "사업화 자금, 마케팅, 기술고도화, 투자유치 지원",
+      "tip": "과거 폐업 사유 분석과 재창업 아이템의 개선·차별화 포인트를 명확히 작성하세요.",
+      "applyUrl": "https://www.k-startup.go.kr",
+      "applyLabel": "K-Startup 바로가기",
+      "contact": "1357",
+      "tags": [
+        "재도전성공패키지",
+        "재창업",
+        "중진공"
+      ]
+    },
+    {
+      "id": "tips-rnd-2027",
+      "isActive": true,
+      "title": "팁스(TIPS) R&D · 일반/딥테크 트랙",
+      "agency": "중기부·창진원",
+      "agencyGroup": "중기부·중진공",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        1
+      ],
+      "periodLabel": "'27.1월 공고 예정 (일반 최대 8억 / 딥테크 최대 15억)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "수출 초보·유망",
+        "성장·중견"
+      ],
+      "target": "투자 유치 7년 이내(신산업 10년) 창업기업",
+      "summary": "민간투자와 정부 R&D 자금 매칭 (창업통합공고 1,390.6억 / R&D공고 1,125억)",
+      "tip": "TIPS 운영사 선투자 및 추천이 선행되어야 하므로 운영사 매칭을 우선 추진하세요.",
+      "applyUrl": "government-support.html#rnd-f",
+      "applyLabel": "상세 안내",
+      "contact": "1357",
+      "tags": [
+        "TIPS",
+        "팁스",
+        "딥테크팁스",
+        "R&D"
+      ]
+    },
+    {
+      "id": "rnd-export-oriented-2027",
+      "isActive": true,
+      "title": "수출지향형 R&D (기술혁신개발)",
+      "agency": "중기부·기정원",
+      "agencyGroup": "중기부·중진공",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        1,
+        5
+      ],
+      "periodLabel": "'27.1·5월 공고 예정 (접수 2·6월, 과제당 최대 10억·2년)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "수출 초보·유망",
+        "성장·중견"
+      ],
+      "target": "수출 유망 중소기업",
+      "summary": "해외 시장에 출시할 제품의 기술개발 지원 (신규 580억 원, 정부지원 최대 65%)",
+      "tip": "수출지향형은 정부지원 비율이 최대 65%이므로 자부담(현금·현물 35%) 계획을 미리 반영하세요.",
+      "applyUrl": "https://www.iris.go.kr",
+      "applyLabel": "IRIS 바로가기",
+      "contact": "1357",
+      "tags": [
+        "수출지향형",
+        "R&D",
+        "기술혁신개발"
+      ]
+    },
+    {
+      "id": "rnd-promising-2027",
+      "isActive": true,
+      "title": "중소기업유망기술개발 (R&D)",
+      "agency": "중기부·기정원",
+      "agencyGroup": "중기부·중진공",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        1,
+        3
+      ],
+      "periodLabel": "'27.1·3월 공고 예정 (접수 2·4월, 과제당 최대 5.2억·2년)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "예비·내수",
+        "수출 초보·유망",
+        "성장·중견"
+      ],
+      "target": "성장 잠재력이 있는 중소기업",
+      "summary": "전략기술 분야 기술개발 지원 (신규 168억 원, 정부지원 최대 75%)",
+      "tip": "중기부 R&D 졸업제(2020년~ 7회 이상) 및 동시 수행 제한을 사전 점검하세요.",
+      "applyUrl": "https://www.iris.go.kr",
+      "applyLabel": "IRIS 바로가기",
+      "contact": "1357",
+      "tags": [
+        "중소기업유망기술개발",
+        "R&D",
+        "전략기술"
+      ]
+    },
+    {
+      "id": "ip-strategy-pkg-2027",
+      "isActive": true,
+      "title": "IP전략패키지 · 청년 IP바우처 (신규)",
+      "agency": "지식재산처·발명진흥회",
+      "agencyGroup": "기타 유관기관",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        1,
+        2
+      ],
+      "periodLabel": "'27.1~2월 공고 예정 (신규 140.8억 / 청년 32억)",
+      "categories": [
+        "인증·지재권·규제",
+        "스타트업·조달"
+      ],
+      "stages": [
+        "예비·내수",
+        "수출 초보·유망"
+      ],
+      "target": "지역 예비창업자·창업기업 / 지역 청년 창업가",
+      "summary": "IP 전략 수립부터 핵심 IP 확보·활용, 권리화·특허조사·가치평가 바우처 지원",
+      "tip": "2027년 신규 도입된 지식재산처(구 특허청) 사업으로 예비·초기 기업의 특허 기반 구축에 유리합니다.",
+      "applyUrl": "https://www.k-startup.go.kr",
+      "applyLabel": "K-Startup 바로가기",
+      "contact": "1357",
+      "tags": [
+        "IP전략패키지",
+        "청년IP바우처",
+        "특허",
+        "신규"
+      ]
+    },
+    {
+      "id": "social-enterprise-startup-2027",
+      "isActive": true,
+      "title": "사회적기업 창업지원 (고용노동부)",
+      "agency": "고용부·사회적기업진흥원",
+      "agencyGroup": "기타 유관기관",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        1,
+        2
+      ],
+      "periodLabel": "'27.1~2월 공고 예정 (신규 240억 원)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "예비·내수",
+        "수출 초보·유망"
+      ],
+      "target": "예비, 5년 이내 사업자, 5년 초과 법인(인증전환형 등)",
+      "summary": "초기·인증전환·재도전형 창업지원금 및 교육·멘토링 지원",
+      "tip": "2027년 창업지원사업 통합공고에 고용노동부가 신규 참여했습니다.",
+      "applyUrl": "https://www.k-startup.go.kr",
+      "applyLabel": "K-Startup 바로가기",
+      "contact": "1350",
+      "tags": [
+        "사회적기업",
+        "고용노동부",
+        "창업지원",
+        "신규"
+      ]
+    },
+    {
+      "id": "kised-modoo-2027",
+      "isActive": true,
+      "title": "모두의 창업 프로젝트",
+      "agency": "중기부·창진원",
+      "agencyGroup": "중기부·중진공",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        2,
+        3
+      ],
+      "periodLabel": "'27.2~3월 공고 예정 (신규 4,221억 · 전체 4,411억)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "예비·내수"
+      ],
+      "target": "예비창업자, 다른 업종으로 새로 창업하려는 기창업자",
+      "summary": "창업 코칭부터 사업화 자금까지 한 번에 지원 (연 2회·2만 명 규모)",
+      "tip": "2027년 최대 규모 사업화 사업으로 예비창업자·이종 창업기업 모두 최우선 검토 대상입니다.",
+      "applyUrl": "government-support.html#rnd-modoo",
+      "applyLabel": "상세 안내",
+      "contact": "1357",
+      "tags": [
+        "모두의창업",
+        "예비창업",
+        "이종창업"
+      ]
+    },
+    {
+      "id": "kised-startup-city-2027",
+      "isActive": true,
+      "title": "창업도시 조성 (지역창업패키지)",
+      "agency": "중기부·창진원",
+      "agencyGroup": "중기부·중진공",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        2
+      ],
+      "periodLabel": "'27.2월 공고 예정 (신규 1,225억 · 전체 1,700억)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "예비·내수",
+        "수출 초보·유망"
+      ],
+      "target": "창업도시 소재·이전 희망, 업력 7년 이내(신산업 10년) 창업기업",
+      "summary": "지역 사업화 자금 및 지역성장 프로그램 지원",
+      "tip": "사업장 주소지·이전 확약 요건을 사전 확인하세요.",
+      "applyUrl": "https://www.k-startup.go.kr",
+      "applyLabel": "K-Startup 바로가기",
+      "contact": "1357",
+      "tags": [
+        "창업도시",
+        "지역창업패키지",
+        "창진원"
+      ]
+    },
+    {
+      "id": "kised-univ-2027",
+      "isActive": true,
+      "title": "창업중심대학",
+      "agency": "중기부·창진원",
+      "agencyGroup": "중기부·중진공",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        2
+      ],
+      "periodLabel": "'27.2월 공고 예정 (신규 876.88억 · 전체 1,082.33억)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "예비·내수",
+        "수출 초보·유망"
+      ],
+      "target": "업력 7년 이내 창업기업 (공고상 신산업 10년 연장 문구 없음 유의)",
+      "summary": "사업화 자금 및 대학 연계 성장 프로그램 지원",
+      "tip": "권역별 주관대학의 특화 분야와 지원 트랙을 비교해 신청하세요.",
+      "applyUrl": "https://www.k-startup.go.kr",
+      "applyLabel": "K-Startup 바로가기",
+      "contact": "1357",
+      "tags": [
+        "창업중심대학",
+        "창진원",
+        "사업화"
+      ]
+    },
+    {
+      "id": "kised-oi-2027",
+      "isActive": true,
+      "title": "민관협력 오픈이노베이션",
+      "agency": "중기부·창진원",
+      "agencyGroup": "중기부·중진공",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        2
+      ],
+      "periodLabel": "'27.2월 공고 예정 (신규 542.8억 원)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "예비·내수",
+        "수출 초보·유망",
+        "성장·중견"
+      ],
+      "target": "업력 7년 이내(신산업 10년) 창업기업",
+      "summary": "대·중견·공공 수요기업과 협업 자금 및 후속 연계 지원",
+      "tip": "수요기업이 제시한 과제와 자사 기술의 PoC 정합성을 강조하세요.",
+      "applyUrl": "https://www.k-startup.go.kr",
+      "applyLabel": "K-Startup 바로가기",
+      "contact": "1357",
+      "tags": [
+        "오픈이노베이션",
+        "OI",
+        "창진원"
+      ]
+    },
+    {
+      "id": "rnd-scaleup-tips-2027",
+      "isActive": true,
+      "title": "스케일업팁스 · 글로벌팁스(R&D) · DCP",
+      "agency": "중기부·기정원",
+      "agencyGroup": "중기부·중진공",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        2
+      ],
+      "periodLabel": "'27.2월 공고 예정 (스케일업 20~30억 / 글로벌 50~60억)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "성장·중견",
+        "수출 초보·유망"
+      ],
+      "target": "VC·해외 VC 검증/투자 유치 기술집약·딥테크 중소벤처기업",
+      "summary": "민간투자 연계 대형 R&D (스케일업팁스 821억, 글로벌팁스 332억, DCP 172억)",
+      "tip": "모두 민간 선투자가 필수이므로 운영사·VC 협의를 선행하세요.",
+      "applyUrl": "https://www.iris.go.kr",
+      "applyLabel": "IRIS 바로가기",
+      "contact": "1357",
+      "tags": [
+        "스케일업팁스",
+        "글로벌팁스",
+        "DCP",
+        "R&D"
+      ]
+    },
+    {
+      "id": "kosmes-yc-academy-2027",
+      "isActive": true,
+      "title": "청년창업사관학교 (청년창업패키지)",
+      "agency": "중기부·중진공",
+      "agencyGroup": "중기부·중진공",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        3
+      ],
+      "periodLabel": "'27.3월 공고 예정 (신규 300억 원)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "예비·내수",
+        "수출 초보·유망"
+      ],
+      "target": "만 39세 이하, 창업 3년 이내(딥테크 7년)",
+      "summary": "사업화 자금, 코칭, 판로·투자, 졸업 후 5년 후속지원",
+      "tip": "일반 분야는 3년 이내, 딥테크 분야는 7년 이내까지 신청 가능합니다.",
+      "applyUrl": "https://www.k-startup.go.kr",
+      "applyLabel": "K-Startup 바로가기",
+      "contact": "1357",
+      "tags": [
+        "청년창업사관학교",
+        "청창사",
+        "중진공"
+      ]
+    },
+    {
+      "id": "kised-pretips-2027",
+      "isActive": true,
+      "title": "프리팁스 (Pre-TIPS)",
+      "agency": "중기부·창진원",
+      "agencyGroup": "중기부·중진공",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        3
+      ],
+      "periodLabel": "'27.3월 공고 예정 (신규 59억 · 전체 65억)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "예비·내수",
+        "수출 초보·유망"
+      ],
+      "target": "시드 투자를 받은 비수도권 3년 이내 창업기업",
+      "summary": "사업화 자금 지원 및 예비 팁스(TIPS) 기업 육성",
+      "tip": "비수도권 소재 + 시드 투자 선행 요건을 충족해야 합니다.",
+      "applyUrl": "https://www.k-startup.go.kr",
+      "applyLabel": "K-Startup 바로가기",
+      "contact": "1357",
+      "tags": [
+        "프리팁스",
+        "Pre-TIPS",
+        "비수도권"
+      ]
+    },
+    {
+      "id": "rnd-startup-growth-2027",
+      "isActive": true,
+      "title": "창업성장기술개발 (성장연계R&D · 사전기획)",
+      "agency": "중기부·기정원",
+      "agencyGroup": "중기부·중진공",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        3,
+        5
+      ],
+      "periodLabel": "'27.3월 성장연계(최대 4.4억) / '27.5월 사전기획(최대 2,000만)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "예비·내수",
+        "수출 초보·유망"
+      ],
+      "target": "업력 7년 이하(신산업 10년), 최근 매출 20억 원 미만 창업기업",
+      "summary": "성장연계R&D(접수 4월, 신규 190억) 및 사전기획(접수 6월, 신규 92억)",
+      "tip": "정부지원 최대 75%. 업력·매출액(20억 미만) 기준과 IRIS 사전 등록을 확인하세요.",
+      "applyUrl": "https://www.iris.go.kr",
+      "applyLabel": "IRIS 바로가기",
+      "contact": "1357",
+      "tags": [
+        "창업성장기술개발",
+        "디딤돌",
+        "R&D"
+      ]
+    },
+    {
+      "id": "rnd-carbon-2027",
+      "isActive": true,
+      "title": "글로벌 탄소규제 대응 기술개발 (R&D)",
+      "agency": "중기부·기정원",
+      "agencyGroup": "중기부·중진공",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        3
+      ],
+      "periodLabel": "'27.3월 공고 예정 (접수 4월, 과제당 최대 45억·5년)",
+      "categories": [
+        "스타트업·조달",
+        "인증·지재권·규제"
+      ],
+      "stages": [
+        "수출 초보·유망",
+        "성장·중견"
+      ],
+      "target": "수출 실적 있는 수요기업 2곳 이상과 컨소시엄 구성 기업",
+      "summary": "글로벌 탄소규제(CBAM 등) 대응 기술개발 지원 (신규 42억 원, 정부지원 최대 75%)",
+      "tip": "수출 실적을 보유한 수요기업 2곳 이상을 사전에 확보해야 합니다.",
+      "applyUrl": "https://www.iris.go.kr",
+      "applyLabel": "IRIS 바로가기",
+      "contact": "1357",
+      "tags": [
+        "탄소규제",
+        "ESG",
+        "CBAM",
+        "R&D"
+      ]
+    },
+    {
+      "id": "kosmes-restart-school-2027",
+      "isActive": true,
+      "title": "재도전성공학교 · 재도전응원프로젝트",
+      "agency": "중기부·중진공",
+      "agencyGroup": "중기부·중진공",
+      "scheduleType": "expected",
+      "status": "expected",
+      "months": [
+        4
+      ],
+      "periodLabel": "'27.4월 공고 예정 (성공학교 595억 / 응원 334억)",
+      "categories": [
+        "스타트업·조달"
+      ],
+      "stages": [
+        "예비·내수",
+        "수출 초보·유망"
+      ],
+      "target": "예비 재창업자·재창업 3년 이내 / 우수 재창업·사업전환 선도기업",
+      "summary": "실패 원인 분석·교육·코칭·시장검증·사업화 및 재도전 바우처·컨설팅 신규 지원",
+      "tip": "2027년 신규 도입된 대규모 재도전 지원사업으로 재창업융자 연계 여부도 함께 검토하세요.",
+      "applyUrl": "https://www.k-startup.go.kr",
+      "applyLabel": "K-Startup 바로가기",
+      "contact": "1357",
+      "tags": [
+        "재도전성공학교",
+        "재도전응원프로젝트",
+        "재창업",
+        "신규"
       ]
     }
   ]
