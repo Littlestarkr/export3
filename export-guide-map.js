@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 104;
+    var MAP_VERSION = 105;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -2111,19 +2111,20 @@
     var SELF_CHECK = {
         key: 'rmSelfCheck',
         url: 'export-roadmap.html#self-check',
-        names: ['', '제품·스펙 자료', '수출 견적 기준', 'HS코드 확인', '해외인증·규제 점검', '법령·거래 리스크',
-            '수출·외환 인프라', '시장·판매 채널', '제작·운영 자금', '대금·환리스크 대비', '우대·지원제도 확인'],
+        names: ['', '제품·스펙 자료', '수출 견적 기준', 'HS코드 확인', '해외인증·규제 점검', '물류·수출신고',
+            '판매·고객 응대', '시장·판매 채널', '제작·운영 자금', '대금·환리스크 대비', '우대·지원제도 확인'],
         recs: {
             1: [['export-mail', 2], ['doc-builder', 2]],
             2: [['export-calc', 3]],
             3: [['trade-stats', 2], ['customs', 2]],
             4: [['cert', 3]],
-            5: [['lawsearch', 2], ['fraud', 2]],
-            6: [['export-mail', 2]],
+            // 2026-12-25 작가님: 5번 물류·수출신고, 6번 판매·고객 응대로 바꾸고 무역사기는 9번으로 옮김
+            5: [['c-logi', 2], ['customs', 2]],
+            6: [['export-mail', 2], ['trade-claim', 2]],
             // 2026-12-15 평가서: 7번(시장)은 유망시장·해외시장조사, 8번(자금)은 정책자금 안내도 함께 올린다
             7: [['trade-stats', 2], ['k-market', 2]],
             8: [['policy-fund', 2], ['pref-cond', 2]],
-            9: [['credit', 2], ['fx', 2], ['$ins', 2]],
+            9: [['credit', 2], ['fx', 2], ['$ins', 2], ['fraud', 2]],
             10: [['pref-cond', 3], ['voucher', 2]]
         }
     };

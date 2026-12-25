@@ -76,7 +76,7 @@
     var COND_ONLY = ['sc', 'smb', 'focus', 'platform', 'mall', 'perf', 'local', 'overdue_chk', 'overdue_doc', 'overdue', 'importins', 'ip', 'esg'];
 
     // 1단계 역량 진단 '아직' 번호 → 과제(로드맵 체크리스트 10문항 순서)
-    var SC_TASK = { 1: 'intro', 2: 'price', 3: 'hs', 4: 'cert', 5: 'control', 6: 'account', 7: 'market', 8: 'fund', 9: 'insure', 10: 'support' };
+    var SC_TASK = { 1: 'intro', 2: 'price', 3: 'hs', 4: 'cert', 5: 'forwarder', 6: 'account', 7: 'market', 8: 'fund', 9: 'insure', 10: 'support' };
     // 구간 과부하 시 뒤 구간으로 자연스럽게 넘길 수 있는 과제(선후 관계 유지: 후행 과제를 선행 과제보다 먼저 분산)
     var DEFER_TO_1 = ['account', 'support', 'forwarder', 'control', 'ip', 'esg', 'fund', 'mall', 'platform', 'sample', 'exhibit', 'fraud', 'fx', 'mail', 'verify', 'b2b', 'target'];
     var DEFER_TO_2 = ['perf', 'co', 'shipdocs', 'release', 'claim', 'keep', 'reorder', 'fx', 'local', 'exhibit', 'due'];
