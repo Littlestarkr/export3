@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T11:32:27+09:00",
+  "updatedAt": "2026-12-25T12:13:47+09:00",
   "today": "2026-12-25",
   "totalCount": 300,
   "sources": [
@@ -24,7 +24,7 @@
     {
       "id": "kotra",
       "name": "KOTRA (무역투자24)",
-      "count": 24,
+      "count": 22,
       "status": "ok"
     },
     {
@@ -66,8 +66,8 @@
     {
       "id": "gcgf",
       "name": "경기신용보증재단",
-      "count": 26,
-      "status": "ok"
+      "count": 2,
+      "status": "cached"
     },
     {
       "id": "icsp",
