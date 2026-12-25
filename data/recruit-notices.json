@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-24T12:27:45+09:00",
-  "today": "2026-12-24",
-  "totalCount": 298,
+  "updatedAt": "2026-12-25T11:32:27+09:00",
+  "today": "2026-12-25",
+  "totalCount": 300,
   "sources": [
     {
       "id": "mail_feed",
@@ -18,26 +18,26 @@
     {
       "id": "bizinfo",
       "name": "기업마당 API",
-      "count": 222,
-      "status": "cached"
+      "count": 364,
+      "status": "ok"
     },
     {
       "id": "kotra",
       "name": "KOTRA (무역투자24)",
-      "count": 1,
-      "status": "cached"
+      "count": 24,
+      "status": "ok"
     },
     {
       "id": "jobalio",
       "name": "잡알리오 (공공기관 채용)",
-      "count": 7,
-      "status": "cached"
+      "count": 6,
+      "status": "ok"
     },
     {
       "id": "mss",
       "name": "중소벤처기업부",
-      "count": 13,
-      "status": "cached"
+      "count": 30,
+      "status": "ok"
     },
     {
       "id": "kita",
@@ -60,7 +60,7 @@
     {
       "id": "bepa",
       "name": "부산경제진흥원 (BEPA)",
-      "count": 32,
+      "count": 31,
       "status": "ok"
     },
     {
@@ -79,7 +79,7 @@
       "id": "kinfa",
       "name": "서민금융진흥원 (KINFA)",
       "count": 0,
-      "status": "ok"
+      "status": "error"
     },
     {
       "id": "saramin",
@@ -392,7 +392,7 @@
       ],
       "applicantType": "개인 지원 가능",
       "status": "open",
-      "registeredAt": "2026-12-24",
+      "registeredAt": "2026-12-25",
       "startDate": "",
       "deadline": "2027-01-10",
       "period": "~ 2027-01-10",
@@ -401,8 +401,8 @@
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50525208"
     },
     {
-      "id": "rc_6dbd234322a5",
-      "title": "[KOTRA] 세계로 향하는 수출전문위원회 위원 모집 (서울 서초구 KOTRA 내 근무, 경력무관·대졸 이상, 파견직) (오늘 상세 재확인: 마감 표시 없음)",
+      "id": "rc_16c7eb649f64",
+      "title": "[KOTRA] 세계로 향하는 수출전문위원회 위원 모집 (서울 서초구 KOTRA 내 근무, 경력무관·대졸 이상, 파견직; 시작 2026-12-15) (오늘 상세 재확인: 마감 표시 없음)",
       "agency": "KOTRA(게시: 리드커리어㈜)",
       "agencyGroup": "수출·무역",
       "source": "메일 알림 연동 (KOTRA·공공)",
@@ -417,7 +417,7 @@
       ],
       "applicantType": "개인 지원 가능",
       "status": "open",
-      "registeredAt": "2026-12-24",
+      "registeredAt": "2026-12-25",
       "startDate": "",
       "deadline": "2027-02-13",
       "period": "~ 2027-02-13",
@@ -522,7 +522,7 @@
       "startDate": "2026-12-17",
       "deadline": "2027-01-14",
       "period": "2026-12-17 ~ 2027-01-14",
-      "isNew": true,
+      "isNew": false,
       "isExportFocus": false,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128450"
     },
@@ -547,9 +547,34 @@
       "startDate": "2026-12-17",
       "deadline": "2027-01-14",
       "period": "2026-12-17 ~ 2027-01-14",
-      "isNew": true,
+      "isNew": false,
       "isExportFocus": false,
       "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073396"
+    },
+    {
+      "id": "rc_87f1acadc52f",
+      "title": "2026년 제5차 전문위원 채용 공고",
+      "agency": "중소기업기술정보진흥원",
+      "agencyGroup": "공공기관",
+      "source": "잡알리오 (공공기관 채용)",
+      "sourceId": "jobalio",
+      "region": "서울",
+      "noticeType": "위원·전문가",
+      "roles": [
+        "전문위원"
+      ],
+      "fields": [
+        "기타"
+      ],
+      "applicantType": "개인 지원 가능",
+      "status": "open",
+      "registeredAt": "2026-12-23",
+      "startDate": "",
+      "deadline": "2027-01-18",
+      "period": "~ 2027-01-18",
+      "isNew": true,
+      "isExportFocus": false,
+      "url": "https://job.alio.go.kr/recruitview.do?idx=308342"
     },
     {
       "id": "rc_04728b4dc2f8",
@@ -661,6 +686,31 @@
       "url": "https://www.kotra.or.kr/subList/41000022001?pmode=detail&nttSeq=29784"
     },
     {
+      "id": "rc_f34caa6a2c7b",
+      "title": "2027년 모두의 창업 프로젝트 멘토기관 모집 수정공고",
+      "agency": "중소벤처기업부",
+      "agencyGroup": "공공기관",
+      "source": "기관 게시판 (중소벤처기업부)",
+      "sourceId": "mss",
+      "region": "전국",
+      "noticeType": "위원·전문가",
+      "roles": [
+        "멘토"
+      ],
+      "fields": [
+        "창업·사업화"
+      ],
+      "applicantType": "개인 지원 가능",
+      "status": "unknown",
+      "registeredAt": "2026-12-24",
+      "startDate": "",
+      "deadline": "",
+      "period": "",
+      "isNew": true,
+      "isExportFocus": false,
+      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073588"
+    },
+    {
       "id": "rc_161c8eb8febf",
       "title": "2027년 경기도 감사정보시스템 유지관리 사업 제안서 평가위원회 평가위원 (후보자) 모집 공고",
       "agency": "평가위원회",
@@ -711,56 +761,6 @@
       "url": "https://www.gg.go.kr/bbs/boardView.do?bIdx=279443275&bsIdx=469&bcIdx=601&menuId=1547"
     },
     {
-      "id": "rc_5f8c020b9a76",
-      "title": "정보통신산업진흥원 전문위원(모두의 AI등 AX분야) 채용 공고",
-      "agency": "정보통신산업진흥원",
-      "agencyGroup": "공공기관",
-      "source": "잡알리오 (공공기관 채용)",
-      "sourceId": "jobalio",
-      "region": "충북",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "전문위원"
-      ],
-      "fields": [
-        "디지털·AI"
-      ],
-      "applicantType": "개인 지원 가능",
-      "status": "closed",
-      "registeredAt": "2026-12-08",
-      "startDate": "",
-      "deadline": "2026-12-23",
-      "period": "~ 2026-12-23",
-      "isNew": false,
-      "isExportFocus": false,
-      "url": "https://job.alio.go.kr/recruitview.do?idx=307933"
-    },
-    {
-      "id": "rc_e5367c2d0900",
-      "title": "[에너지경제연구원] 위촉연구원 채용공고(에너지조사통계연구실)",
-      "agency": "에너지경제연구원",
-      "agencyGroup": "공공기관",
-      "source": "잡알리오 (공공기관 채용)",
-      "sourceId": "jobalio",
-      "region": "울산",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "전문위원"
-      ],
-      "fields": [
-        "기타"
-      ],
-      "applicantType": "개인 지원 가능",
-      "status": "closed",
-      "registeredAt": "2026-12-08",
-      "startDate": "",
-      "deadline": "2026-12-23",
-      "period": "~ 2026-12-23",
-      "isNew": false,
-      "isExportFocus": false,
-      "url": "https://job.alio.go.kr/recruitview.do?idx=307946"
-    },
-    {
       "id": "rc_38a68ae65dad",
       "title": "『2026 부산 사회연대경제 WEEK 팝업빌리지』 운영 용역 제안서 평가위원 후보자 모집 공고",
       "agency": "부산경제진흥원",
@@ -786,33 +786,6 @@
       "isNew": false,
       "isExportFocus": false,
       "url": "https://www.bepa.kr/kor/view.do?no=1482&idx=19746&view=view&pageIndex=1&sv=&sw=&sdate=&edate=&periodState=all&state=end&temporary=0&items=소상공인"
-    },
-    {
-      "id": "rc_f82d81d7f088",
-      "title": "『부산광역시 소상공인종합콜센터』 운영 용역 제안서 평가위원 후보자 모집 공고",
-      "agency": "부산경제진흥원",
-      "agencyGroup": "지역진흥원",
-      "source": "기관 게시판 (부산경제진흥원·소상공인)",
-      "sourceId": "bepa",
-      "region": "부산",
-      "noticeType": "위원·전문가",
-      "roles": [
-        "평가위원",
-        "전문위원",
-        "용역입찰"
-      ],
-      "fields": [
-        "소상공인"
-      ],
-      "applicantType": "개인 지원 가능",
-      "status": "closed",
-      "registeredAt": "2026-11-19",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": false,
-      "isExportFocus": false,
-      "url": "https://www.bepa.kr/kor/view.do?no=1482&idx=19719&view=view&pageIndex=1&sv=&sw=&sdate=&edate=&periodState=all&state=end&temporary=0&items=소상공인"
     },
     {
       "id": "rc_7e90b4a1df05",
@@ -962,7 +935,7 @@
       "startDate": "2026-12-17",
       "deadline": "2026-12-28",
       "period": "2026-12-17 ~ 2026-12-28",
-      "isNew": true,
+      "isNew": false,
       "isExportFocus": false,
       "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073403"
     },
@@ -1154,8 +1127,8 @@
       "url": "https://www.bepa.kr/kor/view.do?no=1482&idx=19768&view=view&pageIndex=1&sv=&sw=&sdate=&edate=&periodState=all&state=end&temporary=0&items=소상공인"
     },
     {
-      "id": "rc_92172985d9a2",
-      "title": "2026.12.31.자 환변동보험 청약 및 조기결제 제한 안내 새 글",
+      "id": "rc_52a02ab0c9b3",
+      "title": "2026.12.31.자 환변동보험 청약 및 조기결제 제한 안내",
       "agency": "한국무역보험공사 (K-SURE)",
       "agencyGroup": "수출·무역",
       "source": "기관 게시판 (한국무역보험공사)",
@@ -1198,6 +1171,29 @@
       "isNew": true,
       "isExportFocus": true,
       "url": "https://www.kita.net/board/notice/noticeDetail.do?postIndex=1875750"
+    },
+    {
+      "id": "rc_3b7d4eae6c54",
+      "title": "2027년 중소벤처기업부 및 산업통상부 기술개발 지원사업 통합공고",
+      "agency": "중소벤처기업부",
+      "agencyGroup": "공공기관",
+      "source": "기관 게시판 (중소벤처기업부)",
+      "sourceId": "mss",
+      "region": "전국",
+      "noticeType": "지원사업·모집",
+      "roles": [],
+      "fields": [
+        "수출·무역"
+      ],
+      "applicantType": "기관·기업",
+      "status": "unknown",
+      "registeredAt": "2026-12-23",
+      "startDate": "",
+      "deadline": "",
+      "period": "",
+      "isNew": true,
+      "isExportFocus": true,
+      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073557"
     },
     {
       "id": "rc_393e878c181a",
@@ -1246,8 +1242,8 @@
       "url": "https://www.kita.net/board/notice/noticeDetail.do?postIndex=1875658"
     },
     {
-      "id": "rc_cc9a89a61772",
-      "title": "외국환거래규정 개정에 따른 매매기준율 관련 약관 개정 안내 새 글",
+      "id": "rc_2fbf1ab98b1c",
+      "title": "외국환거래규정 개정에 따른 매매기준율 관련 약관 개정 안내",
       "agency": "한국무역보험공사 (K-SURE)",
       "agencyGroup": "수출·무역",
       "source": "기관 게시판 (한국무역보험공사)",
@@ -1333,7 +1329,7 @@
       "startDate": "",
       "deadline": "",
       "period": "",
-      "isNew": true,
+      "isNew": false,
       "isExportFocus": true,
       "url": "https://www.ksure.or.kr/rh-kr/bbs/i-412/detail.do?ntt_sn=625145"
     },
@@ -1455,50 +1451,50 @@
       "url": "https://www.ksure.or.kr/rh-kr/bbs/i-412/detail.do?ntt_sn=625141"
     },
     {
-      "id": "rc_993706e79f97",
-      "title": "MWC 2027 - 4YFN 한국 공동관 참가기업 모집",
-      "agency": "한국무역협회 (KITA)",
-      "agencyGroup": "수출·무역",
-      "source": "기관 게시판 (한국무역협회)",
-      "sourceId": "kita",
+      "id": "rc_a3862cf59509",
+      "title": "2027년 스마트공장 구축지원사업 모집 수정 공고",
+      "agency": "중소벤처기업부",
+      "agencyGroup": "공공기관",
+      "source": "기관 게시판 (중소벤처기업부)",
+      "sourceId": "mss",
       "region": "전국",
       "noticeType": "지원사업·모집",
       "roles": [],
       "fields": [
-        "수출·무역"
+        "디지털·AI"
       ],
       "applicantType": "기관·기업",
       "status": "unknown",
-      "registeredAt": "2026-12-03",
+      "registeredAt": "2026-12-24",
       "startDate": "",
       "deadline": "",
       "period": "",
-      "isNew": false,
-      "isExportFocus": true,
-      "url": "https://www.kita.net/board/notice/noticeDetail.do?postIndex=1875233"
+      "isNew": true,
+      "isExportFocus": false,
+      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073564"
     },
     {
-      "id": "rc_d81da8f3bf76",
-      "title": "2026년 12월 유망 바이어 매칭 신청",
-      "agency": "한국무역협회 (KITA)",
-      "agencyGroup": "수출·무역",
-      "source": "기관 게시판 (한국무역협회)",
-      "sourceId": "kita",
+      "id": "rc_8fc642d5befa",
+      "title": "2027년 중앙부처 및 지방정부 창업지원사업 통합공고",
+      "agency": "중소벤처기업부",
+      "agencyGroup": "공공기관",
+      "source": "기관 게시판 (중소벤처기업부)",
+      "sourceId": "mss",
       "region": "전국",
       "noticeType": "지원사업·모집",
       "roles": [],
       "fields": [
-        "수출·무역"
+        "창업·사업화"
       ],
-      "applicantType": "공통",
+      "applicantType": "기관·기업",
       "status": "unknown",
-      "registeredAt": "2026-12-03",
+      "registeredAt": "2026-12-23",
       "startDate": "",
       "deadline": "",
       "period": "",
-      "isNew": false,
-      "isExportFocus": true,
-      "url": "https://www.kita.net/board/notice/noticeDetail.do?postIndex=1875214"
+      "isNew": true,
+      "isExportFocus": false,
+      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073556"
     },
     {
       "id": "rc_0a02daab99c4",
@@ -1641,29 +1637,6 @@
       "isNew": false,
       "isExportFocus": false,
       "url": "https://www.semas.or.kr/web/board/webBoardView.kmdc?bCd=1&pNm=BOA0101&b_idx=57439"
-    },
-    {
-      "id": "rc_09cc370ee4ea",
-      "title": "홈플러스 피해지원 지점 매칭현황 안내",
-      "agency": "소상공인시장진흥공단 (SEMAS)",
-      "agencyGroup": "소상공인",
-      "source": "기관 게시판 (소상공인시장진흥공단)",
-      "sourceId": "semas",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "소상공인"
-      ],
-      "applicantType": "공통",
-      "status": "unknown",
-      "registeredAt": "2026-12-03",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": false,
-      "isExportFocus": false,
-      "url": "https://www.semas.or.kr/web/board/webBoardView.kmdc?bCd=1&pNm=BOA0101&b_idx=57434"
     },
     {
       "id": "rc_0b19d38be190",
@@ -2245,102 +2218,6 @@
       "url": "https://www.bepa.kr/kor/view.do?no=1508&idx=18603&view=view&pageIndex=1&sv=&sw=&sdate=&edate=&periodState=all&state=end"
     },
     {
-      "id": "rc_a638bf5f48f8",
-      "title": "[경기] 부천시 2027년 SXSW Expo(South by Southwest Expo 2027) 참가기업 모집 공고",
-      "agency": "부천산업진흥원",
-      "agencyGroup": "공공기관",
-      "source": "기업마당 API",
-      "sourceId": "bizinfo",
-      "region": "경기",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "수출·무역",
-        "마케팅·판로",
-        "디지털·AI"
-      ],
-      "applicantType": "기관·기업",
-      "status": "urgent",
-      "registeredAt": "2026-12-16",
-      "startDate": "2026-12-14",
-      "deadline": "2026-12-24",
-      "period": "2026-12-14 ~ 2026-12-24",
-      "isNew": true,
-      "isExportFocus": true,
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128412"
-    },
-    {
-      "id": "rc_4ce46656a890",
-      "title": "[울산] 2026년 첨단이차전지 특화단지 전주기 생태계 구축 사업 인터배터리 공동홍보관 참여기업 모집 공고",
-      "agency": "울산테크노파크",
-      "agencyGroup": "지역진흥원",
-      "source": "기업마당 API",
-      "sourceId": "bizinfo",
-      "region": "울산",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "수출·무역",
-        "마케팅·판로"
-      ],
-      "applicantType": "기관·기업",
-      "status": "urgent",
-      "registeredAt": "2026-12-10",
-      "startDate": "2026-12-09",
-      "deadline": "2026-12-24",
-      "period": "2026-12-09 ~ 2026-12-24",
-      "isNew": false,
-      "isExportFocus": true,
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128327"
-    },
-    {
-      "id": "rc_ede5d42fd19b",
-      "title": "2026년 1차 베트남 글로벌 로봇센터(GRC) 구축사업 지원과제 모집 공고",
-      "agency": "한국로봇산업진흥원",
-      "agencyGroup": "공공기관",
-      "source": "기업마당 API",
-      "sourceId": "bizinfo",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "수출·무역"
-      ],
-      "applicantType": "기관·기업",
-      "status": "urgent",
-      "registeredAt": "2026-11-26",
-      "startDate": "2026-12-15",
-      "deadline": "2026-12-24",
-      "period": "2026-12-15 ~ 2026-12-24",
-      "isNew": false,
-      "isExportFocus": true,
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128140"
-    },
-    {
-      "id": "rc_124b433b774a",
-      "title": "2027년 제1회 신기술(NET)지정 신규신청(200대 전략품목 포함) 및 유효기간 연장신청 접수 공고",
-      "agency": "국가기술표준원",
-      "agencyGroup": "공공기관",
-      "source": "기업마당 API",
-      "sourceId": "bizinfo",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "수출·무역",
-        "전략·경영"
-      ],
-      "applicantType": "기관·기업",
-      "status": "urgent",
-      "registeredAt": "2026-11-11",
-      "startDate": "2026-11-25",
-      "deadline": "2026-12-24",
-      "period": "2026-11-25 ~ 2026-12-24",
-      "isNew": false,
-      "isExportFocus": true,
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127849"
-    },
-    {
       "id": "rc_6100832745cc",
       "title": "[충북] 2026년 AX 수준진단ㆍ컨설팅 수요기업 수시 모집 공고",
       "agency": "충북테크노파크",
@@ -2432,7 +2309,7 @@
       "startDate": "2026-12-15",
       "deadline": "2026-12-27",
       "period": "2026-12-15 ~ 2026-12-27",
-      "isNew": true,
+      "isNew": false,
       "isExportFocus": true,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128424"
     },
@@ -2461,6 +2338,52 @@
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128396"
     },
     {
+      "id": "rc_119d3fdda28d",
+      "title": "[충남] 2027년 중국(상하이) 시장개척단 참가기업 추가모집 공고",
+      "agency": "충남경제진흥원",
+      "agencyGroup": "지역진흥원",
+      "source": "기업마당 API",
+      "sourceId": "bizinfo",
+      "region": "충남",
+      "noticeType": "지원사업·모집",
+      "roles": [],
+      "fields": [
+        "수출·무역"
+      ],
+      "applicantType": "기관·기업",
+      "status": "urgent",
+      "registeredAt": "2026-12-24",
+      "startDate": "2026-12-23",
+      "deadline": "2026-12-28",
+      "period": "2026-12-23 ~ 2026-12-28",
+      "isNew": true,
+      "isExportFocus": true,
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128527"
+    },
+    {
+      "id": "rc_a318da470634",
+      "title": "[강원] 인제군 2027년 캐나다 진출 지원사업 참가기업 모집 공고",
+      "agency": "강원특별자치도경제진흥원",
+      "agencyGroup": "지역진흥원",
+      "source": "기업마당 API",
+      "sourceId": "bizinfo",
+      "region": "강원",
+      "noticeType": "지원사업·모집",
+      "roles": [],
+      "fields": [
+        "수출·무역"
+      ],
+      "applicantType": "기관·기업",
+      "status": "urgent",
+      "registeredAt": "2026-12-23",
+      "startDate": "2026-12-21",
+      "deadline": "2026-12-28",
+      "period": "2026-12-21 ~ 2026-12-28",
+      "isNew": true,
+      "isExportFocus": true,
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128507"
+    },
+    {
       "id": "rc_d98b15a4353f",
       "title": "2027년 WHX(World Health Expo) Dubai 부스 참여 기업 모집 공고",
       "agency": "범부처통합헬스케어협회",
@@ -2481,7 +2404,7 @@
       "startDate": "2026-12-14",
       "deadline": "2026-12-28",
       "period": "2026-12-14 ~ 2026-12-28",
-      "isNew": true,
+      "isNew": false,
       "isExportFocus": true,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128435"
     },
@@ -2676,7 +2599,7 @@
       "startDate": "2026-12-15",
       "deadline": "2026-12-30",
       "period": "2026-12-15 ~ 2026-12-30",
-      "isNew": true,
+      "isNew": false,
       "isExportFocus": true,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128422"
     },
@@ -2750,7 +2673,7 @@
       "startDate": "2026-12-16",
       "deadline": "2026-12-31",
       "period": "2026-12-16 ~ 2026-12-31",
-      "isNew": true,
+      "isNew": false,
       "isExportFocus": true,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128416"
     },
@@ -3275,79 +3198,6 @@
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119324"
     },
     {
-      "id": "rc_3bc5195909b8",
-      "title": "[경북] 2026년 4차 사회연대경제 청년 일경험 시범사업 참여기업 모집 공고",
-      "agency": "경상북도사회적경제지원센터",
-      "agencyGroup": "공공기관",
-      "source": "기업마당 API",
-      "sourceId": "bizinfo",
-      "region": "경북",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "기타"
-      ],
-      "applicantType": "개인 지원 가능",
-      "status": "urgent",
-      "registeredAt": "2026-12-21",
-      "startDate": "2026-12-18",
-      "deadline": "2026-12-24",
-      "period": "2026-12-18 ~ 2026-12-24",
-      "isNew": true,
-      "isExportFocus": false,
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128467"
-    },
-    {
-      "id": "rc_e7f6ff7c3132",
-      "title": "[충남] 금산군 2026년 소상공인 노후시설 개선 사업 공고",
-      "agency": "기초자치단체",
-      "agencyGroup": "공공기관",
-      "source": "기업마당 API",
-      "sourceId": "bizinfo",
-      "region": "충남",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "소상공인",
-        "전략·경영"
-      ],
-      "applicantType": "공통",
-      "status": "urgent",
-      "registeredAt": "2026-12-18",
-      "startDate": "2026-12-17",
-      "deadline": "2026-12-24",
-      "period": "2026-12-17 ~ 2026-12-24",
-      "isNew": true,
-      "isExportFocus": false,
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128459"
-    },
-    {
-      "id": "rc_81a3dc1e8339",
-      "title": "2026년 울산 남구 청년창업점포 지원사업 참여자 모집 공고",
-      "agency": "기초자치단체",
-      "agencyGroup": "공공기관",
-      "source": "기업마당 API",
-      "sourceId": "bizinfo",
-      "region": "울산",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "소상공인",
-        "정책자금·보증",
-        "창업·사업화",
-        "마케팅·판로"
-      ],
-      "applicantType": "공통",
-      "status": "urgent",
-      "registeredAt": "2026-12-02",
-      "startDate": "2026-12-01",
-      "deadline": "2026-12-24",
-      "period": "2026-12-01 ~ 2026-12-24",
-      "isNew": false,
-      "isExportFocus": false,
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128224"
-    },
-    {
       "id": "rc_a1b7200b5af3",
       "title": "2027년 대한민국 수산대전 참여 유통업체 모집 공고",
       "agency": "한국수산회",
@@ -3634,6 +3484,32 @@
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119624"
     },
     {
+      "id": "rc_4848283987f3",
+      "title": "[서울] 2027년 4YFN 연계 IR 참여기업 모집 공고",
+      "agency": "서울투자진흥재단",
+      "agencyGroup": "공공기관",
+      "source": "기업마당 API",
+      "sourceId": "bizinfo",
+      "region": "서울",
+      "noticeType": "지원사업·모집",
+      "roles": [],
+      "fields": [
+        "수출·무역",
+        "정책자금·보증",
+        "창업·사업화",
+        "디지털·AI"
+      ],
+      "applicantType": "기관·기업",
+      "status": "open",
+      "registeredAt": "2026-12-24",
+      "startDate": "2026-12-21",
+      "deadline": "2027-01-03",
+      "period": "2026-12-21 ~ 2027-01-03",
+      "isNew": true,
+      "isExportFocus": true,
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128539"
+    },
+    {
       "id": "rc_724fffb5296d",
       "title": "[경남] 2027년 일본 동경 국제식품박람회 참가 지원 사업 참가 업체 모집 공고",
       "agency": "경남무역",
@@ -3655,6 +3531,54 @@
       "isNew": true,
       "isExportFocus": true,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128457"
+    },
+    {
+      "id": "rc_267408d82bd3",
+      "title": "2027년 미국 휴스턴 해양플랜트 판로확대 수출컨소시엄(OTC 2027) 한국관 참가기업 모집 공고",
+      "agency": "한국조선해양기자재공업협동조합",
+      "agencyGroup": "공공기관",
+      "source": "기업마당 API",
+      "sourceId": "bizinfo",
+      "region": "전국",
+      "noticeType": "지원사업·모집",
+      "roles": [],
+      "fields": [
+        "수출·무역",
+        "마케팅·판로"
+      ],
+      "applicantType": "기관·기업",
+      "status": "open",
+      "registeredAt": "2026-12-24",
+      "startDate": "2026-12-23",
+      "deadline": "2027-01-04",
+      "period": "2026-12-23 ~ 2027-01-04",
+      "isNew": true,
+      "isExportFocus": true,
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128534"
+    },
+    {
+      "id": "rc_6fa0f7b84424",
+      "title": "2027년 독일 디지털헬스케어 전시회(DMEA 2027) 수출컨소시엄 한국관 참가기업 모집 연장 공고",
+      "agency": "대구경북첨단의료산업진흥재단",
+      "agencyGroup": "공공기관",
+      "source": "기업마당 API",
+      "sourceId": "bizinfo",
+      "region": "대구",
+      "noticeType": "지원사업·모집",
+      "roles": [],
+      "fields": [
+        "수출·무역",
+        "디지털·AI"
+      ],
+      "applicantType": "기관·기업",
+      "status": "open",
+      "registeredAt": "2026-12-24",
+      "startDate": "2026-12-10",
+      "deadline": "2027-01-04",
+      "period": "2026-12-10 ~ 2027-01-04",
+      "isNew": true,
+      "isExportFocus": true,
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128530"
     },
     {
       "id": "rc_64569a6ba4b7",
@@ -3725,7 +3649,7 @@
       "startDate": "2026-12-21",
       "deadline": "2027-01-06",
       "period": "2026-12-21 ~ 2027-01-06",
-      "isNew": true,
+      "isNew": false,
       "isExportFocus": true,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128432"
     },
@@ -3778,6 +3702,30 @@
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128296"
     },
     {
+      "id": "rc_2316cde46f78",
+      "title": "[전남광주] 여수시 2027년 제28차 세계대표자대회 및 수출상담회 기업 모집 공고",
+      "agency": "기초자치단체",
+      "agencyGroup": "공공기관",
+      "source": "기업마당 API",
+      "sourceId": "bizinfo",
+      "region": "광주",
+      "noticeType": "지원사업·모집",
+      "roles": [],
+      "fields": [
+        "수출·무역",
+        "마케팅·판로"
+      ],
+      "applicantType": "기관·기업",
+      "status": "open",
+      "registeredAt": "2026-12-23",
+      "startDate": "2026-12-22",
+      "deadline": "2027-01-07",
+      "period": "2026-12-22 ~ 2027-01-07",
+      "isNew": true,
+      "isExportFocus": true,
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128506"
+    },
+    {
       "id": "rc_4f3a7215190a",
       "title": "2027년 미국암연구학회(AACR) 연례회의 한국관 참가 기업 모집 공고",
       "agency": "한국보건산업진흥원",
@@ -3801,6 +3749,30 @@
       "isNew": true,
       "isExportFocus": true,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128505"
+    },
+    {
+      "id": "rc_89cf73b4f536",
+      "title": "2027년 북미건축조명박람회(LIBNA 2027) 참가기업 모집 공고",
+      "agency": "부천산업진흥원",
+      "agencyGroup": "공공기관",
+      "source": "기업마당 API",
+      "sourceId": "bizinfo",
+      "region": "전국",
+      "noticeType": "지원사업·모집",
+      "roles": [],
+      "fields": [
+        "수출·무역",
+        "마케팅·판로"
+      ],
+      "applicantType": "기관·기업",
+      "status": "open",
+      "registeredAt": "2026-12-24",
+      "startDate": "2026-12-23",
+      "deadline": "2027-01-08",
+      "period": "2026-12-23 ~ 2027-01-08",
+      "isNew": true,
+      "isExportFocus": true,
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128525"
     },
     {
       "id": "rc_f423ceb69438",
@@ -3952,6 +3924,103 @@
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128400"
     },
     {
+      "id": "rc_cab6dd5e49c9",
+      "title": "2027년 상반기 해외 현지 쇼룸 세일즈 지원 프로그램 국내 패션브랜드 모집 공고",
+      "agency": "직접수행",
+      "agencyGroup": "공공기관",
+      "source": "기업마당 API",
+      "sourceId": "bizinfo",
+      "region": "전국",
+      "noticeType": "지원사업·모집",
+      "roles": [],
+      "fields": [
+        "수출·무역",
+        "마케팅·판로"
+      ],
+      "applicantType": "기관·기업",
+      "status": "open",
+      "registeredAt": "2026-12-24",
+      "startDate": "2026-12-23",
+      "deadline": "2027-01-11",
+      "period": "2026-12-23 ~ 2027-01-11",
+      "isNew": true,
+      "isExportFocus": true,
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128533"
+    },
+    {
+      "id": "rc_b2dbf378752b",
+      "title": "2027년 카자흐스탄 알마티 뷰티 전시회(Central Asia Beauty Expo 2027) 한국관 참가기업 모집 공고",
+      "agency": "대한무역투자진흥공사",
+      "agencyGroup": "수출·무역",
+      "source": "기업마당 API",
+      "sourceId": "bizinfo",
+      "region": "전국",
+      "noticeType": "지원사업·모집",
+      "roles": [],
+      "fields": [
+        "수출·무역",
+        "정책자금·보증",
+        "마케팅·판로"
+      ],
+      "applicantType": "기관·기업",
+      "status": "open",
+      "registeredAt": "2026-12-24",
+      "startDate": "2026-12-23",
+      "deadline": "2027-01-12",
+      "period": "2026-12-23 ~ 2027-01-12",
+      "isNew": true,
+      "isExportFocus": true,
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128536"
+    },
+    {
+      "id": "rc_66558279112d",
+      "title": "[전남광주] 2026년 전남농공단지 기업맞춤형 특화지원사업 추가모집 공고",
+      "agency": "전남테크노파크",
+      "agencyGroup": "지역진흥원",
+      "source": "기업마당 API",
+      "sourceId": "bizinfo",
+      "region": "광주",
+      "noticeType": "지원사업·모집",
+      "roles": [],
+      "fields": [
+        "수출·무역",
+        "마케팅·판로",
+        "전략·경영"
+      ],
+      "applicantType": "기관·기업",
+      "status": "open",
+      "registeredAt": "2026-12-24",
+      "startDate": "2026-12-22",
+      "deadline": "2027-01-12",
+      "period": "2026-12-22 ~ 2027-01-12",
+      "isNew": true,
+      "isExportFocus": true,
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128524"
+    },
+    {
+      "id": "rc_a50d9068d419",
+      "title": "[경기] 용인시 2027년 네덜란드 암스테르담 프라이빗 라벨 전시회(PLMA 2027) 용인특례시 단체관 참가기업 모집 공고",
+      "agency": "기초자치단체",
+      "agencyGroup": "공공기관",
+      "source": "기업마당 API",
+      "sourceId": "bizinfo",
+      "region": "경기",
+      "noticeType": "지원사업·모집",
+      "roles": [],
+      "fields": [
+        "수출·무역"
+      ],
+      "applicantType": "기관·기업",
+      "status": "open",
+      "registeredAt": "2026-12-23",
+      "startDate": "2026-12-22",
+      "deadline": "2027-01-13",
+      "period": "2026-12-22 ~ 2027-01-13",
+      "isNew": true,
+      "isExportFocus": true,
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128510"
+    },
+    {
       "id": "rc_734412ccc3d1",
       "title": "2027년 1분기(56차) 사업재편지원사업 참여기업 모집 공고",
       "agency": "한국경영혁신중소기업협회",
@@ -3971,7 +4040,7 @@
       "startDate": "2026-12-15",
       "deadline": "2027-01-14",
       "period": "2026-12-15 ~ 2027-01-14",
-      "isNew": true,
+      "isNew": false,
       "isExportFocus": true,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128411"
     },
@@ -4068,7 +4137,7 @@
       "startDate": "2026-12-14",
       "deadline": "2027-01-28",
       "period": "2026-12-14 ~ 2027-01-28",
-      "isNew": true,
+      "isNew": false,
       "isExportFocus": true,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128446"
     },
@@ -4117,7 +4186,7 @@
       "startDate": "2026-12-14",
       "deadline": "2027-02-05",
       "period": "2026-12-14 ~ 2027-02-05",
-      "isNew": true,
+      "isNew": false,
       "isExportFocus": true,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128419"
     },
@@ -4164,9 +4233,33 @@
       "startDate": "2026-12-16",
       "deadline": "2027-01-10",
       "period": "2026-12-16 ~ 2027-01-10",
-      "isNew": true,
+      "isNew": false,
       "isExportFocus": false,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128433"
+    },
+    {
+      "id": "rc_1f39c45e7ff7",
+      "title": "2027년 상반기 서울 신촌 청년푸드스토어 청년창업가 모집 공고",
+      "agency": "기초자치단체",
+      "agencyGroup": "공공기관",
+      "source": "기업마당 API",
+      "sourceId": "bizinfo",
+      "region": "서울",
+      "noticeType": "지원사업·모집",
+      "roles": [],
+      "fields": [
+        "소상공인",
+        "창업·사업화"
+      ],
+      "applicantType": "기관·기업",
+      "status": "open",
+      "registeredAt": "2026-12-24",
+      "startDate": "2026-12-23",
+      "deadline": "2027-01-18",
+      "period": "2026-12-23 ~ 2027-01-18",
+      "isNew": true,
+      "isExportFocus": false,
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128537"
     },
     {
       "id": "rc_50c670867f0a",
@@ -4549,7 +4642,7 @@
       "startDate": "",
       "deadline": "",
       "period": "예산 소진시까지",
-      "isNew": true,
+      "isNew": false,
       "isExportFocus": true,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128418"
     },
@@ -4576,29 +4669,6 @@
       "isNew": false,
       "isExportFocus": true,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128351"
-    },
-    {
-      "id": "rc_0366f1330d6f",
-      "title": "[부산] 2026년 신발기업 해외물류 바우처 지원사업 참여기업 모집 공고(제한완화)",
-      "agency": "부산테크노파크",
-      "agencyGroup": "지역진흥원",
-      "source": "기업마당 API",
-      "sourceId": "bizinfo",
-      "region": "부산",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "수출·무역"
-      ],
-      "applicantType": "기관·기업",
-      "status": "rolling",
-      "registeredAt": "2026-12-07",
-      "startDate": "",
-      "deadline": "",
-      "period": "예산 소진시까지",
-      "isNew": false,
-      "isExportFocus": true,
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128273"
     },
     {
       "id": "rc_cc501d88e30c",
@@ -7396,135 +7466,33 @@
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119206"
     },
     {
-      "id": "rc_7cc48e04a08d",
-      "title": "2027년 창업중심대학 신규 주관기관 모집 공고",
-      "agency": "창업진흥원",
+      "id": "rc_acfeec389727",
+      "title": "[전북] 2026년 폐업 소상공인 사업정리 지원사업 공고",
+      "agency": "전북특별자치도경제통상진흥원",
       "agencyGroup": "공공기관",
       "source": "기업마당 API",
       "sourceId": "bizinfo",
-      "region": "전국",
-      "noticeType": "수행기관 등록",
-      "roles": [
-        "수행기관"
-      ],
-      "fields": [
-        "창업·사업화",
-        "전략·경영"
-      ],
-      "applicantType": "기관·기업",
-      "status": "closed",
-      "registeredAt": "2026-12-02",
-      "startDate": "2026-12-02",
-      "deadline": "2026-12-23",
-      "period": "2026-12-02 ~ 2026-12-23",
-      "isNew": false,
-      "isExportFocus": false,
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128233"
-    },
-    {
-      "id": "rc_f7e330493019",
-      "title": "[강원] 2026년 2차 해외 온라인 마케팅 지원 참가기업 모집 공고(베트남권)",
-      "agency": "강원특별자치도경제진흥원",
-      "agencyGroup": "지역진흥원",
-      "source": "기업마당 API",
-      "sourceId": "bizinfo",
-      "region": "강원",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "수출·무역",
-        "마케팅·판로"
-      ],
-      "applicantType": "기관·기업",
-      "status": "closed",
-      "registeredAt": "2026-12-17",
-      "startDate": "2026-12-16",
-      "deadline": "2026-12-23",
-      "period": "2026-12-16 ~ 2026-12-23",
-      "isNew": true,
-      "isExportFocus": true,
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128439"
-    },
-    {
-      "id": "rc_dd406afbde84",
-      "title": "[충남] 천안시 2027년 바로셀로나 MWC 참여기업 모집 수정 공고(글로벌 액셀러레이팅 지원사업)",
-      "agency": "천안과학산업진흥원",
-      "agencyGroup": "공공기관",
-      "source": "기업마당 API",
-      "sourceId": "bizinfo",
-      "region": "충남",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "수출·무역",
-        "창업·사업화"
-      ],
-      "applicantType": "기관·기업",
-      "status": "closed",
-      "registeredAt": "2026-12-16",
-      "startDate": "2026-12-15",
-      "deadline": "2026-12-23",
-      "period": "2026-12-15 ~ 2026-12-23",
-      "isNew": true,
-      "isExportFocus": true,
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128431"
-    },
-    {
-      "id": "rc_e7c8fbb8bc23",
-      "title": "2026년 6차 상세페이지 제작지원사업 참여기업 모집 공고",
-      "agency": "한국중소벤처기업유통원",
-      "agencyGroup": "공공기관",
-      "source": "기업마당 API",
-      "sourceId": "bizinfo",
-      "region": "전국",
+      "region": "전북",
       "noticeType": "지원사업·모집",
       "roles": [],
       "fields": [
         "수출·무역",
         "소상공인",
-        "마케팅·판로",
-        "디지털·AI",
         "전략·경영"
       ],
-      "applicantType": "기관·기업",
-      "status": "closed",
-      "registeredAt": "2026-12-14",
-      "startDate": "2026-12-09",
-      "deadline": "2026-12-23",
-      "period": "2026-12-09 ~ 2026-12-23",
+      "applicantType": "공통",
+      "status": "rolling",
+      "registeredAt": "2026-03-05",
+      "startDate": "",
+      "deadline": "",
+      "period": "예산 소진시까지",
       "isNew": false,
       "isExportFocus": true,
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128365"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119155"
     },
     {
-      "id": "rc_63086703a739",
-      "title": "2026년 6차 콘텐츠 제작 지원사업 참여기업 모집 공고",
-      "agency": "한국중소벤처기업유통원",
-      "agencyGroup": "공공기관",
-      "source": "기업마당 API",
-      "sourceId": "bizinfo",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "소상공인",
-        "마케팅·판로",
-        "디지털·AI",
-        "전략·경영"
-      ],
-      "applicantType": "기관·기업",
-      "status": "closed",
-      "registeredAt": "2026-12-14",
-      "startDate": "2026-12-09",
-      "deadline": "2026-12-23",
-      "period": "2026-12-09 ~ 2026-12-23",
-      "isNew": false,
-      "isExportFocus": false,
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128364"
-    },
-    {
-      "id": "rc_6ba3adde9613",
-      "title": "2027년 희망리턴패키지 재기사업화(재창업) 홈플러스 피해 소상공인 지원 모집 공고",
+      "id": "rc_eb844d1c9b10",
+      "title": "소상공인 경영안정 바우처 지원사업 시행 수정 공고",
       "agency": "소상공인시장진흥공단",
       "agencyGroup": "소상공인",
       "source": "기업마당 API",
@@ -7534,18 +7502,92 @@
       "roles": [],
       "fields": [
         "소상공인",
-        "창업·사업화",
         "전략·경영"
       ],
-      "applicantType": "개인 지원 가능",
-      "status": "closed",
-      "registeredAt": "2026-12-10",
-      "startDate": "2026-12-09",
-      "deadline": "2026-12-23",
-      "period": "2026-12-09 ~ 2026-12-23",
+      "applicantType": "기관·기업",
+      "status": "rolling",
+      "registeredAt": "2026-12-15",
+      "startDate": "",
+      "deadline": "",
+      "period": "예산 소진시까지",
       "isNew": false,
       "isExportFocus": false,
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128336"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128398"
+    },
+    {
+      "id": "rc_56daf327f11a",
+      "title": "[전남광주] 순천시 AI 맞춤형 비즈니스 솔루션 보급사업 참여 소상공인 모집 공고",
+      "agency": "기초자치단체",
+      "agencyGroup": "공공기관",
+      "source": "기업마당 API",
+      "sourceId": "bizinfo",
+      "region": "광주",
+      "noticeType": "지원사업·모집",
+      "roles": [],
+      "fields": [
+        "소상공인",
+        "디지털·AI",
+        "전략·경영"
+      ],
+      "applicantType": "공통",
+      "status": "rolling",
+      "registeredAt": "2026-12-08",
+      "startDate": "",
+      "deadline": "",
+      "period": "예산 소진시까지",
+      "isNew": false,
+      "isExportFocus": false,
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128290"
+    },
+    {
+      "id": "rc_11eb08450a95",
+      "title": "[경북] 2026년 소상공인 상생보험(대출안심보험) 지원사업 가입 희망자 모집 변경 공고",
+      "agency": "경상북도경제진흥원",
+      "agencyGroup": "지역진흥원",
+      "source": "기업마당 API",
+      "sourceId": "bizinfo",
+      "region": "경북",
+      "noticeType": "지원사업·모집",
+      "roles": [],
+      "fields": [
+        "소상공인",
+        "정책자금·보증",
+        "전략·경영"
+      ],
+      "applicantType": "공통",
+      "status": "rolling",
+      "registeredAt": "2026-12-07",
+      "startDate": "",
+      "deadline": "",
+      "period": "예산 소진시까지",
+      "isNew": false,
+      "isExportFocus": false,
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128280"
+    },
+    {
+      "id": "rc_edf42e9f0447",
+      "title": "[경기] 양평군 2026년 중소기업 온라인 플랫폼 마케팅 지원사업 매력양평몰 입점 기업 모집 공고",
+      "agency": "경기테크노파크",
+      "agencyGroup": "지역진흥원",
+      "source": "기업마당 API",
+      "sourceId": "bizinfo",
+      "region": "경기",
+      "noticeType": "지원사업·모집",
+      "roles": [],
+      "fields": [
+        "소상공인",
+        "마케팅·판로",
+        "디지털·AI"
+      ],
+      "applicantType": "기관·기업",
+      "status": "rolling",
+      "registeredAt": "2026-12-02",
+      "startDate": "",
+      "deadline": "",
+      "period": "예산 소진시까지",
+      "isNew": false,
+      "isExportFocus": false,
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128227"
     }
   ]
 }
