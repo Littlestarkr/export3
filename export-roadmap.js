@@ -71,7 +71,7 @@
             links: [
                 { t: '무역통계·HS코드 길잡이', u: 'https://www.littlestar.co.kr/lawsearch/trade/', ext: true },
                 { t: '해외시장조사', u: 'global-expansion.html#k-market' },
-                { t: 'B2C 판매 준비 점검', u: 'global-expansion.html#c-quick' },
+                { t: 'B2C 판매 준비 점검표', u: 'global-expansion.html#c-quick' },
                 { t: '수출 가이드', u: 'export-guide.html' },
                 { t: '글로벌 진출 안내', u: 'global-expansion.html' }
             ]
