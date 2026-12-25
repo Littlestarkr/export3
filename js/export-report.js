@@ -14,8 +14,8 @@
     var ROADMAP_SC_URL = SITE_ORIGIN + 'export-roadmap.html#self-check';
     var CONTACT_URL = SITE_ORIGIN + 'index.html#contact';
     var KAKAO_URL = 'https://open.kakao.com/o/sYyKojDh';
-    var SC_NAMES = ['', '제품·스펙 자료', '수출 견적 기준', 'HS코드 확인', '해외인증·규제 점검', '법령·거래 리스크',
-        '수출·외환 인프라', '시장·판매 채널', '제작·운영 자금', '대금·환리스크 대비', '우대·지원제도 확인'];
+    var SC_NAMES = ['', '제품·스펙 자료', '수출 견적 기준', 'HS코드 확인', '해외인증·규제 점검', '물류·수출신고',
+        '판매·고객 응대', '시장·판매 채널', '제작·운영 자금', '대금·환리스크 대비', '우대·지원제도 확인'];
 
     function esc(s) {
         return String(s == null ? '' : s)
