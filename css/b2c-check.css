@@ -51,3 +51,33 @@
 @media print {
     .bq-actions, .bq-next { display: none; }
 }
+/* 2026-12-25 결과표·인쇄(옛 판매 전 점검표 #c-check를 합침) */
+.bq-anchor { display: block; position: relative; top: -90px; visibility: hidden; height: 0; }
+.bq-print-head { display: none; }
+.bq-cap { caption-side: top; text-align: left; font-weight: 700; color: var(--primary-color, #102d3e); padding: 0 0 6px; }
+.bq-table tr.is-no td:last-child { color: #9a5b13; font-weight: 700; }
+.bq-table td:last-child { white-space: nowrap; font-weight: 600; }
+.bq-sub { margin: 16px 0 8px; font-weight: 700; color: var(--primary-color, #102d3e); }
+.bq-sub[hidden] { display: none; }
+@media print {
+    /* 결과표만 인쇄: JS가 #bqResult의 조상에 .bq-keep을 붙이고, 그 밖의 요소는 모두 감춘다 */
+    body.bq-print *:not(.bq-keep):not(#bqResult):not(#bqResult *) { display: none !important; }
+    body.bq-print .bq-keep { margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; min-height: 0 !important; }
+    body.bq-print #bqResult { margin: 0; padding: 0; border: 0; }
+    body.bq-print .bq-print-head { display: block; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 2px solid #102d3e; font-size: 10pt; color: #333; }
+    body.bq-print .bq-print-head p { margin: 0; }
+    body.bq-print .bq-print-title { font-size: 14pt; font-weight: 700; color: #102d3e; }
+    body.bq-print .bq-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body.bq-print .bq-item, body.bq-print .bq-table tr { break-inside: avoid; }
+    body.bq-print .bq-links a { border: 0; padding: 0; background: none; }
+}
+/* 휴대폰: 결과표를 카드로 바꾸지 않고 한 줄(번호·항목·답)로 */
+@media screen and (max-width: 768px) {
+    .bq-table thead { display: none; }
+    .bq-table, .bq-table tbody { display: block; width: 100%; }
+    .bq-table tr { display: grid; grid-template-columns: 2.2em minmax(0, 1fr) auto; align-items: center; gap: 6px; padding: 7px 10px; margin: 0 !important; border: 0; border-bottom: 1px solid #dce7e3; border-radius: 0; box-shadow: none; background: #fff; }
+    .bq-table tr > * { display: block; padding: 0 !important; border: 0 !important; text-align: left; background: none !important; }
+    .bq-table tr > *::before { content: none !important; display: none !important; }
+    .bq-table td[data-label="분야"] { display: none; }
+    .bq-table td[data-label="번호"] { color: #5f6f6b; font-size: 0.9em; }
+}
