@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-25T12:13:47+09:00",
-  "today": "2026-12-25",
+  "updatedAt": "2026-12-26T11:19:07+09:00",
+  "today": "2026-12-26",
   "totalCount": 300,
   "sources": [
     {
@@ -12,19 +12,19 @@
     {
       "id": "google_alerts",
       "name": "전국 기관 알림 (Google Alerts)",
-      "count": 2,
+      "count": 4,
       "status": "ok"
     },
     {
       "id": "bizinfo",
       "name": "기업마당 API",
-      "count": 364,
-      "status": "ok"
+      "count": 225,
+      "status": "cached"
     },
     {
       "id": "kotra",
       "name": "KOTRA (무역투자24)",
-      "count": 22,
+      "count": 24,
       "status": "ok"
     },
     {
@@ -376,8 +376,8 @@
       "url": "https://job.alio.go.kr/recruitview.do?idx=308022"
     },
     {
-      "id": "rc_85c65409c079",
-      "title": "[코트라 본사/양재] 물류지원실 수출전문위원 채용 (서울 서초구, 경력 20년 이상, 계약직·파견직; 시작 2026-12-11) (오늘 상세 재확인: 마감 표시 없음)",
+      "id": "rc_3648493529cb",
+      "title": "[코트라 본사/양재] 물류지원실 수출전문위원 채용 (서울 서초구, 경력 20년 이상, 계약직·파견직; 시작 2026-12-11) (오늘 재확인 못 함)",
       "agency": "KOTRA(게시: 인트로맨㈜)",
       "agencyGroup": "수출·무역",
       "source": "메일 알림 연동 (KOTRA·공공)",
@@ -392,7 +392,7 @@
       ],
       "applicantType": "개인 지원 가능",
       "status": "open",
-      "registeredAt": "2026-12-25",
+      "registeredAt": "2026-12-26",
       "startDate": "",
       "deadline": "2027-01-10",
       "period": "~ 2027-01-10",
@@ -401,8 +401,8 @@
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50525208"
     },
     {
-      "id": "rc_16c7eb649f64",
-      "title": "[KOTRA] 세계로 향하는 수출전문위원회 위원 모집 (서울 서초구 KOTRA 내 근무, 경력무관·대졸 이상, 파견직; 시작 2026-12-15) (오늘 상세 재확인: 마감 표시 없음)",
+      "id": "rc_4ff48fcdb8f6",
+      "title": "[KOTRA] 세계로 향하는 수출전문위원회 위원 모집 (서울 서초구 KOTRA 내 근무, 경력무관·대졸 이상, 파견직; 시작 2026-12-15) (오늘 재확인 못 함)",
       "agency": "KOTRA(게시: 리드커리어㈜)",
       "agencyGroup": "수출·무역",
       "source": "메일 알림 연동 (KOTRA·공공)",
@@ -417,7 +417,7 @@
       ],
       "applicantType": "개인 지원 가능",
       "status": "open",
-      "registeredAt": "2026-12-25",
+      "registeredAt": "2026-12-26",
       "startDate": "",
       "deadline": "2027-02-13",
       "period": "~ 2027-02-13",
@@ -684,6 +684,58 @@
       "isNew": false,
       "isExportFocus": true,
       "url": "https://www.kotra.or.kr/subList/41000022001?pmode=detail&nttSeq=29784"
+    },
+    {
+      "id": "rc_472f8ffefe16",
+      "title": "아산시, 신창일반산업단지 진입도로 교량공법 평가위원 21명 모집 - 1월 4일 마감 - 유스연합",
+      "agency": "youthassembly.kr",
+      "agencyGroup": "공공기관",
+      "source": "전국 기관 알림 (Google Alerts)",
+      "sourceId": "google_alerts",
+      "region": "충남",
+      "noticeType": "위원·전문가",
+      "roles": [
+        "평가위원"
+      ],
+      "fields": [
+        "기타"
+      ],
+      "applicantType": "개인 지원 가능",
+      "status": "unknown",
+      "registeredAt": "2026-12-25",
+      "startDate": "",
+      "deadline": "",
+      "period": "... 후보자 21명을 모집 한다. 분야별 후보군에서 최종 7명을 평가위원 으로 선정할 계획이다. 모집 기관: 아산시 도로시설과 | 공고 번호: 아산시 공고 제2026-4506 ...",
+      "isNew": true,
+      "isExportFocus": false,
+      "url": "https://www.youthassembly.kr/news/1085911"
+    },
+    {
+      "id": "rc_efc2df3d477c",
+      "title": "아산시, 송곡2리 주민역량강화 용역 평가위원 후보자 모집 - 12월 31일 마감",
+      "agency": "youthassembly.kr",
+      "agencyGroup": "공공기관",
+      "source": "전국 기관 알림 (Google Alerts)",
+      "sourceId": "google_alerts",
+      "region": "충남",
+      "noticeType": "위원·전문가",
+      "roles": [
+        "평가위원",
+        "전문위원",
+        "용역입찰"
+      ],
+      "fields": [
+        "기타"
+      ],
+      "applicantType": "개인 지원 가능",
+      "status": "unknown",
+      "registeredAt": "2026-12-25",
+      "startDate": "",
+      "deadline": "",
+      "period": "... 평가위원 후보자 21명을 공개 모집 한다. 이 가운데 최종 평가위원 은 7명이다. 모집 기관: 아산시 문화예술과 | 공고 번호: 아산시 공고 제2026-4536호 | 공고일 ...",
+      "isNew": true,
+      "isExportFocus": false,
+      "url": "https://www.youthassembly.kr/news/1085907"
     },
     {
       "id": "rc_f34caa6a2c7b",
@@ -1283,7 +1335,7 @@
       "startDate": "",
       "deadline": "",
       "period": "",
-      "isNew": true,
+      "isNew": false,
       "isExportFocus": true,
       "url": "https://www.ksure.or.kr/rh-kr/bbs/i-412/detail.do?ntt_sn=625148"
     },
@@ -1306,7 +1358,7 @@
       "startDate": "",
       "deadline": "",
       "period": "",
-      "isNew": true,
+      "isNew": false,
       "isExportFocus": true,
       "url": "https://www.ksure.or.kr/rh-kr/bbs/i-412/detail.do?ntt_sn=625146"
     },
@@ -1614,29 +1666,6 @@
       "isNew": false,
       "isExportFocus": false,
       "url": "https://www.gcgf.or.kr/gcgf/pt/pst/selectPstInfo.do?mi=1024&bbsId=1002&pstSn=51458"
-    },
-    {
-      "id": "rc_4463bcc1b83b",
-      "title": "2026년 소상공인 온오프라인교육 우수사례 선정 결과",
-      "agency": "소상공인시장진흥공단 (SEMAS)",
-      "agencyGroup": "소상공인",
-      "source": "기관 게시판 (소상공인시장진흥공단)",
-      "sourceId": "semas",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "소상공인"
-      ],
-      "applicantType": "공통",
-      "status": "unknown",
-      "registeredAt": "2026-12-04",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": false,
-      "isExportFocus": false,
-      "url": "https://www.semas.or.kr/web/board/webBoardView.kmdc?bCd=1&pNm=BOA0101&b_idx=57439"
     },
     {
       "id": "rc_0b19d38be190",
@@ -2216,54 +2245,6 @@
       "isNew": false,
       "isExportFocus": false,
       "url": "https://www.bepa.kr/kor/view.do?no=1508&idx=18603&view=view&pageIndex=1&sv=&sw=&sdate=&edate=&periodState=all&state=end"
-    },
-    {
-      "id": "rc_6100832745cc",
-      "title": "[충북] 2026년 AX 수준진단ㆍ컨설팅 수요기업 수시 모집 공고",
-      "agency": "충북테크노파크",
-      "agencyGroup": "지역진흥원",
-      "source": "기업마당 API",
-      "sourceId": "bizinfo",
-      "region": "충북",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "수출·무역",
-        "디지털·AI"
-      ],
-      "applicantType": "기관·기업",
-      "status": "urgent",
-      "registeredAt": "2026-12-01",
-      "startDate": "2026-11-30",
-      "deadline": "2026-12-25",
-      "period": "2026-11-30 ~ 2026-12-25",
-      "isNew": false,
-      "isExportFocus": true,
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128206"
-    },
-    {
-      "id": "rc_b90f24e186c1",
-      "title": "2027년 자동차ㆍ조선산업 발전 유공(자동차산업) 포상 공고",
-      "agency": "한국자동차모빌리티산업협회",
-      "agencyGroup": "공공기관",
-      "source": "기업마당 API",
-      "sourceId": "bizinfo",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "수출·무역",
-        "전략·경영"
-      ],
-      "applicantType": "기관·기업",
-      "status": "urgent",
-      "registeredAt": "2026-11-10",
-      "startDate": "2026-11-09",
-      "deadline": "2026-12-25",
-      "period": "2026-11-09 ~ 2026-12-25",
-      "isNew": false,
-      "isExportFocus": true,
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127806"
     },
     {
       "id": "rc_37d0001c2b5b",
@@ -7588,6 +7569,30 @@
       "isNew": false,
       "isExportFocus": false,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128227"
+    },
+    {
+      "id": "rc_6100832745cc",
+      "title": "[충북] 2026년 AX 수준진단ㆍ컨설팅 수요기업 수시 모집 공고",
+      "agency": "충북테크노파크",
+      "agencyGroup": "지역진흥원",
+      "source": "기업마당 API",
+      "sourceId": "bizinfo",
+      "region": "충북",
+      "noticeType": "지원사업·모집",
+      "roles": [],
+      "fields": [
+        "수출·무역",
+        "디지털·AI"
+      ],
+      "applicantType": "기관·기업",
+      "status": "closed",
+      "registeredAt": "2026-12-01",
+      "startDate": "2026-11-30",
+      "deadline": "2026-12-25",
+      "period": "2026-11-30 ~ 2026-12-25",
+      "isNew": false,
+      "isExportFocus": true,
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128206"
     }
   ]
 }
