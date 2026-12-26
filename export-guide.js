@@ -874,9 +874,9 @@
         return false;
     }
     // 수출실적·향후 수출계획 없음(내수 전용) 체크 시 제외할 모든 수출·무역 관련 상품/제도
-    // (무역보험공사·수출입은행·KOTRA 전체, 무역협회자금, 중진공 신시장진출지원자금, 무역금융·수출관련 상품·지원제도 전반)
+    // (무역보험공사·수출입은행·KOTRA 전체, 무역협회자금, 중진공 수출기업융자(구 신시장진출지원자금), 무역금융·수출관련 상품·지원제도 전반)
     var NO_EXPORT_EXCL_IDS = [
-        // 중진공 신시장진출지원자금
+        // 중진공 수출기업융자(구 신시장진출지원자금)
         'kosmes-dom', 'kosmes-glb',
         // 무역보험공사(K-SURE) 전체
         'guarantee', 'fx', 'fx-option', 'fxinfo', 'credit', 'debt-collect', 'debt-writeoff',
@@ -1416,7 +1416,7 @@
             return D.excludeUrl.some(function (x) { return u.indexOf(x) >= 0; });
         };
         // 회사 규모별 기관 자금·사업 거르기(2026-12-09, 2026-12-16 보강):
-        // ① 소상공인은 중진공 자금 중 신시장진출지원자금(kosmes-dom·glb, 전체 소상공인 가능)만 추천하고, 그 밖의 중진공 자금은
+        // ① 소상공인은 중진공 자금 중 수출기업융자(구 신시장진출지원자금, kosmes-dom·glb, 전체 소상공인 가능)만 추천하고, 그 밖의 중진공 자금은
         //    가이드 응답으로 확인되는 적용 예외 요건(제조업 `mfg`, 사회적경제기업 `social`·`dis_social`)이 있을 때만 추천한다
         //    (정책자금 #kosmes-smallbiz). 혁신성장·초격차·신산업 분야, 소상공인 유예기업, 마일스톤자금 대상은 응답으로 확인할 수 없어 추천하지 않는다.
         // ② 소기업(소상공인 제외)·중기업·중견·대기업에게는 소상공인 전용 사업(semas-*·op-semas·op-semas-logi·hope·ibk-smallbiz)을 추천하지 않는다.
@@ -3395,7 +3395,7 @@
     // 결과 맨 위 '임박한 수출지원사업'(2026-12-16 작가님): 답과 상관없이 모든 사용자에게
     // 이번 달+다음 달(한국 시간) 수출캘린더 공유 보기(support-calendar.html?view=M-N)로 연결한다.
     // 건수·사업명은 수출캘린더와 같은 JSON에서 읽고, 못 읽으면 링크만 보여 준다.
-    var CAL_SOON_URL = 'data/support-calendar.json?v=14';
+    var CAL_SOON_URL = 'data/support-calendar.json?v=15';
     var calSoonData = null, calSoonLoading = false;
     function kstMonthNow() {
         try {
