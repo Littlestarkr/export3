@@ -1,0 +1,57 @@
+/* 이용제한 사전점검: 새로 추가하는 부분에만 쓰는 스타일 (lc- 로 시작) */
+.lc-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0 0; }
+.lc-tabs button { font: inherit; font-weight: 700; font-size: .95rem; line-height: 1.35; min-height: 52px; padding: 8px; border: 1.5px solid var(--border-soft); border-radius: 8px; background: #fff; color: var(--primary-color); cursor: pointer; }
+.lc-tabs button small { display: block; font-weight: 400; font-size: .8rem; color: #50646c; }
+.lc-tabs button:hover { border-color: var(--teal-accent); }
+.lc-tabs button[aria-pressed="true"] { background: var(--primary-color); border-color: var(--primary-color); color: #fff; }
+.lc-tabs button[aria-pressed="true"] small { color: var(--mint-accent); }
+.lc-h { font-weight: 700; font-size: 1rem; color: var(--primary-color); margin: 28px 0 0; }
+.lc-hsub { margin: 2px 0 0; font-size: .86rem; color: #50646c; }
+.lc-q { border: 0; border-top: 1px solid var(--border-soft); margin: 10px 0 0; padding: 14px 0 4px; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: center; scroll-margin-top: 90px; }
+.lc-q p { margin: 0; }
+.lc-t { font-weight: 500; color: var(--text-color); }
+.lc-d { font-size: .86rem; color: #50646c; }
+.lc-s { font-size: .8rem; color: #6b7b82; }
+.lc-text { min-width: 0; }
+.lc-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.lc-opts label { position: relative; cursor: pointer; }
+.lc-opts input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.lc-opts span { display: flex; align-items: center; justify-content: center; min-width: 66px; min-height: 44px; padding: 0 12px; border: 1.5px solid #cbd8d4; border-radius: 8px; background: #fff; font-size: .92rem; white-space: nowrap; }
+.lc-opts label:hover span { border-color: var(--teal-accent); }
+.lc-opts input:checked + span { background: var(--mint-soft); border-color: var(--teal-accent); color: var(--primary-color); font-weight: 700; }
+.lc-opts input:focus-visible + span, .lc-tabs button:focus-visible, .lc-act button:focus-visible { outline: 3px solid var(--secondary-color); outline-offset: 2px; }
+.lc-q.lc-miss { background: #fff8e6; box-shadow: 0 0 0 8px #fff8e6; border-radius: 2px; }
+.lc-act { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 24px 0 0; }
+.lc-act button { font: inherit; }
+.lc-act .btn { font-weight: 700; }
+.lc-reset { background: none; border: 0; padding: 10px 4px; min-height: 44px; color: #50646c; text-decoration: underline; cursor: pointer; }
+.lc-count { font-size: .88rem; color: #50646c; }
+.lc-res { margin: 22px 0 0; padding: 22px 24px; border-radius: 10px; background: #f5f8f7; border: 1px solid var(--border-soft); scroll-margin-top: 90px; }
+.lc-res:focus { outline: none; }
+.lc-res > strong { display: block; font-size: 1.3rem; line-height: 1.35; color: var(--primary-color); }
+.lc-res > p { margin: 6px 0 0; font-size: .94rem; }
+.lc-g { margin: 20px 0 0; }
+.lc-g h6 { display: inline-block; margin: 0; padding: 3px 12px; border-radius: 999px; font-size: .88rem; }
+.lc-ask h6 { background: #f8dfd9; color: #7d2415; }
+.lc-fix h6 { background: var(--gold-bright); color: var(--primary-color); }
+.lc-limit h6 { background: #dbe8f3; color: #173f63; }
+.lc-unk h6 { background: #e4e8ea; color: #33444d; }
+.lc-g ul { margin: 8px 0 0; padding: 0; list-style: none; }
+.lc-g li { padding: 9px 0; border-top: 1px solid var(--border-soft); font-size: .92rem; }
+.lc-g li:first-child { border-top: 0; }
+.lc-g li b { display: block; color: var(--primary-color); }
+.lc-g li em { font-style: normal; font-size: .84rem; color: #50646c; }
+.lc-res .lc-final { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-soft); font-size: .88rem; color: #3c4f58; }
+.lc-res a { color: var(--teal-accent); font-weight: 700; text-decoration: underline; }
+.lc-src { margin: 22px 0 0; font-size: .86rem; color: #50646c; }
+.lc-src summary { cursor: pointer; font-weight: 700; color: var(--primary-color); min-height: 44px; display: list-item; padding: 10px 0; }
+.lc-src li { margin: 0 0 6px 18px; list-style: disc; }
+.lc-src a { color: var(--gold-text); font-weight: 700; }
+@media (max-width: 768px) {
+    .lc-q { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .lc-opts label { flex: 1 1 auto; }
+    .lc-tabs button { font-size: .88rem; padding: 8px 4px; }
+    .lc-tabs button small { font-size: .76rem; }
+    .lc-res { padding: 18px 16px; }
+    .lc-act .btn { width: 100%; }
+}
