@@ -14,7 +14,7 @@
     var BASE = (curScript && /^\/(?!\/)/.test(curScript.getAttribute('src') || '')) ? '/' : '';
     var IS_HOME = /(?:^|\/)(?:index\.html)?$/.test(location.pathname);
 
-    var DATA_URL = BASE + 'data/site-search.json?v=60';
+    var DATA_URL = BASE + 'data/site-search.json?v=61';
     // 내용 일치 색인(2026-12-15): 정책자금 금융 우대조건 카드·무역보험 종목 카드·Q&A의 본문 줄. .github/scripts/build_search_content.mjs가 만든다
     var CONTENT_URL = BASE + 'data/site-search-content.json?v=12';
     var CONTENT_FIRST = 5;   // '내용 일치'에서 처음 보여 줄 수
