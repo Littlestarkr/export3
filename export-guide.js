@@ -856,7 +856,7 @@
     // 2026-12-17 작가님(외부 지적 ① 자격 충돌): 중견·대기업에게 중소기업 전용 상품을, 대기업에게 중소·중견 전용 상품을 어느 목록에서도 추천하지 않는다.
     // PROGRAMS(c.sme)에서는 빠지던 카드가 '더 찾아볼 곳'·먼저 볼 곳·거래 형태별 참고·수출계약 맞춤 안내에서 다시 나오던 문제를 한곳에서 막는다.
     var SME_ONLY_IDS = ['ksure-dplus', 'ksure-group', 'kita-fund', 'trade-sure', 'seoul-shinbo', 'kodit-export', 'gm-kosmes', 'innovation-voucher', 'kibo-ip',
-        'women-accel', 'pp-women', 'pp-disabled', 'pp-youth', 'pp-venture', 'pp-small', 'pp-sme-mfg'];
+        'women-accel', 'voucher-base-youth', 'pp-women', 'pp-disabled', 'pp-youth', 'pp-venture', 'pp-small', 'pp-sme-mfg'];
     var LARGE_EXCL_IDS = ['ksure-plus', 'voucher'];
     function isSmeOnlyId(id) {
         return id.indexOf('kosmes-') === 0 || SME_ONLY_IDS.indexOf(id) >= 0;
@@ -894,7 +894,7 @@
         'bok-tf', 'bok-local', 'ibk-export', 'kodit-export', 'kodit-service', 'kibo',
         'at', 'at-ops', 'at-facility', 'at-ins', 'at-pkg', 'kfta-ins', 'agri', 'kati',
         // 수출바우처·중기부 글로벌/수출 지원사업
-        'voucher', 'voucher-portal', 'mss-1000plus', 'mss-consortium', 'mss-winwin',
+        'voucher', 'voucher-base-youth', 'voucher-portal', 'mss-1000plus', 'mss-consortium', 'mss-winwin',
         'mss-kstrategic', 'mss-gbc', 'mss-sth', 'mss-startup-expo', 'mss-aroundx',
         'mss-accel', 'mss-ksc', 'mss-smb-global', 'women-accel',
         // 해외전시·역직구·글로벌 쇼핑몰·소진공 해외플랫폼·해외마케팅/물류
@@ -1556,6 +1556,7 @@
             if (id === 'ksight') return (ctx.dealFund || (ctx.st === 0 && ctx.directExport)) ? 82 : 65;
             if (id === 'pref-local') return ctx.wantsFund ? 78 : 74;
             if (id === 'pref-youth') return ctx.wantsFund ? 80 : 74;
+            if (id === 'voucher-base-youth') return ctx.st <= 3 ? 91 : 76; // 2026-12-26 작가님: 청년기업 기반바우처 추천(수출 10만 달러 미만이면 핵심 추천 후보)
             if (id === 'pref-lab' || id === 'pref-mfg' || id === 'pref-cond') return ctx.wantsFund ? 74 : 68;
             if (id === 'hope') return ctx.restart ? 82 : 50;
             if (id.indexOf('ibk-') === 0) return 56;
