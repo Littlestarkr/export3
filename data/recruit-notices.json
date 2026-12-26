@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T11:19:07+09:00",
+  "updatedAt": "2026-12-26T12:07:58+09:00",
   "today": "2026-12-26",
   "totalCount": 300,
   "sources": [
@@ -12,13 +12,13 @@
     {
       "id": "google_alerts",
       "name": "전국 기관 알림 (Google Alerts)",
-      "count": 4,
+      "count": 6,
       "status": "ok"
     },
     {
       "id": "bizinfo",
       "name": "기업마당 API",
-      "count": 225,
+      "count": 224,
       "status": "cached"
     },
     {
@@ -66,8 +66,8 @@
     {
       "id": "gcgf",
       "name": "경기신용보증재단",
-      "count": 2,
-      "status": "cached"
+      "count": 26,
+      "status": "ok"
     },
     {
       "id": "icsp",
