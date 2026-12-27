@@ -164,6 +164,7 @@
     }
     var NO_EXPORT_SKIP_QS = ['q1b', 'q4', 'q5', 'q7']; // 2번, 5번, 6번, 8번 문항
     function isNoExport() { return !!a.noExport; }
+    var NO_EXPORT_Q6 = ['fund', 'support', 'esg', 'trouble']; // 내수 전용일 때 Q6에 남기는 보기(나머지 수출 애로는 숨김, '기타'는 따로)
     function dealFundOn() { return !isNoExport() && !!(M.dealFund && M.dealFund.when(a)); }
     function isPlan() { return a.q1 === 's0' && a.q1b === 'prep'; }
     function canUnknownPay() { return a.q1 === 's0' || a.q1b === 'prep' || a.q1b === 'nego'; }
@@ -409,6 +410,13 @@
             while (first.length < 8 && more.length) first.push(more.shift());
             more.push({ v: 'etc', label: M.issues.etc });
             opts = first;
+            // 2026-12-27 작가님: '수출계획 없는 기업'(내수 전용)이면 수출 관련 애로 보기는 숨기고
+            // 자금·정부지원사업·ESG·경영애로·기타만 보인다(고른 수출 애로가 추천에 반영되지 않던 어긋남 해소)
+            if (isNoExport()) {
+                opts = NO_EXPORT_Q6.filter(function (k) { return M.issues[k]; }).map(function (k) { return { v: k, label: M.issues[k] }; });
+                opts.push({ v: 'etc', label: M.issues.etc });
+                more = [];
+            }
         }
         var oldFollowM = $('egFollowMulti');
         if (oldFollowM && oldFollowM.parentNode) oldFollowM.parentNode.removeChild(oldFollowM);
@@ -731,7 +739,10 @@
         }
     }
     // 전체 선택이 고르는 값(Q6 '기타'는 직접 적는 칸이라 빼고)
-    function allVals(q) { return q.options.map(function (o) { return o.v; }).filter(function (v) { return v !== 'etc'; }); }
+    function allVals(q) {
+        if (q.id === 'q6' && isNoExport()) return NO_EXPORT_Q6.slice();
+        return q.options.map(function (o) { return o.v; }).filter(function (v) { return v !== 'etc'; });
+    }
     function refreshOpts(q) {
         var all = $('egAll');
         if (all && q.selectAll) all.checked = allVals(q).every(function (v) { return isSel(q, v); });
