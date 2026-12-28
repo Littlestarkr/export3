@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var MAP_VERSION = 106;
+    var MAP_VERSION = 107;
 
     // 수출실적 7단계(핵심 축). 순서 = 단계 번호(0~6)
     var STAGES = [
@@ -900,7 +900,7 @@
         'at-facility': { t: 'aT 농식품 글로벌육성지원자금(시설자금)', u: 'policy-finance.html?org=at#at-facility', d: '농식품 저장·가공·부대시설·물류장비 현대화 시설자금. 고정금리 2.0%(농업경영체)·3.0%(일반) 또는 변동, 30억 원 이내(10년·거치 3년).' },
         // '먼저 찾아볼 정보 사이트'(결과 맨 앞, 2026-11-24). 사이트에 이미 걸려 있는 주소만 쓴다.
         'kotra-ai':    { t: 'KOTRA AI수출정보 서비스', u: 'https://www.kotra.or.kr/mutugpt/export-assistant/main', ext: true, d: 'KOTRA의 AI수출정보 서비스에서 우리 품목의 수출 정보를 먼저 살펴보세요.' },
-        'kati':        { t: 'AI 농산물 수출정보(KATI)', u: 'https://www.kati.net/searchGpt.do', ext: true, d: 'aT KATI의 AI 농산물 수출정보에서 농식품 수출 정보를 찾아보세요.' },
+        'kati':        { t: 'AI 농산물 수출정보(KATI)', u: 'https://chati.kati.net/ChatWelcomeWrapperV2?chatbotCode=437751d0-09f4-4b6a-80ef-8cf150b285c6', ext: true, d: 'aT KATI의 AI 농산물 수출정보에서 농식품 수출 정보를 찾아보세요.' },
         'kocei':       { t: '화장품수출가이드북', u: 'https://www.kcii.re.kr/kocei/', ext: true, d: '대한화장품산업연구원의 화장품 수출 가이드북 사이트에서 수출 정보를 확인하세요.' },
         'kcii':        { t: '대한화장품산업연구원', u: 'https://www.kcii.re.kr/', ext: true, d: '대한화장품산업연구원 사이트로 연결됩니다.' },
         // 목표 시장(Q5)에서 지역(6개 동일)이나 '아직 미정'을 고르면 '먼저 찾아볼 정보 사이트'에 함께 보인다(2026-11-30 작가님)
