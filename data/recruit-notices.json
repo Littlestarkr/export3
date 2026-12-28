@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T11:07:21+09:00",
+  "updatedAt": "2026-12-28T11:56:28+09:00",
   "today": "2026-12-28",
   "totalCount": 300,
   "sources": [
@@ -18,8 +18,8 @@
     {
       "id": "bizinfo",
       "name": "기업마당 API",
-      "count": 364,
-      "status": "ok"
+      "count": 221,
+      "status": "cached"
     },
     {
       "id": "kotra",
@@ -66,8 +66,8 @@
     {
       "id": "gcgf",
       "name": "경기신용보증재단",
-      "count": 26,
-      "status": "ok"
+      "count": 2,
+      "status": "cached"
     },
     {
       "id": "icsp",
@@ -79,7 +79,7 @@
       "id": "kinfa",
       "name": "서민금융진흥원 (KINFA)",
       "count": 0,
-      "status": "ok"
+      "status": "error"
     },
     {
       "id": "saramin",
@@ -1253,8 +1253,8 @@
       "url": "https://www.ksure.or.kr/rh-kr/bbs/i-412/detail.do?ntt_sn=625147"
     },
     {
-      "id": "rc_364be26e3162",
-      "title": "「2027 KITA 글로벌 신시장 진출 전략 세미나」개최 안내(1.25.(월)",
+      "id": "rc_3c23f55d1b63",
+      "title": "2027 KITA 글로벌 신시장 진출 전략 세미나 개최(1/25)",
       "agency": "한국무역협회 (KITA)",
       "agencyGroup": "수출·무역",
       "source": "기관 게시판 (한국무역협회)",
