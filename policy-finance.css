@@ -2810,3 +2810,44 @@ button.pf-hero-rate { font-family: inherit; line-height: inherit; cursor: pointe
     #voucher .iv-kpi-grid { grid-template-columns: 1fr; }
 }
 
+
+/* ── 글로벌 진출 KOTRA 활용사례: 2026·2025 사례집 두 메뉴(탭) (2026-12-28) ── */
+#k-cases .kc-tabs { margin: 0 0 18px; flex-wrap: wrap; overflow: visible; }
+#k-cases .kc-tabs .pf-tab em { white-space: nowrap; }
+#k-cases .kc-tabs .pf-tab { flex: 1 1 260px; white-space: normal; text-align: left; line-height: 1.45; word-break: keep-all; }
+#k-cases .kc-panel[hidden] { display: none; }
+#k-cases .pf-fund + .pf-fund, #k-cases .kc-part + .pf-fund { margin-top: 16px; }
+#k-cases .kc-copy { margin: 0 0 16px; padding: 12px 16px; background: #fff8e6; border: 1px solid #f0dfb0; border-radius: 8px; font-size: 0.84rem; line-height: 1.6; color: #5c4a1c; }
+#k-cases .kc-copy p { margin: 0; }
+#k-cases .kc-copy p + p { margin-top: 4px; }
+#k-cases .kc-copy-badge { display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 4px; background: var(--primary-color); color: #fff; font-size: 0.74rem; font-weight: 700; vertical-align: 1px; }
+#k-cases .kc-pills { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+#k-cases .kc-pills li { padding: 5px 11px; border-radius: 8px; background: #e4f0eb; color: var(--primary-color); font-size: 0.84rem; font-weight: 700; }
+#k-cases .kc-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+#k-cases .kc-jump a { padding: 6px 12px; border: 1px solid #dce7e3; border-radius: 999px; font-size: 0.84rem; color: var(--primary-color); text-decoration: none; background: #f5f8f7; }
+#k-cases .kc-jump a:hover { border-color: var(--secondary-color); }
+#k-cases .kc-part { margin: 30px 0 12px; font-size: 1.05rem; font-weight: 700; color: var(--primary-color); scroll-margin-top: 80px; }
+#k-cases .kc-part span { display: inline-block; margin-right: 8px; padding: 2px 9px; border-radius: 4px; background: var(--secondary-color); color: #fff; font-size: 0.74rem; letter-spacing: 0.04em; vertical-align: 2px; }
+#k-cases .kc-num { display: inline-block; min-width: 2em; margin-right: 8px; color: var(--secondary-color); font-weight: 800; }
+#k-cases .kc-page { margin-left: auto; font-size: 0.78rem; color: #888; }
+#k-cases .kc-tag { margin: 6px 0 12px; font-size: 0.93rem; color: #555; line-height: 1.6; }
+#k-cases .kc-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 14px; margin: 0; padding: 12px 14px; background: #f5f8f7; border-radius: 8px; font-size: 0.86rem; }
+#k-cases .kc-meta div { min-width: 0; }
+#k-cases .kc-meta .kc-full { grid-column: 1 / -1; }
+#k-cases .kc-meta dt { font-size: 0.76rem; color: #888; }
+#k-cases .kc-meta dd { margin: 1px 0 0; color: #333; overflow-wrap: anywhere; }
+#k-cases .kc-text { margin: 0; font-size: 0.92rem; line-height: 1.75; color: #444; }
+#k-cases .pf-h7.kc-perf { color: var(--secondary-color); }
+#k-cases .kc-lesson { margin: 16px 0 0; padding: 12px 14px; border-left: 4px solid var(--secondary-color); background: #fff8e6; border-radius: 0 8px 8px 0; font-size: 0.9rem; line-height: 1.65; color: #5c4a1c; }
+#k-cases .kc-lesson strong { display: block; margin-bottom: 2px; color: var(--primary-color); }
+#k-cases .kc-ol { counter-reset: kc; }
+#k-cases .kc-ol li { counter-increment: kc; padding-left: 22px; }
+#k-cases .kc-ol li::before { content: counter(kc) "."; background: none; width: auto; height: auto; left: 0; top: 0; color: var(--secondary-color); font-weight: 700; border-radius: 0; }
+#k-cases .kc-hq { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+#k-cases .kc-hq li { padding: 4px 10px; border: 1px solid #dce7e3; border-radius: 6px; font-size: 0.82rem; color: #444; background: #fff; }
+@media (max-width: 768px) {
+    #k-cases .kc-tabs .pf-tab { flex-basis: 100%; padding: 10px 12px; }
+    #k-cases .kc-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #k-cases .pf-fund-head h6 { font-size: 1.05rem; }
+    #k-cases .kc-page { margin-left: 0; }
+}

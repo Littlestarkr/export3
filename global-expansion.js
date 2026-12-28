@@ -79,3 +79,56 @@
     window.addEventListener('hashchange', openHashStep);
     updateToggleAll();
 })();
+
+/* KOTRA 활용사례: 2026·2025 성공사례집 요약 두 메뉴(탭) 전환 (2026-12-28)
+   기본은 최신 2026. 주소가 2025 쪽(#k-cases-2025, #k-cases-1, #k-cases-2)이나 2026 쪽(#k26-…)을 가리키면 그 탭을 연다. */
+(function () {
+    'use strict';
+    var bar = document.getElementById('kcTabs');
+    if (!bar) return;
+    var tabs = Array.prototype.slice.call(bar.querySelectorAll('.pf-tab[data-kc]'));
+    function panel(t) { return document.getElementById(t.getAttribute('aria-controls')); }
+    function show(key, focus) {
+        tabs.forEach(function (t) {
+            var on = t.getAttribute('data-kc') === key;
+            t.classList.toggle('is-active', on);
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            t.setAttribute('tabindex', on ? '0' : '-1');
+            var p = panel(t);
+            if (p) p.hidden = !on;
+            if (on && focus) t.focus();
+        });
+    }
+    tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { show(t.getAttribute('data-kc')); });
+        t.addEventListener('keydown', function (e) {
+            var k = e.key, n = -1;
+            if (k === 'ArrowRight' || k === 'ArrowDown') n = (i + 1) % tabs.length;
+            else if (k === 'ArrowLeft' || k === 'ArrowUp') n = (i - 1 + tabs.length) % tabs.length;
+            else if (k === 'Home') n = 0;
+            else if (k === 'End') n = tabs.length - 1;
+            if (n < 0) return;
+            e.preventDefault();
+            show(tabs[n].getAttribute('data-kc'), true);
+        });
+    });
+    function fromHash() {
+        var id = (location.hash || '').slice(1);
+        if (!id) return false;
+        var el = document.getElementById(id);
+        if (!el) return false;
+        for (var i = 0; i < tabs.length; i++) {
+            var p = panel(tabs[i]);
+            if (p && p.contains(el)) {
+                var wasHidden = p.hidden;
+                show(tabs[i].getAttribute('data-kc'));
+                if (wasHidden) el.scrollIntoView({ block: 'start' });
+                return true;
+            }
+        }
+        return false;
+    }
+    show('2026');
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+})();
