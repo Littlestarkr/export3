@@ -1,8 +1,10 @@
 // 이용제한 사전점검. 문항과 안내는 공개된 자료(『수출 첫걸음』, 무보 홈페이지·안내서)만 근거로 한다.
 // 답변은 화면 안에서만 쓰고 저장하거나 전송하지 않는다.
+// 서비스별 안내 첫 섹션(#limit-check-app)과 신용보증·환변동보험 섹션 첫머리(.lc-app)에 같은 점검을 띄운다.
+// .lc-app의 data-products(예: "pre,bulk")로 그 자리에서 보여 줄 종목을 고른다.
 (() => {
-  const root = document.getElementById('limit-check-app');
-  if (!root) return;
+  const roots = [...document.querySelectorAll('#limit-check-app, .lc-app')];
+  if (!roots.length) return;
 
   const PRODUCTS = {
     pre: { name: '선적전 보증', full: '수출신용보증(선적전)', sub: '생산·구매자금' },
@@ -97,8 +99,12 @@
     grade: ['신용등급', '']
   };
 
+  roots.forEach((root, n) => init(root, n === 0 && root.id === 'limit-check-app' ? 'lc' : 'lc' + (n + 1)));
+
+  function init(root, P) {
+  const keys = (root.dataset.products || Object.keys(PRODUCTS).join(',')).split(',').filter(k => PRODUCTS[k]);
   const answers = {};
-  let product = 'pre', shown = false;
+  let product = keys[0], shown = false;
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
   const list = () => QUESTIONS.filter(q => q.on[product]);
   const options = q => q.opts ? q.opts[product] : YN;
@@ -109,22 +115,23 @@
 
   const tabs = el('div', 'lc-tabs'); tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', '점검할 종목');
   const body = el('div'), act = el('div', 'lc-act'), res = el('div', 'lc-res');
-  res.tabIndex = -1; res.hidden = true; res.setAttribute('aria-live', 'polite'); res.id = 'lc-result';
-  const go = el('button', 'btn btn-primary', '점검 결과 보기'); go.type = 'button'; go.id = 'lc-go';
+  res.tabIndex = -1; res.hidden = true; res.setAttribute('aria-live', 'polite'); res.id = P + '-result';
+  const go = el('button', 'btn btn-primary', '점검 결과 보기'); go.type = 'button'; go.id = P + '-go';
   const reset = el('button', 'lc-reset', '처음부터 다시'); reset.type = 'button';
   const count = el('span', 'lc-count');
   act.append(go, count, reset);
-  root.replaceChildren(tabs, body, act, res);
+  root.replaceChildren(...(keys.length > 1 ? [tabs] : []), body, act, res);
 
-  for (const [key, p] of Object.entries(PRODUCTS)) {
-    const b = el('button', '', p.name); b.type = 'button'; b.id = 'lc-tab-' + key;
+  for (const key of keys) {
+    const p = PRODUCTS[key];
+    const b = el('button', '', p.name); b.type = 'button'; b.id = P + '-tab-' + key; b.dataset.key = key;
     b.append(el('small', '', p.sub));
     b.addEventListener('click', () => { if (product === key) return; product = key; shown = false; draw(); });
     tabs.append(b);
   }
 
   function draw() {
-    for (const key of Object.keys(PRODUCTS)) document.getElementById('lc-tab-' + key).setAttribute('aria-pressed', key === product);
+    for (const b of tabs.children) b.setAttribute('aria-pressed', b.dataset.key === product);
     body.replaceChildren();
     for (const [g, [title, sub]] of Object.entries(GROUPS)) {
       const qs = list().filter(q => q.group === g);
@@ -132,15 +139,15 @@
       body.append(el('p', 'lc-h', title));
       if (sub) body.append(el('p', 'lc-hsub', sub));
       for (const q of qs) {
-        const f = el('div', 'lc-q'); f.id = 'lc-q-' + q.id; f.setAttribute('role', 'radiogroup'); f.setAttribute('aria-labelledby', 'lc-t-' + q.id);
-        const text = el('div', 'lc-text'), t = el('p', 'lc-t', q.t); t.id = 'lc-t-' + q.id;
+        const f = el('div', 'lc-q'); f.id = P + '-q-' + q.id; f.setAttribute('role', 'radiogroup'); f.setAttribute('aria-labelledby', P + '-t-' + q.id);
+        const text = el('div', 'lc-text'), t = el('p', 'lc-t', q.t); t.id = P + '-t-' + q.id;
         text.append(t);
         if (q.d) text.append(el('p', 'lc-d', q.d));
         text.append(el('p', 'lc-s', (isRef(q) ? '참고: ' : '근거: ') + source(q)));
         const opts = el('div', 'lc-opts');
         for (const [v, label] of options(q)) {
           const l = el('label'), i = el('input');
-          i.type = 'radio'; i.name = 'lc-' + q.id; i.id = `lc-${q.id}-${v}`; i.checked = answer(q) === v;
+          i.type = 'radio'; i.name = P + '-' + q.id; i.id = `${P}-${q.id}-${v}`; i.checked = answer(q) === v;
           i.addEventListener('change', () => { answers[q.id] = v; f.classList.remove('lc-miss'); update(); });
           l.append(i, el('span', '', label)); opts.append(l);
         }
@@ -189,10 +196,10 @@
   const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
   go.addEventListener('click', () => {
     const miss = list().filter(q => answer(q) === undefined);
-    for (const q of list()) document.getElementById('lc-q-' + q.id).classList.toggle('lc-miss', miss.includes(q));
+    for (const q of list()) body.querySelector('#' + P + '-q-' + q.id).classList.toggle('lc-miss', miss.includes(q));
     if (miss.length) {
       count.textContent = `아직 답하지 않은 문항이 ${miss.length}개 있습니다`;
-      const f = document.getElementById('lc-q-' + miss[0].id);
+      const f = body.querySelector('#' + P + '-q-' + miss[0].id);
       f.scrollIntoView({ block: 'center', behavior: smooth() }); f.querySelector('input').focus({ preventScroll: true });
       return;
     }
@@ -204,4 +211,5 @@
     shown = false; draw(); root.scrollIntoView({ block: 'center', behavior: smooth() });
   });
   draw();
+  }
 })();

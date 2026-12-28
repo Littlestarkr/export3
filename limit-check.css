@@ -55,3 +55,15 @@
     .lc-res { padding: 18px 16px; }
     .lc-act .btn { width: 100%; }
 }
+
+/* 신용보증·환변동보험 섹션 첫머리의 사전점검 상자 (2026-12-28) */
+.lc-box { margin: 0 0 22px; padding: 22px 26px; border: 2px solid var(--secondary-color); border-radius: 12px; background: #fffdf6; scroll-margin-top: 90px; }
+.lc-box > p { margin: 0; }
+.lc-box-head { font-weight: 700; font-size: 1.08rem; color: var(--primary-color); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.lc-box-head i { color: var(--gold-text); }
+.lc-box-head span { font-weight: 500; font-size: .88rem; color: var(--gold-text); }
+.lc-box .lc-box-sub { margin-top: 6px; font-size: .92rem; color: #50646c; }
+.lc-box .lc-box-more { margin-top: 18px; font-size: .86rem; color: #50646c; }
+@media (max-width: 768px) {
+    .lc-box { padding: 18px 16px; }
+}
