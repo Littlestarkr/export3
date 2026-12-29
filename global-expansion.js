@@ -117,6 +117,7 @@
         if (!id) return false;
         var el = document.getElementById(id);
         if (!el) return false;
+        if (el.tagName === 'DETAILS') el.open = true;
         for (var i = 0; i < tabs.length; i++) {
             var p = panel(tabs[i]);
             if (p && p.contains(el)) {
@@ -128,6 +129,28 @@
         }
         return false;
     }
+    /* 종합분석 탭(2026-12-29): 다른 탭 안 기업 행(#k26-…·#k25-…)이나 유형 카드(#kcs-…)로 가는 링크를 누르면
+       그 탭을 먼저 연다. 스크롤은 뒤에 등록된 back-nav.js가 맡는다(이 파일이 먼저 불러와져 먼저 실행된다). */
+    var box = document.getElementById('k-cases');
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (!a || !box || !box.contains(a)) return;
+        var el = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+        if (!el || !box.contains(el)) return;
+        if (el.tagName === 'DETAILS') el.open = true;
+        for (var i = 0; i < tabs.length; i++) {
+            var p = panel(tabs[i]);
+            if (p && p.contains(el)) {
+                if (p.hidden) show(tabs[i].getAttribute('data-kc'));
+                break;
+            }
+        }
+        if (el.tagName === 'TR') {
+            el.classList.remove('kc-hit');
+            void el.offsetWidth;
+            el.classList.add('kc-hit');
+        }
+    });
     show('2026');
     fromHash();
     window.addEventListener('hashchange', fromHash);
