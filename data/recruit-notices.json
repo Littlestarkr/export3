@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T13:13:05+09:00",
+  "updatedAt": "2026-12-29T13:42:30+09:00",
   "today": "2026-12-29",
   "totalCount": 300,
   "sources": [
@@ -18,26 +18,26 @@
     {
       "id": "bizinfo",
       "name": "기업마당 API",
-      "count": 221,
+      "count": 217,
       "status": "cached"
     },
     {
       "id": "kotra",
       "name": "KOTRA (무역투자24)",
-      "count": 24,
-      "status": "ok"
+      "count": 1,
+      "status": "cached"
     },
     {
       "id": "jobalio",
       "name": "잡알리오 (공공기관 채용)",
       "count": 5,
-      "status": "ok"
+      "status": "cached"
     },
     {
       "id": "mss",
       "name": "중소벤처기업부",
-      "count": 30,
-      "status": "ok"
+      "count": 19,
+      "status": "cached"
     },
     {
       "id": "kita",
@@ -1324,6 +1324,29 @@
       "isNew": true,
       "isExportFocus": true,
       "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073765"
+    },
+    {
+      "id": "rc_775a5d61835f",
+      "title": "2027년 적용 컨테이너 안전운임제 설명회",
+      "agency": "한국무역협회 (KITA)",
+      "agencyGroup": "수출·무역",
+      "source": "기관 게시판 (한국무역협회)",
+      "sourceId": "kita",
+      "region": "전국",
+      "noticeType": "지원사업·모집",
+      "roles": [],
+      "fields": [
+        "수출·무역"
+      ],
+      "applicantType": "공통",
+      "status": "unknown",
+      "registeredAt": "2026-12-29",
+      "startDate": "",
+      "deadline": "",
+      "period": "",
+      "isNew": true,
+      "isExportFocus": true,
+      "url": "https://www.kita.net/board/notice/noticeDetail.do?postIndex=1875826"
     },
     {
       "id": "rc_944a2fb244a3",
@@ -7565,30 +7588,6 @@
       "isNew": false,
       "isExportFocus": true,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128407"
-    },
-    {
-      "id": "rc_6d76646f1501",
-      "title": "2027년 양자산업협력사업 시행계획 수시 공고",
-      "agency": "직접수행",
-      "agencyGroup": "공공기관",
-      "source": "기업마당 API",
-      "sourceId": "bizinfo",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "수출·무역",
-        "정책자금·보증"
-      ],
-      "applicantType": "기관·기업",
-      "status": "closed",
-      "registeredAt": "2026-12-15",
-      "startDate": "2026-12-14",
-      "deadline": "2026-12-28",
-      "period": "2026-12-14 ~ 2026-12-28",
-      "isNew": false,
-      "isExportFocus": true,
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128397"
     }
   ]
 }
