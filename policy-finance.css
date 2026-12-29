@@ -2238,14 +2238,15 @@ html {
 .pf-bok-news-links span { display: block; margin-top: 2px; font-size: 0.8rem; color: #777; }
 
 /* 중소기업 혁신바우처(#innovation-voucher, 2026-11-26) */
-#innovation-voucher .iv-kpi-grid {
+#innovation-voucher .iv-kpi-grid, #smallbiz-2027 .iv-kpi-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 12px;
     margin: 14px 0 4px;
 }
 
-#innovation-voucher .iv-kpi {
+#innovation-voucher .iv-kpi,
+#smallbiz-2027 .iv-kpi {
     background: #faf8f2;
     border: 1px solid #e6dec8;
     border-radius: 10px;
@@ -2256,14 +2257,16 @@ html {
     min-width: 0;
 }
 
-#innovation-voucher .iv-kpi-label {
+#innovation-voucher .iv-kpi-label,
+#smallbiz-2027 .iv-kpi-label {
     font-size: 0.78rem;
     font-weight: 700;
     color: var(--gold-text, #8a6a1f);
     letter-spacing: 0.02em;
 }
 
-#innovation-voucher .iv-kpi-val {
+#innovation-voucher .iv-kpi-val,
+#smallbiz-2027 .iv-kpi-val {
     font-size: 1.06rem;
     font-weight: 700;
     color: var(--primary-color, #102d3e);
@@ -2271,28 +2274,33 @@ html {
     word-break: keep-all;
 }
 
-#innovation-voucher .iv-kpi-note {
+#innovation-voucher .iv-kpi-note,
+#smallbiz-2027 .iv-kpi-note {
     font-size: 0.8rem;
     color: #666;
     line-height: 1.45;
     word-break: keep-all;
 }
 
-#innovation-voucher .iv-kpi.is-accent {
+#innovation-voucher .iv-kpi.is-accent,
+#smallbiz-2027 .iv-kpi.is-accent {
     background: linear-gradient(135deg, #102d3e 0%, #155b60 100%);
     border-color: #102d3e;
 }
 
-#innovation-voucher .iv-kpi.is-accent .iv-kpi-label {
+#innovation-voucher .iv-kpi.is-accent .iv-kpi-label,
+#smallbiz-2027 .iv-kpi.is-accent .iv-kpi-label {
     color: #f7d78c;
 }
 
-#innovation-voucher .iv-kpi.is-accent .iv-kpi-val {
+#innovation-voucher .iv-kpi.is-accent .iv-kpi-val,
+#smallbiz-2027 .iv-kpi.is-accent .iv-kpi-val {
     color: #fff;
     font-size: 1.18rem;
 }
 
-#innovation-voucher .iv-kpi.is-accent .iv-kpi-note {
+#innovation-voucher .iv-kpi.is-accent .iv-kpi-note,
+#smallbiz-2027 .iv-kpi.is-accent .iv-kpi-note {
     color: rgba(255, 255, 255, 0.82);
 }
 
@@ -2317,13 +2325,13 @@ html {
 }
 
 @media (max-width: 900px) {
-    #innovation-voucher .iv-kpi-grid {
+    #innovation-voucher .iv-kpi-grid,     #smallbiz-2027 .iv-kpi-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
 @media (max-width: 768px) {
-    #innovation-voucher .iv-kpi-grid {
+    #innovation-voucher .iv-kpi-grid,     #smallbiz-2027 .iv-kpi-grid {
         grid-template-columns: 1fr;
     }
 }
