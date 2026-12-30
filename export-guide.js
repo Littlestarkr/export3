@@ -4020,9 +4020,11 @@
     window.EgAiContext = function () {
         var R = lastReport;
         if (!R) return null;
+        // AI 문의 1차 근거: 추천 제목·주소 + 추천 이유·내용(짧게)
         var pick = function (list, n) {
             return (list || []).slice(0, n).map(function (it) {
-                return { t: aiShort(it.title, 60), u: it.url || '', chk: aiChk(it) };
+                return { t: aiShort(it.title, 60), u: it.url || '', chk: aiChk(it),
+                    why: aiShort(it.why, 120), d: aiShort(it.desc, 160) };
             });
         };
         return {
