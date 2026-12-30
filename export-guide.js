@@ -4016,6 +4016,21 @@
         var key = (it.title || '') + ' ' + (it.url || '');
         return AI_ORGS.filter(function (o) { return o.re.test(key); });
     }
+    // 'AI 문의'(js/ai-ask.js, 2026-12-30)가 쓰는 가이드 결과 요약: 접수번호·기업명·메모 없이 회사 현황과 먼저 볼 곳·핵심 추천 제목/주소만
+    window.EgAiContext = function () {
+        var R = lastReport;
+        if (!R) return null;
+        var pick = function (list, n) {
+            return (list || []).slice(0, n).map(function (it) {
+                return { t: aiShort(it.title, 60), u: it.url || '', chk: aiChk(it) };
+            });
+        };
+        return {
+            summary: aiShort(summaryText(false), 900),
+            top: pick(R.top, 6),
+            core: pick(R.progs && R.progs.core, 6)
+        };
+    };
     function buildAiPrompt() {
         var R = lastReport;
         if (!R) return '';

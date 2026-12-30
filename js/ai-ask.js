@@ -1,0 +1,328 @@
+/* 리틀스타 'AI 문의' (2026-12-30 작가님)
+   수출 가이드 결과의 'AI로 이어서 선택지 좁히기' 상자 안 [AI 문의] 버튼.
+   - 질문하면 이 브라우저가 사이트 검색 색인(js/site-search.js의 window.SiteSearch)에서 참고자료를 찾아
+     질문·가이드 결과 요약(접수번호·기업명 없음)과 함께 별도 Apps Script 웹 앱(ai-ask-apps-script.gs)으로 보낸다.
+   - 웹 앱이 한도(기기당 하루 15건·사이트 하루 150건)를 확인하고 Claude(Haiku)에 물어 답을 돌려준다. API 키는 웹 앱 스크립트 속성에만 있다.
+   - 기기 구분은 이 기기에서 만든 무작위 값의 SHA-256 해시만 보낸다. 대화 내용은 화면(메모리)에만 두고 저장하지 않는다.
+   - 답은 textContent로만 그리고, 근거 링크는 https + 허용한 주소만 연다. */
+(function () {
+    'use strict';
+
+    // Apps Script 웹 앱 배포 주소(/exec). 비어 있으면 '곧 문을 엽니다'만 보인다.
+    var AI_ASK_URL = '';
+
+    var DAY_LIMIT = 15;          // 화면 안내용(실제 한도는 웹 앱 스크립트 속성)
+    var MAX_TURNS = 6;           // 한 대화 최대 질문 수(6번째 답 뒤 입력 마감)
+    var CONSULT_TURN = 4;        // 4번째 질문부터 상담 권유
+    var LONG_Q = 300;            // 300자 이상 질문이면 상담 권유
+    var GAP_MS = 5000;           // 연속 질문 간격
+    var Q_MAX = 500;
+    var DEV_KEY = 'aiAskDev', AGREE_KEY = 'aiAskAgree';
+    var ALLOW_HOSTS = ['www.littlestar.co.kr', 'littlestar.co.kr', 'pdf.littlestar.co.kr',
+        'koreg.or.kr', 'kosmes.or.kr', 'gobizkorea.com', 'semas.or.kr', 'sbiz24.kr', 'kodit.or.kr', 'kibo.or.kr',
+        'ksure.or.kr', 'kotra.or.kr', 'kita.net', 'at.or.kr', 'koreaexim.go.kr', 'k-startup.go.kr', 'bok.or.kr',
+        'ibk.co.kr', 'exportvoucher.com', 'mssmiv.com', 'bizinfo.go.kr', 'law.go.kr', 'unipass.customs.go.kr', 'customs.go.kr'];
+
+    var root = document.getElementById('egAiAsk');
+    if (!root) return;
+    var openBtn = document.getElementById('egAiAskOpen');
+    var panel = document.getElementById('egAiAskPanel');
+    var agree = document.getElementById('egAiAskAgree');
+    var log = document.getElementById('egAiAskLog');
+    var form = document.getElementById('egAiAskForm');
+    var qEl = document.getElementById('egAiAskQ');
+    var hp = document.getElementById('egAiAskHp');
+    var countEl = document.getElementById('egAiAskCount');
+    var leftEl = document.getElementById('egAiAskLeft');
+    var sendBtn = document.getElementById('egAiAskSend');
+    var statusEl = document.getElementById('egAiAskStatus');
+    var endBox = document.getElementById('egAiAskEnd');
+    var endMsg = document.getElementById('egAiAskEndMsg');
+    var consultBtn = document.getElementById('egAiAskConsult');
+    var newBtn = document.getElementById('egAiAskNew');
+
+    var conv = newConvId();
+    var turns = [];          // {q, a}
+    var lastRefs = [];
+    var busy = false, waitUntil = 0, consultShown = false, ended = false, warned = {};
+    var devHash = null;
+
+    function ga(act, extra) {
+        try {
+            if (typeof gtag === 'function') {
+                var p = { act: act };
+                if (extra) for (var k in extra) p[k] = extra[k];
+                gtag('event', 'ai_ask', p);
+            }
+        } catch (e) {}
+    }
+    function newConvId() {
+        var s = Date.now().toString(36);
+        try { var b = new Uint8Array(4); crypto.getRandomValues(b); s += '-' + Array.prototype.map.call(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); } catch (e) {}
+        return s.slice(0, 20);
+    }
+    function mask(s) {
+        return String(s || '')
+            .replace(/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/g, '[가림]')
+            .replace(/\b\d{3}-\d{2}-\d{5}\b/g, '[가림]')
+            .replace(/(?<!\d)(\+?82[\s\-]?)?0?1[016789][\s\-.]?\d{3,4}[\s\-.]?\d{4}(?!\d)/g, '[가림]')
+            .replace(/(?<!\d)0\d{1,2}[\s\-.)]\d{3,4}[\s\-.]\d{4}(?!\d)/g, '[가림]');
+    }
+    function absUrl(u) {
+        u = String(u || '');
+        if (/^https:\/\//i.test(u)) return u;
+        try { return new URL(u, 'https://www.littlestar.co.kr/').href; } catch (e) { return ''; }
+    }
+    function allowed(u) {
+        var m = String(u || '').match(/^https:\/\/([^\/?#:]+)(?:[\/?#]|$)/i);
+        if (!m || /["'<>\s]/.test(u)) return false;
+        var h = m[1].toLowerCase();
+        return ALLOW_HOSTS.some(function (a) { return h === a || h.slice(-(a.length + 1)) === '.' + a; });
+    }
+    function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+    }
+    function say(s) { statusEl.textContent = s || ''; }
+
+    function getDevHash() {
+        if (devHash) return Promise.resolve(devHash);
+        var raw = '';
+        try { raw = localStorage.getItem(DEV_KEY) || ''; } catch (e) {}
+        if (!/^[a-f0-9]{32}$/.test(raw)) {
+            var b = new Uint8Array(16);
+            crypto.getRandomValues(b);
+            raw = Array.prototype.map.call(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+            try { localStorage.setItem(DEV_KEY, raw); } catch (e) {}
+        }
+        if (!window.crypto || !crypto.subtle) return Promise.reject(new Error('no subtle'));
+        return crypto.subtle.digest('SHA-256', new TextEncoder().encode('littlestar-ai-ask:' + raw)).then(function (buf) {
+            devHash = Array.prototype.map.call(new Uint8Array(buf), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+            return devHash;
+        });
+    }
+
+    // 가이드 결과 요약(접수번호·기업명 없음) + 먼저 볼 곳·핵심 추천 제목/주소
+    function guideCtx() {
+        var c = null;
+        try { c = window.EgAiContext ? window.EgAiContext() : null; } catch (e) { c = null; }
+        if (!c) return '';
+        var L = [c.summary || ''];
+        var line = function (label, list) {
+            if (!list || !list.length) return;
+            L.push(label + ': ' + list.map(function (x) { return x.t + (x.chk ? ' [공고 확인]' : '') + ' (' + absUrl(x.u) + ')'; }).join(' / '));
+        };
+        line('먼저 볼 곳', c.top);
+        line('핵심 추천', c.core);
+        return L.join('\n').slice(0, 2000);
+    }
+
+    // 사이트 색인에서 참고자료 찾기: 제목·키워드 결과 앞 5개 + 카드 본문 결과 앞 3개
+    function findRefs(q) {
+        var S = window.SiteSearch;
+        if (!S) return Promise.resolve([]);
+        return Promise.all([S.load().catch(function () { return []; }), S.loadContent().catch(function () { return []; })]).then(function () {
+            var out = [], seen = {};
+            S.search(q).slice(0, 5).forEach(function (it) {
+                var u = absUrl(it.url);
+                if (!u || seen[u]) return;
+                seen[u] = 1;
+                var l = String(it.summary || '');
+                out.push({ t: String(it.title || ''), u: u, l: l.slice(0, 400), chk: /공고\s*확인/.test(l) });
+            });
+            var skip = {};
+            out.forEach(function (r) { skip[r.u.replace('https://www.littlestar.co.kr/', '')] = 1; });
+            S.searchContent(q, skip).slice(0, 3).forEach(function (r) {
+                var u = absUrl(r.raw.url);
+                if (!u || seen[u]) return;
+                seen[u] = 1;
+                var lines = (Array.isArray(r.raw.lines) ? r.raw.lines : []).slice(0, 8).join(' / ');
+                var l = (r.line ? r.line + ' / ' : '') + lines;
+                out.push({ t: String(r.raw.title || ''), u: u, l: l.slice(0, 500), chk: /공고\s*확인/.test(l) });
+            });
+            return out;
+        });
+    }
+
+    function addMsg(kind, text, refs) {
+        var box = el('div', 'eg-aiask-msg is-' + kind);
+        box.appendChild(document.createTextNode(text));
+        if (refs && refs.length) {
+            var r = el('p', 'eg-aiask-refs');
+            r.appendChild(el('strong', null, '근거 페이지:'));
+            refs.forEach(function (x) {
+                var u = absUrl(x.u);
+                if (!allowed(u)) return;
+                var a = el('a', null, x.t || u);
+                a.href = u;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                r.appendChild(a);
+            });
+            if (r.querySelectorAll('a').length) box.appendChild(r);
+        }
+        log.appendChild(box);
+        return box;
+    }
+
+    function setLeft(used, limit) {
+        if (typeof used !== 'number') return;
+        var lim = typeof limit === 'number' ? limit : DAY_LIMIT;
+        leftEl.textContent = '오늘 남은 질문 ' + Math.max(0, lim - used) + '건';
+    }
+
+    function canType() {
+        return !!AI_ASK_URL && agree.checked && !busy && !ended && Date.now() >= waitUntil;
+    }
+    function refresh() {
+        var ok = !!AI_ASK_URL && agree.checked && !ended;
+        qEl.disabled = !ok || busy;
+        var n = qEl.value.length;
+        countEl.textContent = n + ' / ' + Q_MAX;
+        sendBtn.disabled = !canType() || !qEl.value.trim();
+    }
+
+    function showConsult(reason) {
+        if (consultShown) return;
+        consultShown = true;
+        var box = addMsg('note', reason + ' 오주현 경영지도사와 직접 상담하시면 회사 사정에 맞춰 더 정확하게 안내해 드릴 수 있습니다.');
+        var b = el('button', 'btn btn-primary eg-aiask-consult-btn', '이 대화로 상담 신청');
+        b.type = 'button';
+        b.addEventListener('click', toConsult);
+        box.appendChild(document.createElement('br'));
+        box.appendChild(b);
+        ga('consult_suggest');
+    }
+
+    function endConv(msg) {
+        ended = true;
+        endMsg.textContent = msg;
+        endBox.hidden = false;
+        refresh();
+    }
+
+    function toConsult() {
+        var L = ['[AI 문의 대화 요약]'];
+        turns.forEach(function (t, i) { L.push((i + 1) + '. 질문: ' + t.q.slice(0, 150)); });
+        var c = null;
+        try { c = window.EgAiContext ? window.EgAiContext() : null; } catch (e) {}
+        if (c && c.summary) L.push('', c.summary.slice(0, 600));
+        try {
+            sessionStorage.setItem('egHandoff', L.join('\n').slice(0, 1400));
+            sessionStorage.setItem('egHandoffSrc', 'ai_chat');
+        } catch (e) {}
+        ga('consult');
+        location.href = 'index.html#contact';
+    }
+
+    function ask(q) {
+        busy = true;
+        refresh();
+        say('리틀스타 자료에서 찾는 중입니다…');
+        var turn = turns.length + 1;
+        var ctx = guideCtx();
+        var refs;
+        addMsg('q', q);
+        findRefs(q).then(function (found) {
+            refs = found.length ? found : lastRefs;     // 이어 묻는 짧은 질문은 앞 질문의 자료를 쓴다
+            return getDevHash();
+        }).then(function (dev) {
+            say('답을 만드는 중입니다…(10초 정도 걸릴 수 있습니다)');
+            var body = new URLSearchParams();
+            body.append('action', 'ask');
+            body.append('dev', dev);
+            body.append('conv', conv);
+            body.append('turn', String(turn));
+            body.append('q', q);
+            body.append('ctx', ctx);
+            body.append('refs', JSON.stringify(refs));
+            body.append('hist', JSON.stringify(turns.slice(-5)));
+            body.append('website', hp ? hp.value : '');
+            return fetch(AI_ASK_URL, { method: 'POST', body: body }).then(function (r) { return r.json(); });
+        }).then(function (d) {
+            if (!d || !d.ok) throw new Error((d && d.error) || 'fail');
+            var a = String(d.answer || '');
+            addMsg(d.status === 'ok' ? 'a' : 'note', a, d.status === 'ok' ? d.refs : null);
+            setLeft(d.used, d.limit);
+            ga('answer', { status: d.status || '' });
+            if (d.status === 'ok' || d.status === 'refused') {
+                turns.push({ q: q, a: a });
+                if (d.status === 'ok' && refs.length) lastRefs = refs;
+            }
+            if (d.warn && !warned[d.warn]) {
+                warned[d.warn] = 1;
+                var lim = typeof d.limit === 'number' ? d.limit : DAY_LIMIT;
+                var left = Math.max(0, lim - (d.used || 0));
+                addMsg('warn', d.warn === 2
+                    ? '오늘 질문이 ' + (d.used || '') + '건을 넘었습니다. 남은 질문은 ' + left + '건입니다. 궁금한 점이 많으시면 상담 신청을 권해 드립니다.'
+                    : '오늘 질문이 ' + (d.used || '') + '건이 되었습니다. 이 기기에서 하루 ' + lim + '건까지 쓸 수 있어 남은 질문은 ' + left + '건입니다.');
+            }
+            if (d.status === 'limit' || d.status === 'cap' || d.status === 'off' || d.status === 'turns') {
+                endConv(a);
+            } else if (turns.length >= MAX_TURNS) {
+                endConv('한 대화에서 질문할 수 있는 ' + MAX_TURNS + '번을 다 쓰셨습니다. 이어서 궁금한 점은 상담을 신청하시거나 새 대화로 물어 주세요.');
+            } else if (turn >= CONSULT_TURN) {
+                showConsult('대화가 길어지고 있습니다.');
+            } else if (q.length >= LONG_Q) {
+                showConsult('질문 내용이 자세하네요.');
+            }
+            say('');
+        }).catch(function () {
+            addMsg('note', '지금은 답을 받지 못했습니다. 잠시 뒤에 다시 시도하시거나 상담 신청을 이용해 주세요.');
+            say('');
+            ga('answer', { status: 'net_error' });
+        }).then(function () {
+            busy = false;
+            waitUntil = Date.now() + GAP_MS;
+            refresh();
+            setTimeout(refresh, GAP_MS + 50);
+        });
+    }
+
+    openBtn.addEventListener('click', function () {
+        var open = panel.hidden;
+        panel.hidden = !open;
+        openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) {
+            ga('open');
+            if (!AI_ASK_URL) say('AI 문의는 곧 문을 엽니다. 지금은 아래 \'AI 상담용 내용 복사\'나 상담 신청을 이용해 주세요.');
+            else if (agree.checked) qEl.focus();
+        }
+    });
+    try { agree.checked = localStorage.getItem(AGREE_KEY) === '1'; } catch (e) {}
+    agree.addEventListener('change', function () {
+        try { if (agree.checked) localStorage.setItem(AGREE_KEY, '1'); else localStorage.removeItem(AGREE_KEY); } catch (e) {}
+        refresh();
+        if (agree.checked && AI_ASK_URL) qEl.focus();
+    });
+    qEl.addEventListener('input', refresh);
+    qEl.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); if (!sendBtn.disabled) form.requestSubmit ? form.requestSubmit() : sendBtn.click(); }
+    });
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!AI_ASK_URL) { say('AI 문의는 곧 문을 엽니다.'); return; }
+        if (!agree.checked) { say('위 안내에 동의해 주세요.'); return; }
+        if (busy) return;
+        if (Date.now() < waitUntil) { say('몇 초 뒤에 다시 보내 주세요.'); return; }
+        var q = mask(qEl.value.replace(/\s+/g, ' ').trim()).slice(0, Q_MAX);
+        if (!q) return;
+        qEl.value = '';
+        ga('send', { turn: turns.length + 1, len: q.length });
+        ask(q);
+    });
+    consultBtn.addEventListener('click', toConsult);
+    newBtn.addEventListener('click', function () {
+        conv = newConvId();
+        turns = []; lastRefs = []; consultShown = false; ended = false;
+        while (log.firstChild) log.removeChild(log.firstChild);
+        endBox.hidden = true;
+        say('');
+        ga('new');
+        refresh();
+        qEl.focus();
+    });
+    refresh();
+})();

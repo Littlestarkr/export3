@@ -1741,3 +1741,41 @@ body.eg-res-open .eg-faq-section { display: none; }
 .eg-no-export-qnote { margin: 4px 0 10px; font-size: 0.88rem; color: #17665e; background: #eef7f3; border: 1px solid #9fd3c1; border-radius: 8px; padding: 8px 12px; line-height: 1.5; word-break: keep-all; }
 .eg-opt.is-locked { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
 
+
+/* AI 문의(2026-12-30, js/ai-ask.js): 가이드 결과 안에서 리틀스타 자료로 바로 묻기 */
+.eg-aiask { margin: 10px 0 14px; padding: 14px 16px; background: #f5f8f7; border: 1px solid #dce7e3; border-radius: 10px; }
+.eg-aiask-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.eg-aiask-head .btn { display: inline-flex; align-items: center; gap: 6px; border-radius: 10px; }
+.eg-aiask-lead { color: #444; font-size: 0.92rem; line-height: 1.55; flex: 1 1 260px; }
+.eg-aiask-panel { margin-top: 12px; }
+.eg-aiask-warn { background: #fff8e6; border: 1px solid #e8cf86; border-radius: 8px; padding: 10px 12px; font-size: 0.88rem; line-height: 1.6; color: #5b4a1f; }
+.eg-aiask-warn p { margin: 0 0 4px; }
+.eg-aiask-warn p:last-child { margin-bottom: 0; }
+.eg-aiask-warn a { color: #17665e; font-weight: 600; }
+.eg-aiask-agree { display: flex; align-items: center; gap: 8px; margin: 10px 0 6px; font-weight: 600; font-size: 0.92rem; cursor: pointer; }
+.eg-aiask-log { display: flex; flex-direction: column; gap: 10px; margin: 10px 0; }
+.eg-aiask-log:empty { display: none; }
+.eg-aiask-msg { padding: 10px 12px; border-radius: 10px; line-height: 1.65; font-size: 0.93rem; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; }
+.eg-aiask-msg.is-q { align-self: flex-end; max-width: 88%; background: #102d3e; color: #fff; }
+.eg-aiask-msg.is-a { align-self: flex-start; max-width: 96%; background: #fff; border: 1px solid #dce7e3; color: #222; }
+.eg-aiask-msg.is-note { align-self: stretch; background: #eef7f3; border: 1px solid #9fd3c1; color: #17665e; font-size: 0.88rem; }
+.eg-aiask-msg.is-warn { align-self: stretch; background: #fff3f0; border: 1px solid #f0b8ab; color: #8a2e1c; font-size: 0.88rem; }
+.eg-aiask-refs { margin: 8px 0 0; padding: 8px 0 0; border-top: 1px dashed #dce7e3; font-size: 0.85rem; white-space: normal; }
+.eg-aiask-refs strong { color: #555; margin-right: 4px; }
+.eg-aiask-refs a { color: #17665e; font-weight: 600; margin-right: 10px; display: inline-block; }
+.eg-aiask-consult-btn { margin-top: 8px; }
+.eg-aiask-form textarea { width: 100%; box-sizing: border-box; padding: 10px; font: inherit; font-size: 0.95rem; line-height: 1.55; border: 1px solid #c9d8d3; border-radius: 8px; resize: vertical; background: #fff; }
+.eg-aiask-form textarea:disabled { background: #eef1f0; }
+.eg-aiask-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 6px; }
+.eg-aiask-count, .eg-aiask-left { font-size: 0.82rem; color: #666; }
+.eg-aiask-row .btn { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; border-radius: 10px; }
+.eg-aiask-status { min-height: 1.2em; margin: 6px 0 0; font-size: 0.88rem; color: #17665e; }
+.eg-aiask-end { margin-top: 10px; padding: 12px; background: #fff; border: 1px solid #dce7e3; border-radius: 8px; }
+.eg-aiask-end p { margin: 0 0 8px; font-size: 0.92rem; line-height: 1.6; }
+.eg-aiask-end-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.eg-aiask-or { margin: 6px 0 4px; font-weight: 700; color: var(--primary-color); font-size: 0.95rem; }
+@media (max-width: 768px) {
+    .eg-aiask { padding: 12px; }
+    .eg-aiask-head .btn, .eg-aiask-end-btns .btn { flex: 1 1 100%; justify-content: center; }
+    .eg-aiask-msg.is-q { max-width: 94%; }
+}
