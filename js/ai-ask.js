@@ -9,7 +9,7 @@
     'use strict';
 
     // Apps Script 웹 앱 배포 주소(/exec). 비어 있으면 '곧 문을 엽니다'만 보인다.
-    var AI_ASK_URL = '';
+    var AI_ASK_URL = 'https://script.google.com/macros/s/AKfycbyAIgTkLA4_OG7sGjLnptRzMQrdKN7Cx6DgDe4RtDqmj4Sgd1XV4Fs17ljXTPsYGk70WQ/exec';
 
     var DAY_LIMIT = 15;          // 화면 안내용(실제 한도는 웹 앱 스크립트 속성)
     var MAX_TURNS = 6;           // 한 대화 최대 질문 수(6번째 답 뒤 입력 마감)
