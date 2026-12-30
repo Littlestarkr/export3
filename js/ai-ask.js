@@ -432,7 +432,7 @@
                 var lim = typeof d.limit === 'number' ? d.limit : DAY_LIMIT;
                 var left = Math.max(0, lim - (d.used || 0));
                 addMsg('warn', d.warn === 2
-                    ? '오늘 질문이 ' + (d.used || '') + '건을 넘었습니다. 남은 질문은 ' + left + '건입니다. 궁금한 점이 많으시면 상담 신청을 권해 드립니다.'
+                    ? '오늘 질문이 ' + (d.used || '') + '건을 넘었습니다. 남은 질문은 ' + left + '건입니다. 궁금한 점이 많으시면 \'AI·1:1 문의\'를 권해 드립니다.'
                     : '오늘 질문이 ' + (d.used || '') + '건이 되었습니다. 이 기기에서 하루 ' + lim + '건까지 쓸 수 있어 남은 질문은 ' + left + '건입니다.');
             }
             if (!ctx && !stepsShown && (d.status === 'ok' || d.status === 'none')) {
@@ -459,7 +459,7 @@
             }
             say('');
         }).catch(function () {
-            addMsg('note', '지금은 답을 받지 못했습니다. 잠시 뒤에 다시 시도하시거나 상담 신청을 이용해 주세요.');
+            addMsg('note', '지금은 답을 받지 못했습니다. 잠시 뒤에 다시 시도하시거나 \'AI·1:1 문의\'를 이용해 주세요.');
             say('');
             ga('answer', { status: 'net_error' });
         }).then(function () {
@@ -471,8 +471,8 @@
     }
 
     function hint() {
-        if (!AI_ASK_URL) { say(isHome ? 'AI 문의는 곧 문을 엽니다. 지금은 상담 신청이나 카카오톡 문의를 이용해 주세요.'
-            : 'AI 문의는 곧 문을 엽니다. 지금은 아래 \'AI 상담용 내용 복사\'나 상담 신청을 이용해 주세요.'); return; }
+        if (!AI_ASK_URL) { say(isHome ? 'AI 문의는 곧 문을 엽니다. 지금은 \'AI·1:1 문의\'나 카카오톡 문의를 이용해 주세요.'
+            : 'AI 문의는 곧 문을 엽니다. 지금은 아래 \'AI 상담용 내용 복사\'나 \'AI·1:1 문의\'를 이용해 주세요.'); return; }
         if (!modeOk()) say('수출 가이드를 먼저 하시거나, \'가이드 없이 간단히 문의\'에 체크해 주세요.');
         else if (!agree.checked) say('');
         else if (statusEl.textContent.indexOf('가이드 없이') >= 0) say('');
