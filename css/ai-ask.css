@@ -24,7 +24,8 @@
 .eg-aiask-copy:hover, .eg-aiask-copy:focus-visible { background: #eef7f3; }
 .eg-aiask-copy.is-done { background: #17665e; border-color: #17665e; color: #fff; }
 .eg-aiask-consult-btn { margin-top: 8px; }
-.eg-aiask-form textarea { width: 100%; box-sizing: border-box; padding: 10px; font: inherit; font-size: 0.95rem; line-height: 1.55; border: 1px solid #c9d8d3; border-radius: 8px; resize: vertical; background: #fff; }
+.eg-aiask-form textarea { width: 100%; box-sizing: border-box; padding: 10px; font: inherit; font-size: 0.95rem; line-height: 1.55; border: 1px solid #c9d8d3; border-radius: 8px; resize: vertical; background: #fff; min-height: calc(4.65em + 22px); }
+/* 2026-12-30 작가님: 질문을 여러 번 해도(끌어 줄이거나 답변 뒤) 처음 3줄 높이 아래로 작아지지 않게 */
 .eg-aiask-form textarea:disabled { background: #eef1f0; }
 .eg-aiask-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 6px; }
 .eg-aiask-count, .eg-aiask-left { font-size: 0.82rem; color: #666; }

@@ -14,10 +14,10 @@
  *   AI_MODEL           기본 claude-haiku-5-5
  *   AI_MAX_TOKENS      기본 800 (답변 길이 상한)
  *   AI_EFFORT          기본 low
- *   AI_DAY_LIMIT       기기당 하루 질문 수, 기본 15
- *   AI_WARN_1          이 수를 넘으면 첫 경고, 기본 10
- *   AI_WARN_2          이 수를 넘으면 두 번째 경고, 기본 13
- *   AI_GLOBAL_DAY_CAP  사이트 전체 하루 질문 수, 기본 150
+ *   AI_DAY_LIMIT       기기당 하루 질문 수, 기본 20
+ *   AI_WARN_1          이 수를 넘으면 첫 경고, 기본 15
+ *   AI_WARN_2          이 수를 넘으면 두 번째 경고, 기본 18
+ *   AI_GLOBAL_DAY_CAP  사이트 전체 하루 질문 수, 기본 200
  *   AI_MAX_TURNS       한 대화 최대 질문 수, 기본 6
  *   ※ '하루'는 한국 시간 0시 기준. 주간 한도는 없다(작가님 결정).
  *
@@ -243,9 +243,9 @@ function doPost(e) {
   if (!q) return out_({ ok: false, error: 'empty' });
   if (q.length > Q_MAX) q = q.slice(0, Q_MAX);
 
-  var limit = num_('AI_DAY_LIMIT', 15);
-  var w1 = num_('AI_WARN_1', 10), w2 = num_('AI_WARN_2', 13);
-  var cap = num_('AI_GLOBAL_DAY_CAP', 150);
+  var limit = num_('AI_DAY_LIMIT', 20);
+  var w1 = num_('AI_WARN_1', 15), w2 = num_('AI_WARN_2', 18);
+  var cap = num_('AI_GLOBAL_DAY_CAP', 200);
   var maxTurns = num_('AI_MAX_TURNS', 6);
   var base = { dev: dev8, conv: conv, q: q, guide: !!p.ctx };
 
