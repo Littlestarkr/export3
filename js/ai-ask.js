@@ -137,31 +137,112 @@
     }
 
     // 사이트 색인에서 참고자료 찾기: 제목·키워드 결과 앞 5개 + 카드 본문 결과 앞 3개
+    // 2026-12-30: 각 자료에 그 카드 본문 중 질문과 맞는 줄(이용요건·한도 등)을 함께 붙인다.
+    // 예전에는 제목 결과는 요약 한 줄, 본문 결과는 앞 8줄만 보내 '이용요건' 같은 뒤쪽 줄이 AI에 가지 않았다.
+    var SYN = [
+        [/조건|요건|자격|대상|기준/, '조건 요건 자격 대상 기준 이용요건 신청대상 지원대상'],
+        [/가입|이용|신청/, '가입 이용 신청'],
+        [/한도|금액|책임금액|얼마/, '한도 금액 책임금액 최대'],
+        [/보험료|요율|수수료|비용/, '보험료 요율 수수료 비용'],
+        [/금리|이자|이율/, '금리 이자 이율'],
+        [/기간|만기|기한/, '기간 만기 기한 결제기간'],
+        [/플러스|plus/i, 'plus 플러스'],
+        [/제외|제한|안\s*되|불가/, '제외 제한 불가']
+    ];
+    function cmp(s) {
+        return String(s || '').normalize('NFKC').toLowerCase().replace(/[\s·・()\[\]{}『』「」〈〉《》"'“”‘’.,_\-:;!?~+\/]/g, '');
+    }
+    function grams(s) {
+        var c = cmp(s), g = {};
+        for (var i = 0; i < c.length - 1; i++) g[c.slice(i, i + 2)] = 1;
+        return g;
+    }
+    // 카드 본문에서 질문과 맞는 줄을 골라 원래 순서대로 이어 붙인다(새 내용을 만들지 않고 페이지 글자 그대로)
+    function passage(lines, q, max) {
+        if (!lines || !lines.length) return '';
+        var all = lines.join(' / ');
+        if (all.length <= max) return all;
+        var ex = q;
+        SYN.forEach(function (s) { if (s[0].test(q)) ex += ' ' + s[1]; });
+        var qg = grams(ex), keys = Object.keys(qg);
+        var lg = lines.map(grams), N = lines.length;
+        var w = {};
+        keys.forEach(function (k) {
+            var df = lg.filter(function (g) { return g[k]; }).length;
+            w[k] = df ? Math.log(1 + N / df) : 0;
+        });
+        var sc = lines.map(function (l, i) {
+            var s = 0;
+            keys.forEach(function (k) { if (lg[i][k]) s += w[k]; });
+            return { i: i, s: s / Math.sqrt(Math.max(20, l.length) / 20) };
+        });
+        var pick = {}, len = 0;
+        sc.slice().sort(function (a, b) { return b.s - a.s || a.i - b.i; }).some(function (x) {
+            if (x.s <= 0) return true;
+            var add = [x.i];
+            // 표의 한 행이면 바로 위 머리줄(짧은 줄)도 함께
+            if (x.i > 0 && lines[x.i - 1].length < 40 && !pick[x.i - 1]) add.unshift(x.i - 1);
+            // 표의 한 행이면 그 표의 '구분 · …' 머리줄도 함께(중소·중견 열 구분을 알 수 있게)
+            if (lines[x.i].indexOf(' · ') !== -1) {
+                for (var h = x.i - 1; h >= 0 && h >= x.i - 15; h--) {
+                    if (/^구분\s*·/.test(lines[h])) { if (add.indexOf(h) === -1) add.unshift(h); break; }
+                }
+            }
+            add.forEach(function (i) {
+                if (pick[i] || len >= max) return;
+                pick[i] = 1;
+                len += lines[i].length + 3;
+            });
+            return len >= max;
+        });
+        if (!pick[0] && len + lines[0].length < max) pick[0] = 1;     // 카드 첫 줄(무엇인지)도 넣는다
+        var out = [], prev = -2;
+        lines.forEach(function (l, i) {
+            if (!pick[i]) return;
+            out.push((prev >= 0 && i !== prev + 1 ? '… ' : '') + l);
+            prev = i;
+        });
+        return out.join(' / ').slice(0, max);
+    }
+    var BIG = 1400, SMALL = 350;
+    var ASPECT = /(조건|요건|자격|대상|기준|기간|일정|시기|한도|금액|금리|이자|보험료|요율|비율|수수료|방법|절차|서류|뭐|무엇|얼마|언제|어떻게)/;
     function findRefs(q) {
         var S = window.SiteSearch;
         if (!S) return Promise.resolve([]);
-        return Promise.all([S.load().catch(function () { return []; }), S.loadContent().catch(function () { return []; })]).then(function () {
-            var out = [], seen = {};
-            S.search(q).slice(0, 5).forEach(function (it) {
-                var u = absUrl(it.url);
+        return Promise.all([S.load().catch(function () { return []; }), S.loadContent().catch(function () { return []; })]).then(function (res) {
+            var byUrl = {};
+            (res[1] || []).forEach(function (ci) { if (ci && ci.raw && ci.raw.url && !byUrl[ci.raw.url]) byUrl[ci.raw.url] = ci.raw; });
+            var cand = [], seen = {};
+            function add(title, url, head) {
+                var u = absUrl(url);
                 if (!u || seen[u]) return;
                 seen[u] = 1;
-                var l = String(it.summary || '');
-                out.push({ t: String(it.title || ''), u: u, l: l.slice(0, 400), chk: /공고\s*확인/.test(l) });
-            });
+                cand.push({ t: String(title || ''), url: url, u: u, head: String(head || ''), card: byUrl[url] });
+            }
+            S.search(q).slice(0, 5).forEach(function (it) { add(it.title, it.url, String(it.summary || '').slice(0, 200)); });
             var skip = {};
-            out.forEach(function (r) { skip[r.u.replace('https://www.littlestar.co.kr/', '')] = 1; });
-            S.searchContent(q, skip).slice(0, 3).forEach(function (r) {
-                var u = absUrl(r.raw.url);
-                if (!u || seen[u]) return;
-                seen[u] = 1;
-                var lines = (Array.isArray(r.raw.lines) ? r.raw.lines : []).slice(0, 8).join(' / ');
-                var l = (r.line ? r.line + ' / ' : '') + lines;
-                out.push({ t: String(r.raw.title || ''), u: u, l: l.slice(0, 500), chk: /공고\s*확인/.test(l) });
+            cand.forEach(function (r) { skip[r.url] = 1; });
+            var cr = S.searchContent(q, skip);
+            // '신청기간'·'이용요건'처럼 묻는 항목 낱말이 본문 글자와 다르면 본문 결과가 0건이 되므로, 주제 낱말만으로 한 번 더 찾는다
+            if (cr.length < 3) {
+                var topic = q.split(/\s+/).filter(function (w) { return !ASPECT.test(w); }).join(' ');
+                if (topic && topic !== q) cr = cr.concat(S.searchContent(topic, skip));
+            }
+            cr.forEach(function (r) { if (cand.length < 8) add(r.raw.title, r.raw.url, ''); });
+            // 본문이 있는 자료 앞 3개에 긴 몫(BIG)을, 나머지에는 짧은 몫을 준다
+            var big = 0;
+            return cand.map(function (c) {
+                var max = SMALL;
+                if (c.card && big < 3) { max = BIG; big++; }
+                var body = c.card ? passage((c.card.lines || []).map(String), q, max) : '';
+                var head = c.head;
+                var l = head && body.indexOf(head.slice(0, 30)) === -1 ? head + (body ? ' / ' + body : '') : (body || head);
+                l = l.slice(0, max);
+                return { t: c.t, u: c.u, l: l, chk: /공고\s*확인/.test(l) };
             });
-            return out;
         });
     }
+    window.AiAskRefs = findRefs;     // 시험용(답변 품질 점검)
 
     function addMsg(kind, text, refs) {
         var box = el('div', 'eg-aiask-msg is-' + kind);
