@@ -209,24 +209,55 @@
     function findRefs(q) {
         var S = window.SiteSearch;
         if (!S) return Promise.resolve([]);
-        return Promise.all([S.load().catch(function () { return []; }), S.loadContent().catch(function () { return []; })]).then(function (res) {
+        // 정책자금 기관 탭 자금 표는 AI 문의 전용 색인(data/ai-ask-content.json)에 있다(2026-12-30). 홈 통합 검색은 이 색인을 쓰지 않는다
+        var loadAi = S.loadAiContent ? S.loadAiContent().catch(function () { return []; }) : Promise.resolve([]);
+        return Promise.all([S.load().catch(function () { return []; }), S.loadContent().catch(function () { return []; }), loadAi]).then(function (res) {
             var byUrl = {};
-            (res[1] || []).forEach(function (ci) { if (ci && ci.raw && ci.raw.url && !byUrl[ci.raw.url]) byUrl[ci.raw.url] = ci.raw; });
+            (res[1] || []).concat(res[2] || []).forEach(function (ci) { if (ci && ci.raw && ci.raw.url && !byUrl[ci.raw.url]) byUrl[ci.raw.url] = ci.raw; });
             var cand = [], seen = {};
             function add(title, url, head) {
                 var u = absUrl(url);
                 if (!u || seen[u]) return;
                 seen[u] = 1;
-                cand.push({ t: String(title || ''), url: url, u: u, head: String(head || ''), card: byUrl[url] });
+                cand.push({ t: String(title || ''), url: url, u: u, head: String(head || ''),
+                    // 제목 색인의 기관 탭 주소(?org=…#part2)는 그 기관 탭 안내(AI 전용 색인)를 본문으로 쓴다
+                    card: byUrl[url] || byUrl[String(url).replace(/#part2$/, '')] });
             }
             S.search(q).slice(0, 5).forEach(function (it) { add(it.title, it.url, String(it.summary || '').slice(0, 200)); });
             var skip = {};
             cand.forEach(function (r) { skip[r.url] = 1; });
-            var cr = S.searchContent(q, skip);
+            // 사이트 본문 색인과 AI 전용 색인(정책자금 기관 탭)을 같은 점수로 함께 찾는다
+            // AI 전용 색인은 낱말이 모두 맞는 자료가 적으면, 낱말 절반 이상이 맞는 자료를 맞은 낱말 수 순으로 덧붙인다
+            // ('수출입은행 수출초보기업 한도'처럼 페이지 글자와 다른 낱말이 섞여도 그 기관 자금 카드를 찾게)
+            function aiSearch(qq) {
+                if (!S.searchAiContent) return [];
+                var strict = S.searchAiContent(qq, skip);
+                if (strict.length >= 3) return strict;
+                var words = qq.split(/\s+/).filter(function (w) { return w.length >= 2; });
+                if (words.length < 3) return strict;
+                var need = Math.max(2, Math.ceil(words.length / 2)), tally = {}, have = {};
+                strict.forEach(function (r) { have[r.raw.url] = 1; });
+                words.forEach(function (w) {
+                    S.searchAiContent(w, skip).forEach(function (r) {
+                        var t = tally[r.raw.url] || (tally[r.raw.url] = { n: 0, s: 0, r: r });
+                        t.n++; t.s += r.score;
+                    });
+                });
+                var loose = Object.keys(tally).map(function (u) { return tally[u]; })
+                    .filter(function (t) { return t.n >= need && !have[t.r.raw.url]; })
+                    .sort(function (a, b) { return (b.n - a.n) || (b.s - a.s); })
+                    .map(function (t) { return t.r; });
+                return strict.concat(loose).slice(0, 5);
+            }
+            function both(qq) {
+                var a = S.searchContent(qq, skip);
+                return a.concat(aiSearch(qq)).sort(function (x, y) { return y.score - x.score; });
+            }
+            var cr = both(q);
             // '신청기간'·'이용요건'처럼 묻는 항목 낱말이 본문 글자와 다르면 본문 결과가 0건이 되므로, 주제 낱말만으로 한 번 더 찾는다
             if (cr.length < 3) {
                 var topic = q.split(/\s+/).filter(function (w) { return !ASPECT.test(w); }).join(' ');
-                if (topic && topic !== q) cr = cr.concat(S.searchContent(topic, skip));
+                if (topic && topic !== q) cr = cr.concat(both(topic));
             }
             cr.forEach(function (r) { if (cand.length < 8) add(r.raw.title, r.raw.url, ''); });
             // 본문이 있는 자료 앞 3개에 긴 몫(BIG)을, 나머지에는 짧은 몫을 준다

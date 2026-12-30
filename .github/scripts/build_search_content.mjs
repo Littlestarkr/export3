@@ -326,3 +326,37 @@ const json = '{\n "meta": ' + JSON.stringify(out.meta) + ',\n "items": [\n' +
 const prev = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
 if (prev !== json) fs.writeFileSync(OUT, json);
 console.log('내용 색인 ' + items.length + '개 카드(모집 공고 ' + rcCount + '건), 줄 ' + items.reduce((n, i) => n + i.lines.length, 0) + '개' + (prev === json ? ' (변경 없음)' : ' → ' + path.relative(root, OUT)));
+
+// ── AI 문의 전용 색인(2026-12-30 작가님): 정책자금 기관 탭(?org=…)의 자금 표·안내 ──
+// 홈 통합 검색에는 쓰지 않는다(js/site-search.js의 loadAiContent()로 AI 문의만 불러 쓴다).
+// 기관 탭 안 섹션(section.pf-grp)·종목 카드(article.pf-fund)를 무역보험 페이지와 같은 규칙으로 한 항목씩 만들고,
+// 섹션 밖 글(기관 머리·안내 상자·맺음 문구)은 기관 탭 주소 하나로 묶는다. 페이지 글자 그대로, 새 내용 없음.
+const AI_OUT = path.join(root, 'data', 'ai-ask-content.json');
+{
+  const pf = fs.readFileSync(path.join(root, 'policy-finance.html'), 'utf8');
+  const aiItems = [];
+  const orgs = [...pf.matchAll(/<div class="pf-panel" id="panel-([a-z0-9]+)"/g)].map((m) => m[1]);
+  for (const org of orgs) {
+    const el = elementById(pf, 'panel-' + org);
+    if (!el) continue;
+    const name = text((el.inner.match(/<h4[^>]*>([\s\S]*?)<\/h4>/) || [])[1] || '') || org;
+    const file = 'policy-finance.html?org=' + org;
+    const src = { file, page: '정책자금 · ' + name, newer: true };
+    const before = aiItems.length;
+    tradeInsurance(el.inner, src, aiItems);
+    // 기관 이름(탭 머리 글자 그대로)을 키워드로 붙여 '중진공 …'·'수출입은행 …'처럼 기관을 넣어 물어도 찾게 한다
+    for (const it of aiItems.slice(before)) it.keywords = name;
+    const outside = el.inner.replace(/<section class="pf-grp"[\s\S]*?<\/section>/g, '').replace(/<h4[^>]*>[\s\S]*?<\/h4>/, '');
+    const ol = blockLines(outside);
+    if (ol.length) aiItems.push({ title: name + ' 정책자금 안내', page: '정책자금', cat: '', url: file, keywords: name, lines: ol });
+  }
+  if (aiItems.length < 20) {
+    console.error('AI 문의 색인 항목이 너무 적습니다: ' + aiItems.length);
+    process.exit(1);
+  }
+  const meta = { note: '자동 생성 파일(손으로 고치지 않는다). .github/scripts/build_search_content.mjs 가 정책자금 기관 탭(policy-finance.html ?org=…)의 섹션·자금 카드에서 만든다. AI 문의 참고자료 전용이며 홈 통합 검색에는 쓰지 않는다.', sources: ['policy-finance.html'] };
+  const aj = '{\n "meta": ' + JSON.stringify(meta) + ',\n "items": [\n' + aiItems.map((it) => '  ' + JSON.stringify(it)).join(',\n') + '\n ]\n}\n';
+  const aprev = fs.existsSync(AI_OUT) ? fs.readFileSync(AI_OUT, 'utf8') : '';
+  if (aprev !== aj) fs.writeFileSync(AI_OUT, aj);
+  console.log('AI 문의 색인 ' + aiItems.length + '개 항목, 줄 ' + aiItems.reduce((n, i) => n + i.lines.length, 0) + '개' + (aprev === aj ? ' (변경 없음)' : ' → ' + path.relative(root, AI_OUT)));
+}
