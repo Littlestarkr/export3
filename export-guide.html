@@ -27,7 +27,7 @@
     <link rel="stylesheet" href="styles.css?v=89">
     <link rel="stylesheet" href="css/site-search.css?v=8">
     <link rel="stylesheet" href="policy-finance.css?v=43">
-    <link rel="stylesheet" href="export-guide.css?v=55">
+    <link rel="stylesheet" href="export-guide.css?v=56">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -449,6 +449,40 @@
 
                     <section class="eg-aichat" id="egAiChat" aria-labelledby="egAiChatTitle">
                         <h4 id="egAiChatTitle"><i class="fa-solid fa-comments" aria-hidden="true"></i> AI로 이어서 선택지 좁히기</h4>
+
+                        <div class="eg-aiask" id="egAiAsk">
+                            <div class="eg-aiask-head">
+                                <button type="button" class="btn btn-primary" id="egAiAskOpen" aria-expanded="false" aria-controls="egAiAskPanel"><i class="fa-solid fa-robot" aria-hidden="true"></i> AI 문의</button>
+                                <span class="eg-aiask-lead">이 결과를 바탕으로 리틀스타 자료에서 찾아 바로 답해 드립니다. 기기당 하루 15건까지 쓸 수 있습니다.</span>
+                            </div>
+                            <div class="eg-aiask-panel" id="egAiAskPanel" hidden>
+                                <div class="eg-aiask-warn">
+                                    <p><strong>먼저 읽어 주세요.</strong> AI 답변은 리틀스타 사이트 자료로 만든 일반 안내이며 틀리거나 오래된 내용일 수 있습니다. 신청 자격·선정을 보장하지 않으니, 신청 전에는 기관 공고 원문을 확인하세요.</p>
+                                    <p>기업명·이름·연락처·사업자번호·계좌는 적지 마세요(적어도 가려서 기록합니다). 질문과 답변은 서비스 개선을 위해 <strong>3년간</strong> 기록되며, 답을 만들기 위해 Anthropic(Claude, 미국)으로 전송됩니다. 자세한 내용은 <a href="privacy.html#ai-ask">개인정보 처리방침</a>을 보세요.</p>
+                                </div>
+                                <label class="eg-aiask-agree"><input type="checkbox" id="egAiAskAgree"> 위 안내를 읽었고 동의합니다.</label>
+                                <div class="eg-aiask-log" id="egAiAskLog" aria-live="polite"></div>
+                                <form class="eg-aiask-form" id="egAiAskForm" novalidate>
+                                    <textarea id="egAiAskQ" aria-label="AI에게 물어볼 내용" rows="3" maxlength="500" placeholder="예: 우리 회사가 먼저 볼 정책자금은 무엇이고, 신청 전에 무엇을 확인해야 하나요?" disabled></textarea>
+                                    <input type="text" name="website" class="hp-field" id="egAiAskHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+                                    <div class="eg-aiask-row">
+                                        <span class="eg-aiask-count" id="egAiAskCount">0 / 500</span>
+                                        <span class="eg-aiask-left" id="egAiAskLeft"></span>
+                                        <button type="submit" class="btn btn-primary" id="egAiAskSend" disabled><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> 보내기</button>
+                                    </div>
+                                </form>
+                                <p class="eg-aiask-status" id="egAiAskStatus" role="status" aria-live="polite"></p>
+                                <div class="eg-aiask-end" id="egAiAskEnd" hidden>
+                                    <p id="egAiAskEndMsg"></p>
+                                    <div class="eg-aiask-end-btns">
+                                        <button type="button" class="btn btn-primary" id="egAiAskConsult">오주현 경영지도사 상담 신청</button>
+                                        <button type="button" class="btn btn-outline" id="egAiAskNew">새 대화</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="eg-aiask-or">또는, 평소 쓰는 AI로 이어 가기</p>
                         <p>추천이 많아 고르기 어렵다면, 이 결과(회사 현황 + 추천 목록 + 대화 지침)를 복사해 평소 쓰는 AI(ChatGPT·Claude·Gemini 등)에 붙여 넣으세요. AI가 질문을 이어 가며 우리 회사에 맞는 후보를 좁혀 가도록 안내문을 함께 넣었습니다.</p>
                         <ul class="eg-aichat-pts">
                             <li>AI는 <strong>리틀스타 페이지를 먼저</strong> 참고하고, 필요할 때만 각 지원기관 공식 사이트를 확인하도록 안내합니다.</li>
@@ -712,9 +746,10 @@
     <script src="export-guide-map.js?v=132"></script>
     <script src="js/export-report.js?v=10"></script>
     <script src="js/ai-facts.js?v=23"></script>
-    <script src="export-guide.js?v=129"></script>
+    <script src="export-guide.js?v=130"></script>
     <script src="back-nav.js?v=7"></script>
-    <script src="js/site-search.js?v=55"></script>
+    <script src="js/site-search.js?v=56"></script>
+    <script src="js/ai-ask.js?v=2"></script>
 </body>
 
 </html>

@@ -214,6 +214,14 @@
     var sent = {};           // 이 화면에서 이미 보낸 검색어(같은 말을 여러 번 보내지 않는다)
     var fromChip = false;
 
+    // 'AI 문의'(js/ai-ask.js)가 같은 색인으로 참고자료를 찾도록 검색 함수만 내보낸다(2026-12-30). 화면 동작은 그대로.
+    window.SiteSearch = {
+        load: load,
+        search: function (q) { return items ? search(q) : []; },
+        loadContent: loadContent,
+        searchContent: function (q, skip) { return searchContent(q, skip || {}); }
+    };
+
     function load() {
         if (items) return Promise.resolve(items);
         if (loading) return loading;
