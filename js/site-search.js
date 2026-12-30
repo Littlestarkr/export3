@@ -17,6 +17,7 @@
     var DATA_URL = BASE + 'data/site-search.json?v=70';
     // 내용 일치 색인(2026-12-15): 정책자금 금융 우대조건 카드·무역보험 종목 카드·Q&A의 본문 줄. .github/scripts/build_search_content.mjs가 만든다
     var CONTENT_URL = BASE + 'data/site-search-content.json?v=24';
+    var AI_CONTENT_URL = BASE + 'data/ai-ask-content.json?v=1';
     var CONTENT_FIRST = 5;   // '내용 일치'에서 처음 보여 줄 수
     var SHOW_FIRST = 8;      // 처음 보여 줄 결과 수
     var MIN_LEN = 2;         // 검색을 시작할 최소 글자 수(띄어쓰기 제외)
@@ -219,7 +220,9 @@
         load: load,
         search: function (q) { return items ? search(q) : []; },
         loadContent: loadContent,
-        searchContent: function (q, skip) { return searchContent(q, skip || {}); }
+        searchContent: function (q, skip) { return searchContent(q, skip || {}); },
+        loadAiContent: loadAiContent,
+        searchAiContent: function (q, skip) { return aItems ? searchContent(q, skip || {}, aItems) : []; }
     };
 
     function load() {
@@ -443,28 +446,39 @@
     // 제목·키워드 색인(위 search)은 그대로 두고, 카드 본문에 검색어가 있는 곳을 따로 찾아 제목 결과 아래에 보여 준다.
     var cItems = null;
     var cLoading = null;
+    function prepContent(d) {
+        return (d && Array.isArray(d.items) ? d.items : []).filter(function (it) {
+            // 바깥 주소는 새 창으로 여는 항목(핫뉴스 기업마당 공고 원문, 2026-12-19)만 받는다
+            return it && it.title && safeUrl(it.url) && (!/^https:/i.test(it.url) || it.newTab === true);
+        }).map(function (it) {
+            var lines = Array.isArray(it.lines) ? it.lines.map(String) : [];
+            return {
+                raw: it,
+                t: compact(it.title), tl: lower(it.title),
+                k: compact(it.keywords), kl: lower(it.keywords),
+                lines: lines.map(function (l) { return { raw: l, c: compact(l), l: lower(l) }; })
+            };
+        });
+    }
     function loadContent() {
         if (cItems) return Promise.resolve(cItems);
         if (cLoading) return cLoading;
         cLoading = fetch(CONTENT_URL, { cache: 'no-cache' })
             .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-            .then(function (d) {
-                cItems = (d && Array.isArray(d.items) ? d.items : []).filter(function (it) {
-                    // 바깥 주소는 새 창으로 여는 항목(핫뉴스 기업마당 공고 원문, 2026-12-19)만 받는다
-                    return it && it.title && safeUrl(it.url) && (!/^https:/i.test(it.url) || it.newTab === true);
-                }).map(function (it) {
-                    var lines = Array.isArray(it.lines) ? it.lines.map(String) : [];
-                    return {
-                        raw: it,
-                        t: compact(it.title), tl: lower(it.title),
-                        k: compact(it.keywords), kl: lower(it.keywords),
-                        lines: lines.map(function (l) { return { raw: l, c: compact(l), l: lower(l) }; })
-                    };
-                });
-                return cItems;
-            })
+            .then(function (d) { cItems = prepContent(d); return cItems; })
             .catch(function () { cLoading = null; return []; });
         return cLoading;
+    }
+    // AI 문의 전용 색인(2026-12-30): 정책자금 기관 탭 자금 표. 홈 통합 검색은 이 색인을 쓰지 않는다
+    var aItems = null, aLoading = null;
+    function loadAiContent() {
+        if (aItems) return Promise.resolve(aItems);
+        if (aLoading) return aLoading;
+        aLoading = fetch(AI_CONTENT_URL, { cache: 'no-cache' })
+            .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+            .then(function (d) { aItems = prepContent(d); return aItems; })
+            .catch(function () { aLoading = null; return []; });
+        return aLoading;
     }
 
     function cardHit(t, ci) {
@@ -475,29 +489,30 @@
 
     // 낱말이 어느 카드에도 없으면 끝 글자(조사·어미)를 2글자까지 떼어 본다(제목 검색과 같은 규칙)
     // 제목 결과에 이미 나온 카드(skipUrls)는 보지 않는다 — 그 카드에만 있는 낱말 때문에 내용 일치가 0건이 되지 않게(2026-12-15)
-    function contentToken(tok, skipUrls) {
+    function contentToken(tok, skipUrls, list) {
         var latin = /^[a-z0-9&+\/]+$/.test(tok);
         var minLen = (latin || tok.length <= 3) ? tok.length : Math.max(3, tok.length - 2);
         for (var len = tok.length; len >= minLen; len--) {
             var t = tok.slice(0, len);
-            if (cItems.some(function (ci) { return !skipUrls[ci.raw.url] && cardHit(t, ci); })) return t;
+            if (list.some(function (ci) { return !skipUrls[ci.raw.url] && cardHit(t, ci); })) return t;
         }
         return null;
     }
 
-    function searchContent(q, skipUrls) {
-        if (!cItems || !cItems.length) return [];
+    function searchContent(q, skipUrls, list) {
+        list = list || cItems;
+        if (!list || !list.length) return [];
         var toks = lower(q).split(/\s+/).map(compact).filter(function (t) {
             return t && STOP.indexOf(t) === -1;
         });
         var whole = compact(q);
         if (!toks.length && whole) toks = [whole];
         var eff = [];
-        toks.forEach(function (t) { var e = contentToken(t, skipUrls); if (e && eff.indexOf(e) === -1) eff.push(e); });
+        toks.forEach(function (t) { var e = contentToken(t, skipUrls, list); if (e && eff.indexOf(e) === -1) eff.push(e); });
         // 낱말 하나뿐인데 어디에도 없으면 결과 없음. 여러 낱말이면 맞는 낱말만으로 찾는다
         if (!eff.length) return [];
         var out = [];
-        cItems.forEach(function (ci, idx) {
+        list.forEach(function (ci, idx) {
             if (skipUrls[ci.raw.url]) return;
             if (!eff.every(function (t) { return cardHit(t, ci); })) return;
             var score = 0;
