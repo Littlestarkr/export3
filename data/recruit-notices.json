@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T11:40:27+09:00",
+  "updatedAt": "2026-12-30T12:34:31+09:00",
   "today": "2026-12-30",
   "totalCount": 300,
   "sources": [
@@ -18,26 +18,26 @@
     {
       "id": "bizinfo",
       "name": "기업마당 API",
-      "count": 216,
+      "count": 213,
       "status": "cached"
     },
     {
       "id": "kotra",
       "name": "KOTRA (무역투자24)",
-      "count": 24,
-      "status": "ok"
+      "count": 1,
+      "status": "cached"
     },
     {
       "id": "jobalio",
       "name": "잡알리오 (공공기관 채용)",
       "count": 5,
-      "status": "ok"
+      "status": "cached"
     },
     {
       "id": "mss",
       "name": "중소벤처기업부",
-      "count": 30,
-      "status": "ok"
+      "count": 21,
+      "status": "cached"
     },
     {
       "id": "kita",
