@@ -4,7 +4,11 @@
      질문·가이드 결과 요약(접수번호·기업명 없음)과 함께 별도 Apps Script 웹 앱(ai-ask-apps-script.gs)으로 보낸다.
    - 웹 앱이 한도(기기당 하루 15건·사이트 하루 150건)를 확인하고 Claude(Haiku)에 물어 답을 돌려준다. API 키는 웹 앱 스크립트 속성에만 있다.
    - 기기 구분은 이 기기에서 만든 무작위 값의 SHA-256 해시만 보낸다. 대화 내용은 화면(메모리)에만 두고 저장하지 않는다.
-   - 답은 textContent로만 그리고, 근거 링크는 https + 허용한 주소만 연다. */
+   - 답은 textContent로만 그리고, 근거 링크는 https + 허용한 주소만 연다.
+   - 2026-12-30 작가님: 홈 상담 영역(카카오톡 간편 문의 위, #hmAiAsk)에도 같은 AI 문의를 둔다.
+     셀프체크·수출 가이드를 먼저 하도록 권하고, '가이드 없이 간단히 문의'(#…Simple)에 체크하면 가이드 결과 없이
+     리틀스타 사이트 색인 자료로만 답한다(자료가 없으면 서버가 '찾지 못했습니다'로 답하고 한도에 넣지 않음).
+     기기 구분값·동의·하루 한도는 두 곳이 같다. */
 (function () {
     'use strict';
 
@@ -23,34 +27,43 @@
         'ksure.or.kr', 'kotra.or.kr', 'kita.net', 'at.or.kr', 'koreaexim.go.kr', 'k-startup.go.kr', 'bok.or.kr',
         'ibk.co.kr', 'exportvoucher.com', 'mssmiv.com', 'bizinfo.go.kr', 'law.go.kr', 'unipass.customs.go.kr', 'customs.go.kr'];
 
-    var root = document.getElementById('egAiAsk');
-    if (!root) return;
-    var openBtn = document.getElementById('egAiAskOpen');
-    var panel = document.getElementById('egAiAskPanel');
-    var agree = document.getElementById('egAiAskAgree');
-    var log = document.getElementById('egAiAskLog');
-    var form = document.getElementById('egAiAskForm');
-    var qEl = document.getElementById('egAiAskQ');
-    var hp = document.getElementById('egAiAskHp');
-    var countEl = document.getElementById('egAiAskCount');
-    var leftEl = document.getElementById('egAiAskLeft');
-    var sendBtn = document.getElementById('egAiAskSend');
-    var statusEl = document.getElementById('egAiAskStatus');
-    var endBox = document.getElementById('egAiAskEnd');
-    var endMsg = document.getElementById('egAiAskEndMsg');
-    var consultBtn = document.getElementById('egAiAskConsult');
-    var newBtn = document.getElementById('egAiAskNew');
+    var devHash = null;
+    ['egAiAsk', 'hmAiAsk'].forEach(function (P) { if (document.getElementById(P)) init(P); });
+
+    function init(P) {
+    var $ = function (id) { return document.getElementById(P + id); };
+    var root = $('');
+    var isHome = root.getAttribute('data-page') === 'home';
+    var openBtn = $('Open');
+    var panel = $('Panel');
+    var simple = $('Simple');
+    var agree = $('Agree');
+    var log = $('Log');
+    var form = $('Form');
+    var qEl = $('Q');
+    var hp = $('Hp');
+    var countEl = $('Count');
+    var leftEl = $('Left');
+    var sendBtn = $('Send');
+    var statusEl = $('Status');
+    var endBox = $('End');
+    var endMsg = $('EndMsg');
+    var consultBtn = $('Consult');
+    var newBtn = $('New');
 
     var conv = newConvId();
     var turns = [];          // {q, a}
     var lastRefs = [];
-    var busy = false, waitUntil = 0, consultShown = false, ended = false, warned = {};
-    var devHash = null;
+    var busy = false, waitUntil = 0, consultShown = false, ended = false, warned = {}, stepsShown = false;
+
+    function isSimple() { return !!(simple && simple.checked); }
+    function hasGuide() { return !!guideCtx(); }
+    function modeOk() { return isSimple() || hasGuide(); }
 
     function ga(act, extra) {
         try {
             if (typeof gtag === 'function') {
-                var p = { act: act };
+                var p = { act: act, page: isHome ? 'home' : 'guide', mode: isSimple() || !hasGuide() ? 'simple' : 'guide' };
                 if (extra) for (var k in extra) p[k] = extra[k];
                 gtag('event', 'ai_ask', p);
             }
@@ -223,10 +236,10 @@
     }
 
     function canType() {
-        return !!AI_ASK_URL && agree.checked && !busy && !ended && Date.now() >= waitUntil;
+        return !!AI_ASK_URL && agree.checked && modeOk() && !busy && !ended && Date.now() >= waitUntil;
     }
     function refresh() {
-        var ok = !!AI_ASK_URL && agree.checked && !ended;
+        var ok = !!AI_ASK_URL && agree.checked && modeOk() && !ended;
         qEl.disabled = !ok || busy;
         var n = qEl.value.length;
         countEl.textContent = n + ' / ' + Q_MAX;
@@ -256,14 +269,16 @@
         var L = ['[AI 문의 대화 요약]'];
         turns.forEach(function (t, i) { L.push((i + 1) + '. 질문: ' + t.q.slice(0, 150)); });
         var c = null;
-        try { c = window.EgAiContext ? window.EgAiContext() : null; } catch (e) {}
+        try { c = window.EgAiContext && !isSimple() ? window.EgAiContext() : null; } catch (e) {}
         if (c && c.summary) L.push('', c.summary.slice(0, 600));
+        else L.push('', '(가이드 없이 간단히 문의)');
         try {
             sessionStorage.setItem('egHandoff', L.join('\n').slice(0, 1400));
             sessionStorage.setItem('egHandoffSrc', 'ai_chat');
         } catch (e) {}
         ga('consult');
-        location.href = 'index.html#contact';
+        // 홈에서는 주소만 #contact로 바꾸면 다시 읽지 않으므로 쿼리를 붙여 새로 연다(script.js가 egHandoff를 읽음)
+        location.href = isHome ? 'index.html?from=ai_chat#contact' : 'index.html#contact';
     }
 
     function ask(q) {
@@ -271,7 +286,7 @@
         refresh();
         say('리틀스타 자료에서 찾는 중입니다…');
         var turn = turns.length + 1;
-        var ctx = guideCtx();
+        var ctx = isSimple() ? '' : guideCtx();
         var refs;
         addMsg('q', q);
         findRefs(q).then(function (found) {
@@ -308,6 +323,19 @@
                     ? '오늘 질문이 ' + (d.used || '') + '건을 넘었습니다. 남은 질문은 ' + left + '건입니다. 궁금한 점이 많으시면 상담 신청을 권해 드립니다.'
                     : '오늘 질문이 ' + (d.used || '') + '건이 되었습니다. 이 기기에서 하루 ' + lim + '건까지 쓸 수 있어 남은 질문은 ' + left + '건입니다.');
             }
+            if (!ctx && !stepsShown && (d.status === 'ok' || d.status === 'none')) {
+                stepsShown = true;
+                var nb = addMsg('note', isHome
+                    ? '셀프체크와 수출 가이드를 거치시면 우리 회사 현황과 추천 결과를 바탕으로 더 맞춤형으로 답해 드립니다.'
+                    : '체크를 풀면 이 가이드 결과를 바탕으로 더 맞춤형으로 답해 드립니다.');
+                if (isHome) {
+                    var sb = el('div', 'eg-aiask-steps-btns');
+                    [['export-roadmap.html#self-check', '수출역량 셀프체크', 'is-line'], ['export-guide.html', '수출 가이드 하기 (3분)', '']].forEach(function (x) {
+                        var a = el('a', x[2], x[1]); a.href = x[0]; sb.appendChild(a);
+                    });
+                    nb.appendChild(sb);
+                }
+            }
             if (d.status === 'limit' || d.status === 'cap' || d.status === 'off' || d.status === 'turns') {
                 endConv(a);
             } else if (turns.length >= MAX_TURNS) {
@@ -330,21 +358,37 @@
         });
     }
 
+    function hint() {
+        if (!AI_ASK_URL) { say(isHome ? 'AI 문의는 곧 문을 엽니다. 지금은 상담 신청이나 카카오톡 문의를 이용해 주세요.'
+            : 'AI 문의는 곧 문을 엽니다. 지금은 아래 \'AI 상담용 내용 복사\'나 상담 신청을 이용해 주세요.'); return; }
+        if (!modeOk()) say('수출 가이드를 먼저 하시거나, \'가이드 없이 간단히 문의\'에 체크해 주세요.');
+        else if (!agree.checked) say('');
+        else if (statusEl.textContent.indexOf('가이드 없이') >= 0) say('');
+    }
     openBtn.addEventListener('click', function () {
         var open = panel.hidden;
         panel.hidden = !open;
+        if (isHome) root.classList.toggle('is-open', open);
         openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
         if (open) {
             ga('open');
-            if (!AI_ASK_URL) say('AI 문의는 곧 문을 엽니다. 지금은 아래 \'AI 상담용 내용 복사\'나 상담 신청을 이용해 주세요.');
-            else if (agree.checked) qEl.focus();
+            hint();
+            if (AI_ASK_URL && agree.checked && modeOk()) qEl.focus();
         }
+    });
+    if (simple) simple.addEventListener('change', function () {
+        lastRefs = [];
+        refresh();
+        hint();
+        ga(isSimple() ? 'simple_on' : 'simple_off');
+        if (isSimple() && agree.checked && AI_ASK_URL) qEl.focus();
     });
     try { agree.checked = localStorage.getItem(AGREE_KEY) === '1'; } catch (e) {}
     agree.addEventListener('change', function () {
         try { if (agree.checked) localStorage.setItem(AGREE_KEY, '1'); else localStorage.removeItem(AGREE_KEY); } catch (e) {}
         refresh();
-        if (agree.checked && AI_ASK_URL) qEl.focus();
+        hint();
+        if (agree.checked && modeOk() && AI_ASK_URL) qEl.focus();
     });
     qEl.addEventListener('input', refresh);
     qEl.addEventListener('keydown', function (e) {
@@ -353,6 +397,7 @@
     form.addEventListener('submit', function (e) {
         e.preventDefault();
         if (!AI_ASK_URL) { say('AI 문의는 곧 문을 엽니다.'); return; }
+        if (!modeOk()) { hint(); return; }
         if (!agree.checked) { say('위 안내에 동의해 주세요.'); return; }
         if (busy) return;
         if (Date.now() < waitUntil) { say('몇 초 뒤에 다시 보내 주세요.'); return; }
@@ -374,4 +419,5 @@
         qEl.focus();
     });
     refresh();
+    }
 })();
