@@ -21,6 +21,7 @@
  *   AI_MAX_TURNS       한 대화 최대 질문 수, 기본 6
  *   ※ '하루'는 한국 시간 0시 기준. 주간 한도는 없다(작가님 결정).
  *
+ * ▶ 시트 연결만 확인하려면 checkSheet 를 실행한다(AI를 부르지 않음, 로그에 원인이 나온다).
  * ▶ 처음 한 번: 편집기에서 testAsk 를 실행해 권한(외부 요청·시트)을 승인한다.
  *   그다음 배포 > 새 배포 > 웹 앱(실행: 나, 액세스: 모든 사용자). 나온 /exec 주소를 js/ai-ask.js 의 AI_ASK_URL 에 넣는다.
  *   코드를 고친 뒤에는 '배포 관리'에서 같은 배포를 새 버전으로 바꾼다(새 배포를 만들면 주소가 바뀐다).
@@ -51,7 +52,15 @@ function out_(o) {
 }
 
 function doGet() {
-  return out_({ ok: true, enabled: prop_('AI_ENABLED', 'Y') !== 'N' });
+  // sheet: 마지막 기록 성공 여부만 알린다(오류 내용은 스크립트 속성 AI_LOG_ERR 에만 남긴다)
+  return out_({ ok: true, enabled: prop_('AI_ENABLED', 'Y') !== 'N', sheet: prop_('AI_LOG_ERR', '') === '' });
+}
+
+// SHEET_ID 칸에 시트 주소 전체를 넣어도 ID만 골라 쓴다
+function sheetId_() {
+  var v = String(prop_('SHEET_ID', '')).trim();
+  var m = v.match(/\/d\/([A-Za-z0-9_\-]{20,})/);
+  return m ? m[1] : v;
 }
 
 // 전화·이메일·사업자번호 모양은 [가림]으로 바꾼다(브라우저에서도 한 번 가린다)
@@ -106,10 +115,12 @@ function addCount_(dev) {
   return { total: c.total, mine: c.devs[dev] };
 }
 
+// 기록에 성공하면 '', 실패하면 오류 내용을 돌려준다. 실패 내용은 스크립트 속성 AI_LOG_ERR 에 남는다.
 function log_(row) {
+  var err = '';
   try {
-    var id = prop_('SHEET_ID', '');
-    if (!id) return;
+    var id = sheetId_();
+    if (!id) throw new Error('스크립트 속성 SHEET_ID 가 비어 있습니다');
     var ss = SpreadsheetApp.openById(id);
     var sh = ss.getSheetByName(TAB);
     if (!sh) {
@@ -121,7 +132,31 @@ function log_(row) {
       new Date(), cell_(row.dev, 8), cell_(row.conv, 20), cell_(row.q, 500), cell_(row.a, 1000),
       cell_(row.refs, 500), row.guide ? 'Y' : 'N', row.inTok || '', row.outTok || '', cell_(row.model, 40), cell_(row.status, 20)
     ]);
-  } catch (e) { /* 기록 실패는 답변을 막지 않는다 */ }
+  } catch (e) {
+    err = String(e && e.message || e).slice(0, 300);   // 기록 실패는 답변을 막지 않는다
+  }
+  try {
+    var p = PropertiesService.getScriptProperties();
+    if (err) p.setProperty('AI_LOG_ERR', new Date().toISOString() + ' ' + err);
+    else if (p.getProperty('AI_LOG_ERR')) p.deleteProperty('AI_LOG_ERR');
+  } catch (e2) { /* 무시 */ }
+  return err;
+}
+
+/** 편집기에서 실행: 시트 연결만 확인(AI를 부르지 않는다). 실행 로그에 결과가 나온다. */
+function checkSheet() {
+  var raw = String(prop_('SHEET_ID', '')).trim();
+  var id = sheetId_();
+  Logger.log('SHEET_ID 입력값 길이 ' + raw.length + ' / 쓰는 ID 앞 6글자 ' + id.slice(0, 6) + ' / 뒤 4글자 ' + id.slice(-4));
+  if (!id) { Logger.log('실패: 스크립트 속성 SHEET_ID 가 비어 있습니다. 프로젝트 설정 > 스크립트 속성에서 넣고 [스크립트 속성 저장]을 누르세요.'); return; }
+  try {
+    var ss = SpreadsheetApp.openById(id);
+    Logger.log('시트 열림: ' + ss.getName() + ' / 탭: ' + ss.getSheets().map(function (x) { return x.getName(); }).join(', '));
+  } catch (e) {
+    Logger.log('실패: 시트를 열지 못했습니다 → ' + (e && e.message || e)); return;
+  }
+  var err = log_({ dev: 'test', conv: 'check', q: '시트 연결 확인', status: '시험' });
+  Logger.log(err ? '기록 실패: ' + err : '기록 성공: AIChat 탭에 시험 행 1줄을 썼습니다.');
 }
 
 var SYSTEM = [
@@ -292,6 +327,7 @@ function doPost(e) {
 function testAsk() {
   var refs = [{ t: '리틀스타 수출 가이드', u: SITE + 'export-guide.html', l: '회사 현황 8가지를 알려 주면 맞는 지원사업·정책자금·무역보험 안내를 보여 주는 도구입니다.' }];
   var r = callClaude_(SYSTEM, [{ role: 'user', content: buildUser_('수출 가이드는 무엇인가요?', '', refs) }]);
-  log_({ dev: 'test', conv: 'test', q: '수출 가이드는 무엇인가요?', a: r.text, refs: refs[0].u, inTok: r.inTok, outTok: r.outTok, model: r.model, status: '시험' });
+  var err = log_({ dev: 'test', conv: 'test', q: '수출 가이드는 무엇인가요?', a: r.text, refs: refs[0].u, inTok: r.inTok, outTok: r.outTok, model: r.model, status: '시험' });
   Logger.log('모델 ' + r.model + ' / 입력 ' + r.inTok + ' / 출력 ' + r.outTok + '\n' + r.text.slice(0, 300));
+  Logger.log(err ? '시트 기록 실패: ' + err + ' (checkSheet 를 실행해 원인을 보세요)' : '시트 기록 성공: AIChat 탭을 확인하세요.');
 }
