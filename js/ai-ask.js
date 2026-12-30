@@ -112,11 +112,15 @@
         var L = [c.summary || ''];
         var line = function (label, list) {
             if (!list || !list.length) return;
-            L.push(label + ': ' + list.map(function (x) { return x.t + (x.chk ? ' [공고 확인]' : '') + ' (' + absUrl(x.u) + ')'; }).join(' / '));
+            L.push('[' + label + ']');
+            list.forEach(function (x) {
+                L.push('- ' + x.t + (x.chk ? ' [공고 확인]' : '') + ' (' + absUrl(x.u) + ')' +
+                    (x.why ? ' / 추천 이유: ' + x.why : '') + (x.d ? ' / 내용: ' + x.d : ''));
+            });
         };
         line('먼저 볼 곳', c.top);
         line('핵심 추천', c.core);
-        return L.join('\n').slice(0, 2000);
+        return L.join('\n').slice(0, 4500);
     }
 
     // 사이트 색인에서 참고자료 찾기: 제목·키워드 결과 앞 5개 + 카드 본문 결과 앞 3개
