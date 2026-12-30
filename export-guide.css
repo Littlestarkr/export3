@@ -1763,6 +1763,10 @@ body.eg-res-open .eg-faq-section { display: none; }
 .eg-aiask-refs { margin: 8px 0 0; padding: 8px 0 0; border-top: 1px dashed #dce7e3; font-size: 0.85rem; white-space: normal; }
 .eg-aiask-refs strong { color: #555; margin-right: 4px; }
 .eg-aiask-refs a { color: #17665e; font-weight: 600; margin-right: 10px; display: inline-block; }
+.eg-aiask-copybar { margin-top: 8px; text-align: right; white-space: normal; }
+.eg-aiask-copy { font: inherit; font-size: 0.82rem; font-weight: 600; color: #17665e; background: #fff; border: 1px solid #9fd3c1; border-radius: 999px; padding: 4px 12px; min-height: 32px; cursor: pointer; }
+.eg-aiask-copy:hover, .eg-aiask-copy:focus-visible { background: #eef7f3; }
+.eg-aiask-copy.is-done { background: #17665e; border-color: #17665e; color: #fff; }
 .eg-aiask-consult-btn { margin-top: 8px; }
 .eg-aiask-form textarea { width: 100%; box-sizing: border-box; padding: 10px; font: inherit; font-size: 0.95rem; line-height: 1.55; border: 1px solid #c9d8d3; border-radius: 8px; resize: vertical; background: #fff; }
 .eg-aiask-form textarea:disabled { background: #eef1f0; }

@@ -163,8 +163,53 @@
             });
             if (r.querySelectorAll('a').length) box.appendChild(r);
         }
+        if (kind === 'a') addCopy(box, text, refs);
         log.appendChild(box);
         return box;
+    }
+
+    // AI 답변 복사: 답변 본문 + 근거 페이지(제목·주소) + 한 줄 안내
+    function copyText(text, refs) {
+        var L = [text];
+        var links = (refs || []).map(function (x) { var u = absUrl(x.u); return allowed(u) ? '- ' + (x.t || u) + ' ' + u : ''; })
+            .filter(Boolean);
+        if (links.length) L.push('', '근거 페이지:', links.join('\n'));
+        L.push('', '(리틀스타 AI 문의 답변 · 일반 안내이며 신청 전 기관 공고 원문을 확인하세요)');
+        return L.join('\n');
+    }
+    function fallbackCopy(t) {
+        var ta = document.createElement('textarea');
+        ta.value = t; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px';
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        return ok;
+    }
+    function addCopy(box, text, refs) {
+        var bar = el('div', 'eg-aiask-copybar');
+        var b = el('button', 'eg-aiask-copy', '복사');
+        b.type = 'button';
+        b.setAttribute('aria-label', '이 답변 복사');
+        var timer = null;
+        function done(ok) {
+            b.textContent = ok ? '복사됨 ✓' : '복사 실패 · 길게 눌러 복사';
+            b.classList.toggle('is-done', ok);
+            clearTimeout(timer);
+            timer = setTimeout(function () { b.textContent = '복사'; b.classList.remove('is-done'); }, 2000);
+            if (ok) ga('copy');
+        }
+        b.addEventListener('click', function () {
+            var t = copyText(text, refs);
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(t).then(function () { done(true); }, function () { done(fallbackCopy(t)); });
+            } else {
+                done(fallbackCopy(t));
+            }
+        });
+        bar.appendChild(b);
+        box.appendChild(bar);
     }
 
     function setLeft(used, limit) {
