@@ -329,7 +329,8 @@ function togglePrivacy() {
 })();
 
 
-// 상담 신청 양식 펼치기/접기 (PC·모바일 공통) (주소가 #contact 이거나 '상담 신청' 링크를 누르면 바로 펼친다)
+// 상담 신청 양식 펼치기/접기 (PC·모바일 공통). 2026-12-30 작가님: 상단 메뉴·'상담 신청' 링크(#contact)로 와도 양식은 접힌 채 두고
+// '신청 양식 펴기'를 눌러야 펼친다(AI 문의·카카오톡 간편 문의 버튼이 바로 보이게). 수출 가이드 등에서 요약을 넘겨받은 경우만 아래 handoff 코드가 펼친다.
 (function () {
     var btn = document.getElementById('contactToggle');
     var wrap = document.getElementById('contactFormWrap');
@@ -337,7 +338,7 @@ function togglePrivacy() {
     function setOpen(open, scroll) {
         wrap.classList.toggle('is-collapsed', !open);
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        btn.textContent = open ? '신청 양식 접기' : '상담 신청하기';
+        btn.textContent = open ? '신청 양식 접기' : '신청 양식 펴기';
         if (open && scroll) {
             btn.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
         }
@@ -351,26 +352,6 @@ function togglePrivacy() {
         btn.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
         btn.focus({ preventScroll: true });
     });
-    document.addEventListener('click', function (e) {
-        var a = e.target.closest && e.target.closest('a[href="#contact"]');
-        if (a) setOpen(true, false);
-    });
-    // 주소의 #contact 로 들어와 펼친 뒤에는, 다 불러온 다음 주소에서 #contact 만 지운다(2026-12-10 작가님).
-    // 그대로 두면 새로고침·다른 쪽 갔다 뒤로 오기·휴대폰 탭 다시 열기 때마다 양식이 펼쳐져
-    // 그냥 홈을 내려온 사람도 펼친 양식을 보게 된다. 처음 들어올 때의 펼침·이동은 그대로다.
-    function dropHash() {
-        if (location.hash === '#contact' && window.history && history.replaceState) {
-            history.replaceState(history.state, '', location.pathname + location.search);
-        }
-    }
-    if (location.hash === '#contact') {
-        setOpen(true, false);
-        if (document.readyState === 'complete') setTimeout(dropHash, 300);
-        else window.addEventListener('load', function () { setTimeout(dropHash, 300); });
-    }
-    window.addEventListener('hashchange', function () {
-        if (location.hash === '#contact') { setOpen(true, false); setTimeout(dropHash, 300); }
-    });
     // 적던 내용(브라우저가 되살린 값 포함)이 있으면 펼친 채 두고, 없으면 뒤로 와서 되살아난 화면(bfcache)에서도 접는다.
     function hasInput() {
         var form = document.getElementById('consultingForm');
@@ -382,7 +363,6 @@ function togglePrivacy() {
         return false;
     }
     window.addEventListener('pageshow', function (e) {
-        if (location.hash === '#contact') return;
         if (hasInput()) setOpen(true, false);
         else if (e.persisted) setOpen(false, false);
     });
