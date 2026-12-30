@@ -1,0 +1,68 @@
+/* AI 문의(2026-12-30, js/ai-ask.js): 수출 가이드 결과(#egAiAsk)와 홈 상담 영역(#hmAiAsk)에서 함께 쓴다 */
+.eg-aiask { margin: 10px 0 14px; padding: 14px 16px; background: #f5f8f7; border: 1px solid #dce7e3; border-radius: 10px; }
+.eg-aiask-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.eg-aiask-head .btn { display: inline-flex; align-items: center; gap: 6px; border-radius: 10px; }
+.eg-aiask-lead { color: #444; font-size: 0.92rem; line-height: 1.55; flex: 1 1 260px; }
+.eg-aiask-panel { margin-top: 12px; }
+.eg-aiask-warn { background: #fff8e6; border: 1px solid #e8cf86; border-radius: 8px; padding: 10px 12px; font-size: 0.88rem; line-height: 1.6; color: #5b4a1f; }
+.eg-aiask-warn p { margin: 0 0 4px; }
+.eg-aiask-warn p:last-child { margin-bottom: 0; }
+.eg-aiask-warn a { color: #17665e; font-weight: 600; }
+.eg-aiask-agree { display: flex; align-items: center; gap: 8px; margin: 10px 0 6px; font-weight: 600; font-size: 0.92rem; cursor: pointer; }
+.eg-aiask-log { display: flex; flex-direction: column; gap: 10px; margin: 10px 0; }
+.eg-aiask-log:empty { display: none; }
+.eg-aiask-msg { padding: 10px 12px; border-radius: 10px; line-height: 1.65; font-size: 0.93rem; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; }
+.eg-aiask-msg.is-q { align-self: flex-end; max-width: 88%; background: #102d3e; color: #fff; }
+.eg-aiask-msg.is-a { align-self: flex-start; max-width: 96%; background: #fff; border: 1px solid #dce7e3; color: #222; }
+.eg-aiask-msg.is-note { align-self: stretch; background: #eef7f3; border: 1px solid #9fd3c1; color: #17665e; font-size: 0.88rem; }
+.eg-aiask-msg.is-warn { align-self: stretch; background: #fff3f0; border: 1px solid #f0b8ab; color: #8a2e1c; font-size: 0.88rem; }
+.eg-aiask-refs { margin: 8px 0 0; padding: 8px 0 0; border-top: 1px dashed #dce7e3; font-size: 0.85rem; white-space: normal; }
+.eg-aiask-refs strong { color: #555; margin-right: 4px; }
+.eg-aiask-refs a { color: #17665e; font-weight: 600; margin-right: 10px; display: inline-block; }
+.eg-aiask-copybar { margin-top: 8px; text-align: right; white-space: normal; }
+.eg-aiask-copy { font: inherit; font-size: 0.82rem; font-weight: 600; color: #17665e; background: #fff; border: 1px solid #9fd3c1; border-radius: 999px; padding: 4px 12px; min-height: 32px; cursor: pointer; }
+.eg-aiask-copy:hover, .eg-aiask-copy:focus-visible { background: #eef7f3; }
+.eg-aiask-copy.is-done { background: #17665e; border-color: #17665e; color: #fff; }
+.eg-aiask-consult-btn { margin-top: 8px; }
+.eg-aiask-form textarea { width: 100%; box-sizing: border-box; padding: 10px; font: inherit; font-size: 0.95rem; line-height: 1.55; border: 1px solid #c9d8d3; border-radius: 8px; resize: vertical; background: #fff; }
+.eg-aiask-form textarea:disabled { background: #eef1f0; }
+.eg-aiask-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 6px; }
+.eg-aiask-count, .eg-aiask-left { font-size: 0.82rem; color: #666; }
+.eg-aiask-row .btn { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; border-radius: 10px; }
+.eg-aiask-status { min-height: 1.2em; margin: 6px 0 0; font-size: 0.88rem; color: #17665e; }
+.eg-aiask-end { margin-top: 10px; padding: 12px; background: #fff; border: 1px solid #dce7e3; border-radius: 8px; }
+.eg-aiask-end p { margin: 0 0 8px; font-size: 0.92rem; line-height: 1.6; }
+.eg-aiask-end-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.eg-aiask-or { margin: 6px 0 4px; font-weight: 700; color: var(--primary-color); font-size: 0.95rem; }
+@media (max-width: 768px) {
+    .eg-aiask { padding: 12px; }
+    .eg-aiask-head .btn, .eg-aiask-end-btns .btn { flex: 1 1 100%; justify-content: center; }
+    .eg-aiask-msg.is-q { max-width: 94%; }
+}
+
+/* 가이드 없이 간단히 문의 체크(2026-12-30 작가님) */
+.eg-aiask-simple { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 4px; padding: 8px 10px; background: #fff; border: 1px dashed #9fd3c1; border-radius: 8px; font-size: 0.9rem; line-height: 1.5; cursor: pointer; }
+.eg-aiask-simple input { margin-top: 3px; flex: none; }
+.eg-aiask-simple small { display: block; color: #666; font-size: 0.82rem; }
+.eg-aiask-steps { background: #eef7f3; border: 1px solid #9fd3c1; border-radius: 8px; padding: 10px 12px; font-size: 0.9rem; line-height: 1.6; color: #24433d; margin-bottom: 8px; }
+.eg-aiask-steps p { margin: 0 0 6px; }
+.eg-aiask-steps-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.eg-aiask-steps-btns a { display: inline-block; padding: 6px 12px; border-radius: 999px; background: #17665e; color: #fff; font-weight: 600; font-size: 0.85rem; text-decoration: none; }
+.eg-aiask-steps-btns a.is-line { background: #fff; color: #17665e; border: 1px solid #17665e; }
+.eg-aiask-msg .eg-aiask-steps-btns { margin-top: 6px; white-space: normal; }
+
+/* 홈 상담 영역: 카카오톡 간편 문의 바로 위 AI 문의 */
+.contact-sub-channels .btn-aiask {
+    flex: 1 1 100%;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 11px 16px; border-radius: 10px; text-align: left;
+    background: #eef7f3; border: 1.5px solid #17665e; color: #102d3e;
+    font: inherit; font-weight: 600; cursor: pointer;
+}
+.contact-sub-channels .btn-aiask:hover, .contact-sub-channels .btn-aiask[aria-expanded="true"] { background: #dff0e9; }
+.contact-sub-channels .btn-aiask i { font-size: 1.35rem; color: #17665e; flex: none; }
+.contact-sub-channels .btn-aiask span { display: flex; flex-direction: column; line-height: 1.3; }
+.contact-sub-channels .btn-aiask strong { font-size: 0.93rem; font-weight: 700; }
+.contact-sub-channels .btn-aiask small { font-size: 0.78rem; font-weight: 500; opacity: 0.82; }
+.contact-sub-channels .hm-aiask { flex: 1 1 100%; margin: 0; text-align: left; box-sizing: border-box; }
+.contact-sub-channels .hm-aiask:not(.is-open) { display: none; }
