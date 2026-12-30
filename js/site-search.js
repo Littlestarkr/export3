@@ -14,7 +14,7 @@
     var BASE = (curScript && /^\/(?!\/)/.test(curScript.getAttribute('src') || '')) ? '/' : '';
     var IS_HOME = /(?:^|\/)(?:index\.html)?$/.test(location.pathname);
 
-    var DATA_URL = BASE + 'data/site-search.json?v=70';
+    var DATA_URL = BASE + 'data/site-search.json?v=71';
     // 내용 일치 색인(2026-12-15): 정책자금 금융 우대조건 카드·무역보험 종목 카드·Q&A의 본문 줄. .github/scripts/build_search_content.mjs가 만든다
     var CONTENT_URL = BASE + 'data/site-search-content.json?v=24';
     var AI_CONTENT_URL = BASE + 'data/ai-ask-content.json?v=1';
@@ -668,7 +668,7 @@
             var links = el('p', 'ss-empty-links');
             var g = el('a', 'ss-empty-link', '3분 맞춤 수출 가이드');
             g.href = BASE + 'export-guide.html';
-            var c = el('a', 'ss-empty-link', '1:1 상담 신청');
+            var c = el('a', 'ss-empty-link', 'AI·1:1 문의');
             c.href = IS_HOME ? '#contact' : BASE + 'index.html#contact';
             links.appendChild(g);
             links.appendChild(c);
