@@ -279,6 +279,25 @@ function closeAiInfoModal() {
     }
 }
 
+// 팝업 1번 '리틀스타 AI 문의': 같은 창에서 팝업을 닫고 상담 영역(#contact)으로 옮긴다
+function goContactFromAiModal(event) {
+    const target = document.getElementById('contact');
+    if (!target) return; // 홈이 아니면 링크 주소로 그대로 이동
+    event.preventDefault();
+    const scrollToContact = () => {
+        const headerOffset = window.matchMedia('(max-width: 768px)').matches ? 0 : 80;
+        const top = target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+        window.scrollTo({ top: top, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    };
+    if (history.state && history.state.aiInfo) {
+        window.addEventListener('popstate', () => setTimeout(scrollToContact, 30), { once: true });
+        history.back();
+    } else {
+        hideAiInfoModal();
+        scrollToContact();
+    }
+}
+
 function closeAiInfoModalOnOverlay(event) {
     if (event.target.id === 'aiInfoModal') {
         closeAiInfoModal();
