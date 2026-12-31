@@ -32,7 +32,9 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
 
 BIZINFO_API_URL = 'https://apis.data.go.kr/1421000/bizinfo/pblancBsnsService'
 BIZINFO_HOME = 'https://www.bizinfo.go.kr'
-NAVER_WEB_API = 'https://openapi.naver.com/v1/search/webkr.json'
+# 2026-07-31부터 네이버 개발자센터 검색 API 신규 신청 중단 → 네이버 클라우드 NAVER API HUB로 이관(주소·인증 헤더 변경)
+# 공식 문서: https://api.ncloud-docs.com/docs/naver-api-hub-search-webkr
+NAVER_WEB_API = 'https://naverapihub.apigw.ntruss.com/search/v1/webkr'
 G2B_BID_API = 'https://apis.data.go.kr/1230000/ad/BidPublicInfoService/getBidPblancListInfoServc'
 G2B_PLAN_API = 'https://apis.data.go.kr/1230000/ao/OrderPlanSttusService/getOrderPlanSttusListServc'
 SARAMIN_API_URL = 'https://oapi.saramin.co.kr/job-search'
@@ -842,9 +844,9 @@ def collect_naver_web(today):
         return None
     out = []
     seen_urls = set()
-    headers = {'X-Naver-Client-Id': cid, 'X-Naver-Client-Secret': csec}
+    headers = {'X-NCP-APIGW-API-KEY-ID': cid, 'X-NCP-APIGW-API-KEY': csec}
     for query in NAVER_QUERIES:
-        q = urllib.parse.urlencode({'query': query, 'display': 20})
+        q = urllib.parse.urlencode({'query': query, 'display': 20, 'format': 'json'})
         try:
             raw = http_get(NAVER_WEB_API + '?' + q, headers=headers, timeout=15)
             data = json.loads(raw)

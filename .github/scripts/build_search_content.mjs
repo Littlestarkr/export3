@@ -301,7 +301,11 @@ try {
       '모집공고', '지원사업', '공고',
       it.sourceId === 'bizinfo' ? '기업마당' : ''
     ].concat(roles, fields).filter(Boolean).join(' ');
-    items.push({ title, page: '모집 공고', cat: primaryCat, url, keywords: kw, lines });
+    const entry = { title, page: '모집 공고', cat: primaryCat, url, keywords: kw, lines };
+    // 네이버 검색 API 약관(AI 입력 제한 보도, 2026)에 따라 네이버 웹문서 검색으로 찾은 공고는 AI 문의 참고자료에서 뺀다.
+    // 홈 통합 검색에는 그대로 나온다. js/ai-ask.js 가 noAi 항목을 건너뛴다.
+    if (it.sourceId === 'naver_web') entry.noAi = true;
+    items.push(entry);
     rcCount++;
   }
 } catch (err) {
