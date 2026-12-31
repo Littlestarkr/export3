@@ -1774,9 +1774,10 @@ textarea:focus-visible,
     color: var(--primary-color, #102d3e);
 }
 @media (max-width: 768px) {
-    .contact-info .contact-guide { padding: 10px 12px; margin-top: 14px; }
-    .contact-info .contact-guide li { font-size: 0.92rem; gap: 8px; }
-    .contact-info .contact-guide strong { flex-basis: 5.6em; }
+    .contact-info .contact-guide { padding: 10px 8px 10px 10px; margin-top: 14px; }
+    .contact-info .contact-guide li { font-size: 0.88rem; gap: 4px; }
+    /* 2026-12-31 작가님: 내용 칸을 왼쪽으로 당겨 '수출진단, 바이어발굴,'이 한 줄에 나오게 */
+    .contact-info .contact-guide strong { flex-basis: 4.5em; white-space: nowrap; }
 }
 
 /* 홈 입구 정리 (2026-12-11): 첫 입구는 수출 가이드 버튼을 가장 크게, 셀프체크·90일 계획은 그 아래 한 줄로 */
