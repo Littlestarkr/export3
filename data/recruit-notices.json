@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T11:38:38+09:00",
+  "updatedAt": "2026-12-31T12:44:24+09:00",
   "today": "2026-12-31",
   "totalCount": 300,
   "sources": [
@@ -18,7 +18,7 @@
     {
       "id": "bizinfo",
       "name": "기업마당 API",
-      "count": 213,
+      "count": 209,
       "status": "cached"
     },
     {
@@ -48,8 +48,8 @@
     {
       "id": "ksure",
       "name": "한국무역보험공사 (K-SURE)",
-      "count": 31,
-      "status": "ok"
+      "count": 8,
+      "status": "cached"
     },
     {
       "id": "semas",
