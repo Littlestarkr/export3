@@ -852,7 +852,14 @@ def guess_agency_from_url_and_title(url, title):
     return host or '공공기관', '공공기관'
 
 
+# 2026-12-31 작가님 결정: 네이버 결과가 날짜 없이 옛 글·무관 기관 공고를 대량으로 가져와 300건 상한을 채우고
+# 기업마당 공고를 밀어내서, 필터 보강이 끝날 때까지 끈다(Secret은 그대로). 다시 켤 때 True로 바꾼다.
+NAVER_WEB_ENABLED = False
+
+
 def collect_naver_web(today):
+    if not NAVER_WEB_ENABLED:
+        return None
     cid = (os.environ.get('NAVER_CLIENT_ID') or '').strip()
     csec = (os.environ.get('NAVER_CLIENT_SECRET') or '').strip()
     if not cid or not csec:
