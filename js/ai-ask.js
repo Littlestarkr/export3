@@ -213,7 +213,7 @@
         var loadAi = S.loadAiContent ? S.loadAiContent().catch(function () { return []; }) : Promise.resolve([]);
         return Promise.all([S.load().catch(function () { return []; }), S.loadContent().catch(function () { return []; }), loadAi]).then(function (res) {
             var byUrl = {};
-            (res[1] || []).concat(res[2] || []).forEach(function (ci) { if (ci && ci.raw && ci.raw.url && !byUrl[ci.raw.url]) byUrl[ci.raw.url] = ci.raw; });
+            (res[1] || []).concat(res[2] || []).forEach(function (ci) { if (ci && ci.raw && ci.raw.url && !ci.raw.noAi && !byUrl[ci.raw.url]) byUrl[ci.raw.url] = ci.raw; });
             var cand = [], seen = {};
             function add(title, url, head) {
                 var u = absUrl(url);
@@ -250,7 +250,8 @@
                 return strict.concat(loose).slice(0, 5);
             }
             function both(qq) {
-                var a = S.searchContent(qq, skip);
+                // noAi: 네이버 검색으로 찾은 모집 공고 — AI에 넣지 않는다(build_search_content.mjs)
+                var a = S.searchContent(qq, skip).filter(function (r) { return !(r.raw && r.raw.noAi); });
                 return a.concat(aiSearch(qq)).sort(function (x, y) { return y.score - x.score; });
             }
             var cr = both(q);
