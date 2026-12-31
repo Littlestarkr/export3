@@ -677,13 +677,28 @@ def collect_bizinfo(today):
         return None
     out = []
     seen = set()
+    # 공공데이터포털 게이트웨이가 접속 중간에 연결을 자주 끊는다(2026-12-21~31 실행 기록 절반 이상 RemoteDisconnected·URLError).
+    # 쪽마다 3번까지 다시 받고, 그래도 실패하면 이미 받은 쪽까지는 살린다(1쪽부터 실패하면 예외 → 직전 데이터 보존).
     for page in range(1, 9):
         q = urllib.parse.urlencode({
             'serviceKey': key, 'dataType': 'json',
             'pageNo': page, 'numOfRows': 100,
         })
-        raw = http_get(BIZINFO_API_URL + '?' + q, timeout=40)
-        data = json.loads(raw)
+        data = None
+        last_err = None
+        for attempt in range(3):
+            try:
+                data = json.loads(http_get(BIZINFO_API_URL + '?' + q, timeout=40))
+                break
+            except Exception as e:
+                last_err = e
+                log(f'[bizinfo] {page}쪽 {attempt + 1}번째 실패({type(e).__name__}) — 다시 시도')
+                time.sleep(3 * (attempt + 1))
+        if data is None:
+            if not out:
+                raise last_err
+            log(f'[bizinfo] {page}쪽부터 받지 못해 {page - 1}쪽까지 {len(out)}건만 사용')
+            break
         root = data.get('response', data)
         body = root.get('body', {}) or {}
         items = body.get('items', [])
