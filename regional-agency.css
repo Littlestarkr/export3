@@ -202,6 +202,37 @@
     line-height: 1.62;
 }
 
+/* ── 2027 보도·자료 기준 동향 (2026-12-31) ── */
+.ra-meta-row.is-news {
+    background: #f7f9fb;
+    border-color: #dfe6ec;
+}
+
+.ra-meta-row.is-news dt {
+    color: #3b5566;
+    flex-wrap: wrap;
+}
+
+.ra-news-list {
+    margin: 0;
+    padding-left: 1.1em;
+    list-style: disc;
+}
+
+.ra-news-list li {
+    list-style: disc;
+    margin: 0 0 3px;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+.ra-news-src {
+    margin: 6px 0 0;
+    font-size: 0.8rem;
+    color: #6b7a80;
+    line-height: 1.5;
+}
+
 /* ── 카드 하단 링크 버튼 ── */
 .ra-actions {
     display: flex;
