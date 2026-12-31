@@ -852,9 +852,31 @@ def guess_agency_from_url_and_title(url, title):
     return host or '공공기관', '공공기관'
 
 
-# 2026-12-31 작가님 결정: 네이버 결과가 날짜 없이 옛 글·무관 기관 공고를 대량으로 가져와 300건 상한을 채우고
-# 기업마당 공고를 밀어내서, 필터 보강이 끝날 때까지 끈다(Secret은 그대로). 다시 켤 때 True로 바꾼다.
-NAVER_WEB_ENABLED = False
+# 2026-12-31: 처음 켰을 때 네이버 결과가 날짜 없이 옛 글·무관 기관 공고 206건을 가져와 300건 상한을 채우고
+# 기업마당 공고를 밀어냈다. 그래서 네이버는 '위원·전문가 직접 모집' 제목만, 올해(또는 다음 해) 연도가 적힌 것만,
+# 수출·소상공인·보증·창업·중소기업 지원 기관 관련만, 최대 NAVER_MAX건까지 받는다(naver_keep()).
+NAVER_WEB_ENABLED = True
+NAVER_MAX = 30
+NAVER_YEAR_RE = re.compile(r'(?<!\d)(20\d{2})(?!\d)')
+NAVER_FOCUS_WORDS = [kw for _, kws in FIELD_RULES[:4] for kw in kws] + [
+    '중소기업', '기업지원', '경영지도', '진흥원', '테크노파크', '신용보증', '공단', '중기']
+NAVER_OFF_WORDS = ['교육청', '교육혁신', '학교', '박물관', '문화재', '세계유산', '국가유산', '축제', '관광',
+                   '게임', '학회', '자유게시판', '명단', '결과', '교육생', '완료', '마감', '합격']
+
+
+def naver_keep(title, desc, today):
+    hay = title + ' ' + desc
+    years = {int(y) for y in NAVER_YEAR_RE.findall(hay)}
+    if not years or max(years) < today.year:
+        return False
+    if any(w in hay for w in NAVER_OFF_WORDS):
+        return False
+    if not any(k.lower() in hay.lower() for k in NAVER_FOCUS_WORDS):
+        return False
+    # 위원·전문가 직접 모집 제목만(참여기업·지원사업 모집은 기업마당·기관 게시판이 맡는다)
+    if not STRONG_EXPERT_TITLE_RE.search(title):
+        return False
+    return True
 
 
 def collect_naver_web(today):
@@ -890,6 +912,8 @@ def collect_naver_web(today):
             desc = clean_text(it.get('description', ''))
             if not is_relevant_notice(title, desc, strict=True):
                 continue
+            if not naver_keep(title, desc, today):
+                continue
             agency, grp = guess_agency_from_url_and_title(link, title)
             out.append({
                 'title': title,
@@ -901,7 +925,9 @@ def collect_naver_web(today):
                 'url': link,
             })
         time.sleep(0.15)
-    return out
+        if len(out) >= NAVER_MAX:
+            break
+    return out[:NAVER_MAX]
 
 
 # =====================================================================
