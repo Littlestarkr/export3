@@ -125,6 +125,10 @@
         if (t.tagName === 'DETAILS' && (t.classList.contains('qa-item') || t.classList.contains('sl-item'))) {
             t.open = true;
         }
+        // 접힌 칸 안에 든 대상이면 바깥 칸도 펼친다(2027-01-01)
+        for (var p = t.parentElement && t.parentElement.closest('details.qa-item, details.sl-item'); p; p = p.parentElement && p.parentElement.closest('details.qa-item, details.sl-item')) {
+            p.open = true;
+        }
         if (a.hasAttribute('data-back-return')) {
             pushBackReturn(href);
         } else {
