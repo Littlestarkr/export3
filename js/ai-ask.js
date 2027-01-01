@@ -387,8 +387,12 @@
             b.type = 'button';
             b.addEventListener('click', function () {
                 if (!canType()) { say(ended ? '이 대화는 끝났습니다. 새 대화로 물어 주세요.' : '몇 초 뒤에 다시 눌러 주세요.'); return; }
+                if (b.classList.contains('is-picked')) return;
+                b.classList.add('is-picked');           // 눌린 표시(2027-01-01 작가님)
+                b.setAttribute('aria-pressed', 'true');
+                b.disabled = true;
                 ga('followup', { turn: turns.length + 1 });
-                ask(mask(f).slice(0, Q_MAX));
+                ask(mask(f).slice(0, Q_MAX), { jump: true });
             });
             w.appendChild(b);
         });
@@ -516,14 +520,23 @@
         location.href = isHome ? 'index.html?from=ai_chat#contact' : 'index.html#contact';
     }
 
-    function ask(q) {
+    // 이어서 물어보기로 물으면 그 질문(과 아래 답변) 자리로 화면을 옮긴다(2027-01-01 작가님)
+    function jumpTo(node) {
+        if (!node || !node.scrollIntoView) return;
+        var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        try { node.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); } catch (e) { node.scrollIntoView(true); }
+    }
+
+    function ask(q, opt) {
+        opt = opt || {};
         busy = true;
         refresh();
         say('리틀스타 자료에서 찾는 중입니다…');
         var turn = turns.length + 1;
         var ctx = isSimple() ? '' : guideCtx();
         var refs;
-        addMsg('q', q);
+        var qBox = addMsg('q', q);
+        if (opt.jump) jumpTo(qBox);
         findRefs(q).then(function (found) {
             refs = found.length ? found : lastRefs;     // 이어 묻는 짧은 질문은 앞 질문의 자료를 쓴다
             return getDevHash();
@@ -544,6 +557,7 @@
             if (!d || !d.ok) throw new Error((d && d.error) || 'fail');
             var a = String(d.answer || '');
             addMsg(d.status === 'ok' ? 'a' : 'note', a, d.status === 'ok' ? d.refs : null);
+            if (opt.jump) jumpTo(qBox);
             setLeft(d.used, d.limit);
             ga('answer', { status: d.status || '' });
             if (d.status === 'ok' || d.status === 'refused') {
