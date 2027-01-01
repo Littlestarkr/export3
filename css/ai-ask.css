@@ -52,9 +52,9 @@
 .eg-aiask-steps-btns a.is-line { background: #fff; color: #17665e; border: 1px solid #17665e; }
 .eg-aiask-msg .eg-aiask-steps-btns { margin-top: 6px; white-space: normal; }
 
-/* 홈 상담 영역: 카카오톡 간편 문의 바로 위 AI 문의 */
+/* 홈 상담 영역: AI 문의·카카오톡·이메일 3열 나란히(PC), 펼침 창은 아래 전체 폭 */
 .contact-sub-channels .btn-aiask {
-    flex: 1 1 100%;
+    flex: 1 1 0;
     display: flex; align-items: center; justify-content: center; gap: 10px;
     padding: 11px 16px; border-radius: 10px; text-align: left;
     background: #eef7f3; border: 1.5px solid #17665e; color: #102d3e;
@@ -63,7 +63,11 @@
 .contact-sub-channels .btn-aiask:hover, .contact-sub-channels .btn-aiask[aria-expanded="true"] { background: #dff0e9; }
 .contact-sub-channels .btn-aiask i { font-size: 1.35rem; color: #17665e; flex: none; }
 .contact-sub-channels .btn-aiask span { display: flex; flex-direction: column; line-height: 1.3; }
-.contact-sub-channels .btn-aiask strong { font-size: 0.93rem; font-weight: 700; }
-.contact-sub-channels .btn-aiask small { font-size: 0.78rem; font-weight: 500; opacity: 0.82; }
-.contact-sub-channels .hm-aiask { flex: 1 1 100%; margin: 0; text-align: left; box-sizing: border-box; }
+.contact-sub-channels .btn-aiask strong { font-size: 0.93rem; font-weight: 700; white-space: nowrap; }
+.contact-sub-channels .btn-aiask small { font-size: 0.78rem; font-weight: 500; opacity: 0.82; white-space: nowrap; }
+.contact-sub-channels .hm-aiask { flex: 1 1 100%; order: 4; margin: 0; text-align: left; box-sizing: border-box; }
 .contact-sub-channels .hm-aiask:not(.is-open) { display: none; }
+@media (max-width: 768px) {
+    .contact-sub-channels .btn-aiask { flex: none; width: 100%; padding: 12px 16px; }
+    .contact-sub-channels .hm-aiask { order: 0; }
+}
