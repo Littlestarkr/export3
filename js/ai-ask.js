@@ -147,7 +147,11 @@
         [/금리|이자|이율/, '금리 이자 이율'],
         [/기간|만기|기한/, '기간 만기 기한 결제기간'],
         [/플러스|plus/i, 'plus 플러스'],
-        [/제외|제한|안\s*되|불가/, '제외 제한 불가']
+        [/제외|제한|안\s*되|불가|못\s*받|거절|사유/, '제외 제한 불가 사유'],
+        [/산정|책정|결정|정해/, '산정 책정 결정'],
+        [/차이|다른|다르|비교/, '차이 다른 비교'],
+        [/신청|절차|방법/, '신청 절차 방법'],
+        [/요인|항목|요소|영향/, '요인 항목 요소 영향']
     ];
     function cmp(s) {
         return String(s || '').normalize('NFKC').toLowerCase().replace(/[\s·・()\[\]{}『』「」〈〉《》"'“”‘’.,_\-:;!?~+\/]/g, '');
@@ -210,6 +214,7 @@
         if (!raw) return false;
         return /^Q\d*[.\s]/.test(String(raw.title || '')) || /#[a-z0-9-]*(qna|faq)/i.test(String(raw.url || ''));
     }
+    var QTAIL = /(무엇|어떻게|어떤|어느|인가요|있나요|되나요|하나요|뭐예요|뭔가요|얼마|경우|때인가요|정도|궁금|알려\s*주?세요|알려\s*줘)/g;
     var ASPECT = /(조건|요건|자격|대상|기준|기간|일정|시기|한도|금액|금리|이자|보험료|요율|비율|수수료|방법|절차|서류|뭐|무엇|얼마|언제|어떻게)/;
     function findRefs(q) {
         var S = window.SiteSearch;
@@ -271,6 +276,70 @@
             cr.forEach(function (r) {
                 if (qa.length < 2 && isQa(r.raw) && r.score >= top * 0.5 && !qa.some(function (x) { return x.raw.url === r.raw.url; })) qa.push(r);
             });
+            // Q&A 느슨한 맞춤(2027-01-01 작가님 지적): '한도 산정 … 주 요인'처럼 질문 낱말이 Q&A 글자('한도 책정 … 주요 항목')와
+            // 조금만 달라도 본문 검색(낱말 모두 일치)에서 빠져, 제목 결과 'Q&A 묶음'의 요약 한 줄만 갔다.
+            // Q&A 질문 제목과 두 글자 묶음이 많이 겹치면(흔한 글자는 가볍게) 그 Q&A를 찾고,
+            // 제목 결과에 Q&A 묶음(#qna-g 등)이 있으면 그 묶음 안 질문 중 가장 맞는 것을 꼭 넣는다
+            var qaAll = [], qaSeen = {};
+            Object.keys(byUrl).forEach(function (u) { var r = byUrl[u]; if (isQa(r) && /^Q/.test(String(r.title || ''))) { qaAll.push(r); qaSeen[u] = 1; } });
+            if (qaAll.length) {
+                // 묻는 말투('무엇·어떻게·인가요' 등)는 빼고, 같은 뜻 낱말(SYN)은 절반 무게로 더한다
+                var qc = q.replace(QTAIL, ' ');
+                var syn = '';
+                SYN.forEach(function (s) { if (s[0].test(q)) syn += ' ' + s[1]; });
+                var qgm = grams(qc), qg = Object.keys(qgm), eg = {};
+                qg.forEach(function (k) { eg[k] = 1; });
+                Object.keys(grams(syn)).forEach(function (k) { if (!eg[k]) eg[k] = 0.5; });
+                var tg = qaAll.map(function (r) { return grams(r.title); });
+                var W = {};
+                Object.keys(eg).forEach(function (k) {
+                    var df = tg.filter(function (g) { return g[k]; }).length;
+                    W[k] = Math.log(1 + qaAll.length / (df || 1));
+                });
+                var den = Object.keys(eg).reduce(function (a, k) { return a + W[k] * eg[k]; }, 0) || 1;
+                var scored = qaAll.map(function (r, i) {
+                    var s = 0, n = 0;
+                    Object.keys(eg).forEach(function (k) { if (tg[i][k]) { s += W[k] * eg[k]; n++; } });
+                    return { raw: r, s: Math.min(1, s / den), n: n };
+                }).sort(function (a, b) { return b.s - a.s; });
+                var sOf = {};
+                scored.forEach(function (x) { sOf[x.raw.url] = x.s; });
+                var strictQa = qa;
+                qa = [];
+                var inQa = function (u) { return qa.some(function (x) { return x.raw.url === u; }); };
+                var room = function () { return qa.length < 4; };
+                // 제목 결과의 Q&A 묶음 안 질문(주소가 '묶음주소-번호')
+                // 묶음 안에서는 그 묶음 질문끼리 흔한 글자(예: 모든 질문의 '수출신용보증')를 가볍게 다시 잰다
+                cand.concat(S.search(q).slice(5, 10).map(function (it) { return { url: it.url }; })).forEach(function (c) {
+                    if (c.card || !/(qna|faq)/i.test(c.url)) return;
+                    var pre = String(c.url) + '-';
+                    var kids = qaAll.filter(function (r) { return r.url.indexOf(pre) === 0; });
+                    if (!kids.length) return;
+                    var kg = kids.map(function (r) { return grams(r.title); }), KW = {}, kden = 0;
+                    Object.keys(eg).forEach(function (k) {
+                        var df = kg.filter(function (g) { return g[k]; }).length;
+                        KW[k] = df ? Math.log(kids.length / df) : 0;     // 모든 질문에 있는 글자는 0
+                    });
+                    Object.keys(eg).forEach(function (k) { kden += (KW[k] || 0) * eg[k]; });
+                    if (kden < 1) return;      // 질문 낱말이 모두 묶음 공통 글자뿐이면 고르지 않는다
+                    kids.map(function (r, i) {
+                        var v = 0, n = 0;
+                        Object.keys(eg).forEach(function (k) { if (kg[i][k] && KW[k] > 0) { v += KW[k] * eg[k]; n++; } });
+                        return { raw: r, s: Math.min(1, v / kden), n: n };
+                    }).sort(function (a, b) { return b.s - a.s; }).slice(0, 2).forEach(function (best) {
+                        // 겹친 글자 묶음이 둘 이상이어야('무조건'의 '조건' 하나만 같은 것은 빼기)
+                        if (best.s >= 0.2 && best.n >= 2 && room() && !inQa(best.raw.url)) qa.push({ raw: best.raw, s: Math.max(sOf[best.raw.url] || 0, best.s) });
+                    });
+                });
+                scored.forEach(function (x) {
+                    if (room() && x.s >= 0.3 && x.n >= 3 && !inQa(x.raw.url)) qa.push({ raw: x.raw, s: x.s });
+                });
+                strictQa.forEach(function (r) { if (!inQa(r.raw.url)) qa.push({ raw: r.raw, s: sOf[r.raw.url] || 0 }); });
+                // 질문 제목이 가장 잘 맞는 순으로 최대 2개. 둘째가 첫째의 절반도 안 맞으면 하나만
+                qa.sort(function (a, b) { return b.s - a.s; });
+                if (qa.length > 1 && qa[0].s >= 0.3 && qa[1].s < qa[0].s * 0.5) qa = qa.slice(0, 1);
+                qa = qa.slice(0, 2);
+            }
             var rest = cand;
             cand = []; seen = {};
             qa.forEach(function (r) { add(r.raw.title, r.raw.url, ''); });
