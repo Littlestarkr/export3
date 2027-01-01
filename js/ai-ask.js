@@ -2,7 +2,7 @@
    수출 가이드 결과의 'AI로 이어서 선택지 좁히기' 상자 안 [AI 문의] 버튼.
    - 질문하면 이 브라우저가 사이트 검색 색인(js/site-search.js의 window.SiteSearch)에서 참고자료를 찾아
      질문·가이드 결과 요약(접수번호·기업명 없음)과 함께 별도 Apps Script 웹 앱(ai-ask-apps-script.gs)으로 보낸다.
-   - 웹 앱이 한도(기기당 하루 20건·사이트 하루 200건)를 확인하고 Claude(Haiku)에 물어 답을 돌려준다. API 키는 웹 앱 스크립트 속성에만 있다.
+   - 웹 앱이 한도(기기당 하루 30건·사이트 하루 200건)를 확인하고 Claude(Haiku)에 물어 답을 돌려준다. API 키는 웹 앱 스크립트 속성에만 있다.
    - 기기 구분은 이 기기에서 만든 무작위 값의 SHA-256 해시만 보낸다. 대화 내용은 화면(메모리)에만 두고 저장하지 않는다.
    - 답은 textContent로만 그리고, 근거 링크는 https + 허용한 주소만 연다.
    - 2026-12-30 작가님: 홈 상담 영역(카카오톡 간편 문의 위, #hmAiAsk)에도 같은 AI 문의를 둔다.
@@ -15,7 +15,7 @@
     // Apps Script 웹 앱 배포 주소(/exec). 비어 있으면 '곧 문을 엽니다'만 보인다.
     var AI_ASK_URL = 'https://script.google.com/macros/s/AKfycbyAIgTkLA4_OG7sGjLnptRzMQrdKN7Cx6DgDe4RtDqmj4Sgd1XV4Fs17ljXTPsYGk70WQ/exec';
 
-    var DAY_LIMIT = 20;          // 화면 안내용(실제 한도는 웹 앱 스크립트 속성)
+    var DAY_LIMIT = 30;          // 화면 안내용(실제 한도는 웹 앱 스크립트 속성)
     var MAX_TURNS = 6;           // 한 대화 최대 질문 수(6번째 답 뒤 입력 마감)
     var CONSULT_TURN = 4;        // 4번째 질문부터 상담 권유
     var LONG_Q = 300;            // 300자 이상 질문이면 상담 권유
