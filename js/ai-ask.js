@@ -205,6 +205,11 @@
         return out.join(' / ').slice(0, max);
     }
     var BIG = 1400, SMALL = 350;
+    // Q&A 항목: 질문 제목('Q1. …')이거나 Q&A·FAQ 주소(#qna-…·#voucher-qna-…·#…faq…)
+    function isQa(raw) {
+        if (!raw) return false;
+        return /^Q\d*[.\s]/.test(String(raw.title || '')) || /#[a-z0-9-]*(qna|faq)/i.test(String(raw.url || ''));
+    }
     var ASPECT = /(조건|요건|자격|대상|기준|기간|일정|시기|한도|금액|금리|이자|보험료|요율|비율|수수료|방법|절차|서류|뭐|무엇|얼마|언제|어떻게)/;
     function findRefs(q) {
         var S = window.SiteSearch;
@@ -260,12 +265,25 @@
                 var topic = q.split(/\s+/).filter(function (w) { return !ASPECT.test(w); }).join(' ');
                 if (topic && topic !== q) cr = cr.concat(both(topic));
             }
+            // Q&A·자주 묻는 질문(2027-01-01 작가님): 질문과 맞는 Q&A는 묻는 말에 바로 답한 글이라 맨 앞에 두어 긴 몫(BIG)을 준다.
+            // 본문 결과 1등 점수의 절반 이상인 Q&A만, 최대 2개. 예전에는 섹션 카드 뒤 6~7번째로 밀려 350자만 갔다
+            var top = cr.length ? cr[0].score : 0, qa = [];
+            cr.forEach(function (r) {
+                if (qa.length < 2 && isQa(r.raw) && r.score >= top * 0.5 && !qa.some(function (x) { return x.raw.url === r.raw.url; })) qa.push(r);
+            });
+            var rest = cand;
+            cand = []; seen = {};
+            qa.forEach(function (r) { add(r.raw.title, r.raw.url, ''); });
+            rest.forEach(function (c) { if (!seen[c.u]) { seen[c.u] = 1; cand.push(c); } });
+            cand = cand.slice(0, qa.length ? 7 : 8);
             cr.forEach(function (r) { if (cand.length < 8) add(r.raw.title, r.raw.url, ''); });
-            // 본문이 있는 자료 앞 3개에 긴 몫(BIG)을, 나머지에는 짧은 몫을 준다
+            // 본문이 있는 자료 앞 3개(Q&A 제외)와 Q&A에 긴 몫(BIG)을, 나머지에는 짧은 몫을 준다
             var big = 0;
             return cand.map(function (c) {
                 var max = SMALL;
-                if (c.card && big < 3) { max = BIG; big++; }
+                // Q&A는 묻는 말에 바로 답한 글이라 순서와 상관없이 긴 몫을 주고, 나머지 자료 앞 3개 몫은 그대로 둔다
+                if (c.card && isQa(c.card)) max = BIG;
+                else if (c.card && big < 3) { max = BIG; big++; }
                 var body = c.card ? passage((c.card.lines || []).map(String), q, max) : '';
                 var head = c.head;
                 var l = head && body.indexOf(head.slice(0, 30)) === -1 ? head + (body ? ' / ' + body : '') : (body || head);

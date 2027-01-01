@@ -354,11 +354,30 @@ const AI_OUT = path.join(root, 'data', 'ai-ask-content.json');
     const ol = blockLines(outside);
     if (ol.length) aiItems.push({ title: name + ' 정책자금 안내', page: '정책자금', cat: '', url: file, keywords: name, lines: ol });
   }
+  // 자주 묻는 질문(2027-01-01 작가님 'Q&A 있는 내용도 AI 문의 답변에 활용'): 홈·수출 가이드·수출캘린더 FAQ는
+  // 통합 검색 본문 색인에 없어서, AI 문의 전용 색인에만 FAQ 묶음 하나씩 넣는다(질문과 답을 한 줄로: 'Q. … — A. …').
+  // 주소는 제목 색인(site-search.json)과 같게 맞춰, 제목 결과로 나와도 이 본문이 붙는다. 홈 통합 검색 결과는 그대로다.
+  const FAQS = [
+    { file: 'index.html', anchor: 'export-consulting-faq', cls: 'ls-faq', title: '수출 컨설팅 자주 묻는 질문', page: '홈 · 자주 묻는 질문' },
+    { file: 'export-guide.html', anchor: 'eg-faq-heading', cls: 'eg-faq', title: '초보수출기업이 자주 묻는 질문', page: '수출 가이드 · 자주 묻는 질문' },
+    { file: 'support-calendar.html', anchor: 'sc-faq', cls: 'sc-faq', title: '수출지원사업 캘린더 자주 묻는 질문', page: '수출캘린더 · 자주 묻는 질문' }
+  ];
+  for (const f of FAQS) {
+    const html = fs.readFileSync(path.join(root, f.file), 'utf8');
+    const lines = [];
+    for (const dm of html.matchAll(new RegExp('<details class="' + f.cls + '-item"[^>]*>([\\s\\S]*?)<\\/details>', 'g'))) {
+      const q = text((dm[1].match(new RegExp('class="' + f.cls + '-q"[^>]*>([\\s\\S]*?)<\\/h[2-6]>')) || [])[1] || '').replace(/^Q\.\s*/, '');
+      const a = text((dm[1].match(new RegExp('class="' + f.cls + '-a"[^>]*>([\\s\\S]*?)<\\/(p|div)>')) || [])[1] || '');
+      if (q && a) lines.push('Q. ' + q + ' — A. ' + a);
+    }
+    if (lines.length) aiItems.push({ title: f.title, page: f.page, cat: '', url: f.file + '#' + f.anchor, keywords: '자주 묻는 질문 FAQ Q&A', lines });
+    else console.error(f.file + ' 의 자주 묻는 질문을 찾지 못했습니다');
+  }
   if (aiItems.length < 20) {
     console.error('AI 문의 색인 항목이 너무 적습니다: ' + aiItems.length);
     process.exit(1);
   }
-  const meta = { note: '자동 생성 파일(손으로 고치지 않는다). .github/scripts/build_search_content.mjs 가 정책자금 기관 탭(policy-finance.html ?org=…)의 섹션·자금 카드에서 만든다. AI 문의 참고자료 전용이며 홈 통합 검색에는 쓰지 않는다.', sources: ['policy-finance.html'] };
+  const meta = { note: '자동 생성 파일(손으로 고치지 않는다). .github/scripts/build_search_content.mjs 가 정책자금 기관 탭(policy-finance.html ?org=…)의 섹션·자금 카드에서 만든다. AI 문의 참고자료 전용이며 홈 통합 검색에는 쓰지 않는다. 홈·수출 가이드·수출캘린더 자주 묻는 질문 묶음도 넣는다.', sources: ['policy-finance.html', 'index.html', 'export-guide.html', 'support-calendar.html'] };
   const aj = '{\n "meta": ' + JSON.stringify(meta) + ',\n "items": [\n' + aiItems.map((it) => '  ' + JSON.stringify(it)).join(',\n') + '\n ]\n}\n';
   const aprev = fs.existsSync(AI_OUT) ? fs.readFileSync(AI_OUT, 'utf8') : '';
   if (aprev !== aj) fs.writeFileSync(AI_OUT, aj);
