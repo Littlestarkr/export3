@@ -1773,11 +1773,15 @@ textarea:focus-visible,
     flex: 0 0 6.2em;
     color: var(--primary-color, #102d3e);
 }
+.contact-info .contact-guide .cg-br {
+    display: none;
+}
 @media (max-width: 768px) {
     .contact-info .contact-guide { padding: 10px 8px 10px 10px; margin-top: 14px; }
     .contact-info .contact-guide li { font-size: 0.88rem; gap: 4px; }
     /* 2026-12-31 작가님: 내용 칸을 왼쪽으로 당겨 '수출진단, 바이어발굴,'이 한 줄에 나오게 */
     .contact-info .contact-guide strong { flex-basis: 4.5em; white-space: nowrap; }
+    .contact-info .contact-guide .cg-br { display: inline; }
 }
 
 /* 홈 입구 정리 (2026-12-11): 첫 입구는 수출 가이드 버튼을 가장 크게, 셀프체크·90일 계획은 그 아래 한 줄로 */
@@ -1821,7 +1825,7 @@ textarea:focus-visible,
 }
 .contact-sub-channels {
     width: 100%;
-    max-width: 560px;
+    max-width: 720px;
     margin-top: 28px;
     padding-top: 22px;
     border-top: 1px dashed #c8dad4;
@@ -1837,10 +1841,11 @@ textarea:focus-visible,
 .contact-sub-channels .contact-btns {
     margin-top: 0;
     gap: 12px;
+    flex-wrap: wrap;
 }
 .contact-sub-channels .btn-kakao,
 .contact-sub-channels .btn-email {
-    flex: 1 1 220px;
+    flex: 1 1 0;
     justify-content: center;
     padding: 11px 16px;
     border-radius: 10px;
@@ -1863,12 +1868,14 @@ textarea:focus-visible,
 .contact-sub-channels .btn-email strong {
     font-size: 0.93rem;
     font-weight: 700;
+    white-space: nowrap;
 }
 .contact-sub-channels .btn-kakao small,
 .contact-sub-channels .btn-email small {
     font-size: 0.78rem;
     font-weight: 500;
     opacity: 0.82;
+    white-space: nowrap;
 }
 .contact-sub-channels .btn-kakao {
     background-color: #fff9db;
