@@ -1553,7 +1553,7 @@ textarea:focus-visible,
 .about-tagline { display: inline-block; padding: 11px 24px; border: 1px solid #c3dcd3; border-radius: 999px; background: var(--mint-soft); color: var(--primary-color); font-size: 0.98rem; line-height: 1.6; word-break: keep-all; }
 .about-tagline i { color: var(--teal-accent); margin-right: 6px; }
 .about-tagline strong { color: var(--teal-accent); font-weight: 700; }
-.about-tagline .tg-keep { white-space: nowrap; }
+.about-tagline .tg-keep, .about-intro .tg-keep { white-space: nowrap; }
 @media (max-width: 768px) {
     .about-tagline-wrap { margin: -28px 0 28px; }
     .about-tagline { padding: 10px 16px; border-radius: 12px; font-size: 0.9rem; }
