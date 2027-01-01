@@ -16,8 +16,8 @@
 
     var DATA_URL = BASE + 'data/site-search.json?v=73';
     // 내용 일치 색인(2026-12-15): 정책자금 금융 우대조건 카드·무역보험 종목 카드·Q&A의 본문 줄. .github/scripts/build_search_content.mjs가 만든다
-    var CONTENT_URL = BASE + 'data/site-search-content.json?v=24';
-    var AI_CONTENT_URL = BASE + 'data/ai-ask-content.json?v=1';
+    var CONTENT_URL = BASE + 'data/site-search-content.json?v=25';
+    var AI_CONTENT_URL = BASE + 'data/ai-ask-content.json?v=2';
     var CONTENT_FIRST = 5;   // '내용 일치'에서 처음 보여 줄 수
     var SHOW_FIRST = 8;      // 처음 보여 줄 결과 수
     var MIN_LEN = 2;         // 검색을 시작할 최소 글자 수(띄어쓰기 제외)
@@ -842,8 +842,15 @@
         try { id = decodeURIComponent(h.slice(1)); } catch (err) { return; }
         var t = document.getElementById(id);
         // qa-item: 무역보험 Q&A·공공 B2B 플랫폼 가이드, sl-item: 소상공인 첫수출 전략(글로벌 진출)
-        if (!t || t.tagName !== 'DETAILS' || !(t.classList.contains('qa-item') || t.classList.contains('sl-item'))) return;
-        t.open = true;
+        if (!t) return;
+        // 접힌 칸 안에 든 칸(예: 수출바우처 '14대 메뉴판 상세')을 가리키면 바깥 칸도 함께 펼친다(2027-01-01)
+        var outer = false;
+        for (var p = t.parentElement && t.parentElement.closest('details.qa-item, details.sl-item'); p; p = p.parentElement && p.parentElement.closest('details.qa-item, details.sl-item')) {
+            p.open = true; outer = true;
+        }
+        var self = t.tagName === 'DETAILS' && (t.classList.contains('qa-item') || t.classList.contains('sl-item'));
+        if (!self && !outer) return;
+        if (self) t.open = true;
         if (e) {
             // 페이지가 길어 부드러운 스크롤은 몇 초씩 걸리므로 바로 옮긴다(검색 모달을 닫으며 생긴 이동도 바로잡는다)
             setTimeout(function () {
@@ -854,6 +861,6 @@
             }, 0);
         }
     }
-    openFromHash();
+    openFromHash(true);   // 처음 열 때도 펼친 칸으로 옮긴다(2027-01-01: 카드가 접힌 칸으로 바뀐 주소 대비)
     window.addEventListener('hashchange', openFromHash);
 })();
