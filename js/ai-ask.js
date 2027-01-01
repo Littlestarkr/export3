@@ -294,8 +294,42 @@
     }
     window.AiAskRefs = findRefs;     // 시험용(답변 품질 점검)
 
+    // 답 끝 '이어서 물어보기:' 아래 '- 질문' 2개를 떼어 누르면 바로 묻는 단추로 보인다(2027-01-01 작가님)
+    function splitFollow(text) {
+        var lines = String(text || '').split('\n');
+        var at = -1;
+        for (var i = lines.length - 1; i >= 0; i--) { if (/^\s*이어서\s*물어보기\s*[:：]?\s*$/.test(lines[i])) { at = i; break; } }
+        if (at < 0) return { body: text, follow: [] };
+        var follow = [];
+        lines.slice(at + 1).forEach(function (l) {
+            var m = l.match(/^\s*(?:[-•·*]|\d+[.)])\s*(.+?)\s*$/);
+            if (m && follow.length < 2) follow.push(m[1].replace(/^["“]|["”]$/g, '').slice(0, 80));
+        });
+        if (!follow.length) return { body: text, follow: [] };
+        return { body: lines.slice(0, at).join('\n').replace(/\s+$/, ''), follow: follow };
+    }
+
+    function addFollow(box, follow) {
+        if (!follow.length) return;
+        var w = el('div', 'eg-aiask-follow');
+        w.appendChild(el('p', 'eg-aiask-follow-h', '이어서 물어보기'));
+        follow.forEach(function (f) {
+            var b = el('button', 'eg-aiask-follow-btn', f);
+            b.type = 'button';
+            b.addEventListener('click', function () {
+                if (!canType()) { say(ended ? '이 대화는 끝났습니다. 새 대화로 물어 주세요.' : '몇 초 뒤에 다시 눌러 주세요.'); return; }
+                ga('followup', { turn: turns.length + 1 });
+                ask(mask(f).slice(0, Q_MAX));
+            });
+            w.appendChild(b);
+        });
+        box.appendChild(w);
+    }
+
     function addMsg(kind, text, refs) {
         var box = el('div', 'eg-aiask-msg is-' + kind);
+        var sp = kind === 'a' ? splitFollow(text) : { body: text, follow: [] };
+        text = sp.body;
         box.appendChild(document.createTextNode(text));
         if (refs && refs.length) {
             var r = el('p', 'eg-aiask-refs');
@@ -312,6 +346,7 @@
             if (r.querySelectorAll('a').length) box.appendChild(r);
         }
         if (kind === 'a') addCopy(box, text, refs);
+        if (kind === 'a') addFollow(box, sp.follow);
         log.appendChild(box);
         return box;
     }
