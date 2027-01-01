@@ -1726,6 +1726,9 @@ textarea:focus-visible,
     .about-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 20px 8px; margin-bottom: 24px; }
     .stat-number { font-size: clamp(1.05rem, 5.4vw, 1.45rem); margin-bottom: 4px; white-space: nowrap; }
     .stat-label { font-size: 0.72rem; word-break: keep-all; line-height: 1.35; display: block; }
+    /* 2027-01-01 작가님: 라벨도 칸마다 한 줄(글자 수만큼 칸 너비를 나눠 갖고, 좁으면 글자를 조금 줄임) */
+    .about-stats { grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 4px; padding: 18px 12px; }
+    .stat-label { white-space: nowrap; letter-spacing: -0.04em; font-size: min(0.72rem, 3.05vw); }
     /* 강점 카드: 아이콘 왼쪽, 글 오른쪽 */
     .about-grid { gap: 10px; }
     .about-card { display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; text-align: left; padding: 14px 16px; align-items: center; }
