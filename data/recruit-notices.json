@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2027-01-01T12:51:12+09:00",
-  "today": "2027-01-01",
-  "totalCount": 300,
+  "updatedAt": "2027-01-02T11:41:17+09:00",
+  "today": "2027-01-02",
+  "totalCount": 299,
   "sources": [
     {
       "id": "mail_feed",
@@ -18,26 +18,26 @@
     {
       "id": "bizinfo",
       "name": "기업마당 API",
-      "count": 363,
-      "status": "ok"
+      "count": 207,
+      "status": "cached"
     },
     {
       "id": "kotra",
       "name": "KOTRA (무역투자24)",
-      "count": 24,
-      "status": "ok"
+      "count": 2,
+      "status": "cached"
     },
     {
       "id": "jobalio",
       "name": "잡알리오 (공공기관 채용)",
       "count": 5,
-      "status": "ok"
+      "status": "cached"
     },
     {
       "id": "mss",
       "name": "중소벤처기업부",
-      "count": 30,
-      "status": "ok"
+      "count": 24,
+      "status": "cached"
     },
     {
       "id": "kita",
@@ -417,7 +417,7 @@
       ],
       "applicantType": "개인 지원 가능",
       "status": "open",
-      "registeredAt": "2027-01-01",
+      "registeredAt": "2027-01-02",
       "startDate": "",
       "deadline": "2027-01-10",
       "period": "~ 2027-01-10",
@@ -444,7 +444,7 @@
       ],
       "applicantType": "개인 지원 가능",
       "status": "open",
-      "registeredAt": "2027-01-01",
+      "registeredAt": "2027-01-02",
       "startDate": "",
       "deadline": "2027-01-12",
       "period": "~ 2027-01-12",
@@ -453,8 +453,8 @@
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50594038"
     },
     {
-      "id": "rc_6f14e336401c",
-      "title": "(양재/KOTRA) 무역투자 인증규격 전문 상담 전문위원 모집 (경력 10년 이상, 파견직; 접수 2026-12-23~2027-01-15)",
+      "id": "rc_4814ce55016a",
+      "title": "(양재/KOTRA) 무역투자 인증규격 전문 상담 전문위원 모집 (경력 10년 이상, 파견직; 접수 2026-12-23~2027-01-15, 채용 시 마감)",
       "agency": "KOTRA(게시: 인터프로셀㈜)",
       "agencyGroup": "수출·무역",
       "source": "메일 알림 연동 (KOTRA·공공)",
@@ -471,7 +471,7 @@
       ],
       "applicantType": "개인 지원 가능",
       "status": "open",
-      "registeredAt": "2027-01-01",
+      "registeredAt": "2027-01-02",
       "startDate": "",
       "deadline": "2027-01-15",
       "period": "~ 2027-01-15",
@@ -496,7 +496,7 @@
       ],
       "applicantType": "개인 지원 가능",
       "status": "open",
-      "registeredAt": "2027-01-01",
+      "registeredAt": "2027-01-02",
       "startDate": "",
       "deadline": "2027-02-13",
       "period": "~ 2027-02-13",
@@ -2075,30 +2075,6 @@
       "url": "https://www.semas.or.kr/web/board/webBoardView.kmdc?bCd=1&pNm=BOA0101&b_idx=57470"
     },
     {
-      "id": "rc_6b8e3bdb65f3",
-      "title": "19.99 스무살까지 0.01, 가능성은 무한대 행사 안내",
-      "agency": "경기신용보증재단",
-      "agencyGroup": "지역신보",
-      "source": "기관 게시판 (경기신용보증재단)",
-      "sourceId": "gcgf",
-      "region": "경기",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "소상공인",
-        "정책자금·보증"
-      ],
-      "applicantType": "공통",
-      "status": "unknown",
-      "registeredAt": "2026-12-11",
-      "startDate": "",
-      "deadline": "",
-      "period": "",
-      "isNew": false,
-      "isExportFocus": false,
-      "url": "https://www.gcgf.or.kr/gcgf/pt/pst/selectPstInfo.do?mi=1024&bbsId=1002&pstSn=51464"
-    },
-    {
       "id": "rc_a3e4f9ffcd53",
       "title": "2026 후쿠오카 무역사절단 바이어 모집【参加企業募集】11/12（木）開催 韓国・釜山企業とのマッチング商談会のご案内",
       "agency": "부산경제진흥원",
@@ -3572,6 +3548,29 @@
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128411"
     },
     {
+      "id": "rc_0e9792e4e634",
+      "title": "2027년 1차 국가신약개발사업 신규지원 대상과제 통합 공고",
+      "agency": "국가신약개발사업단",
+      "agencyGroup": "공공기관",
+      "source": "기업마당 API",
+      "sourceId": "bizinfo",
+      "region": "전국",
+      "noticeType": "지원사업·모집",
+      "roles": [],
+      "fields": [
+        "수출·무역"
+      ],
+      "applicantType": "기관·기업",
+      "status": "open",
+      "registeredAt": "2026-12-15",
+      "startDate": "2027-01-02",
+      "deadline": "2027-01-14",
+      "period": "2027-01-02 ~ 2027-01-14",
+      "isNew": false,
+      "isExportFocus": true,
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128404"
+    },
+    {
       "id": "rc_87973ca56bf0",
       "title": "2027년 농산업 단체참가 해외박람회ㆍ시장개척단 참가기업 모집 공고",
       "agency": "한국농어촌공사",
@@ -4198,29 +4197,6 @@
       "isNew": false,
       "isExportFocus": false,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126059"
-    },
-    {
-      "id": "rc_0e9792e4e634",
-      "title": "2027년 1차 국가신약개발사업 신규지원 대상과제 통합 공고",
-      "agency": "국가신약개발사업단",
-      "agencyGroup": "공공기관",
-      "source": "기업마당 API",
-      "sourceId": "bizinfo",
-      "region": "전국",
-      "noticeType": "지원사업·모집",
-      "roles": [],
-      "fields": [
-        "수출·무역"
-      ],
-      "applicantType": "기관·기업",
-      "status": "upcoming",
-      "registeredAt": "2026-12-15",
-      "startDate": "2027-01-02",
-      "deadline": "2027-01-14",
-      "period": "2027-01-02 ~ 2027-01-14",
-      "isNew": false,
-      "isExportFocus": true,
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128404"
     },
     {
       "id": "rc_f2c1cbc90c2f",
