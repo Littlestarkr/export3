@@ -349,7 +349,7 @@ function togglePrivacy() {
 
 
 // 상담 신청 양식 펼치기/접기 (PC·모바일 공통). 2026-12-30 작가님: 상단 메뉴·'상담 신청' 링크(#contact)로 와도 양식은 접힌 채 두고
-// '신청 양식 펴기'를 눌러야 펼친다(AI 문의·카카오톡 간편 문의 버튼이 바로 보이게). 수출 가이드 등에서 요약을 넘겨받은 경우만 아래 handoff 코드가 펼친다.
+// '상담 신청 펴기'를 눌러야 펼친다(AI 문의·카카오톡 간편 문의 버튼이 바로 보이게). 수출 가이드 등에서 요약을 넘겨받은 경우만 아래 handoff 코드가 펼친다.
 (function () {
     var btn = document.getElementById('contactToggle');
     var wrap = document.getElementById('contactFormWrap');
@@ -357,7 +357,7 @@ function togglePrivacy() {
     function setOpen(open, scroll) {
         wrap.classList.toggle('is-collapsed', !open);
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        btn.textContent = open ? '신청 양식 접기' : '신청 양식 펴기';
+        btn.textContent = open ? '신청 양식 접기' : '상담 신청 펴기';
         if (open && scroll) {
             btn.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
         }
